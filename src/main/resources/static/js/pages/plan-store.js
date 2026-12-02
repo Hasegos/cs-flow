@@ -2,16 +2,6 @@
 (function (global) {
     'use strict';
 
-    /*
-     * 면접 계획을 브라우저에 보관하고 화면이 쓸 모양으로 만든다.
-     *
-     * 계획 조건은 주소 해시와 localStorage 양쪽에 같은 글자로 둔다. 답변 기록은 이 기기에만 남는다.
-     * 서버는 질문 목록(/data/interview.json)만 내려주고 그 뒤로는 부르지 않는다.
-     *
-     * 링크 형식: v1.be.20261118.20261218.60.67.2
-     *            판.직무.시작일.면접일.하루분.쉬는요일비트.순서
-     */
-
     var PLAN_KEY = 'csflow-plan';
     var ANSWER_KEY = 'csflow-plan-answers';
     var MAX_ANSWERS = 2000;
@@ -21,7 +11,12 @@
     var DAY_NAMES = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
     var CODE_ROLE = { be: 'BACKEND', fe: 'FRONTEND', em: 'EMBEDDED', co: 'COMMON' };
 
-    /** 요일 이름 배열을 ISO 번호 배열로 바꾼다. 화면 입력값이 MONDAY 같은 이름이다. */
+    /**
+     * 요일 이름 배열을 ISO 번호 배열로 바꾼다. 화면 입력값이 MONDAY 같은 이름이다.
+     *
+     * @param names 요일 이름 배열. 모르는 이름과 중복은 버린다
+     * @returns 오름차순 ISO 번호 배열(월요일 1 ~ 일요일 7)
+     */
     function toIsoDays(names) {
         var out = [];
         (names || []).forEach(function (name) {
@@ -35,7 +30,12 @@
         });
     }
 
-    /** ISO 번호 배열을 요일 이름 배열로 바꾼다. */
+    /**
+     * ISO 번호 배열을 요일 이름 배열로 바꾼다.
+     *
+     * @param isoDays ISO 번호 배열
+     * @returns 번호 순서대로의 요일 이름 배열
+     */
     function toDayNames(isoDays) {
         return (isoDays || []).slice().sort(function (a, b) {
             return a - b;
@@ -44,12 +44,22 @@
         });
     }
 
-    /** 'YYYYMMDD' 를 'YYYY-MM-DD' 로 바꾼다. */
+    /**
+     * 'YYYYMMDD' 를 'YYYY-MM-DD' 로 바꾼다.
+     *
+     * @param compact 'YYYYMMDD' 날짜
+     * @returns 'YYYY-MM-DD' 날짜
+     */
     function spread(compact) {
         return compact.slice(0, 4) + '-' + compact.slice(4, 6) + '-' + compact.slice(6, 8);
     }
 
-    /** 'YYYY-MM-DD' 를 'YYYYMMDD' 로 바꾼다. */
+    /**
+     * 'YYYY-MM-DD' 를 'YYYYMMDD' 로 바꾼다.
+     *
+     * @param iso 'YYYY-MM-DD' 날짜
+     * @returns 'YYYYMMDD' 날짜
+     */
     function squeeze(iso) {
         return iso.replace(/-/g, '');
     }
@@ -58,7 +68,7 @@
      * 조건을 링크 글자로 바꾼다.
      *
      * @param spec 계획 조건
-     * @return 링크에 쓸 글자
+     * @returns 링크에 쓸 글자
      */
     function format(spec) {
         var bits = 0;
@@ -73,7 +83,7 @@
      * 링크 글자를 조건으로 되돌린다. 형식이나 값이 어긋나면 null 을 돌려준다.
      *
      * @param text 링크 글자
-     * @return 계획 조건, 읽을 수 없으면 null
+     * @returns 계획 조건, 읽을 수 없으면 null
      */
     function parse(text) {
         if (typeof text !== 'string') {
@@ -102,7 +112,6 @@
             restDays: restDays,
             variant: variant
         };
-        // 날짜가 실제로 존재하는지(2026-02-31 같은 값) 되돌려서 확인한다
         if (squeeze(spec.startDate) !== m[2] || squeeze(spec.targetDate) !== m[3]
             || !isRealDate(spec.startDate) || !isRealDate(spec.targetDate)) {
             return null;
@@ -110,6 +119,12 @@
         return spec;
     }
 
+    /**
+     * 날짜가 달력에 실제로 있는지 본다. 2026-02-31 같은 값은 거짓이다.
+     *
+     * @param iso 'YYYY-MM-DD' 날짜
+     * @returns 실제로 있으면 true
+     */
     function isRealDate(iso) {
         var p = iso.split('-');
         var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
@@ -120,7 +135,7 @@
      * 새 계획에 쓸 순서 값을 뽑는다. 계획을 다시 만들면 질문 조합이 달라지라고 두는 값이다.
      * 같은 계획 안에서는 링크에 박혀 고정이므로 볼 때마다 같은 일정이 나온다.
      *
-     * @return 0 이상 999 이하 정수
+     * @returns 0 이상 999 이하 정수
      */
     function newVariant() {
         var max = 1000;
@@ -132,8 +147,12 @@
         return Math.floor(Math.random() * max);
     }
 
-    /* ===================== 보관 ===================== */
-
+    /**
+     * localStorage 에서 글을 읽는다. 막혀 있으면 null.
+     *
+     * @param key 키
+     * @returns 저장된 글. 없거나 막혀 있으면 null
+     */
     function readRaw(key) {
         try {
             return global.localStorage.getItem(key);
@@ -142,6 +161,12 @@
         }
     }
 
+    /**
+     * localStorage 에 글을 쓴다. 막혀 있으면 이번 방문에만 안 남는다.
+     *
+     * @param key 키
+     * @param value 저장할 글. null 이면 지운다
+     */
     function writeRaw(key, value) {
         try {
             if (value === null) {
@@ -150,16 +175,23 @@
                 global.localStorage.setItem(key, value);
             }
         } catch (e) {
-            /* 사생활 보호 모드 등에서 막히면 이번 방문에만 안 남는다 */
         }
     }
 
-    /** 보관된 계획 조건을 읽는다. 없거나 깨졌으면 null. */
+    /**
+     * 보관된 계획 조건을 읽는다.
+     *
+     * @returns 계획 조건. 없거나 깨졌으면 null
+     */
     function load() {
         return parse(readRaw(PLAN_KEY));
     }
 
-    /** 계획 조건을 보관한다. */
+    /**
+     * 계획 조건을 보관한다.
+     *
+     * @param spec 계획 조건
+     */
     function save(spec) {
         writeRaw(PLAN_KEY, format(spec));
     }
@@ -170,7 +202,11 @@
         writeRaw(ANSWER_KEY, null);
     }
 
-    /** 이 기기에 남은 답변 기록을 읽는다. 깨졌으면 빈 목록. */
+    /**
+     * 이 기기에 남은 답변 기록을 읽는다.
+     *
+     * @returns 답변 기록 배열. 깨졌으면 빈 배열
+     */
     function answers() {
         var raw = readRaw(ANSWER_KEY);
         if (!raw) {
@@ -200,15 +236,13 @@
         writeRaw(ANSWER_KEY, JSON.stringify(list));
     }
 
-    /* ===================== 화면용 모양 ===================== */
-
     /**
      * 화면이 쓰는 계획 객체를 만든다. 서버가 내려주던 PlanView 와 같은 모양이다.
      *
      * @param spec      계획 조건
      * @param questions /data/interview.json 으로 받은 질문 전체
      * @param today     'YYYY-MM-DD'
-     * @return 계획 객체
+     * @returns 계획 객체
      */
     function buildView(spec, questions, today) {
         var saved = answers();

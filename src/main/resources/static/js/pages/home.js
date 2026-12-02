@@ -10,6 +10,12 @@
     var welcome  = document.getElementById('first-visit');
     var SEEN_KEY = 'csflow-welcome-seen';
 
+    /**
+     * 과목 카드에서 과목 이름을 찾는다.
+     *
+     * @param slug 과목 슬러그
+     * @returns 과목 이름. 카드에 없으면 슬러그 그대로
+     */
     function subjectName(slug) {
         var cards = document.querySelectorAll('.subject-card');
         for (var i = 0; i < cards.length; i++) {
@@ -23,7 +29,7 @@
     /**
      * 마지막으로 보던 토픽을 띄운다.
      *
-     * @returns {boolean} 띄웠으면 true, 볼 기록이 없으면 false
+     * @returns 띄웠으면 true, 볼 기록이 없으면 false
      */
     function showContinue() {
         if (!learning || !learning.available || !box) return false;

@@ -29,13 +29,17 @@
 
     var filter = 'bookmark';
 
-    /* ===================== 데이터 ===================== */
     var topicIndex   = learning.loadTopicIndex();
     var subjectNames = Object.create(null);
     for (var r = 0; r < rows.length; r++) {
         subjectNames[rows[r].getAttribute('data-subject-slug')] = rows[r].getAttribute('data-subject-name');
     }
 
+    /**
+     * 저장된 학습 기록을 토픽 목록과 맞춰 모은다.
+     *
+     * @returns { items, totals, done }. items 는 기록이 있는 토픽을 최근 순으로, totals 와 done 은 과목별 전체 · 완료 수
+     */
     function collect() {
         var data   = learning.read();
         var items  = [];
@@ -55,7 +59,14 @@
         return { items: items, totals: totals, done: done };
     }
 
-    /* ===================== DOM 헬퍼 ===================== */
+    /**
+     * HTML 요소를 만든다.
+     *
+     * @param tag 요소 이름
+     * @param cls 클래스 이름. 없으면 달지 않는다
+     * @param text 글. 없으면 비워 둔다
+     * @returns 만든 요소
+     */
     function el(tag, cls, text) {
         var e = document.createElement(tag);
         if (cls) e.className = cls;
@@ -63,6 +74,11 @@
         return e;
     }
 
+    /**
+     * 오른쪽 화살표 아이콘 SVG 를 만든다.
+     *
+     * @returns 만든 SVG 요소
+     */
     function arrowIcon() {
         var ns  = 'http://www.w3.org/2000/svg';
         var svg = document.createElementNS(ns, 'svg');
@@ -84,6 +100,12 @@
         return svg;
     }
 
+    /**
+     * 토픽 카드 하나를 만든다.
+     *
+     * @param entry { topic, rec } 토픽과 그 학습 기록
+     * @returns 토픽으로 가는 링크 요소
+     */
     function card(entry) {
         var t   = entry.topic;
         var rec = entry.rec;
@@ -111,12 +133,18 @@
         return a;
     }
 
-    /* ===================== 렌더링 ===================== */
+    /**
+     * 지금 고른 필터에 맞는 토픽인지 본다.
+     *
+     * @param entry { topic, rec } 토픽과 그 학습 기록
+     * @returns 맞으면 true
+     */
     function matches(entry) {
         if (filter === 'bookmark') return entry.rec.bm;
         return entry.rec.st === filter;
     }
 
+    /** 요약 글, 과목별 진행 막대, 탭 개수, 필터에 맞는 토픽 카드를 그린다. 기록이 없으면 빈 안내를 보인다. */
     function render() {
         var c = collect();
         var counts = { bookmark: 0, progress: 0, done: 0 };
@@ -162,7 +190,6 @@
         listEmptyEl.hidden = !hasAny || shown > 0;
     }
 
-    /* ===================== 이벤트 ===================== */
     if (!learning.available) {
         unavailableEl.hidden = false;
         progressEl.hidden    = true;

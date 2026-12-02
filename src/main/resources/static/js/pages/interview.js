@@ -10,7 +10,6 @@
     const formEl = document.getElementById('interview-form');
     if (!formEl || !window.CsFlow) return;
 
-    const storage = window.CsFlow.storage;
     const showToast = window.CsFlow.showToast;
 
     const DATA_URL = '/data/interview.json';
@@ -46,8 +45,6 @@
     let plan = null;
     let editing = false;
     let questions = null;
-
-    /* ===================== 공용 ===================== */
 
     /**
      * 요소를 만든다.
@@ -118,12 +115,9 @@
     }
 
     /**
-     * 같은 도메인 API를 호출한다. 에러 응답의 상태 코드와 본문(message)을 화면이 쓸 수 있도록 reject하지 않고 돌려준다.
+     * 면접 질문 목록을 받아 온다. 한 번 받은 뒤에는 저장해 둔 것을 돌려준다.
      *
-     * @param method HTTP 메서드
-     * @param url    요청 경로
-     * @param body   JSON 본문, 없으면 생략
-     * @returns {ok, status, data}로 풀리는 Promise
+     * @returns 질문 배열로 풀리는 Promise. 받지 못하면 reject
      */
     function loadQuestions() {
         if (questions) {
@@ -139,8 +133,6 @@
             return questions;
         });
     }
-
-    /* ===================== 계획 보관 ===================== */
 
     /**
      * 계획 조건을 메모리와 localStorage에 저장한다.
@@ -188,8 +180,6 @@
         savePlan(shared);
         showToast('공유받은 계획을 불러왔어요');
     }
-
-    /* ===================== 화면 전환 ===================== */
 
     /**
      * 불러오는 중 · 폼 · 계획 중 하나만 보여 준다.
@@ -319,7 +309,6 @@
 
         submitBtn.disabled = true;
         loadQuestions().then(function (list) {
-            // 계산해 봐야 조건이 쓸 만한지 알 수 있다. 터지면 아래 catch 가 받는다
             const view = store.buildView(next, list, today);
             savePlan(next);
             plan = view;
@@ -355,8 +344,6 @@
         showToast('기록했어요');
         loadPlan(false);
     }
-
-    /* ===================== 계획 화면 ===================== */
 
     /**
      * 요약, 오늘 할 일, 약한 과목, 달력을 모두 다시 그린다.
@@ -587,7 +574,6 @@
         return cell;
     }
 
-    /* ===================== 버튼 ===================== */
     formEl.addEventListener('submit', submitForm);
 
     cancelBtn.addEventListener('click', function () {
@@ -619,7 +605,6 @@
         openSetup(false);
     });
 
-    /* ===================== 시작 ===================== */
     importFromHash();
     spec = spec || readPlan();
     if (spec) {

@@ -12,15 +12,31 @@
     var SLUG_RE     = /^[a-z0-9-]{1,100}$/;
     var SUBJECT_RE  = /^[a-z]+$/;
 
-    /* ===================== 저장소 ===================== */
+    /**
+     * 토픽 슬러그 형식이 맞는지 본다.
+     *
+     * @param slug 검사할 값
+     * @returns 형식이 맞으면 true
+     */
     function isValidSlug(slug) {
         return typeof slug === 'string' && SLUG_RE.test(slug);
     }
 
+    /**
+     * 비어 있는 학습 기록을 만든다.
+     *
+     * @returns { v, last, topics }
+     */
     function emptyData() {
         return { v: 1, last: null, topics: Object.create(null) };
     }
 
+    /**
+     * 저장소에서 읽은 값을 믿지 않고 걸러 낸다. 형식이 틀린 항목은 버리고 토픽은 MAX_TOPICS 개까지만 남긴다.
+     *
+     * @param raw 저장소에서 읽은 값
+     * @returns 걸러 낸 학습 기록
+     */
     function sanitize(raw) {
         var out = emptyData();
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
@@ -48,18 +64,34 @@
 
     var available = storage.available;
 
+    /**
+     * 저장된 학습 기록을 읽는다.
+     *
+     * @returns 걸러 낸 학습 기록
+     */
     function read() {
         return sanitize(storage.getJSON(STORAGE_KEY));
     }
 
+    /**
+     * 학습 기록을 저장한다.
+     *
+     * @param data 저장할 학습 기록
+     */
     function write(data) {
         storage.setJSON(STORAGE_KEY, data);
     }
 
+    /** 저장된 학습 기록을 모두 지운다. */
     function clear() {
         storage.remove(STORAGE_KEY);
     }
 
+    /**
+     * 페이지에 실린 토픽 목록을 읽는다. 형식이 틀린 항목은 뺀다.
+     *
+     * @returns 토픽 배열. 없거나 깨졌으면 빈 배열
+     */
     function loadTopicIndex() {
         var holder = document.getElementById('topic-index');
         if (!holder) return [];
@@ -87,10 +119,11 @@
         loadTopicIndex: loadTopicIndex
     };
 
-    /* ===================== 왼쪽 목차 진행 표시 ===================== */
+    /**
+     * 왼쪽 목차의 토픽마다 북마크 · 완료 · 학습 중 표시를 붙이고 읽어 줄 라벨을 단다.
+     */
     (function markSidebar() {
         var list = document.getElementById('sideNavList');
-        /* 저장소를 못 쓰면 목록을 그대로 둔다 */
         if (!list || !available) return;
 
         var items = list.querySelectorAll('.side-nav__item');
@@ -106,9 +139,9 @@
             if (!rec) continue;
 
             var marks = [];
-            if (rec.bm) marks.push('\u2605');                 /* ★ 북마크 */
-            if (rec.st === 'done') { marks.push('\u2713'); done++; }      /* ✓ 완료 */
-            else { marks.push('\u25D7'); doing++; }                       /* ◗ 학습 중 */
+            if (rec.bm) marks.push('\u2605');
+            if (rec.st === 'done') { marks.push('\u2713'); done++; }
+            else { marks.push('\u25D7'); doing++; }
 
             item.setAttribute('data-state', rec.st);
             if (rec.bm) item.setAttribute('data-bm', '1');
@@ -143,13 +176,18 @@
         box.hidden = false;
     })();
 
-    /* ===================== 토픽 페이지 ===================== */
     var likeBtn = document.querySelector('.topic-like');
     if (!available || !likeBtn) return;
 
     var topicSlug = likeBtn.getAttribute('data-topic-slug');
     if (!isValidSlug(topicSlug)) return;
 
+    /**
+     * 이 토픽의 기록을 고쳐 저장한다. 마지막으로 본 토픽도 이 토픽으로 바꾼다.
+     *
+     * @param mutator 기록을 받아 직접 고치는 함수
+     * @returns 고친 기록
+     */
     function update(mutator) {
         var data = read();
         var rec  = data.topics[topicSlug] || { st: 'progress', bm: false, t: 0 };
@@ -160,14 +198,23 @@
         return rec;
     }
 
+    /**
+     * 퀴즈를 모두 맞혔는지 본다.
+     *
+     * @returns 퀴즈가 있고 모두 맞혔으면 true
+     */
     function quizAllCorrect() {
         var quiz = window.CsFlow.quiz;
         return !!quiz && quiz.isAllCorrect();
     }
 
-    /* ===================== 버튼 ===================== */
     var SVG_NS = 'http://www.w3.org/2000/svg';
 
+    /**
+     * 북마크 아이콘 SVG 를 만든다.
+     *
+     * @returns 만든 SVG 요소
+     */
     function bookmarkIcon() {
         var svg = document.createElementNS(SVG_NS, 'svg');
         svg.setAttribute('viewBox', '0 0 24 24');
@@ -199,6 +246,11 @@
     group.appendChild(progressBtn);
     likeBtn.insertAdjacentElement('afterend', group);
 
+    /**
+     * 기록에 맞춰 북마크 · 진행 단추의 모양과 라벨을 바꾼다.
+     *
+     * @param rec 이 토픽의 기록
+     */
     function render(rec) {
         var bookmarked = rec.bm === true;
         var done       = rec.st === 'done';
@@ -212,7 +264,6 @@
         progressBtn.textContent = done ? '✓ 학습 완료' : '학습 완료하기';
     }
 
-    /* ===================== 이벤트 ===================== */
     render(update(function (r) {
         r.t = Date.now();
         if (r.st !== 'done' && quizAllCorrect()) r.st = 'done';

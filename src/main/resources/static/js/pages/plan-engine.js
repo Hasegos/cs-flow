@@ -2,16 +2,6 @@
 (function (global) {
     'use strict';
 
-    /*
-     * 면접 대비 계획 일정 계산.
-     *
-     * 서버, 시계, 난수를 쓰지 않는다. 같은 입력(조건, variant, 오늘 날짜, 질문, 답변 기록)이면
-     * 항상 같은 일정을 돌려준다. 일정을 저장하지 않고 볼 때마다 다시 계산하므로 이 성질이 필요하다.
-     *
-     * 날짜는 'YYYY-MM-DD' 문자열로만 다룬다. Date 를 지역 시간으로 쓰면 시차와 서머타임에서
-     * 하루가 어긋나므로, 더하고 빼는 계산은 UTC 정오 기준으로 한다.
-     */
-
     var MOCK_COUNT = 10;
     var WEAK_DAYS_MIN_TOTAL = 5;
     var WEAK_DAYS_RATIO = 0.15;
@@ -36,15 +26,23 @@
 
     var DAILY_COUNT = Object.assign(Object.create(null), { 30: 7, 45: 11, 60: 15 });
 
-    /* ===================== 날짜 ===================== */
-
-    /** 'YYYY-MM-DD' 를 UTC 정오 밀리초로 바꾼다. */
+    /**
+     * 'YYYY-MM-DD' 를 UTC 정오 밀리초로 바꾼다.
+     *
+     * @param date 'YYYY-MM-DD' 날짜
+     * @returns UTC 정오의 밀리초
+     */
     function toMs(date) {
         var p = date.split('-');
         return Date.UTC(+p[0], +p[1] - 1, +p[2], 12);
     }
 
-    /** UTC 밀리초를 'YYYY-MM-DD' 로 바꾼다. */
+    /**
+     * UTC 밀리초를 'YYYY-MM-DD' 로 바꾼다.
+     *
+     * @param ms UTC 밀리초
+     * @returns 'YYYY-MM-DD' 날짜
+     */
     function toDate(ms) {
         var d = new Date(ms);
         var m = d.getUTCMonth() + 1;
@@ -52,28 +50,45 @@
         return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
     }
 
-    /** 날짜에 일수를 더한다. */
+    /**
+     * 날짜에 일수를 더한다.
+     *
+     * @param date 'YYYY-MM-DD' 날짜
+     * @param n 더할 일수. 음수면 뺀다
+     * @returns 'YYYY-MM-DD' 날짜
+     */
     function plusDays(date, n) {
         return toDate(toMs(date) + n * 86400000);
     }
 
-    /** ISO 요일. 월요일 1 ~ 일요일 7. Java DayOfWeek 와 같은 번호다. */
+    /**
+     * ISO 요일. 월요일 1 ~ 일요일 7. Java DayOfWeek 와 같은 번호다.
+     *
+     * @param date 'YYYY-MM-DD' 날짜
+     * @returns 1~7
+     */
     function isoDayOfWeek(date) {
         var w = new Date(toMs(date)).getUTCDay();
         return w === 0 ? 7 : w;
     }
 
-    /** 한국 시간 기준 오늘. 기기 시간대와 무관하게 같은 날짜를 돌려준다. */
+    /**
+     * 한국 시간 기준 오늘. 기기 시간대와 무관하게 같은 날짜를 돌려준다.
+     *
+     * @returns 'YYYY-MM-DD' 날짜
+     */
     function todayKst() {
         var now = new Date();
         return toDate(now.getTime() + 9 * 3600000);
     }
 
-    /* ===================== 섞기 ===================== */
-
-    /*
+    /**
      * variant 와 질문 ID 로 32비트 해시를 만든다. Math.imul 은 32비트 곱셈이라 넘침이 정확하다.
      * 질문 목록의 순서와 상관없이 같은 결과를 준다.
+     *
+     * @param variant 일정 변형 번호
+     * @param id 질문 ID
+     * @returns 부호 없는 32비트 해시
      */
     function mix(variant, id) {
         var h = Math.imul(variant + 1, 0x9e3779b1) >>> 0;
@@ -85,7 +100,12 @@
         return (h ^ (h >>> 15)) >>> 0;
     }
 
-    /** variant 로 섞는 비교자. 해시가 같으면 ID 로 가른다. */
+    /**
+     * variant 로 섞는 비교자. 해시가 같으면 ID 로 가른다.
+     *
+     * @param variant 일정 변형 번호
+     * @returns 정렬에 넘길 비교 함수
+     */
     function shuffle(variant) {
         return function (a, b) {
             var d = mix(variant, a.id) - mix(variant, b.id);
@@ -93,7 +113,12 @@
         };
     }
 
-    /** 질문 우선순위. 필수 질문, 낮은 난이도, 섞은 순서다. */
+    /**
+     * 질문 우선순위. 필수 질문, 낮은 난이도, 섞은 순서다.
+     *
+     * @param variant 일정 변형 번호
+     * @returns 정렬에 넘길 비교 함수
+     */
     function priority(variant) {
         var sh = shuffle(variant);
         return function (a, b) {
@@ -107,13 +132,23 @@
         };
     }
 
+    /**
+     * 문자열 비교자. 로케일과 상관없이 같은 순서를 준다.
+     *
+     * @param a 앞 문자열
+     * @param b 뒤 문자열
+     * @returns 음수 · 0 · 양수
+     */
     function cmpStr(a, b) {
         return a < b ? -1 : (a > b ? 1 : 0);
     }
 
-    /* ===================== 답변 ===================== */
-
-    /** 답변에서 맞힌 수와 전체 수를 꺼낸다. 키워드가 없으면 자기 평가로 대신한다. */
+    /**
+     * 답변에서 맞힌 수와 전체 수를 꺼낸다. 키워드가 없으면 자기 평가로 대신한다.
+     *
+     * @param answer 답변 기록
+     * @returns [맞힌 수, 전체 수]. 셀 수 없으면 null
+     */
     function hitTotal(answer) {
         if (answer.totalCount > 0) {
             return [answer.hitCount, answer.totalCount];
@@ -127,7 +162,12 @@
         return null;
     }
 
-    /** 답변의 키워드 적중률. 셀 수 없으면 null. */
+    /**
+     * 답변의 키워드 적중률. 셀 수 없으면 null.
+     *
+     * @param answer 답변 기록
+     * @returns 0~1 적중률. 셀 수 없으면 null
+     */
     function rate(answer) {
         var ht = hitTotal(answer);
         return ht === null ? null : ht[0] / ht[1];
@@ -135,6 +175,11 @@
 
     /**
      * 약한 과목. 최신 답변 기준 적중률이 60% 미만이거나 적중률 하위 2개 과목이다.
+     *
+     * @param latest 질문 ID → 최신 답변 기록
+     * @param byId 질문 ID → 질문
+     * @param weights 과목 → 가중치. 여기 없는 과목은 세지 않는다
+     * @returns 약한 과목 슬러그 배열. 적중률이 낮은 순서
      */
     function weakSubjects(latest, byId, weights) {
         var sum = Object.create(null);
@@ -163,11 +208,14 @@
         });
     }
 
-    /* ===================== 배분 ===================== */
-
     /**
      * 가중치대로 총량을 나눈다. 남는 몫은 소수부가 큰 쪽부터 하나씩 준다(최대 잉여법).
      * 과목마다 상한(caps)이 있어 다 못 받으면 남은 양을 다음 회차에 다시 나눈다.
+     *
+     * @param total 나눌 총량
+     * @param weights 과목 → 가중치
+     * @param caps 과목 → 받을 수 있는 최대량
+     * @returns 과목 → 배분량
      */
     function apportion(total, weights, caps) {
         var out = Object.create(null);
@@ -214,7 +262,13 @@
         return out;
     }
 
-    /** 목록을 순서대로 거의 같은 크기의 조각으로 나눈다. 남는 항목은 앞 조각부터 하나씩 더 간다. */
+    /**
+     * 목록을 순서대로 거의 같은 크기의 조각으로 나눈다. 남는 항목은 앞 조각부터 하나씩 더 간다.
+     *
+     * @param items 나눌 목록
+     * @param parts 조각 수
+     * @returns 조각 배열
+     */
     function split(items, parts) {
         var out = [];
         var base = Math.floor(items.length / parts);
@@ -228,10 +282,14 @@
         return out;
     }
 
-    /* ===================== 학습일 묶음 ===================== */
-
     /**
      * 학습일을 과목 묶음으로 나눈다. 날이 6일 이상이면 하루 한 과목, 짧으면 섞어서 담는다.
+     *
+     * @param dayCount 학습일 수
+     * @param daily 하루 질문 수
+     * @param weights 과목 → 가중치
+     * @param pool 과목 → 질문 배열(우선순위 순)
+     * @returns 날마다 { subject, questions }. 한 과목이 아니면 subject 는 null
      */
     function layoutLearn(dayCount, daily, weights, pool) {
         var blocks = [];
@@ -283,6 +341,12 @@
         return blocks;
     }
 
+    /**
+     * 질문 목록에서 ID 만 뽑는다.
+     *
+     * @param list 질문 배열
+     * @returns ID 배열
+     */
     function ids(list) {
         return list.map(function (q) {
             return q.id;
@@ -293,7 +357,15 @@
      * 학습일에 질문을 배정한다. 지난 날 중 답하지 않은 질문은 남은 날로 옮기고,
      * 하루 정원의 1.5배를 넘으면 우선순위가 낮은 것부터 덜어낸다.
      *
-     * @return 덜어낸 질문 수
+     * @param days 날짜 → 일정. 여기에 채워 넣는다
+     * @param learnDates 학습일 날짜 배열
+     * @param eff 오늘과 시작일 중 늦은 날. 이보다 앞선 날은 지난 날이다
+     * @param daily 하루 질문 수
+     * @param weights 과목 → 가중치
+     * @param pool 과목 → 질문 배열(우선순위 순)
+     * @param learned 질문 ID → 이미 답했는지
+     * @param prio 질문 우선순위 비교 함수
+     * @returns 덜어낸 질문 수
      */
     function layLearnDays(days, learnDates, eff, daily, weights, pool, learned, prio) {
         var blocks = layoutLearn(learnDates.length, daily, weights, pool);
@@ -367,6 +439,16 @@
     /**
      * 약점 보충일에 질문을 배정한다. 적중률 50% 미만 질문, 그 꼬리 질문,
      * 약한 과목의 아직 안 푼 필수 질문 순서다.
+     *
+     * @param days 날짜 → 일정. 여기에 채워 넣는다
+     * @param reviewDates 보충일 날짜 배열
+     * @param eff 오늘과 시작일 중 늦은 날. 이보다 앞선 날은 비워 둔다
+     * @param daily 하루 질문 수
+     * @param weak 약한 과목 슬러그 배열
+     * @param latest 질문 ID → 최신 답변 기록
+     * @param byId 질문 ID → 질문
+     * @param pool 과목 → 질문 배열
+     * @param prio 질문 우선순위 비교 함수
      */
     function layReviewDays(days, reviewDates, eff, daily, weak, latest, byId, pool, prio) {
         var low = [];
@@ -384,6 +466,11 @@
         });
         var picked = [];
         var seen = Object.create(null);
+        /**
+         * 고른 질문에 ID 를 넣는다. 이미 있으면 넘어간다.
+         *
+         * @param id 질문 ID
+         */
         function add(id) {
             if (!seen[id]) {
                 seen[id] = true;
@@ -422,6 +509,13 @@
 
     /**
      * 모의면접 질문을 고른다. 약한 과목에서 최소 3개를 먼저 채우고 나머지를 가중치대로 나눈다.
+     *
+     * @param variant 일정 변형 번호
+     * @param coreOnly true 면 필수 질문을 먼저 쓴다
+     * @param weights 과목 → 가중치
+     * @param pool 과목 → 질문 배열
+     * @param weak 약한 과목 슬러그 배열
+     * @returns 고른 질문 ID 배열
      */
     function pickMock(variant, coreOnly, weights, pool, weak) {
         var salt = (variant ^ MOCK_SALT) >>> 0;
@@ -465,22 +559,16 @@
         return ids(picked);
     }
 
-    /* ===================== 본체 ===================== */
-
     /**
      * 일정을 계산한다.
      *
-     * @param spec      { startDate, targetDate, role, restDays(ISO 요일 배열), dailyMinutes, variant }
-     * @param today     'YYYY-MM-DD'
+     * @param spec { startDate, targetDate, role, restDays(ISO 요일 배열), dailyMinutes, variant }
+     * @param today 'YYYY-MM-DD'
      * @param questions [{ id, subject, core, level, followUps }]
-     * @param answers   [{ questionId, phase, answeredOn, hitCount, totalCount, selfRating }]
-     * @return { days, droppedCount, weakSubjects }
+     * @param answers [{ questionId, phase, answeredOn, hitCount, totalCount, selfRating }]
+     * @returns { days, droppedCount, weakSubjects }. 조건이 범위를 벗어나면 예외
      */
     function compute(spec, today, questions, answers) {
-        /*
-         * 조건은 주소 해시에서 오므로 사용자가 고칠 수 있다. 서버가 막던 상한을 여기서 막는다.
-         * 특히 기간을 막지 않으면 날짜 반복이 수백만 번 돌아 탭이 멈춘다.
-         */
         if (!DATE_RE.test(today) || !DATE_RE.test(spec.startDate) || !DATE_RE.test(spec.targetDate)) {
             throw new Error('날짜 형식이 올바르지 않습니다.');
         }
@@ -608,6 +696,12 @@
     global.CsFlow = global.CsFlow || {};
     global.CsFlow.PlanEngine = {
         compute: compute,
+        /**
+         * 학습 시간에 맞는 하루 질문 수.
+         *
+         * @param minutes 하루 학습 분(30 · 45 · 60)
+         * @returns 하루 질문 수. 지원하지 않는 시간이면 예외
+         */
         dailyCount: function (minutes) {
             var n = DAILY_COUNT[minutes];
             if (!n) {
@@ -615,6 +709,12 @@
             }
             return n;
         },
+        /**
+         * 직무별 과목 가중치.
+         *
+         * @param role 직무(BACKEND · FRONTEND · EMBEDDED · COMMON)
+         * @returns 과목 → 가중치. 없는 직무면 undefined
+         */
         weights: function (role) {
             return ROLE_WEIGHTS[role];
         },

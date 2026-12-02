@@ -4,6 +4,12 @@
 (function () {
     'use strict';
 
+    /**
+     * meta 요소의 content 를 읽는다.
+     *
+     * @param selector meta 요소의 선택자
+     * @returns content. 요소가 없으면 빈 글
+     */
     function getMetaContent(selector) {
         var el = document.querySelector(selector);
         return el ? el.content : '';
@@ -11,6 +17,7 @@
 
     var showToast = window.CsFlow.showToast;
 
+    /** 링크 복사 단추를 건다. 복사하면 단추 모양을 잠깐 바꾸고 알림을 띄운다. */
     function initCopyButton() {
         var btn = document.querySelector('.topic-share__btn--copy');
         if (!btn) return;
@@ -18,6 +25,7 @@
         btn.addEventListener('click', function () {
             var url = window.location.href;
 
+            /** 복사에 성공했을 때 단추 모양을 바꾸고 알림을 띄운다. */
             var onCopied = function () {
                 btn.classList.add('topic-share__btn--copied');
                 setTimeout(function () {
@@ -26,6 +34,7 @@
                 showToast('링크가 복사되었습니다');
             };
 
+            /** 복사에 실패했을 때 직접 복사하라고 알린다. */
             var onFailed = function () {
                 showToast('주소창의 링크를 복사해 주세요');
             };
@@ -38,6 +47,7 @@
         });
     }
 
+    /** 카카오톡 공유 단추를 건다. SDK 나 키가 없으면 아무것도 하지 않는다. */
     function initKakaoButton() {
         var btn = document.querySelector('.topic-share__btn--kakao');
         if (!btn || !window.Kakao) return;
@@ -67,6 +77,7 @@
         });
     }
 
+    /** 스레드 공유 링크를 만들어 공유 영역에 붙인다. */
     function initThreadsButton() {
         var box = document.querySelector('.topic-share');
         if (!box) return;

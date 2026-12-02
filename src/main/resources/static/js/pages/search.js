@@ -13,7 +13,11 @@
     var controller = null;
     var notified   = false;
 
-    /* ===================== URL ===================== */
+    /**
+     * 검색 폼의 값으로 요청 주소를 만든다. 빈 값은 뺀다.
+     *
+     * @returns 폼의 action 에 질의 글을 붙인 주소
+     */
     function buildUrl() {
         var params = new URLSearchParams();
         new FormData(form).forEach(function (value, key) {
@@ -24,13 +28,19 @@
         return form.getAttribute('action') + (qs ? '?' + qs : '');
     }
 
-    /* ===================== 교체 ===================== */
+    /**
+     * 지금 화면의 요소를 받아 온 문서의 같은 요소로 바꾼다. 어느 쪽에든 없으면 그대로 둔다.
+     *
+     * @param doc 받아 온 문서
+     * @param selector 바꿀 요소의 선택자
+     */
     function swap(doc, selector) {
         var cur  = document.querySelector(selector);
         var next = doc.querySelector(selector);
         if (cur && next) cur.replaceWith(document.importNode(next, true));
     }
 
+    /** 검색 결과를 받아 와 화면의 결과 영역과 주소를 바꾼다. 앞서 보낸 요청이 아직 있으면 취소한다. */
     function run() {
         var url = buildUrl();
         if (controller) controller.abort();
@@ -56,7 +66,6 @@
             });
     }
 
-    /* ===================== 이벤트 ===================== */
     input.addEventListener('input', function () {
         clearTimeout(timer);
         timer = setTimeout(run, DELAY_MS);
