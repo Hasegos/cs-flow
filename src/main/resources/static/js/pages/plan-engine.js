@@ -1,4 +1,10 @@
-/*! © 2025-2026 CS Flow. All rights reserved. */
+/**
+ * 면접 대비 계획 일정 계산
+ *
+ * 서버, 시계, 난수를 쓰지 않는다. 같은 입력(조건, variant, 오늘 날짜, 질문, 답변 기록)이면
+ * 항상 같은 일정을 돌려준다. 날짜는 'YYYY-MM-DD' 문자열로만 다루고, 더하고 빼는 계산은
+ * UTC 정오 기준으로 한다.
+ */
 (function (global) {
     'use strict';
 
@@ -26,6 +32,8 @@
 
     var DAILY_COUNT = Object.assign(Object.create(null), { 30: 7, 45: 11, 60: 15 });
 
+    /* ===================== 날짜 ===================== */
+
     /**
      * 'YYYY-MM-DD' 를 UTC 정오 밀리초로 바꾼다.
      *
@@ -47,7 +55,8 @@
         var d = new Date(ms);
         var m = d.getUTCMonth() + 1;
         var day = d.getUTCDate();
-        return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+        return d.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '')
+            + day;
     }
 
     /**
@@ -81,6 +90,8 @@
         var now = new Date();
         return toDate(now.getTime() + 9 * 3600000);
     }
+
+    /* ===================== 섞기 ===================== */
 
     /**
      * variant 와 질문 ID 로 32비트 해시를 만든다. Math.imul 은 32비트 곱셈이라 넘침이 정확하다.
@@ -142,6 +153,8 @@
     function cmpStr(a, b) {
         return a < b ? -1 : (a > b ? 1 : 0);
     }
+
+    /* ===================== 답변 ===================== */
 
     /**
      * 답변에서 맞힌 수와 전체 수를 꺼낸다. 키워드가 없으면 자기 평가로 대신한다.
@@ -207,6 +220,8 @@
             return i < WEAK_SUBJECT_BOTTOM || sum[s][0] / sum[s][1] < WEAK_SUBJECT_RATE;
         });
     }
+
+    /* ===================== 배분 ===================== */
 
     /**
      * 가중치대로 총량을 나눈다. 남는 몫은 소수부가 큰 쪽부터 하나씩 준다(최대 잉여법).
@@ -281,6 +296,8 @@
         }
         return out;
     }
+
+    /* ===================== 학습일 묶음 ===================== */
 
     /**
      * 학습일을 과목 묶음으로 나눈다. 날이 6일 이상이면 하루 한 과목, 짧으면 섞어서 담는다.
@@ -431,7 +448,9 @@
             });
         }
         learnDates.forEach(function (d, i) {
-            days[d] = { date: d, type: 'LEARN', subject: blocks[i].subject, questionIds: ids(lists[i]) };
+            days[d] = {
+                date: d, type: 'LEARN', subject: blocks[i].subject, questionIds: ids(lists[i])
+            };
         });
         return dropped;
     }
@@ -466,6 +485,7 @@
         });
         var picked = [];
         var seen = Object.create(null);
+
         /**
          * 고른 질문에 ID 를 넣는다. 이미 있으면 넘어간다.
          *
@@ -559,6 +579,8 @@
         return ids(picked);
     }
 
+    /* ===================== 본체 ===================== */
+
     /**
      * 일정을 계산한다.
      *
@@ -569,7 +591,8 @@
      * @returns { days, droppedCount, weakSubjects }. 조건이 범위를 벗어나면 예외
      */
     function compute(spec, today, questions, answers) {
-        if (!DATE_RE.test(today) || !DATE_RE.test(spec.startDate) || !DATE_RE.test(spec.targetDate)) {
+        if (!DATE_RE.test(today) || !DATE_RE.test(spec.startDate)
+            || !DATE_RE.test(spec.targetDate)) {
             throw new Error('날짜 형식이 올바르지 않습니다.');
         }
         var span = Math.round((toMs(spec.targetDate) - toMs(spec.startDate)) / 86400000);
@@ -655,11 +678,13 @@
         }).map(function (a) {
             return {
                 questionId: a.questionId,
-                phase: a.phase === 'LEARN' || a.phase === 'REVIEW' || a.phase === 'MOCK' ? a.phase : 'LEARN',
+                phase: a.phase === 'LEARN' || a.phase === 'REVIEW' || a.phase === 'MOCK' ? a.phase
+                    : 'LEARN',
                 answeredOn: a.answeredOn,
                 hitCount: Number(a.hitCount) || 0,
                 totalCount: Number(a.totalCount) || 0,
-                selfRating: a.selfRating === 'KNOW' || a.selfRating === 'UNSURE' || a.selfRating === 'DONT'
+                selfRating: a.selfRating === 'KNOW' || a.selfRating === 'UNSURE'
+                    || a.selfRating === 'DONT'
                     ? a.selfRating : null
             };
         }).sort(function (a, b) {
@@ -676,7 +701,8 @@
 
         var weak = weakSubjects(latest, byId, weights);
         var total = study.length;
-        var weakCount = total >= WEAK_DAYS_MIN_TOTAL ? Math.max(1, Math.floor(total * WEAK_DAYS_RATIO)) : 0;
+        var weakCount = total >= WEAK_DAYS_MIN_TOTAL
+            ? Math.max(1, Math.floor(total * WEAK_DAYS_RATIO)) : 0;
         var learnCount = total - 1 - weakCount;
         var learnDates = study.slice(0, learnCount);
         var reviewDates = study.slice(learnCount, learnCount + weakCount);
@@ -696,6 +722,7 @@
     global.CsFlow = global.CsFlow || {};
     global.CsFlow.PlanEngine = {
         compute: compute,
+
         /**
          * 학습 시간에 맞는 하루 질문 수.
          *
@@ -709,6 +736,7 @@
             }
             return n;
         },
+
         /**
          * 직무별 과목 가중치.
          *

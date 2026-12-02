@@ -29,10 +29,13 @@
 
     var filter = 'bookmark';
 
+    /* ===================== 데이터 ===================== */
     var topicIndex   = learning.loadTopicIndex();
     var subjectNames = Object.create(null);
     for (var r = 0; r < rows.length; r++) {
-        subjectNames[rows[r].getAttribute('data-subject-slug')] = rows[r].getAttribute('data-subject-name');
+        subjectNames[rows[r].getAttribute('data-subject-slug')] = rows[
+            r
+        ].getAttribute('data-subject-name');
     }
 
     /**
@@ -55,10 +58,13 @@
             items.push({ topic: t, rec: rec });
         }
 
-        items.sort(function (a, b) { return b.rec.t - a.rec.t; });
+        items.sort(function (a, b) {
+            return b.rec.t - a.rec.t;
+        });
         return { items: items, totals: totals, done: done };
     }
 
+    /* ===================== DOM 헬퍼 ===================== */
     /**
      * HTML 요소를 만든다.
      *
@@ -117,7 +123,9 @@
         num.appendChild(el('span', null, t.subjectSlug));
 
         var body = el('div', 'topic-card__body');
-        body.appendChild(el('p', 'topic-card__subject', subjectNames[t.subjectSlug] || t.subjectSlug));
+        body.appendChild(el('p', 'topic-card__subject', subjectNames[
+            t.subjectSlug
+        ] || t.subjectSlug));
         body.appendChild(el('h3', 'topic-card__title', t.title));
         var stats = el('div', 'topic-card__stats');
         stats.appendChild(el('span', 'topic-card__stat', STATUS_TEXT[rec.st]));
@@ -133,6 +141,7 @@
         return a;
     }
 
+    /* ===================== 렌더링 ===================== */
     /**
      * 지금 고른 필터에 맞는 토픽인지 본다.
      *
@@ -144,7 +153,9 @@
         return entry.rec.st === filter;
     }
 
-    /** 요약 글, 과목별 진행 막대, 탭 개수, 필터에 맞는 토픽 카드를 그린다. 기록이 없으면 빈 안내를 보인다. */
+    /**
+     * 요약 글, 과목별 진행 막대, 탭 개수, 필터에 맞는 토픽 카드를 그린다. 기록이 없으면 빈 안내를 보인다.
+     */
     function render() {
         var c = collect();
         var counts = { bookmark: 0, progress: 0, done: 0 };
@@ -153,7 +164,8 @@
             counts[c.items[i].rec.st]++;
         }
 
-        summaryEl.textContent = '완료 ' + counts.done + ' · 학습 중 ' + counts.progress + ' · 북마크 ' + counts.bookmark;
+        summaryEl.textContent = '완료 ' + counts.done + ' · 학습 중 ' + counts.progress + ' · 북마크 '
+            + counts.bookmark;
 
         for (var r = 0; r < rows.length; r++) {
             var slug  = rows[r].getAttribute('data-subject-slug');
@@ -190,6 +202,7 @@
         listEmptyEl.hidden = !hasAny || shown > 0;
     }
 
+    /* ===================== 이벤트 ===================== */
     if (!learning.available) {
         unavailableEl.hidden = false;
         progressEl.hidden    = true;
