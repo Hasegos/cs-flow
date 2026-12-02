@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">P vs NP / NP-완전 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/11-20/2d/np-completeness.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "찾기와 검증" 탭에서 부분집합을 21개 확인한 끝에 {4, 5}를 찾는 일과 덧셈 한 번으로 검증하는 일의 차이를, "환원" 탭에서 CIRCUIT-SAT에서 시작해 NP-완전이 퍼지는 화살표를, "P · NP · NP-완전" 탭에서 P ≠ NP일 때와 P = NP일 때 영역이 어떻게 달라지는지를 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 부분집합 합 문제의 후보를 만든다<br>② 고른 원소의 합으로 정답 후보를 검사한다<br>③ 후보를 찾는 비용과 검증하는 비용을 구분한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -170,10 +171,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>환원 사슬</strong> — 교재의 환원 순서는 CIRCUIT-SAT에서 SAT, 3-CNF-SAT를 거쳐 CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP로 이어지고 3-CNF-SAT에서 SUBSET-SUM으로 갈라집니다. 시각화는 이 8개 문제를 차례로 보여 줍니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바가 같은 입력에서 [4, 5]를 21번째 확인에 찾고 합 13에서는 64개를 모두 확인합니다. 파이썬의 환원 예에서는 클리크 {0, 1, 2}에 대응하는 {3, 4}가 보완 그래프의 정점 덮개로 확인됩니다.</span>
                         </div>
                     </div>
 
@@ -276,9 +273,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/11-20/np-completeness-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -315,11 +309,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/11-20/np-completeness.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

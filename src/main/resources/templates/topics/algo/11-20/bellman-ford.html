@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">벨만-포드 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/11-20/2d/bellman-ford.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "라운드 반복" 탭에서 라운드마다 거리가 줄어들고 마지막 확인 라운드에서 갱신이 멈추는 모습을, "간선 완화" 탭에서 d[u] + 가중치와 d[v]를 비교하는 순간을, "음수 사이클" 탭에서 확인 라운드에도 거리가 줄어드는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 완화(relax)가 거리를 줄이는 방식<br>② 한 번에 안 끝나서 라운드를 반복하는 이유<br>③ 음수 가중치 간선이 있어도 최단 거리가 나오는 것<br>④ 한 번 더 확인해 음수 사이클을 알아내는 법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -167,10 +168,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>음수 사이클</strong> — B → A(1) 간선을 더하면 A → B → A의 합이 -3 + 1 = -2입니다. 5번째 확인 라운드에서도 거리가 줄어들어 음수 사이클이 있다고 판단합니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바 구현 모두 같은 그래프에서 &#91;0, 4, 1, 5, 7&#93;을 돌려주고, B → A(1)을 더하면 음수 사이클을 알립니다.</span>
                         </div>
                     </div>
 
@@ -265,9 +262,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/11-20/bellman-ford-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -304,11 +298,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/11-20/bellman-ford.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

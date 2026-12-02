@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">최소 신장 트리 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/1-10/2d/mst.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -112,7 +113,7 @@
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">같은 그래프, 같은 답</h3>
-                            <p class="overview-card__desc">이 시각화의 두 알고리즘은 서로 다른 순서로 진행하지만, 최종 MST의 총 가중치는 정확히 같습니다(13). 접근 방식이 달라도 "최소"라는 답 자체는 하나로 수렴합니다.</p>
+                            <p class="overview-card__desc">크루스칼과 프림은 서로 다른 순서로 진행하지만, 최종 MST의 총 가중치는 정확히 같습니다(이 시각화의 그래프에서는 13). 접근 방식이 달라도 "최소"라는 답 자체는 하나로 수렴합니다.</p>
                         </div>
                     </div>
 
@@ -131,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "크루스칼" 탭에서 정렬된 간선을 순서대로 확인하며 사이클 여부를 판단하는 과정을, "프림" 탭에서 트리가 노드를 하나씩 흡수하며 자라나는 과정을 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 가중치가 작은 간선부터 확인한다<br>② 서로 다른 집합을 잇는 간선만 추가한다<br>③ 사이클을 제외해 최소 신장 트리를 완성한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -244,9 +245,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/1-10/mst-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -283,11 +281,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/1-10/mst.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>
