@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">다익스트라 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/1-10/2d/dijkstra.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -31,7 +31,6 @@
                     <span class="topic-breadcrumb__sep">/</span>
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">다익스트라</span>
                 </nav>
-s
                 <span class="topic-hero__slug">algo · 05</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">다익스트라</h1>
 
@@ -131,7 +130,7 @@ s
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "진행 과정" 탭에서 거리 추정값이 갱신되는 순간을, "최단 경로 트리" 탭에서 각 노드까지의 최종 경로가 어떻게 확정되는지 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 아직 확정 안 된 노드 중 거리가 가장 짧은 것을 먼저 확정하는 것<br>② 확정한 노드를 거쳐 가는 것이 더 짧으면 이웃 거리를 갱신하는 것<br>③ 확정된 거리는 다시 바뀌지 않는다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -260,9 +259,6 @@ s
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/1-10/dijkstra-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -299,11 +295,11 @@ s
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/1-10/dijkstra.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

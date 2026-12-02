@@ -43,8 +43,8 @@ public class TopicController {
 
     /**
      * 토픽 학습 페이지를 렌더링한다.
-     * 토픽 정보, 시각화 JS 파일 키, 연관 토픽 목록을 함께 전달한다.
-     * 뷰 이름은 {@link VisualizerService#resolveTopicView}가 jsFileKey의 묶음 폴더와 templateName으로 결정한다.
+     * 토픽 정보와 연관 토픽 목록을 함께 전달한다.
+     * 뷰 이름은 {@link VisualizerService#resolveTopicView}가 시각화 키의 묶음 폴더와 templateName으로 결정한다.
      *
      * @param subjectSlug 과목 영문 식별자
      * @param topicSlug   토픽 영문 식별자
@@ -74,7 +74,6 @@ public class TopicController {
         model.addAttribute("sideNavAccent", topic.subject().colorAccent());
         model.addAttribute("sideNavFilterLabel", "토픽 거르기");
         model.addAttribute("sideNavItems", topicService.getSideNav(subjectSlug, topicSlug));
-        model.addAttribute("jsFileKey", viewPath.jsFileKey());
         model.addAttribute("ldJson", topicService.buildLdJson(topic, canonicalUrl));
         model.addAttribute("breadcrumbLd", BreadcrumbLd.build(List.of(
                 new BreadcrumbLd.Crumb(topic.subject().name(), "https://csflow.kr/" + subjectSlug),

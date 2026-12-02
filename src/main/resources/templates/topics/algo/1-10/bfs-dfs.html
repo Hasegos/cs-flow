@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">BFS / DFS | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/1-10/2d/bfs-dfs.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "BFS 탐색"과 "DFS 탐색" 탭에서 각각 큐/스택이 채워지고 비워지는 과정을 보고, "동시 비교" 탭에서 같은 노드가 두 알고리즘에서 각각 몇 번째로 방문되는지 나란히 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 큐로 가까운 노드부터 층마다 훑는 BFS<br>② 스택으로 한 갈래를 끝까지 파고드는 DFS<br>③ 같은 그래프라도 자료구조에 따라 방문 순서가 달라지는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -249,9 +249,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/1-10/bfs-dfs-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -288,11 +285,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/1-10/bfs-dfs.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

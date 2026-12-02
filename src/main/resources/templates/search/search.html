@@ -168,7 +168,7 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/search.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: base}"></th:block>
+    <script th:src="@{/js/pages/search.js}"></script>
 </body>
 </html>

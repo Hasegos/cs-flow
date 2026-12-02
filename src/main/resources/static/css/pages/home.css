@@ -470,7 +470,7 @@
 /* === 라이트 모드 === */
 [data-theme="light"] .about {
   background: var(--color-surface);
-  border-color: rgba(108,99,255,0.15);
+  border-color: var(--brand-soft);
 }
 
 [data-theme="light"] .about-card {

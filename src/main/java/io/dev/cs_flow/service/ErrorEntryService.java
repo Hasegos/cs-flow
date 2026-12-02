@@ -162,6 +162,13 @@ public class ErrorEntryService {
         return items;
     }
 
+    /**
+     * 분류 하나의 항목 수와 이름을 돌려준다.
+     *
+     * @param category 분류 슬러그
+     * @return 분류별 집계
+     * @throws NotFoundException 없는 분류일 때
+     */
     public ErrorCategoryCount getCategory(String category) {
         return getCategories().stream()
                 .filter(c -> c.category().equals(category))

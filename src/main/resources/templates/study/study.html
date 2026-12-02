@@ -105,8 +105,8 @@
     <!-- 공개 토픽 목록 (learning.js의 loadTopicIndex가 읽음, 실행 코드 없음) -->
     <div id="topic-index" th:attr="data-topics=${topicIndexJson}" hidden></div>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/learning.js}"></script>
-    <script th:src="@{/js/study.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: base}"></th:block>
+    <script th:src="@{/js/common/learning.js}"></script>
+    <script th:src="@{/js/pages/study.js}"></script>
 </body>
 </html>

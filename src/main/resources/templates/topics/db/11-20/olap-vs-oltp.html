@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">OLAP vs OLTP | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/11-20/2d/olap-vs-oltp.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "OLTP" 탭에서 INSERT, UPDATE, SELECT가 행 하나만 건드리는 모습을, "OLAP" 탭에서 모든 행의 region과 amount 열을 읽어 3행으로 집계하는 모습을, "행 vs 컬럼 저장" 탭에서 같은 쿼리가 행 지향에서는 30칸, 컬럼 지향에서는 12칸을 읽는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 행 단위 거래 처리<br>② 여러 행을 읽는 집계<br>③ 원본 변경과 집계 결과 비교<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -162,10 +162,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>읽는 칸 30 대 12</strong> — 행 지향 저장은 행 전체인 6 × 5 = 30칸을 읽고 컬럼 지향은 필요한 2개 열의 6 × 2 = 12칸을 읽습니다. 실제 엔진은 칸이 아닌 블록 단위로 읽으므로 이 비율은 장난감 표의 수치입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬 모델은 읽는 칸 30과 12, 집계 {'KR': 350, 'US': 450, 'JP': 80}을 출력하고, 자바 모델은 {JP=80, KR=350, US=450}과 amount 열 합계 880을 출력합니다.</span>
                         </div>
                     </div>
 
@@ -272,9 +268,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/11-20/olap-vs-oltp-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -311,11 +304,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/11-20/olap-vs-oltp.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

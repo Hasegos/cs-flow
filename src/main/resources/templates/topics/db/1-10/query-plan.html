@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">쿼리 실행 계획 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/1-10/2d/query-plan.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -121,11 +121,11 @@
                     <div class="overview-points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>같은 인덱스, 다른 결정</strong> — 이 시각화의 "선택도 높음"과 "선택도 낮음" 탭은 같은 user_grade 인덱스를 두고, WHERE 조건에 어떤 값이 오느냐에 따라 옵티마이저의 선택이 완전히 달라지는 것을 보여줍니다.</span>
+                            <span><strong>같은 인덱스, 다른 결정</strong> — 이 시각화는 같은 인덱스를 두고 VIP(10행) 조건에서는 인덱스를, NORMAL(800행) 조건에서는 풀 스캔을 고르는 모습을 보여 줍니다. WHERE 조건에 어떤 값이 오느냐에 따라 옵티마이저의 선택이 달라집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>인덱스 스캔이 항상 이기지는 않습니다</strong> — "선택도 높음" 탭에서 인덱스 스캔 비용(74)이 풀 스캔 비용(20)보다 오히려 큽니다. 일치하는 행이 전체의 90%나 되면, 인덱스를 타고 흩어진 행을 하나씩 찾아가는 것보다 그냥 순서대로 다 읽는 게 더 빠릅니다.</span>
+                            <span><strong>인덱스 스캔이 항상 이기지는 않습니다</strong> — 시각화의 NORMAL 조건에서는 인덱스를 타는 비용(3220)이 풀 스캔 비용(1000)보다 큽니다. 일치하는 행이 1000행 가운데 800행이나 되면, 인덱스를 타고 흩어진 행을 하나씩 찾아가는 것보다 그냥 순서대로 다 읽는 게 더 쌉니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "EXPLAIN 읽기" 탭에서 type·key·rows의 의미를 먼저 익히고, "선택도 높음"·"선택도 낮음" 탭에서 같은 비용 공식으로 왜 정반대 결론이 나오는지 STEP으로 하나씩 비교하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 조건에 맞는 행의 비율<br>② 순차 접근과 인덱스 비용 계산<br>③ EXPLAIN에서 선택 경로 확인<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -185,7 +185,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>MySQL</strong> — <code>EXPLAIN</code> 출력의 type, key, rows 열로 접근 방식과 사용된 인덱스, 예상 행 수를 확인합니다. 이 토픽 시각화의 EXPLAIN 설명도 이 형식을 따릅니다.</span>
+                            <span><strong>MySQL</strong> — <code>EXPLAIN</code> 출력의 type, key, rows 열로 접근 방식과 사용된 인덱스, 예상 행 수를 확인합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -238,9 +238,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/1-10/query-plan-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -277,11 +274,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/1-10/query-plan.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

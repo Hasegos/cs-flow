@@ -88,8 +88,8 @@
 
 /* === 라이트 모드 === */
 [data-theme="light"] .footer {
-  border-top-color: rgba(108,99,255,0.18);
+  border-top-color: var(--brand-strong);
 }
 [data-theme="light"] .footer__bottom {
-  border-top-color: rgba(108,99,255,0.18);
+  border-top-color: var(--brand-strong);
 }

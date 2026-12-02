@@ -270,7 +270,7 @@ public class ContentLoader {
     }
 
     /**
-     * 시각화 정보를 검증한다. 발행된 토픽은 visual이 필수이고 visual이 있으면 키가 필수다. 3D가 있으면 키에 {@code /2d/}가 있어야 3D 경로를 만들 수 있다.
+     * 시각화 정보를 검증한다. 발행된 토픽은 visual이 필수이고 visual이 있으면 키가 필수다.
      *
      * @param where 오류 메시지에 쓸 위치(파일 이름)
      * @param t     토픽
@@ -283,10 +283,6 @@ public class ContentLoader {
             return;
         }
         checkText(where, "visual.key", t.visual().key(), 200);
-        require(where, "visual.has3d", t.visual().has3d());
-        if (Boolean.TRUE.equals(t.visual().has3d()) && t.visual().key() != null && !t.visual().key().contains("/2d/")) {
-            errors.add(where + ": has3d인 토픽의 visual.key에 /2d/가 없습니다 - " + t.visual().key());
-        }
     }
 
     /**

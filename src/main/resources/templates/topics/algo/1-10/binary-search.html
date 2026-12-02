@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">이진 탐색 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/1-10/2d/binary-search.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -131,7 +131,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실전에서의 의미</strong> — n=1,000,000개짜리 정렬된 데이터에서도 이진 탐색은 약 20번만 비교하면 됩니다. 데이터가 클수록 선형 탐색과의 격차는 상상 이상으로 벌어집니다 — "선형 탐색과 비교" 탭에서 직접 확인해보세요.</span>
+                            <span><strong>실전에서의 의미</strong> — n=1,000,000개짜리 정렬된 데이터에서도 이진 탐색은 약 20번만 비교하면 됩니다. 데이터가 클수록 선형 탐색과의 격차는 상상 이상으로 벌어집니다 — 시각화의 마지막 "정리" 단계에서 비교 횟수를 확인해 보세요.</span>
                         </div>
                     </div>
 
@@ -237,15 +237,9 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="code-sync">
-                    <div class="visualizer-wrap">
-                        <div class="visualizer-canvas-area" id="visualizer-container"></div>
-                    </div>
-                    <th:block th:replace="~{fragments/code-sync/algo/1-10/binary-search-sync :: sync}"></th:block>
+                <div class="visualizer-wrap">
+                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/1-10/binary-search-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -282,11 +276,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/1-10/binary-search.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

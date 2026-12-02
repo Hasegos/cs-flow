@@ -357,7 +357,7 @@
 .pagination__num--active {
   border-color: var(--subject-accent, var(--color-purple));
   background: var(--subject-accent, var(--color-purple));
-  color: #0f0f1a;
+  color: #1b1510;
   font-weight: 700;
   cursor: default;
 }
@@ -550,7 +550,7 @@
 
 [data-theme="light"] .topic-card__tag {
   background: var(--color-bg);
-  border-color: rgba(108,99,255,0.18);
+  border-color: var(--brand-strong);
 }
 
 [data-theme="light"] .subject-hero__bg-grid {

@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">저장 프로시저 / 트리거 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/11-20/2d/stored-procedure-trigger.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "저장 프로시저" 탭에서 이체 문장을 하나씩 보내면 왕복 3번, 프로시저를 호출하면 1번인 모습을, "트리거" 탭에서 UPDATE 하나에 audit_log INSERT가 자동으로 따라오는 모습을, "트리거의 부작용" 탭에서 쿼리 1개가 숨은 쓰기까지 합쳐 4번이 되는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 명시적 CALL의 실행 경로<br>② UPDATE가 트리거를 실행하는 시점<br>③ 실패 시 함께 롤백되는 변경<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -162,10 +162,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>쿼리 1개, 쓰기 4번</strong> — 가상의 예로 주문 INSERT 하나에 재고, 이력, 요약 테이블을 갱신하는 트리거 3개가 붙으면 앱이 보낸 쿼리는 1개인데 쓰기는 4번입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬 모델은 앱이 하나씩 보낼 때 왕복 3, 프로시저를 호출할 때 왕복 1을 출력하고 두 번 모두 잔액이 100씩 옮겨져 최종 {1: 800, 2: 700}이 됩니다.</span>
                         </div>
                     </div>
 
@@ -268,9 +264,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/11-20/stored-procedure-trigger-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -307,11 +300,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/11-20/stored-procedure-trigger.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

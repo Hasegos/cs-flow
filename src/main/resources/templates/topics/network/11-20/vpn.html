@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">VPN 터널링 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/network/11-20/2d/vpn.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -138,7 +139,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "캡슐화" 탭에서 내부 패킷이 암호화되어 바깥 패킷에 담기는 과정을, "패킷의 여정" 탭에서 노트북에서 사내 서버까지의 흐름을, "종류와 방식" 탭에서 VPN의 형태와 대표 프로토콜을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 원래 패킷을 암호화하고 바깥 IP 헤더로 감싸는 과정<br>② 인터넷 구간에서 보이는 것과 게이트웨이의 복호화<br>③ 응답이 터널로 돌아오는 길과 보호 범위의 끝<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -151,7 +152,7 @@
                     <div class="overview-points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시각화의 주소</strong> — 내부 패킷은 VPN 가상 주소 10.8.0.2에서 사내 서버 192.168.10.5로 가고, 외부 패킷은 NAT를 거친 뒤의 노트북 공인 주소 203.0.113.20에서 게이트웨이 198.51.100.1로 갑니다. 203.0.113.0/24와 198.51.100.0/24는 문서용 주소 대역입니다.</span>
+                            <span><strong>주소로 적은 예</strong> — 내부 패킷은 VPN 가상 주소 10.8.0.2에서 사내 서버 192.168.10.5로 가고, 외부 패킷은 NAT를 거친 뒤의 노트북 공인 주소 203.0.113.20에서 게이트웨이 198.51.100.1로 갑니다. 203.0.113.0/24와 198.51.100.0/24는 문서용 주소 대역입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -250,9 +251,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/network/11-20/vpn-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -289,11 +287,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/network/11-20/vpn.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

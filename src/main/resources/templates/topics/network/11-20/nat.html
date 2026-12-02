@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">NAT | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/network/11-20/2d/nat.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -138,7 +139,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "PAT 변환" 탭에서 주소와 포트가 바뀌는 과정을, "응답과 차단" 탭에서 변환 표의 역할을, "포트 포워딩" 탭에서 외부에서 내부 서버로 접속하는 과정을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① NAT 가 사설 주소와 포트를 바꾸고 대응을 표에 적는 방식<br>② 응답은 표로 되돌리고 대응이 없는 요청은 버리는 이유<br>③ 포트 포워딩으로 밖에서 시작한 연결을 받는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,7 +156,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화의 변환</strong> — 내부 192.168.0.10:51000은 공인 203.0.113.5:40001로, 내부 192.168.0.20:51000은 203.0.113.5:40002로 바뀝니다. 내부 포트는 같지만 외부 포트는 달라 구분됩니다. 이 예시는 포트 변환을 보이려고 항상 새 포트를 주며, 실제 장비는 충돌할 때만 포트를 바꾸기도 합니다.</span>
+                            <span><strong>시각화의 A · B 를 실제 주소로 적은 예</strong> — 내부 192.168.0.10:51000은 공인 203.0.113.5:40001로, 내부 192.168.0.20:51000은 203.0.113.5:40002로 바뀝니다. 내부 포트는 같지만 외부 포트는 달라 구분됩니다. 이 예시는 포트 변환을 보이려고 항상 새 포트를 주며, 실제 장비는 충돌할 때만 포트를 바꾸기도 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -163,7 +164,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예시 주소</strong> — 시각화의 203.0.113.0/24와 198.51.100.0/24는 문서와 예제용으로 따로 정해 둔 주소 대역(RFC 5737)입니다.</span>
+                            <span><strong>예시 주소</strong> — 위 예의 203.0.113.0/24와 198.51.100.0/24는 문서와 예제용으로 따로 정해 둔 주소 대역(RFC 5737)입니다.</span>
                         </div>
                     </div>
 
@@ -254,9 +255,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/network/11-20/nat-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -293,11 +291,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/network/11-20/nat.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

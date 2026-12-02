@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">재귀 vs 반복 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/11-20/2d/recursion-vs-iteration.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "호출 스택" 탭에서 fact(5)의 프레임이 5개까지 쌓이고 하나씩 반환되는 모습과 반복문의 변수 두 개를, "중복 계산" 탭에서 fib(5)의 호출 15번 중 주황색 중복 호출을, "꼬리 호출" 탭에서 최적화가 있으면 프레임 하나를 재사용하고 없으면 프레임이 쌓이는 비교를 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 재귀 호출이 스택 프레임을 쌓는 것을 본다<br>② 기저 사례에서 돌아오며 결과를 전달한다<br>③ 반복과 재귀가 사용하는 저장 공간을 비교한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -170,10 +171,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>꼬리 재귀</strong> — fact_tail(5, 1)의 acc는 1, 5, 20, 60, 120으로 바뀌고 5번 호출됩니다. 최적화가 없는 환경에서는 프레임이 5개, 있으면 1개입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — CPython은 기본 재귀 한도가 1000이고 fact_tail(5000)에서 RecursionError가 납니다. 자바는 기저 사례가 없는 재귀에서 StackOverflowError가 납니다.</span>
                         </div>
                     </div>
 
@@ -276,9 +273,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/11-20/recursion-vs-iteration-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -315,11 +309,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/11-20/recursion-vs-iteration.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

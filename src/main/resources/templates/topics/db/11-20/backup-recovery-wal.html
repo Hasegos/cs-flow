@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">백업 / 복구(WAL) | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/11-20/2d/backup-recovery-wal.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "WAL 원칙" 탭에서 로그를 먼저 쓰고 체크포인트가 데이터 파일에 나중에 반영하는 순서를, "장애 복구" 탭에서 서버가 꺼진 뒤 커밋된 T1만 결과에 남고 미커밋 T2는 보이지 않는 모습을, "PITR" 탭에서 사고 직전 시점에서 재생이 멈추는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 데이터 파일보다 로그를 먼저 쓰는 이유<br>② 커밋이 로그를 디스크에 쓰면 끝나는 이유<br>③ 장애가 나도 로그를 재생해 복구하는 과정<br>④ 베이스 백업과 WAL 로 원하는 시점까지 되돌리는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -162,10 +162,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PITR 결과</strong> — t = 0의 베이스 백업(x = 1, y = 5)에 t = 4까지 WAL을 재생하면 x = 3, y = 9이고, 끝까지 재생하면 t = 5의 DELETE로 x가 사라져 y = 9만 남습니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬 모델은 복구 결과 {'x': 2, 'y': 5}를, 자바 모델은 목표 4에서 {x=3, y=9}를, 끝까지 재생하면 {y=9}를 출력합니다.</span>
                         </div>
                     </div>
 
@@ -272,9 +268,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/11-20/backup-recovery-wal-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -311,11 +304,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/11-20/backup-recovery-wal.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

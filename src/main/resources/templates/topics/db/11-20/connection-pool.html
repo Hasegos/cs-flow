@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">커넥션 풀 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/11-20/2d/connection-pool.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "풀의 동작" 탭에서 풀 없이 쓰면 요청마다 새 연결이 생기고 풀을 쓰면 연결이 반납되어 재사용되는 모습을, "풀 크기" 탭에서 풀 크기를 넘는 요청이 기다리다 시간 초과로 실패하는 모습과 풀이 너무 클 때 DB가 힘들어지는 모습을, "연결 누수" 탭에서 반납하지 않은 연결 때문에 풀이 비는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 요청마다 DB 연결을 새로 맺으면 드는 비용<br>② 풀이 연결을 빌려 주고 반납받아 재사용하는 방식<br>③ 풀 크기가 동시에 빌려 줄 수 있는 연결 수를 정하는 이유<br>④ 연결을 반납하지 않으면 풀이 고갈되는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -162,10 +162,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>HikariCP 기본값</strong> — 풀 크기(maximumPoolSize) 10, 대기 한도(connectionTimeout) 30초, 누수 감지(leakDetectionThreshold) 0(꺼짐)입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬 풀 모델은 연결 3개를 빌린 뒤 네 번째 요청이 시간 초과가 나고, conn1을 반납하면 다음 요청이 conn1을 받습니다.</span>
                         </div>
                     </div>
 
@@ -264,9 +260,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/11-20/connection-pool-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -303,11 +296,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/11-20/connection-pool.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>
