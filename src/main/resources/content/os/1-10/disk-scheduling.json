@@ -5,7 +5,7 @@
   "templateName": "disk-scheduling",
   "metaDescription": "디스크 스케줄링 CS 지식 정리 — FCFS, SSTF, SCAN, C-SCAN 헤드 이동 애니메이션으로 학습하세요. 개발자 면접 운영체제 핵심 개념.",
   "published": true,
-  "updatedOn": "2026-10-30",
+  "updatedOn": "2026-11-23",
   "order": 9,
   "seq": 19,
   "tags": [
@@ -16,8 +16,7 @@
   "roles": [],
   "exams": [],
   "visual": {
-    "key": "os/1-10/2d/disk-scheduling",
-    "has3d": false
+    "key": "os/1-10/disk-scheduling"
   },
   "quizzes": [
     {
