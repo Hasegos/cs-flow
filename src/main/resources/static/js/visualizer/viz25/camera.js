@@ -21,7 +21,8 @@
         var st = env.st;
         var SPACE = parts.core.SPACE, ez = parts.core.ez;
         var drawnText = parts.draw.drawnText;
-        var camG = env.ui.camG, sceneG = env.ui.sceneG, stageEl = env.ui.stageEl, svg = env.ui.svg, titleEl = env.ui.titleEl;
+        var camG = env.ui.camG, sceneG = env.ui.sceneG, stageEl = env.ui.stageEl;
+        var svg = env.ui.svg, titleEl = env.ui.titleEl;
         var kit = env.tx.kit, setView = env.tx.setView, textWu = env.tx.textWu;
         var MIN_VIEW_W = 520;
 
@@ -60,10 +61,15 @@
                 sceneG.textContent = '';
                 cfg.scene(sceneG, steps[i], steps[i], 1, kit);
                 var b0;
-                try { b0 = sceneG.getBBox(); } catch (e0) { continue; }
+                try {
+                    b0 = sceneG.getBBox();
+                } catch (e0) {
+                    continue;
+                }
                 if (!b0 || !b0.width) continue;
-                if (!union) union = { x1: b0.x, y1: b0.y, x2: b0.x + b0.width, y2: b0.y + b0.height };
-                else {
+                if (!union) {
+                    union = { x1: b0.x, y1: b0.y, x2: b0.x + b0.width, y2: b0.y + b0.height };
+                } else {
                     union.x1 = Math.min(union.x1, b0.x);
                     union.y1 = Math.min(union.y1, b0.y);
                     union.x2 = Math.max(union.x2, b0.x + b0.width);
@@ -108,12 +114,16 @@
                 h = h * f;
             }
             var slack = 0.04;
-            x -= w * slack / 2; y -= h * slack / 2;
-            w *= 1 + slack; h *= 1 + slack;
+            x -= w * slack / 2;
+            y -= h * slack / 2;
+            w *= 1 + slack;
+            h *= 1 + slack;
             return [x, y, w, h];
         }
 
-        /** readable 장면은 지정 영역을 유지하고, 기본 장면은 전체 그림을 재서 viewBox 를 만든다. */
+        /**
+         * readable 장면은 지정 영역을 유지하고, 기본 장면은 전체 그림을 재서 viewBox 를 만든다.
+         */
         function measure() {
             st.measuring = true;
             st.stageW = stageEl.clientWidth || 900;
@@ -170,9 +180,14 @@
                 }
                 wasState = nowState;
                 var hot = null;
-                sceneG.querySelectorAll('[data-now], [data-fx], [data-hot]').forEach(function (node) {
+                var hotSel = '[data-now], [data-fx], [data-hot]';
+                sceneG.querySelectorAll(hotSel).forEach(function (node) {
                     var r;
-                    try { r = node.getBBox(); } catch (e2) { return; }
+                    try {
+                        r = node.getBBox();
+                    } catch (e2) {
+                        return;
+                    }
                     if (!r || !r.width) return;
                     if (!hot) hot = { x1: r.x, y1: r.y, x2: r.x + r.width, y2: r.y + r.height };
                     else {
@@ -188,9 +203,14 @@
                         var maxW = (hot.x2 - hot.x1) * 1.25 + m * 2;
                         var maxH = (hot.y2 - hot.y1) * 1.25 + m * 2;
                         var add = { x1: hot.x1, y1: hot.y1, x2: hot.x2, y2: hot.y2 };
-                        sceneG.querySelectorAll('text, circle, ellipse, path, rect').forEach(function (node2) {
+                        var near = 'text, circle, ellipse, path, rect';
+                        sceneG.querySelectorAll(near).forEach(function (node2) {
                             var r2;
-                            try { r2 = node2.getBBox(); } catch (e3) { return; }
+                            try {
+                                r2 = node2.getBBox();
+                            } catch (e3) {
+                                return;
+                            }
                             if (!r2 || !r2.width || r2.width > 900) return;
                             if (r2.width > maxW || r2.height > maxH) return;
                             if (r2.x > hot.x2 + m || r2.x + r2.width < hot.x1 - m) return;
@@ -266,7 +286,10 @@
                     hot[1] + hot[3] / 2 - want * ratio / 2,
                     want, want * ratio];
             }
-            if (!f || !st.baseBox) { st.boxCache[stepIdx] = st.baseBox; return st.baseBox; }
+            if (!f || !st.baseBox) {
+                st.boxCache[stepIdx] = st.baseBox;
+                return st.baseBox;
+            }
             st.boxCache[stepIdx] = grown(stepIdx, fitBox(f[0], f[1], f[0] + f[2], f[1] + f[3]));
             return st.boxCache[stepIdx];
         }
@@ -296,11 +319,20 @@
         function fitBox(x1, y1, x2, y2) {
             var ratio = st.baseBox[2] / st.baseBox[3];
             var w = x2 - x1, h = y2 - y1;
-            if (w / h > ratio) h = w / ratio; else w = h * ratio;
-            if (w > st.baseBox[2]) { w = st.baseBox[2]; h = st.baseBox[3]; }
+            if (w / h > ratio) {
+                h = w / ratio;
+            } else {
+                w = h * ratio;
+            }
+            if (w > st.baseBox[2]) {
+                w = st.baseBox[2];
+                h = st.baseBox[3];
+            }
             var cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
-            return [Math.min(Math.max(cx - w / 2, st.baseBox[0]), st.baseBox[0] + st.baseBox[2] - w),
-                Math.min(Math.max(cy - h / 2, st.baseBox[1]), st.baseBox[1] + st.baseBox[3] - h), w, h];
+            var base = st.baseBox;
+            var left = Math.min(Math.max(cx - w / 2, base[0]), base[0] + base[2] - w);
+            var top = Math.min(Math.max(cy - h / 2, base[1]), base[1] + base[3] - h);
+            return [left, top, w, h];
         }
 
         /**
@@ -310,7 +342,8 @@
          */
         function solidBoxes() {
             var out = [];
-            sceneG.querySelectorAll('[data-box], rect, polygon, path, circle').forEach(function (node) {
+            var shapes = '[data-box], rect, polygon, path, circle';
+            sceneG.querySelectorAll(shapes).forEach(function (node) {
                 var isBox = node.hasAttribute('data-box');
                 if (node.closest('[data-fx]')) return;
                 if (!isBox && node.closest('[data-box]')) return;
@@ -319,7 +352,11 @@
                     if (!fill || fill === 'none' || fill.indexOf('url') === 0) return;
                 }
                 var r;
-                try { r = node.getBBox(); } catch (e4) { return; }
+                try {
+                    r = node.getBBox();
+                } catch (e4) {
+                    return;
+                }
                 if (!r || r.width < 4 || r.height < 4) return;
                 if (r.width > st.baseBox[2] * 0.8) return;
                 out.push([r.x, r.y, r.width, r.height]);
@@ -401,7 +438,9 @@
                 a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e];
         }
 
-        /** SVG 크기를 다시 잰다. 무대 높이가 바뀔 때마다 부른다. */
+        /**
+         * SVG 크기를 다시 잰다. 무대 높이가 바뀔 때마다 부른다.
+         */
         function readSvgPx() {
             var r = svg.getBoundingClientRect();
             st.svgPx = r.width && r.height ? [r.width, r.height] : null;
@@ -421,7 +460,10 @@
             var vw = st.svgPx[0] / kk, vh = st.svgPx[1] / kk;
             var vx = st.baseBox[0] + st.baseBox[2] / 2 - vw / 2;
             var vy = st.baseBox[1] + st.baseBox[3] / 2 - vh / 2;
-            return [(vx - st.camTx) / st.camK, (vy - st.camTy) / st.camK, vw / st.camK, vh / st.camK];
+            return [
+                (vx - st.camTx) / st.camK, (vy - st.camTy) / st.camK,
+                vw / st.camK, vh / st.camK
+            ];
         }
 
         /**
@@ -440,14 +482,20 @@
                 var k2 = st.baseBox[2] / box[2];
                 var tx = st.baseBox[0] - box[0] * k2;
                 var ty = st.baseBox[1] - box[1] * k2;
-                st.camK = k2; st.camTx = tx; st.camTy = ty;
+                st.camK = k2;
+                st.camTx = tx;
+                st.camTy = ty;
                 camG.setAttribute('transform',
-                    'translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ') scale(' + k2.toFixed(4) + ')');
+                    'translate(' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ') '
+                    + 'scale(' + k2.toFixed(4) + ')');
             } else {
                 setView(box);
-                st.camK = 1; st.camTx = 0; st.camTy = 0;
+                st.camK = 1;
+                st.camTx = 0;
+                st.camTy = 0;
             }
-            titleEl.textContent = (cfg.title || '') + ' — ' + (steps[stepIdx].title || steps[stepIdx].name);
+            var curStep = steps[stepIdx];
+            titleEl.textContent = (cfg.title || '') + ' — ' + (curStep.title || curStep.name);
             sceneG.textContent = '';
             drawnText.length = 0;
             cfg.scene(sceneG, steps[stepIdx], steps[prevIdx], t, kit);
@@ -468,7 +516,9 @@
             return ox > 0 && oy > 0 ? (ox * oy) / (b[2] * b[3]) : 0;
         }
 
-        /** 카메라 테두리에 걸친 글자를 투명도로 서서히 지운다. 밖으로 나간 넓이가 35% 를 넘으면 완전히 지운다. */
+        /**
+         * 카메라 테두리에 걸친 글자를 투명도로 서서히 지운다. 밖으로 나간 넓이가 35% 를 넘으면 완전히 지운다.
+         */
         function fadeEdge() {
             var vb = clipBox();
             if (!vb) return;

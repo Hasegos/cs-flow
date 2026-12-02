@@ -21,7 +21,8 @@
         var steps = env.steps;
         var mount = env.mount;
         var st = env.st;
-        var TONES = parts.core.TONES, el = parts.core.el, h = parts.core.h, CHECK = parts.core.CHECK;
+        var TONES = parts.core.TONES, el = parts.core.el, h = parts.core.h;
+        var CHECK = parts.core.CHECK;
         var rich = parts.core.rich, svgIcon = parts.core.svgIcon;
         var makeDefs = parts.draw.makeDefs;
         var PIC_MAX_H = 480, PAGE_CHROME_H = 180, PIC_MIN_W = 500, READABLE_MAX_W = 560;
@@ -38,12 +39,15 @@
         makeDefs(svg, TONES, uid);
         var paper = null;
         if (cfg.paper !== false) {
-            paper = el('rect', { x: -600, y: -600, width: 1200, height: 1200,
-                fill: 'url(#' + uid + '-paper)' });
+            paper = el('rect', {
+                x: -600, y: -600, width: 1200, height: 1200, fill: 'url(#' + uid + '-paper)'
+            });
             svg.appendChild(paper);
         }
 
-        /** 배경 격자를 그림 테두리에 맞춘다. */
+        /**
+         * 배경 격자를 그림 테두리에 맞춘다.
+         */
         function fitPaper() {
             if (!paper || !st.baseBox) return;
             var m = Math.max(st.baseBox[2], st.baseBox[3]) * 0.3;
@@ -65,8 +69,9 @@
         var padPlay = h('button', 'viz__bar-btn viz__bar-btn--play', '▶');
         var padNext = h('button', 'viz__bar-btn', '→');
         var padReset = h('button', 'viz__bar-btn', '↺');
-        [[padBack, '이전 단계'], [padPlay, '재생'], [padNext, '다음 단계'],
-            [padReset, '처음으로']].forEach(function (one) {
+        [
+            [padBack, '이전 단계'], [padPlay, '재생'], [padNext, '다음 단계'], [padReset, '처음으로']
+        ].forEach(function (one) {
             one[0].type = 'button';
             one[0].setAttribute('aria-label', one[1]);
         });
@@ -108,28 +113,47 @@
         }
 
         var rail = h('div', 'viz__rail', [
-            h('div', 'viz__rail-head', [h('span', null, '이 토픽의 단계'), marked('span', null, 'data-count')]),
-            h('div', 'viz__track', [h('div', 'viz__track-line'), marked('div', 'viz__track-fill', 'data-fill'),
-                marked('ol', 'viz__steps', 'data-steps')])
+            h('div', 'viz__rail-head', [
+                h('span', null, '이 토픽의 단계'), marked('span', null, 'data-count')
+            ]),
+            h('div', 'viz__track', [
+                h('div', 'viz__track-line'), marked('div', 'viz__track-fill', 'data-fill'),
+                marked('ol', 'viz__steps', 'data-steps')
+            ])
         ]);
         leftCol.appendChild(rail);
 
-        var ctl = h('div', 'viz__ctl', [marked('button', null, 'data-play', '▶ 재생'),
-            marked('button', null, 'data-reset', '↺ 처음으로')]);
+        var ctl = h('div', 'viz__ctl', [
+            marked('button', null, 'data-play', '▶ 재생'),
+            marked('button', null, 'data-reset', '↺ 처음으로')
+        ]);
         leftCol.appendChild(ctl);
 
-        var keys = h('div', 'viz__keys', [h('kbd', null, '←'), h('kbd', null, '→'), document.createTextNode(' 단계 · '),
+        var keys = h('div', 'viz__keys', [
+            h('kbd', null, '←'), h('kbd', null, '→'), document.createTextNode(' 단계 · '),
             h('kbd', null, 'Space'), document.createTextNode(' 재생 · '), h('kbd', null, 'R'),
-            document.createTextNode(' 처음')]);
+            document.createTextNode(' 처음')
+        ]);
         var panel = h('aside', 'viz__panel', [
-            h('div', 'viz__panel-top', [marked('span', 'viz__n', 'data-n'), marked('span', 'viz-kind', 'data-kind')]),
-            marked('h3', null, 'data-title'), marked('p', null, 'data-body'), marked('div', null, 'data-callout'),
-            marked('div', 'viz__deltas', 'data-deltas-wrap', [h('h4', null, '달라진 점'), marked('ul', null, 'data-deltas')]),
-            h('div', 'viz__nav', [marked('button', null, 'data-prev', '← 이전'), marked('button', 'is-go', 'data-next')]),
+            h('div', 'viz__panel-top', [
+                marked('span', 'viz__n', 'data-n'), marked('span', 'viz-kind', 'data-kind')
+            ]),
+            marked('h3', null, 'data-title'), marked('p', null, 'data-body'),
+            marked('div', null, 'data-callout'),
+            marked('div', 'viz__deltas', 'data-deltas-wrap', [
+                h('h4', null, '달라진 점'), marked('ul', null, 'data-deltas')
+            ]),
+            h('div', 'viz__nav', [
+                marked('button', null, 'data-prev', '← 이전'), marked('button', 'is-go', 'data-next')
+            ]),
             keys
         ]);
         panel.querySelector('[data-deltas-wrap]').hidden = true;
-        if (cfg.goals) panel.appendChild(h('div', 'viz__goals', [h('h4', null, '배울 내용'), marked('ul', null, 'data-goals')]));
+        if (cfg.goals) {
+            panel.appendChild(h('div', 'viz__goals', [
+                h('h4', null, '배울 내용'), marked('ul', null, 'data-goals')
+            ]));
+        }
         panel.setAttribute('aria-live', 'polite');
 
         var host = mount.closest ? mount.closest('.topic-panel') : null;
@@ -144,7 +168,9 @@
         var goalsBox = panel.querySelector('.viz__goals');
         var keysBox = panel.querySelector('.viz__keys');
 
-        /** 화면 폭에 따라 해설 패널을 옆 칸 또는 그림 아래로 옮긴다. */
+        /**
+         * 화면 폭에 따라 해설 패널을 옆 칸 또는 그림 아래로 옮긴다.
+         */
         function placePanel() {
             if (narrow.matches) {
                 if (panel.parentNode !== leftCol) leftCol.insertBefore(panel, rail);
@@ -158,8 +184,11 @@
                 if (tail.parentNode) tail.parentNode.removeChild(tail);
             }
         }
-        if (narrow.addEventListener) narrow.addEventListener('change', placePanel);
-        else narrow.addListener(placePanel);
+        if (narrow.addEventListener) {
+            narrow.addEventListener('change', placePanel);
+        } else {
+            narrow.addListener(placePanel);
+        }
         root.appendChild(cols);
         mount.appendChild(root);
 
@@ -169,7 +198,9 @@
          * @param sel CSS 선택자
          * @returns 찾은 요소. 없으면 null
          */
-        var q = function (sel) { return root.querySelector(sel); };
+        var q = function (sel) {
+            return root.querySelector(sel);
+        };
 
         var stepsEl = q('[data-steps]');
         steps.forEach(function (s, i) {
@@ -181,7 +212,9 @@
             rich(label, s.name);
             b.appendChild(h('span', 'viz__dot', String(i + 1)));
             b.appendChild(label);
-            b.addEventListener('click', function () { env.onStep(i); });
+            b.addEventListener('click', function () {
+                env.onStep(i);
+            });
             li.appendChild(b);
             stepsEl.appendChild(li);
         });
@@ -189,7 +222,8 @@
             cfg.goals.forEach(function (g) {
                 var text = h('span');
                 rich(text, g);
-                q('[data-goals]').appendChild(h('li', null, [h('span', 'viz-check', [svgIcon(CHECK)]), text]));
+                var check = h('span', 'viz-check', [svgIcon(CHECK)]);
+                q('[data-goals]').appendChild(h('li', null, [check, text]));
             });
         }
 
@@ -198,7 +232,9 @@
          *
          * @returns 높이(px)
          */
-        function barH() { return bar ? bar.offsetHeight : 0; }
+        function barH() {
+            return bar ? bar.offsetHeight : 0;
+        }
 
         /**
          * 그림이 창 높이에 들어가는 무대 폭. 높이를 눌러 담으면 글자까지 줄어서 폭을 줄인다.
@@ -235,6 +271,12 @@
             return changed;
         }
 
-        return { barN: barN, camG: camG, fitPaper: fitPaper, fitStage: fitStage, fitWidth: fitWidth, hud: hud, leftCol: leftCol, legendEl: legendEl, padBack: padBack, padNext: padNext, padPlay: padPlay, padReset: padReset, panel: panel, placePanel: placePanel, q: q, root: root, sceneG: sceneG, stageEl: stageEl, stepsEl: stepsEl, svg: svg, titleEl: titleEl };
+        return {
+            barN: barN, camG: camG, fitPaper: fitPaper, fitStage: fitStage, fitWidth: fitWidth,
+            hud: hud, leftCol: leftCol, legendEl: legendEl,
+            padBack: padBack, padNext: padNext, padPlay: padPlay, padReset: padReset,
+            panel: panel, placePanel: placePanel, q: q, root: root, sceneG: sceneG,
+            stageEl: stageEl, stepsEl: stepsEl, svg: svg, titleEl: titleEl
+        };
     };
 })();

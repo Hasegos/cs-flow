@@ -21,7 +21,9 @@
         var st = env.st;
         var lerp = parts.core.lerp, ez = parts.core.ez, ICON = parts.core.ICON;
         var h = parts.core.h, rich = parts.core.rich, svgIcon = parts.core.svgIcon;
-        var barN = env.ui.barN, hud = env.ui.hud, padBack = env.ui.padBack, padNext = env.ui.padNext, padPlay = env.ui.padPlay, padReset = env.ui.padReset, panel = env.ui.panel, q = env.ui.q, stageEl = env.ui.stageEl, stepsEl = env.ui.stepsEl;
+        var barN = env.ui.barN, hud = env.ui.hud, padBack = env.ui.padBack;
+        var padNext = env.ui.padNext, padPlay = env.ui.padPlay, padReset = env.ui.padReset;
+        var panel = env.ui.panel, q = env.ui.q, stageEl = env.ui.stageEl, stepsEl = env.ui.stepsEl;
         var draw = env.cam.draw;
 
         /**
@@ -40,6 +42,7 @@
             var dur = cfg.duration || 760;
             var t0 = null, last = -99;
             var gap = st.drawMs > 10 ? Math.min(33, st.drawMs) : 0;
+
             /**
              * 한 프레임을 그린다. 그리는 데 오래 걸리면 프레임을 건너뛴다.
              *
@@ -48,9 +51,15 @@
             function frame(ts) {
                 if (t0 === null) t0 = ts;
                 var p = Math.min(1, (ts - t0) / dur);
-                if (p >= 1 || ts - last >= gap) { last = ts; draw(to, from, p); }
-                if (p < 1) st.raf = requestAnimationFrame(frame);
-                else st.raf = null;
+                if (p >= 1 || ts - last >= gap) {
+                    last = ts;
+                    draw(to, from, p);
+                }
+                if (p < 1) {
+                    st.raf = requestAnimationFrame(frame);
+                } else {
+                    st.raf = null;
+                }
             }
             st.raf = requestAnimationFrame(frame);
         }
@@ -65,8 +74,13 @@
          * @param unit 세는 동안 숫자 뒤에 붙일 단위
          */
         function countUp(node, from, to, label, unit) {
-            if (from === to || !isFinite(to) || to > 1e6) { node.textContent = ''; rich(node, label); return; }
+            if (from === to || !isFinite(to) || to > 1e6) {
+                node.textContent = '';
+                rich(node, label);
+                return;
+            }
             var t0 = performance.now();
+
             /**
              * 숫자를 한 걸음 올린다.
              *
@@ -75,8 +89,12 @@
             function tick(ts) {
                 var p = Math.min(1, (ts - t0) / 560);
                 node.textContent = Math.round(lerp(from, to, ez(p))) + ' ' + unit;
-                if (p < 1) requestAnimationFrame(tick);
-                else { node.textContent = ''; rich(node, label); }
+                if (p < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    node.textContent = '';
+                    rich(node, label);
+                }
             }
             requestAnimationFrame(tick);
         }
@@ -141,11 +159,13 @@
             var calloutEl = q('[data-callout]');
             calloutEl.textContent = '';
             if (s.callout) {
-                var ico = h('span', 'viz-callout__ico'), title = h('div', 'viz-callout__t'), text = h('p');
+                var ico = h('span', 'viz-callout__ico');
+                var title = h('div', 'viz-callout__t'), text = h('p');
                 if (ICON[s.callout.kind]) ico.appendChild(svgIcon(ICON[s.callout.kind]));
                 rich(title, s.callout.title);
                 rich(text, s.callout.body);
-                calloutEl.appendChild(h('div', 'viz-callout viz-callout--' + s.callout.kind, [ico, h('div', null, [title, text])]));
+                calloutEl.appendChild(h('div', 'viz-callout viz-callout--' + s.callout.kind,
+                    [ico, h('div', null, [title, text])]));
             }
 
             var dw = q('[data-deltas-wrap]');
@@ -182,7 +202,9 @@
             animate(prev, i);
         }
 
-        /** 재생을 멈추고 재생 단추를 되돌린다. */
+        /**
+         * 재생을 멈추고 재생 단추를 되돌린다.
+         */
         function stop() {
             st.playing = false;
             clearTimeout(st.timer);
@@ -193,9 +215,15 @@
             padPlay.setAttribute('aria-label', '재생');
             padPlay.classList.remove('is-on');
         }
-        /** 재생을 켜거나 끈다. 켜 두면 단계를 일정 간격으로 넘기고 끝 단계에서 멈춘다. */
+
+        /**
+         * 재생을 켜거나 끈다. 켜 두면 단계를 일정 간격으로 넘기고 끝 단계에서 멈춘다.
+         */
         function play() {
-            if (st.playing) { stop(); return; }
+            if (st.playing) {
+                stop();
+                return;
+            }
             st.playing = true;
             var b = q('[data-play]');
             b.classList.add('is-on');
@@ -203,10 +231,16 @@
             padPlay.textContent = '❚❚';
             padPlay.setAttribute('aria-label', '멈춤');
             padPlay.classList.add('is-on');
-            /** 다음 단계로 한 걸음 가고 다음 걸음을 예약한다. 끝 단계에서 재생을 멈춘다. */
+
+            /**
+             * 다음 단계로 한 걸음 가고 다음 걸음을 예약한다. 끝 단계에서 재생을 멈춘다.
+             */
             function tick() {
                 if (!st.playing) return;
-                if (st.now >= steps.length - 1) { stop(); return; }
+                if (st.now >= steps.length - 1) {
+                    stop();
+                    return;
+                }
                 goto(st.now + 1);
                 st.timer = setTimeout(tick, cfg.pace || 2100);
             }
@@ -215,11 +249,26 @@
 
         q('[data-play]').addEventListener('click', play);
         padPlay.addEventListener('click', play);
-        padReset.addEventListener('click', function () { stop(); goto(0); });
-        padBack.addEventListener('click', function () { stop(); if (st.now > 0) goto(st.now - 1); });
-        padNext.addEventListener('click', function () { stop(); if (st.now < steps.length - 1) goto(st.now + 1); });
-        q('[data-reset]').addEventListener('click', function () { stop(); goto(0); });
-        q('[data-prev]').addEventListener('click', function () { stop(); if (st.now > 0) goto(st.now - 1); });
+        padReset.addEventListener('click', function () {
+            stop();
+            goto(0);
+        });
+        padBack.addEventListener('click', function () {
+            stop();
+            if (st.now > 0) goto(st.now - 1);
+        });
+        padNext.addEventListener('click', function () {
+            stop();
+            if (st.now < steps.length - 1) goto(st.now + 1);
+        });
+        q('[data-reset]').addEventListener('click', function () {
+            stop();
+            goto(0);
+        });
+        q('[data-prev]').addEventListener('click', function () {
+            stop();
+            if (st.now > 0) goto(st.now - 1);
+        });
         q('[data-next]').addEventListener('click', function () {
             stop();
             goto(st.now >= steps.length - 1 ? 0 : st.now + 1);
@@ -233,14 +282,25 @@
         function onKey(e) {
             if (!stageEl.offsetParent) return;
             if (e.target.matches('input, textarea, select')) return;
-            if (e.key === 'ArrowRight') { stop(); if (st.now < steps.length - 1) goto(st.now + 1); }
-            else if (e.key === 'ArrowLeft') { stop(); if (st.now > 0) goto(st.now - 1); }
-            else if (e.key === 'r' || e.key === 'R') { stop(); goto(0); }
-            else if (e.key === ' ') { e.preventDefault(); play(); }
+            if (e.key === 'ArrowRight') {
+                stop();
+                if (st.now < steps.length - 1) goto(st.now + 1);
+            } else if (e.key === 'ArrowLeft') {
+                stop();
+                if (st.now > 0) goto(st.now - 1);
+            } else if (e.key === 'r' || e.key === 'R') {
+                stop();
+                goto(0);
+            } else if (e.key === ' ') {
+                e.preventDefault();
+                play();
+            }
         }
         document.addEventListener('keydown', onKey);
 
-        document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) stop();
+        });
         window.addEventListener('csflow-viz-pause', stop);
 
         return { goto: goto, play: play, stop: stop };

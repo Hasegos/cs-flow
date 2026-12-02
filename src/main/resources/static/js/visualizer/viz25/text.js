@@ -18,19 +18,27 @@
     parts.createText = function (env) {
         var uid = env.uid;
         var st = env.st;
-        var REF_W = parts.core.REF_W, el = parts.core.el, lerp = parts.core.lerp, clamp01 = parts.core.clamp01, ez = parts.core.ez, seg = parts.core.seg, back = parts.core.back, PROJECT = parts.core.PROJECT;
-        var roundPoly = parts.draw.roundPoly, icon = parts.draw.icon, link = parts.draw.link, floor = parts.draw.floor, isoBox = parts.draw.isoBox, fx = parts.draw.fx, fxCross = parts.draw.fxCross, mark = parts.draw.mark, cell = parts.draw.cell, text = parts.draw.text, line = parts.draw.line, circle = parts.draw.circle;
+        var REF_W = parts.core.REF_W, el = parts.core.el, lerp = parts.core.lerp;
+        var clamp01 = parts.core.clamp01, ez = parts.core.ez, seg = parts.core.seg;
+        var back = parts.core.back, PROJECT = parts.core.PROJECT;
+        var icon = parts.draw.icon, link = parts.draw.link;
+        var isoBox = parts.draw.isoBox, fx = parts.draw.fx;
+        var fxCross = parts.draw.fxCross, mark = parts.draw.mark, cell = parts.draw.cell;
+        var text = parts.draw.text, line = parts.draw.line, circle = parts.draw.circle;
         var stageEl = env.ui.stageEl, svg = env.ui.svg;
         var PHONE_TEXT = 0.62;
         var TEXT_MIN_PX = 9.4;
         var TEXT_FULL_W = 506;
 
         /**
-         * 기본 장면은 그림과 글자의 비율을 유지한다. readable 장면은 고정 배치 안에서 화면 글자 크기를 유지한다.
+         * 기본 장면은 그림과 글자의 비율을 유지한다.
+         * readable 장면은 고정 배치 안에서 화면 글자 크기를 유지한다.
          *
          * @returns 기준 폭
          */
-        function refFor() { return env.cfg.readable ? Math.min(REF_W, st.stageW) : REF_W; }
+        function refFor() {
+            return env.cfg.readable ? Math.min(REF_W, st.stageW) : REF_W;
+        }
 
         /**
          * 테두리를 바꾼다.
@@ -53,6 +61,7 @@
 
         var measSvg = el('svg', { width: 0, height: 0, class: 'viz__measure' });
         stageEl.appendChild(measSvg);
+
         /**
          * 토픽이 적은 글자 크기(px)로 글자가 차지하는 가로 폭을 잰다.
          *
@@ -60,7 +69,9 @@
          * @param px 토픽이 적은 글자 크기(화면 px)
          * @returns 좌표 단위 폭
          */
-        function textW(str, px) { return textWu(str, textU(px)); }
+        function textW(str, px) {
+            return textWu(str, textU(px));
+        }
 
         /**
          * 좌표 단위 크기로 바로 재는 쪽. 그려 둔 글자를 되짚을 때 쓴다. 같은 글자와 크기는 한 번만 잰다.
@@ -76,10 +87,16 @@
             probe.textContent = str;
             measSvg.appendChild(probe);
             var w;
-            try { w = probe.getComputedTextLength(); } catch (e) { w = 0; }
+            try {
+                w = probe.getComputedTextLength();
+            } catch (e) {
+                w = 0;
+            }
             measSvg.removeChild(probe);
             if (!w) {
-                for (var i = 0; i < str.length; i++) w += str.charCodeAt(i) > 255 ? size : size * 0.6;
+                for (var i = 0; i < str.length; i++) {
+                    w += str.charCodeAt(i) > 255 ? size : size * 0.6;
+                }
             }
             st.measured[key] = w;
             return w;
@@ -91,7 +108,9 @@
          * @param px 토픽이 적은 글자 크기(화면 px). 없으면 12
          * @returns 키운 화면 px
          */
-        function boost(px) { return Math.max((px || 12) * 1.55, 12.5); }
+        function boost(px) {
+            return Math.max((px || 12) * 1.55, 12.5);
+        }
 
         /**
          * 글자 크기를 좌표 단위로 바꾼다. 그림이 좁아져도 TEXT_FULL_W 까지는 화면 글자 크기를
@@ -120,8 +139,12 @@
             var lines = [], cur = '';
             for (var i = 0; i < words.length; i++) {
                 var cand = cur ? cur + ' ' + words[i] : words[i];
-                if (cur && textW(cand, px) > limit) { lines.push(cur); cur = words[i]; }
-                else cur = cand;
+                if (cur && textW(cand, px) > limit) {
+                    lines.push(cur);
+                    cur = words[i];
+                } else {
+                    cur = cand;
+                }
             }
             if (cur) lines.push(cur);
             return lines;
@@ -139,8 +162,11 @@
             var count = fillLines(words, px, wrap).length, lo = 0, hi = wrap;
             for (var i = 0; i < 8; i++) {
                 var mid = (lo + hi) / 2;
-                if (fillLines(words, px, mid).length > count) lo = mid;
-                else hi = mid;
+                if (fillLines(words, px, mid).length > count) {
+                    lo = mid;
+                } else {
+                    hi = mid;
+                }
             }
             return fillLines(words, px, hi);
         }
@@ -168,6 +194,7 @@
         var kit = {
             el: el, iso: PROJECT.iso, plane: PROJECT.plane,
             lerp: lerp, clamp01: clamp01, ez: ez, seg: seg, back: back,
+
             /**
              * 등각 상자를 그린다.
              *
@@ -176,8 +203,11 @@
              *   rise(떠오른 높이), round }
              * @returns 만든 상자 그룹
              */
-            box: function (g, o) { return isoBox(g, o, uid, env.cfg.readable); },
+            box: function (g, o) {
+                return isoBox(g, o, uid, env.cfg.readable);
+            },
             line: line, circle: circle,
+
             /**
              * 글자를 그린다. size 는 화면 px 로 받고, wrap 이 있으면 줄을 나눈다.
              *
@@ -194,8 +224,10 @@
                 var lh = size * 1.25;
                 var top = o.y - lh * (lines.length - 1) / 2;
                 var made = null;
-                var one = { x: o.x, size: size, anchor: o.anchor, bold: o.bold,
-                    tone: o.tone, dim: o.dim, op: o.op };
+                var one = {
+                    x: o.x, size: size, anchor: o.anchor, bold: o.bold,
+                    tone: o.tone, dim: o.dim, op: o.op
+                };
                 for (var li = 0; li < lines.length; li++) {
                     one.text = lines[li];
                     one.y = top + lh * li;
@@ -206,7 +238,8 @@
                         plate = el('rect', {
                             x: o.x + ax - side, y: one.y - th / 2,
                             width: tw + side * 2, height: th, rx: th * 0.34,
-                            fill: 'var(--v-surf)', 'fill-opacity': o.plate === true ? 0.92 : o.plate
+                            fill: 'var(--v-surf)',
+                            'fill-opacity': o.plate === true ? 0.92 : o.plate
                         });
                         g.appendChild(plate);
                     }
@@ -215,6 +248,7 @@
                 }
                 return made;
             },
+
             /**
              * 설명 글을 위에서 아래로 쌓는다. 줄 높이를 글자 크기에서 재서 놓으므로 줄이 접혀도
              * 겹치지 않는다. 쌓은 글은 카메라가 같이 잡는다.
@@ -230,14 +264,17 @@
                     if (item.minStage && st.stageW < item.minStage) return;
                     var size = textU(item.size);
                     var count = wrapLines(String(item.text), item.size, o.wrap).length;
-                    var made = kit.text(g, { x: o.x, y: cursor + size * 0.625 * count, text: item.text,
+                    var made = kit.text(g, {
+                        x: o.x, y: cursor + size * 0.625 * count, text: item.text,
                         size: item.size, bold: item.bold, tone: item.tone, dim: item.dim,
-                        plate: item.plate, anchor: o.anchor, wrap: o.wrap });
+                        plate: item.plate, anchor: o.anchor, wrap: o.wrap
+                    });
                     mark(made, 'label');
                     cursor += size * 1.25 * count + size * 0.35;
                 });
                 return cursor;
             },
+
             /**
              * 평면 상자를 그린다.
              *
@@ -245,12 +282,14 @@
              * @param o 옵션 { x, y(왼쪽 위), w, h, r, tone, state, size(화면 px) }
              */
             cell: function (g, o) {
-                var c = {}; for (var k2 in o) c[k2] = o[k2];
+                var c = {};
+                for (var k2 in o) c[k2] = o[k2];
                 if (o.size) c.size = textU(o.size);
                 cell(g, c);
             },
             fx: fx, fxCross: fxCross, mark: mark,
-            link: link, floor: floor, roundPoly: roundPoly,
+            link: link,
+
             /**
              * 상자 위에 올리는 작은 그림을 그린다.
              *
@@ -258,8 +297,10 @@
              * @param o 옵션 { kind(bolt · chip · stack · disk · file), x, y, size(화면 px), op }
              */
             icon: function (g, o) {
-                var c = {}; for (var k3 in o) c[k3] = o[k3];
-                c.size = Math.max(uSize((o.size || 13) * 1.3), TEXT_MIN_PX * st.uBoxW / st.stageW);
+                var c = {};
+                for (var k3 in o) c[k3] = o[k3];
+                var floorSize = TEXT_MIN_PX * st.uBoxW / st.stageW;
+                c.size = Math.max(uSize((o.size || 13) * 1.3), floorSize);
                 icon(g, c);
             },
             u: uSize, textW: textW,
