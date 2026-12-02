@@ -193,5 +193,5 @@ body.is-sheet-open {
 }
 
 [data-theme="light"] .tabbar__scrim {
-  background: rgba(26, 26, 46, 0.35);
+  background: var(--brand-soft);
 }
