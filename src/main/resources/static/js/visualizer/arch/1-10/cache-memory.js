@@ -8,10 +8,9 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var PLANE = window.CsFlow.viz25.project.plane;
-
     var BLOCKS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
     var GOALS = [
@@ -25,68 +24,123 @@
         {
             key: 'miss1', name: '미스 A', kind: '원리', goal: 0,
             title: '처음 찾는 블록',
-            req: 'A', slots: ['A', null, null, null], place: 0, mem: 0, value: 0,
             body: 'CPU 가 블록 A 를 찾습니다. 캐시가 비어 있으니 미스입니다. 메인 메모리에서 A 를 가져와 '
                 + '슬롯 0 에 올립니다. 처음 접근하는 블록은 캐시가 아무리 커도 미스가 되는 강제 미스입니다.',
-            hud: [['요청', 'A', ''], ['히트 / 미스', '0 / 1', 'warn'], ['히트율', '0 %', 'bad']]
+            req: 'A', slots: ['A', null, null, null], place: 0, mem: 0,
+            hud: [
+                ['요청', 'A', ''],
+                ['히트 / 미스', '0 / 1', 'warn'],
+                ['히트율', '0 %', 'bad']
+            ],
+            value: 0
         },
         {
             key: 'miss2', name: '미스 B', kind: '원리', goal: 0,
             title: '두 번째도 미스',
-            req: 'B', slots: ['A', 'B', null, null], place: 1, mem: 1, value: 0,
             body: '블록 B 도 캐시에 없어 메인 메모리에서 가져와 슬롯 1 에 올립니다. 캐시가 한 번에 가져오는 단위는 '
                 + '바이트가 아니라 블록(캐시 라인, 보통 64바이트)입니다.',
-            hud: [['요청', 'B', ''], ['히트 / 미스', '0 / 2', 'warn'], ['히트율', '0 %', 'bad']],
-            deltas: [['+', '채운 슬롯: 1 → 2 개']]
+            req: 'B', slots: ['A', 'B', null, null], place: 1, mem: 1,
+            hud: [
+                ['요청', 'B', ''],
+                ['히트 / 미스', '0 / 2', 'warn'],
+                ['히트율', '0 %', 'bad']
+            ],
+            deltas: [
+                ['+', '채운 슬롯: 1 → 2 개']
+            ],
+            value: 0
         },
         {
             key: 'hit1', name: '히트 A', kind: '원리', goal: 1,
             title: '방금 쓴 블록을 다시',
-            req: 'A', hit: true, slots: ['A', 'B', null, null], at: 0, value: 33,
             body: 'A 를 다시 찾습니다. 슬롯 0 에 그대로 있으니 히트입니다. 메인 메모리까지 가지 않고 캐시에서 바로 '
                 + '돌려줍니다. 방금 쓴 데이터를 곧 다시 쓰는 성질을 시간 지역성이라 합니다.',
-            hud: [['요청', 'A', ''], ['히트 / 미스', '1 / 2', 'good'], ['히트율', '33 %', 'warn']],
-            deltas: [['~', '히트율: 0 → 33 %'], ['+', '메인 메모리 왕복 한 번을 덜었습니다']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '히트면 메인 메모리 왕복이 사라집니다. 캐시가 버는 시간은 전부 여기서 나옵니다.' }
+            req: 'A', hit: true, slots: ['A', 'B', null, null], at: 0,
+            hud: [
+                ['요청', 'A', ''],
+                ['히트 / 미스', '1 / 2', 'good'],
+                ['히트율', '33 %', 'warn']
+            ],
+            deltas: [
+                ['~', '히트율: 0 → 33 %'],
+                ['+', '메인 메모리 왕복 한 번을 덜었습니다']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '히트면 메인 메모리 왕복이 사라집니다. 캐시가 버는 시간은 전부 여기서 나옵니다.'
+            },
+            value: 33
         },
         {
             key: 'miss3', name: '미스 C', kind: '원리', goal: 1,
             title: '빈 슬롯이 아직 있습니다',
-            req: 'C', slots: ['A', 'B', 'C', null], place: 2, mem: 2, value: 25,
             body: '블록 C 는 캐시에 없지만 슬롯 2 가 비어 있어 그대로 올립니다. 빈 자리가 남아 있는 동안에는 '
                 + '아무것도 내보내지 않습니다.',
-            hud: [['요청', 'C', ''], ['히트 / 미스', '1 / 3', 'warn'], ['히트율', '25 %', 'warn']]
+            req: 'C', slots: ['A', 'B', 'C', null], place: 2, mem: 2,
+            hud: [
+                ['요청', 'C', ''],
+                ['히트 / 미스', '1 / 3', 'warn'],
+                ['히트율', '25 %', 'warn']
+            ],
+            value: 25
         },
         {
             key: 'full', name: '꽉 찬 캐시', kind: '트레이드오프', goal: 2,
             title: '네 칸이 다 찼습니다',
-            req: 'D', slots: ['A', 'B', 'C', 'D'], place: 3, mem: 3, lru: 1, value: 20,
             body: '블록 D 까지 올라가 슬롯 네 개가 모두 찼습니다. 다음 미스부터는 들어갈 자리를 만들려고 무언가를 '
                 + '내보내야 합니다. 지금 가장 오래 쓰지 않은 것은 B 입니다.',
-            hud: [['요청', 'D', ''], ['히트 / 미스', '1 / 4', 'warn'], ['히트율', '20 %', 'bad']],
-            deltas: [['+', '채운 슬롯: 3 → 4 개'], ['-', '이제부터 미스는 교체를 부릅니다']]
+            req: 'D', slots: ['A', 'B', 'C', 'D'], place: 3, mem: 3, lru: 1,
+            hud: [
+                ['요청', 'D', ''],
+                ['히트 / 미스', '1 / 4', 'warn'],
+                ['히트율', '20 %', 'bad']
+            ],
+            deltas: [
+                ['+', '채운 슬롯: 3 → 4 개'],
+                ['-', '이제부터 미스는 교체를 부릅니다']
+            ],
+            value: 20
         },
         {
             key: 'hit2', name: '히트 B', kind: '원리', goal: 2,
             title: '히트가 순서를 바꿉니다',
-            req: 'B', hit: true, slots: ['A', 'B', 'C', 'D'], at: 1, lru: 0, value: 33,
             body: 'B 를 다시 찾아 히트입니다. 방금 썼으니 B 가 가장 최근 블록이 되고, 가장 오래 쓰지 않은 블록은 '
                 + 'A 로 바뀝니다. 교체 정책은 이 순서만 보고 내보낼 것을 고릅니다.',
-            hud: [['요청', 'B', ''], ['히트 / 미스', '2 / 4', 'good'], ['히트율', '33 %', 'warn']],
-            deltas: [['~', '가장 오래 안 쓴 블록: B → A'], ['~', '히트율: 20 → 33 %']]
+            req: 'B', hit: true, slots: ['A', 'B', 'C', 'D'], at: 1, lru: 0,
+            hud: [
+                ['요청', 'B', ''],
+                ['히트 / 미스', '2 / 4', 'good'],
+                ['히트율', '33 %', 'warn']
+            ],
+            deltas: [
+                ['~', '가장 오래 안 쓴 블록: B → A'],
+                ['~', '히트율: 20 → 33 %']
+            ],
+            value: 33
         },
         {
             key: 'evict', name: 'LRU 교체', kind: '함정', goal: 3,
             title: '한 칸을 비워야 들어갑니다',
-            req: 'E', slots: ['E', 'B', 'C', 'D'], place: 0, mem: 4, evict: 'A', lru: 2, value: 29,
             body: '블록 E 는 캐시에 없고 빈 슬롯도 없습니다. LRU 정책은 가장 오래 쓰지 않은 A 를 내보내고 그 자리에 '
                 + 'E 를 올립니다. 내보낸 A 를 다시 찾으면 그때는 또 미스입니다. 이제 가장 오래 쓰지 않은 블록은 C 입니다.',
-            hud: [['요청', 'E', ''], ['히트 / 미스', '2 / 5', 'warn'], ['히트율', '29 %', 'bad']],
-            deltas: [['-', '슬롯 0: A → E'], ['-', 'A 를 다시 찾으면 미스']],
-            callout: { kind: 'warn', title: '주의',
-                       body: '쫓겨났다가 다시 필요해지는 미스를 용량 미스라 합니다. 캐시를 키우면 줄지만 '
-                           + '큰 캐시는 찾는 시간도 길어져서 한없이 키울 수는 없습니다.' }
+            req: 'E', slots: ['E', 'B', 'C', 'D'], place: 0, mem: 4, evict: 'A', lru: 2,
+            hud: [
+                ['요청', 'E', ''],
+                ['히트 / 미스', '2 / 5', 'warn'],
+                ['히트율', '29 %', 'bad']
+            ],
+            deltas: [
+                ['-', '슬롯 0: A → E'],
+                ['-', 'A 를 다시 찾으면 미스']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: '쫓겨났다가 다시 필요해지는 미스를 용량 미스라 합니다. 캐시를 키우면 줄지만 '
+                    + '큰 캐시는 찾는 시간도 길어져서 한없이 키울 수는 없습니다.'
+            },
+            value: 29
         }
     ];
 
@@ -164,6 +218,7 @@
             { tone: 'accent', text: '캐시 슬롯' },
             { tone: 'warn', text: '메인 메모리' }
         ],
+
         /**
          * CPU, 캐시 슬롯 넷, 메인 메모리 블록 여덟을 그리고 요청 하나의 길을 따라간다.
          * 히트는 슬롯에서 끝나 초록 효과를, 미스는 메모리까지 다녀와 X 효과를 낸다. LRU 교체 슬롯도 표시한다.
@@ -191,7 +246,8 @@
             });
             if (mem) {
                 k.link(svg, {
-                    x1: tg.cx, y1: tg.cy + tg.hh + tg.body + (step.lru === target ? 94 : 48), x2: mem.cx, y2: mem.cy - mem.hh - 4,
+                    x1: tg.cx, y1: tg.cy + tg.hh + tg.body + (step.lru === target ? 94 : 48),
+                    x2: mem.cx, y2: mem.cy - mem.hh - 4,
                     tone: 'warn', w: 2.2, op: 0.75, head: 9, arrow: 'both', dash: '7 6'
                 });
             }
@@ -260,12 +316,16 @@
                     text: b, size: 10.5, bold: true, dim: !fetch
                 });
             });
-            k.text(svg, { x: 0, y: 150 + 19 + 14 + 34, text: '메인 메모리 — 블록 여덟 개', size: 9, dim: true });
+            k.text(svg, {
+                x: 0, y: 150 + 19 + 14 + 34, text: '메인 메모리 — 블록 여덟 개', size: 9, dim: true
+            });
 
             var trail = k.el('g');
             for (var s = 0; s < 6; s++) {
                 var q = trace(k, t * (s / 6), pts);
-                k.circle(trail, { cx: q.x, cy: q.y, r: 3 + s * 0.8, fill: 'var(--s-accent)', op: 0.05 + s * 0.02 });
+                k.circle(trail, {
+                    cx: q.x, cy: q.y, r: 3 + s * 0.8, fill: 'var(--s-accent)', op: 0.05 + s * 0.02
+                });
             }
             svg.appendChild(trail);
 

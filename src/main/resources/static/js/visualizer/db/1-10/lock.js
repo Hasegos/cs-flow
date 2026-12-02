@@ -8,7 +8,7 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var POS = {
         A: { cx: -200, cy: 0, hw: 46, hh: 20, body: 26 },
@@ -16,6 +16,7 @@
         r1: { cx: 0, cy: -66, hw: 62, hh: 22, body: 28 },
         r2: { cx: 0, cy: 66, hw: 62, hh: 22, body: 28 }
     };
+
     var ROW_NAME = { r1: '김민준 행', r2: '이서연 행' };
 
     var GOALS = [
@@ -27,81 +28,145 @@
 
     var STEPS = [
         {
-            key: 'intro', name: '행과 락', now: ['r1'], goal: 0, wide: true, kind: '원리',
-            h1: [], h2: [], w: [], stat: { A: '대기 전', B: '대기 전' },
+            key: 'intro', name: '행과 락', kind: '원리', goal: 0,
             title: '행 하나, 트랜잭션 둘',
             body: '여러 트랜잭션이 같은 데이터를 동시에 건드리지 못하게 막는 장치가 <code>락(Lock)</code> 입니다. '
                 + '김민준 행과 이서연 행을 두고 트랜잭션 A, B 가 어떻게 부딪히는지 봅니다.',
-            hud: [['락 보유', '없음', ''], ['대기', '없음', ''], ['충돌', '없음', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '락은 읽기 락과 쓰기 락 두 종류로 나뉩니다. 어떤 짝이 충돌하는지가 동시성의 규칙입니다.' }
+            now: ['r1'], h1: [], h2: [], w: [], stat: { A: '대기 전', B: '대기 전' },
+            hud: [
+                ['락 보유', '없음', ''],
+                ['대기', '없음', ''],
+                ['충돌', '없음', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '락은 읽기 락과 쓰기 락 두 종류로 나뉩니다. 어떤 짝이 충돌하는지가 동시성의 규칙입니다.'
+            },
+            wide: true
         },
         {
-            key: 'shared', name: '공유락', now: ['A'], goal: 0, kind: '원리',
-            h1: [['A', 'S']], h2: [], w: [], stat: { A: '읽는 중', B: '대기 전' },
+            key: 'shared', name: '공유락', kind: '원리', goal: 0,
             title: 'A 가 공유락(S)으로 읽습니다',
             body: '<code>SELECT</code> 는 공유락(Shared Lock, S) 을 겁니다. 읽기용 락이라 같은 행을 다른 트랜잭션이 '
                 + '함께 읽어도 됩니다.',
-            hud: [['락 보유', 'A: S', 'good'], ['대기', '없음', ''], ['충돌', '없음', '']],
-            deltas: [['+', '김민준 행에 S 락: A']]
+            now: ['A'], h1: [['A', 'S']], h2: [], w: [], stat: { A: '읽는 중', B: '대기 전' },
+            hud: [
+                ['락 보유', 'A: S', 'good'],
+                ['대기', '없음', ''],
+                ['충돌', '없음', '']
+            ],
+            deltas: [
+                ['+', '김민준 행에 S 락: A']
+            ]
         },
         {
-            key: 'compat', name: 'S 와 S', now: ['B'], goal: 1, kind: '원리',
-            h1: [['A', 'S'], ['B', 'S']], h2: [], w: [], stat: { A: '읽는 중', B: '읽는 중' },
+            key: 'compat', name: 'S 와 S', kind: '원리', goal: 1,
             title: 'B 도 S 락을 겁니다 — 호환',
             body: 'S 락끼리는 <code>호환</code> 됩니다. 읽기만 하는 트랜잭션이 여럿이어도 서로 방해하지 않아 '
                 + '둘 다 곧바로 통과합니다.',
-            hud: [['락 보유', 'A: S, B: S', 'good'], ['대기', '없음', ''], ['충돌', '없음', '']],
-            deltas: [['+', '김민준 행에 S 락: B (A 와 함께)']]
+            now: ['B'], h1: [['A', 'S'], ['B', 'S']], h2: [], w: [], stat: { A: '읽는 중', B: '읽는 중' },
+            hud: [
+                ['락 보유', 'A: S, B: S', 'good'],
+                ['대기', '없음', ''],
+                ['충돌', '없음', '']
+            ],
+            deltas: [
+                ['+', '김민준 행에 S 락: B (A 와 함께)']
+            ]
         },
         {
-            key: 'conflict', name: 'S 와 X 충돌', now: ['r1'], goal: 1, kind: '트레이드오프',
-            h1: [['A', 'X']], h2: [], w: [['B', 'r1']], stat: { A: '쓰는 중', B: '대기' },
+            key: 'conflict', name: 'S 와 X 충돌', kind: '트레이드오프', goal: 1,
             title: '쓰기(X)는 누구와도 충돌합니다',
             body: 'A 가 <code>UPDATE</code> 로 배타락(Exclusive Lock, X) 을 잡으면 B 는 읽기든 쓰기든 요청이 막혀 '
                 + '<code>대기</code> 합니다. S-X, X-S, X-X 는 모두 충돌입니다.',
-            hud: [['락 보유', 'A: X', 'warn'], ['대기', 'B', 'bad'], ['충돌', '1 건', 'bad']],
-            deltas: [['~', '김민준 행: S → X (A)'], ['+', 'B 가 락을 얻지 못하고 대기']],
-            callout: { kind: 'warn', title: '주의',
-                       body: '쓰기가 하나라도 끼면 동시에 진행할 수 없습니다. 대기가 길어지면 응답이 느려집니다.' }
+            now: ['r1'], h1: [['A', 'X']], h2: [], w: [['B', 'r1']], stat: { A: '쓰는 중', B: '대기' },
+            hud: [
+                ['락 보유', 'A: X', 'warn'],
+                ['대기', 'B', 'bad'],
+                ['충돌', '1 건', 'bad']
+            ],
+            deltas: [
+                ['~', '김민준 행: S → X (A)'],
+                ['+', 'B 가 락을 얻지 못하고 대기']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: '쓰기가 하나라도 끼면 동시에 진행할 수 없습니다. 대기가 길어지면 응답이 느려집니다.'
+            }
         },
         {
-            key: 'release', name: '락 해제', now: ['B'], goal: 2, kind: '원리',
-            h1: [['B', 'X']], h2: [], w: [], stat: { A: '커밋 완료', B: '쓰는 중' },
+            key: 'release', name: '락 해제', kind: '원리', goal: 2,
             title: 'A 가 커밋하면 B 가 이어받습니다',
-            body: 'A 의 <code>COMMIT</code> 으로 락이 풀리고, 기다리던 B 가 X 락을 얻어 <code>UPDATE</code> 를 진행합니다. '
-                + 'B 는 순서를 기다렸을 뿐 데이터는 꼬이지 않았습니다.',
-            hud: [['락 보유', 'B: X', 'good'], ['대기', '없음', 'good'], ['충돌', '해소', 'good']],
-            deltas: [['-', 'A 의 락 해제'], ['~', '김민준 행의 X 락: A → B']]
+            body: 'A 의 <code>COMMIT</code> 으로 락이 풀리고, 기다리던 B 가 X 락을 얻어 <code>UPDATE</code> 를 '
+                + '진행합니다. B 는 순서를 기다렸을 뿐 데이터는 꼬이지 않았습니다.',
+            now: ['B'], h1: [['B', 'X']], h2: [], w: [], stat: { A: '커밋 완료', B: '쓰는 중' },
+            hud: [
+                ['락 보유', 'B: X', 'good'],
+                ['대기', '없음', 'good'],
+                ['충돌', '해소', 'good']
+            ],
+            deltas: [
+                ['-', 'A 의 락 해제'],
+                ['~', '김민준 행의 X 락: A → B']
+            ]
         },
         {
-            key: 'cross', name: '엇갈린 락', now: ['r2'], goal: 3, kind: '함정',
-            h1: [['A', 'X']], h2: [['B', 'X']], w: [], stat: { A: '쓰는 중', B: '쓰는 중' },
+            key: 'cross', name: '엇갈린 락', kind: '함정', goal: 3,
             title: '서로 다른 행을 하나씩 잠급니다',
             body: '이번에는 A 가 김민준 행에, B 가 이서연 행에 X 락을 겁니다. 서로 다른 행이라 충돌은 없습니다. '
                 + '문제는 그다음 요청입니다.',
-            hud: [['락 보유', 'A: 김민준, B: 이서연', 'warn'], ['대기', '없음', ''], ['충돌', '없음', '']],
-            deltas: [['+', 'A 가 김민준 행 X 락'], ['+', 'B 가 이서연 행 X 락']]
+            now: ['r2'], h1: [['A', 'X']], h2: [['B', 'X']], w: [], stat: { A: '쓰는 중', B: '쓰는 중' },
+            hud: [
+                ['락 보유', 'A: 김민준, B: 이서연', 'warn'],
+                ['대기', '없음', ''],
+                ['충돌', '없음', '']
+            ],
+            deltas: [
+                ['+', 'A 가 김민준 행 X 락'],
+                ['+', 'B 가 이서연 행 X 락']
+            ]
         },
         {
-            key: 'deadlock', name: '데드락', now: ['A', 'B'], goal: 3, kind: '함정',
-            h1: [['A', 'X']], h2: [['B', 'X']], w: [['A', 'r2'], ['B', 'r1']], stat: { A: '대기', B: '대기' },
+            key: 'deadlock', name: '데드락', kind: '함정', goal: 3,
             title: '서로의 행을 기다립니다 — 데드락',
             body: 'A 가 이서연 행을, B 가 김민준 행을 요청합니다. 각자 상대가 가진 락을 기다리니 어느 쪽도 '
                 + '끝나지 못하는 <code>순환 대기</code> 입니다.',
-            hud: [['락 보유', 'A: 김민준, B: 이서연', 'warn'], ['대기', 'A, B', 'bad'], ['순환 대기', '발생', 'bad']],
-            deltas: [['+', 'A → 이서연 행 요청'], ['+', 'B → 김민준 행 요청'], ['-', '영원히 멈춤']],
-            callout: { kind: 'warn', title: '함정',
-                       body: '락 순서를 트랜잭션마다 다르게 잡으면 데드락이 생깁니다. 같은 순서로 잠그면 피할 수 있습니다.' }
+            now: ['A', 'B'], h1: [['A', 'X']], h2: [['B', 'X']], w: [['A', 'r2'], ['B', 'r1']],
+            stat: { A: '대기', B: '대기' },
+            hud: [
+                ['락 보유', 'A: 김민준, B: 이서연', 'warn'],
+                ['대기', 'A, B', 'bad'],
+                ['순환 대기', '발생', 'bad']
+            ],
+            deltas: [
+                ['+', 'A → 이서연 행 요청'],
+                ['+', 'B → 김민준 행 요청'],
+                ['-', '영원히 멈춤']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '함정',
+                body: '락 순서를 트랜잭션마다 다르게 잡으면 데드락이 생깁니다. 같은 순서로 잠그면 피할 수 있습니다.'
+            }
         },
         {
-            key: 'victim', name: '희생자 롤백', now: ['B'], goal: 3, wide: true, kind: '원리',
-            h1: [['A', 'X']], h2: [['A', 'X']], w: [], stat: { A: '계속 진행', B: '롤백' },
+            key: 'victim', name: '희생자 롤백', kind: '원리', goal: 3,
             title: 'DB 가 한쪽을 롤백해 순환을 끊습니다',
             body: 'DB 가 데드락을 감지해 B 를 희생자(victim)로 골라 강제 <code>ROLLBACK</code> 합니다. '
                 + 'B 의 락이 풀리면 A 가 이서연 행의 락을 얻어 계속 진행하고 커밋합니다.',
-            hud: [['락 보유', 'A: 두 행 모두', 'good'], ['대기', '없음', 'good'], ['희생자', 'B 롤백', 'bad']],
-            deltas: [['-', 'B 롤백, 이서연 행 락 해제'], ['~', 'A 가 이서연 행 X 락을 얻음']]
+            now: ['B'], h1: [['A', 'X']], h2: [['A', 'X']], w: [], stat: { A: '계속 진행', B: '롤백' },
+            hud: [
+                ['락 보유', 'A: 두 행 모두', 'good'],
+                ['대기', '없음', 'good'],
+                ['희생자', 'B 롤백', 'bad']
+            ],
+            deltas: [
+                ['-', 'B 롤백, 이서연 행 락 해제'],
+                ['~', 'A 가 이서연 행 X 락을 얻음']
+            ],
+            wide: true
         }
     ];
 
@@ -130,9 +195,15 @@
     function edgeKeys(step) {
         var out = [];
         if (!step) return out;
-        step.h1.forEach(function (h) { out.push(h[0] + '>r1>' + h[1]); });
-        step.h2.forEach(function (h) { out.push(h[0] + '>r2>' + h[1]); });
-        step.w.forEach(function (w) { out.push(w[0] + '>' + w[1] + '>w'); });
+        step.h1.forEach(function (h) {
+            out.push(h[0] + '>r1>' + h[1]);
+        });
+        step.h2.forEach(function (h) {
+            out.push(h[0] + '>r2>' + h[1]);
+        });
+        step.w.forEach(function (w) {
+            out.push(w[0] + '>' + w[1] + '>w');
+        });
         return out;
     }
 
@@ -144,7 +215,9 @@
      */
     function holdText(holds) {
         if (!holds.length) return '락 없음';
-        return holds.map(function (h) { return h[1] + ' 락 · ' + h[0]; }).join(' + ');
+        return holds.map(function (h) {
+            return h[1] + ' 락 · ' + h[0];
+        }).join(' + ');
     }
 
     window.CsFlow.viz25.stage({
@@ -159,6 +232,7 @@
             { tone: 'warn', text: '배타락(X) — 쓰기용' },
             { tone: 'bad', text: '대기 · 데드락' }
         ],
+
         /**
          * 김민준 · 이서연 행 두 개와 트랜잭션 A · B 를 놓고, 락 보유(실선) 와 락 요청(점선) 을 선으로 잇는다.
          * 대기 중인 트랜잭션은 빨갛게 되고 데드락 단계에서는 가운데에 터짐 효과가 난다.
@@ -194,28 +268,44 @@
                 });
             }
 
-            step.h1.forEach(function (h) { edge(h[0], 'r1', h[1]); });
-            step.h2.forEach(function (h) { edge(h[0], 'r2', h[1]); });
-            step.w.forEach(function (w) { edge(w[0], w[1], 'w'); });
+            step.h1.forEach(function (h) {
+                edge(h[0], 'r1', h[1]);
+            });
+            step.h2.forEach(function (h) {
+                edge(h[0], 'r2', h[1]);
+            });
+            step.w.forEach(function (w) {
+                edge(w[0], w[1], 'w');
+            });
 
             ['r1', 'r2'].forEach(function (id) {
                 var p = POS[id];
                 var holds = id === 'r1' ? step.h1 : step.h2;
-                var hasX = holds.some(function (h) { return h[1] === 'X'; });
-                var waited = step.w.some(function (w) { return w[1] === id; });
+                var hasX = holds.some(function (h) {
+                    return h[1] === 'X';
+                });
+                var waited = step.w.some(function (w) {
+                    return w[1] === id;
+                });
                 var st = stateOf(step, id);
                 k.box(svg, {
                     cx: p.cx, cy: p.cy, hw: p.hw, hh: p.hh, body: p.body,
-                    tone: waited ? 'bad' : (hasX ? 'warn' : (holds.length ? 'accent' : 'calm')), state: st
+                    tone: waited ? 'bad' : (hasX ? 'warn' : (holds.length ? 'accent' : 'calm')),
+                    state: st
                 });
-                k.text(svg, { x: p.cx, y: p.cy + k.u(5), text: ROW_NAME[id], size: 11, bold: true });
+                k.text(svg, {
+                    x: p.cx, y: p.cy + k.u(5), text: ROW_NAME[id], size: 11, bold: true
+                });
                 var above = id === 'r1';
                 var lab = k.text(svg, {
                     x: p.cx, y: above ? p.cy - p.hh - k.u(16) : p.cy + p.hh + p.body + k.u(28),
                     text: holdText(holds), size: 10.5, bold: true,
-                    tone: holds.length ? (hasX ? 'warn' : 'accent') : undefined, dim: !holds.length, plate: true
+                    tone: holds.length ? (hasX ? 'warn' : 'accent') : undefined, dim: !holds.length,
+                    plate: true
                 });
-                if (prev && holdText(holds) !== holdText(id === 'r1' ? prev.h1 : prev.h2)) k.mark(lab, 'label');
+                if (prev
+                    && holdText(holds) !== holdText(id === 'r1' ? prev.h1
+                        : prev.h2)) k.mark(lab, 'label');
             });
 
             ['A', 'B'].forEach(function (id) {
@@ -224,7 +314,8 @@
                 var dead = step.stat[id] === '롤백';
                 k.box(svg, {
                     cx: p.cx, cy: p.cy, hw: p.hw, hh: p.hh, body: p.body,
-                    tone: dead || wait ? 'bad' : (id === 'A' ? 'ok' : 'accent'), state: stateOf(step, id)
+                    tone: dead || wait ? 'bad' : (id === 'A' ? 'ok' : 'accent'),
+                    state: stateOf(step, id)
                 });
                 k.text(svg, { x: p.cx, y: p.cy + k.u(5), text: 'Txn ' + id, size: 11, bold: true });
                 var lab = k.text(svg, {
@@ -234,9 +325,15 @@
                 if (prev && prev.stat[id] !== step.stat[id]) k.mark(lab, 'label');
             });
 
-            if (step.key === 'intro') k.fx(svg, { kind: 'spot', cx: 0, cy: POS.r1.cy + 12, r: 54, tone: 'accent' });
-            if (step.key === 'conflict') k.fx(svg, { kind: 'burst', cx: POS.B.cx - 60, cy: POS.B.cy + 20, r: 18, tone: 'bad' });
-            if (step.key === 'deadlock') k.fx(svg, { kind: 'burst', cx: 0, cy: 0, r: 26, tone: 'bad' });
+            if (step.key === 'intro') k.fx(svg, {
+                kind: 'spot', cx: 0, cy: POS.r1.cy + 12, r: 54, tone: 'accent'
+            });
+            if (step.key === 'conflict') k.fx(svg, {
+                kind: 'burst', cx: POS.B.cx - 60, cy: POS.B.cy + 20, r: 18, tone: 'bad'
+            });
+            if (step.key === 'deadlock') k.fx(svg, {
+                kind: 'burst', cx: 0, cy: 0, r: 26, tone: 'bad'
+            });
             if (step.key === 'victim') k.fxCross(svg, { cx: POS.B.cx, cy: POS.B.cy + 20, r: 22 });
         }
     });

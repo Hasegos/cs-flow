@@ -8,11 +8,10 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var BYTES = ['12', '34', '56', '78'];
     var BASE = 0x1000;
-
     var CW = 90, GAP = 20;
     var ROW_VAL = -120;
     var ROW_BIG = 10;
@@ -26,55 +25,102 @@
 
     var STEPS = [
         {
-            key: 'value', name: '값', big: false, little: false, value: 0,
-            kind: '원리', goal: 0,
+            key: 'value', name: '값', kind: '원리', goal: 0,
             title: '값 하나가 바이트 넷입니다',
-            body: '32비트 값 <code>0x12345678</code> 은 바이트 네 개 <code>12 34 56 78</code> 로 이뤄집니다. '
-                + '왼쪽 <code>12</code> 가 가장 큰 자릿수(MSB) 바이트, 오른쪽 <code>78</code> 이 가장 작은 자릿수(LSB) 바이트입니다.',
-            hud: [['값', '0x12345678', ''], ['낮은 주소에 오는 바이트', '아직', ''], ['바이트 수', '4 개', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '값은 하나인데 메모리 칸은 넷입니다. 어느 바이트를 먼저 넣을지 정해야 합니다.' }
+            body: '32비트 값 <code>0x12345678</code> 은 바이트 네 개 <code>12 34 56 78</code> 로 이뤄집니다. 왼쪽 '
+                + '<code>12</code> 가 가장 큰 자릿수(MSB) 바이트, 오른쪽 <code>78</code> 이 가장 작은 자릿수(LSB) '
+                + '바이트입니다.',
+            big: false, little: false,
+            hud: [
+                ['값', '0x12345678', ''],
+                ['낮은 주소에 오는 바이트', '아직', ''],
+                ['바이트 수', '4 개', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '값은 하나인데 메모리 칸은 넷입니다. 어느 바이트를 먼저 넣을지 정해야 합니다.'
+            },
+            value: 0
         },
         {
-            key: 'big', name: '빅', big: true, little: false, value: 0,
-            kind: '원리', goal: 1,
+            key: 'big', name: '빅', kind: '원리', goal: 1,
             title: '빅 엔디언 — 큰 자릿수부터',
             body: '가장 큰 자릿수 바이트를 가장 낮은 주소에 먼저 넣습니다. 메모리를 낮은 주소부터 읽으면 '
                 + '<code>12 34 56 78</code> — 값을 쓴 모양 그대로 보입니다. 네트워크 바이트 순서가 이 방식입니다.',
-            hud: [['값', '0x12345678', ''], ['낮은 주소에 오는 바이트', '12 (MSB)', 'good'], ['바이트 수', '4 개', '']],
-            deltas: [['+', '낮은 주소부터 12 34 56 78'], ['+', '사람이 읽는 순서와 같다']]
+            big: true, little: false,
+            hud: [
+                ['값', '0x12345678', ''],
+                ['낮은 주소에 오는 바이트', '12 (MSB)', 'good'],
+                ['바이트 수', '4 개', '']
+            ],
+            deltas: [
+                ['+', '낮은 주소부터 12 34 56 78'],
+                ['+', '사람이 읽는 순서와 같다']
+            ],
+            value: 0
         },
         {
-            key: 'little', name: '리틀', big: true, little: true, value: 0,
-            kind: '원리', goal: 1,
+            key: 'little', name: '리틀', kind: '원리', goal: 1,
             title: '리틀 엔디언 — 작은 자릿수부터',
-            body: '가장 작은 자릿수 바이트를 가장 낮은 주소에 먼저 넣습니다. 낮은 주소부터 '
-                + '<code>78 56 34 12</code> 가 됩니다. <code>x86</code> 과 <code>x86-64</code> 가 이 방식입니다.',
-            hud: [['값', '0x12345678', ''], ['낮은 주소에 오는 바이트', '78 (LSB)', 'warn'], ['바이트 수', '4 개', '']],
-            deltas: [['+', '낮은 주소부터 78 56 34 12'], ['-', '사람이 읽는 순서와 거꾸로']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '리틀 엔디언은 값을 짧게 잘라 읽을 때 편합니다. 32비트 값의 앞 두 바이트만 읽으면 그대로 16비트 값이 됩니다.' }
+            body: '가장 작은 자릿수 바이트를 가장 낮은 주소에 먼저 넣습니다. 낮은 주소부터 <code>78 56 34 12</code> 가 됩니다. '
+                + '<code>x86</code> 과 <code>x86-64</code> 가 이 방식입니다.',
+            big: true, little: true,
+            hud: [
+                ['값', '0x12345678', ''],
+                ['낮은 주소에 오는 바이트', '78 (LSB)', 'warn'],
+                ['바이트 수', '4 개', '']
+            ],
+            deltas: [
+                ['+', '낮은 주소부터 78 56 34 12'],
+                ['-', '사람이 읽는 순서와 거꾸로']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '리틀 엔디언은 값을 짧게 잘라 읽을 때 편합니다. 32비트 값의 앞 두 바이트만 읽으면 그대로 16비트 값이 됩니다.'
+            },
+            value: 0
         },
         {
-            key: 'same', name: '비교', big: true, little: true, value: 0,
-            kind: '원리', goal: 2,
+            key: 'same', name: '비교', kind: '원리', goal: 2,
             title: '값은 같고 순서만 다릅니다',
             body: '두 줄 모두 같은 값 <code>0x12345678</code> 을 담고 있습니다. 바뀌는 것은 '
                 + '<strong>바이트가 놓이는 순서</strong>뿐이고, 바이트 하나 안의 비트 모양은 양쪽이 같습니다.',
-            hud: [['값', '0x12345678', 'good'], ['낮은 주소에 오는 바이트', '약속에 따라 다름', ''], ['바이트 수', '4 개', '']],
-            deltas: [['~', '뒤바뀌는 단위: 바이트'], ['-', '비트 순서는 바뀌지 않는다']]
+            big: true, little: true,
+            hud: [
+                ['값', '0x12345678', 'good'],
+                ['낮은 주소에 오는 바이트', '약속에 따라 다름', ''],
+                ['바이트 수', '4 개', '']
+            ],
+            deltas: [
+                ['~', '뒤바뀌는 단위: 바이트'],
+                ['-', '비트 순서는 바뀌지 않는다']
+            ],
+            value: 0
         },
         {
-            key: 'one', name: '정리', big: true, little: true, value: 0, one: true,
-            kind: '함정', goal: 3,
+            key: 'one', name: '정리', kind: '함정', goal: 3,
             title: '한 바이트에는 순서가 없습니다',
             body: '엔디언은 여러 바이트로 된 값을 메모리에 놓는 순서의 약속입니다. 바이트가 하나뿐이면 '
                 + '놓을 순서가 없으므로 <code>char</code> 같은 한 바이트 값은 엔디언의 영향을 받지 않습니다. '
                 + '빅 · 리틀 어느 쪽이든 같은 주소에 그대로 놓입니다.',
-            hud: [['값', '0x78 (1바이트)', 'good'], ['낮은 주소에 오는 바이트', '78 하나뿐', 'good'], ['바이트 수', '1 개', 'good']],
-            deltas: [['~', '바이트 수: 4 → 1'], ['+', '엔디언과 무관해짐']],
-            callout: { kind: 'warn', title: '함정',
-                       body: '파일이나 네트워크로 여러 바이트 값을 주고받을 때는 반드시 순서를 맞춰야 합니다. 안 그러면 값이 달라집니다.' }
+            big: true, little: true, one: true,
+            hud: [
+                ['값', '0x78 (1바이트)', 'good'],
+                ['낮은 주소에 오는 바이트', '78 하나뿐', 'good'],
+                ['바이트 수', '1 개', 'good']
+            ],
+            deltas: [
+                ['~', '바이트 수: 4 → 1'],
+                ['+', '엔디언과 무관해짐']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '함정',
+                body: '파일이나 네트워크로 여러 바이트 값을 주고받을 때는 반드시 순서를 맞춰야 합니다. 안 그러면 값이 달라집니다.'
+            },
+            value: 0
         }
     ];
 
@@ -95,7 +141,9 @@
      * @param i 칸 번호
      * @returns 주소 글
      */
-    function addr(i) { return '0x' + (BASE + i).toString(16).toUpperCase(); }
+    function addr(i) {
+        return '0x' + (BASE + i).toString(16).toUpperCase();
+    }
 
     window.CsFlow.viz25.stage({
         mount: mount,
@@ -109,6 +157,7 @@
             { tone: 'warn', text: '작은 자릿수(LSB) 쪽' },
             { tone: 'calm', text: '메모리 칸' }
         ],
+
         /**
          * 값 0x12345678 의 바이트 넷을 위에 놓고, 빅 · 리틀 엔디언 줄에 놓이는 순서를 아래에 그린다.
          * 마지막 단계는 바이트 하나(0x78)만 놓는다. 두 줄 모두 같은 주소 한 칸이다.
@@ -127,7 +176,9 @@
              * @param j 칸 번호
              * @returns 가운데 x
              */
-            function px(j) { return step.one ? 0 : colX(j); }
+            function px(j) {
+                return step.one ? 0 : colX(j);
+            }
 
             for (var i = 0; i < BYTES.length; i++) {
                 if (step.one && i !== BYTES.length - 1) continue;
@@ -139,8 +190,12 @@
                 k.text(svg, { x: px(i), y: ROW_VAL, text: BYTES[i], size: 11, bold: true });
             }
             if (!step.one) {
-                k.text(svg, { x: colX(0), y: ROW_VAL - k.u(32), text: 'MSB', size: 8.5, tone: 'accent' });
-                k.text(svg, { x: colX(3), y: ROW_VAL - k.u(32), text: 'LSB', size: 8.5, tone: 'warn' });
+                k.text(svg, {
+                    x: colX(0), y: ROW_VAL - k.u(32), text: 'MSB', size: 8.5, tone: 'accent'
+                });
+                k.text(svg, {
+                    x: colX(3), y: ROW_VAL - k.u(32), text: 'LSB', size: 8.5, tone: 'warn'
+                });
             }
             k.text(svg, {
                 x: 0, y: ROW_VAL - k.u(56),
@@ -190,7 +245,9 @@
                         tone: src === 0 ? 'accent' : (src === BYTES.length - 1 ? 'warn' : 'calm'),
                         state: 'now'
                     });
-                    k.text(svg, { x: px(j), y: y + k.u(2), text: BYTES[src], size: 10.5, bold: true });
+                    k.text(svg, {
+                        x: px(j), y: y + k.u(2), text: BYTES[src], size: 10.5, bold: true
+                    });
                 }
             }
 

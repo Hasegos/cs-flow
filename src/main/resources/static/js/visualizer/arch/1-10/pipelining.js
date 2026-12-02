@@ -7,7 +7,7 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var ISO = window.CsFlow.viz25.project.iso;
 
@@ -20,9 +20,7 @@
     ];
 
     var OPS = ['LOAD R1', 'ADD R2', 'STORE R2', 'SUB R3'];
-
     var DONE = STAGES.length;
-
     var TAG_R = 17, TAG_UP = 34;
 
     var GOALS = [
@@ -34,77 +32,140 @@
 
     var STEPS = [
         {
-            key: 'seq', name: '순차', kind: '원리', goal: 0, wide: true,
+            key: 'seq', name: '순차', kind: '원리', goal: 0,
             title: '파이프라인이 없으면',
-            slots: [2, -1, -1, -1], value: 0,
-            note: { text: '놀고 있음', at: [0, 1, 3, 4] },
             body: '명령어 하나를 다섯 칸에서 끝낸 뒤에야 다음 명령어를 시작합니다. 한 번에 칸 하나만 돌아가고 '
                 + '나머지 네 칸은 놀고 있어서, 명령어 네 개에 <code>4 × 5 = 20</code>클럭이 듭니다.',
-            hud: [['클럭', '20 필요', 'bad'], ['같은 클럭에 처리 중', '1 개', ''], ['끝난 명령어', '0 개', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '놀고 있는 네 칸을 다른 명령어가 채우게 만드는 것이 파이프라이닝입니다.' }
+            slots: [2, -1, -1, -1],
+            note: { text: '놀고 있음', at: [0, 1, 3, 4] },
+            hud: [
+                ['클럭', '20 필요', 'bad'],
+                ['같은 클럭에 처리 중', '1 개', ''],
+                ['끝난 명령어', '0 개', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '놀고 있는 네 칸을 다른 명령어가 채우게 만드는 것이 파이프라이닝입니다.'
+            },
+            value: 0, wide: true
         },
         {
             key: 'clk1', name: '클럭 1', kind: '원리', goal: 0,
             title: '첫 명령어가 들어옵니다',
-            slots: [0, -1, -1, -1], value: 0, focus: '-260 -190 340 250',
             body: 'I1(LOAD R1)이 IF 칸에 들어가 명령어를 읽습니다. 다음 클럭에 I1 이 ID 로 넘어가면 '
                 + '비는 IF 칸을 I2 가 곧바로 채웁니다.',
-            hud: [['클럭', '1 / 8', ''], ['같은 클럭에 처리 중', '1 개', ''], ['끝난 명령어', '0 개', '']],
-            deltas: [['~', 'I1: 대기 → IF']]
+            slots: [0, -1, -1, -1],
+            hud: [
+                ['클럭', '1 / 8', ''],
+                ['같은 클럭에 처리 중', '1 개', ''],
+                ['끝난 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['~', 'I1: 대기 → IF']
+            ],
+            value: 0, focus: '-260 -190 340 250'
         },
         {
             key: 'clk3', name: '클럭 3', kind: '원리', goal: 1,
             title: '세 개가 같은 클럭에',
-            slots: [2, 1, 0, -1], value: 0,
             body: 'I1 은 EX, I2 는 ID, I3 는 IF 에 있습니다. 서로 다른 칸을 쓰니 세 명령어가 한 클럭에 '
                 + '함께 처리됩니다. 파이프라인이 채워지는 중입니다.',
-            hud: [['클럭', '3 / 8', ''], ['같은 클럭에 처리 중', '3 개', 'good'], ['끝난 명령어', '0 개', '']],
-            deltas: [['~', 'I1: ID → EX'], ['+', '같은 클럭에 처리 중: 1 → 3 개']]
+            slots: [2, 1, 0, -1],
+            hud: [
+                ['클럭', '3 / 8', ''],
+                ['같은 클럭에 처리 중', '3 개', 'good'],
+                ['끝난 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['~', 'I1: ID → EX'],
+                ['+', '같은 클럭에 처리 중: 1 → 3 개']
+            ],
+            value: 0
         },
         {
             key: 'clk4', name: '클럭 4', kind: '원리', goal: 1,
             title: '칸이 꽉 찼습니다',
-            slots: [3, 2, 1, 0], value: 0,
             body: '명령어 네 개가 네 칸에 흩어져 모두 돌아갑니다. 파이프라인이 가장 잘 돌아가는 모습입니다.',
-            hud: [['클럭', '4 / 8', ''], ['같은 클럭에 처리 중', '4 개', 'good'], ['끝난 명령어', '0 개', '']],
-            deltas: [['~', 'I1: EX → MEM'], ['+', '같은 클럭에 처리 중: 3 → 4 개']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '칸이 k개이고 명령어가 N개면 <code>N + k − 1</code>클럭이 듭니다. 5칸에 4개는 8클럭입니다.' }
+            slots: [3, 2, 1, 0],
+            hud: [
+                ['클럭', '4 / 8', ''],
+                ['같은 클럭에 처리 중', '4 개', 'good'],
+                ['끝난 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['~', 'I1: EX → MEM'],
+                ['+', '같은 클럭에 처리 중: 3 → 4 개']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '칸이 k개이고 명령어가 N개면 <code>N + k − 1</code>클럭이 듭니다. 5칸에 4개는 8클럭입니다.'
+            },
+            value: 0
         },
         {
             key: 'clk5', name: '클럭 5', kind: '트레이드오프', goal: 2,
             title: '첫 결과가 나옵니다',
-            slots: [4, 3, 2, 1], value: 0,
             body: 'I1 이 마지막 칸 WB 에 닿았습니다. 이번 클럭이 끝나면 빠져나가고, 이후로는 매 클럭 하나씩 끝납니다. '
                 + '다만 I1 한 개만 보면 여전히 5클럭이 걸렸습니다.',
-            hud: [['클럭', '5 / 8', ''], ['같은 클럭에 처리 중', '4 개', 'good'], ['끝난 명령어', '0 개', '']],
-            deltas: [['~', 'I1: MEM → WB'], ['+', '이후로는 매 클럭 하나씩 완료']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '파이프라이닝은 명령어 하나의 실행 시간(지연시간)을 줄이지 않습니다. '
-                           + '단위 시간에 끝나는 개수(처리량)를 늘립니다.' }
+            slots: [4, 3, 2, 1],
+            hud: [
+                ['클럭', '5 / 8', ''],
+                ['같은 클럭에 처리 중', '4 개', 'good'],
+                ['끝난 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['~', 'I1: MEM → WB'],
+                ['+', '이후로는 매 클럭 하나씩 완료']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '파이프라이닝은 명령어 하나의 실행 시간(지연시간)을 줄이지 않습니다. '
+                    + '단위 시간에 끝나는 개수(처리량)를 늘립니다.'
+            },
+            value: 0
         },
         {
             key: 'clk8', name: '클럭 8', kind: '원리', goal: 2,
             title: '8클럭에 네 개',
-            slots: [DONE, DONE, DONE, 4], value: 3,
             body: 'I4 까지 WB 에 닿았습니다. 순차 실행이면 20클럭이 드는 일을 8클럭에 끝냈습니다. '
                 + '명령어 수가 늘수록 이 차이는 칸 수인 5배에 가까워집니다.',
-            hud: [['클럭', '8 / 8', 'good'], ['같은 클럭에 처리 중', '1 개', ''], ['끝난 명령어', '3 개', 'good']],
-            deltas: [['~', '끝난 명령어: 0 → 3 개'], ['+', '20클럭 → 8클럭']]
+            slots: [DONE, DONE, DONE, 4],
+            hud: [
+                ['클럭', '8 / 8', 'good'],
+                ['같은 클럭에 처리 중', '1 개', ''],
+                ['끝난 명령어', '3 개', 'good']
+            ],
+            deltas: [
+                ['~', '끝난 명령어: 0 → 3 개'],
+                ['+', '20클럭 → 8클럭']
+            ],
+            value: 3
         },
         {
             key: 'hazard', name: '해저드', kind: '함정', goal: 3,
             title: '멈춰야 할 때',
-            slots: [3, 1, 0, -1], stall: [1, 2], value: 0,
-            note: { text: '버블', at: [2] },
             body: 'I2(ADD R2, R1)는 I1(LOAD R1)이 읽어 올 R1 이 필요합니다. 값이 준비되기 전에는 ID 에서 더 나갈 수 없어 '
                 + '뒤따르던 I3 까지 멈추고, EX 칸은 빈 채로 한 클럭을 지나갑니다.',
-            hud: [['클럭', '4 / 8', ''], ['멈춘 명령어', '2 개', 'bad'], ['끝난 명령어', '0 개', '']],
-            deltas: [['-', 'I2 · I3: ID · IF 에서 멈춤'], ['-', 'EX: 빈 칸(버블)']],
-            callout: { kind: 'warn', title: '주의',
-                       body: '이렇게 멈추는 것을 스톨, 빈 칸을 버블이라 합니다. 아직 WB 를 거치지 않은 결과를 '
-                           + 'EX 로 바로 넘기는 포워딩으로 많이 줄이지만, LOAD 바로 다음에 그 값을 쓰면 한 클럭은 기다려야 합니다.' }
+            slots: [3, 1, 0, -1], stall: [1, 2], note: { text: '버블', at: [2] },
+            hud: [
+                ['클럭', '4 / 8', ''],
+                ['멈춘 명령어', '2 개', 'bad'],
+                ['끝난 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['-', 'I2 · I3: ID · IF 에서 멈춤'],
+                ['-', 'EX: 빈 칸(버블)']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: '이렇게 멈추는 것을 스톨, 빈 칸을 버블이라 합니다. 아직 WB 를 거치지 않은 결과를 '
+                    + 'EX 로 바로 넘기는 포워딩으로 많이 줄이지만, LOAD 바로 다음에 그 값을 쓰면 한 클럭은 기다려야 합니다.'
+            },
+            value: 0
         }
     ];
 
@@ -186,6 +247,7 @@
             { tone: 'bad', text: '멈춘 명령어' },
             { tone: 'ok', text: '끝난 명령어' }
         ],
+
         /**
          * IF ID EX MEM WB 다섯 칸에 명령어 I1~I4 가 놓인 자리를 그린다.
          * 단계마다 명령어가 칸을 옮겨 가고, 해저드 단계는 멈춘 명령어와 빈 칸(버블)을 표시한다.
@@ -202,7 +264,9 @@
 
             for (var li = 0; li < last; li++) {
                 var a = port(li, 1), b = port(li + 1, -1);
-                k.link(svg, { x1: a.x, y1: a.y, x2: b.x, y2: b.y, tone: 'calm', w: 2, op: 0.5, head: 9 });
+                k.link(svg, {
+                    x1: a.x, y1: a.y, x2: b.x, y2: b.y, tone: 'calm', w: 2, op: 0.5, head: 9
+                });
             }
             var out = port(last, 1), ex = exitAt(k, 0);
             k.link(svg, {
@@ -222,7 +286,9 @@
                     tone: stalled ? 'bad' : (busy ? 'accent' : 'calm'),
                     state: busy ? 'now' : 'idle', rise: rise
                 });
-                k.text(svg, { x: g.cx, y: g.cy - rise + 1, text: S.id, size: 12.5, bold: true, dim: !busy });
+                k.text(svg, {
+                    x: g.cx, y: g.cy - rise + 1, text: S.id, size: 12.5, bold: true, dim: !busy
+                });
                 k.text(svg, {
                     x: g.cx, y: g.cy + g.hh + g.body + 27,
                     text: S.ko, size: 8.5, dim: !busy, plate: true, wrap: g.hw * 2

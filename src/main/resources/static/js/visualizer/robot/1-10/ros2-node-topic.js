@@ -8,7 +8,7 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var HW = 112, HH = 30, BODY = 30;
     var SUB_IDS = ['S1', 'S2', 'S3'];
@@ -32,36 +32,57 @@
 
     var STEPS = [
         {
-            key: 'intro', name: '개요', kind: '원리', goal: 0, wide: true,
+            key: 'intro', name: '개요', kind: '원리', goal: 0,
             title: '노드는 토픽으로 말합니다',
             body: 'ROS 2 는 로봇 소프트웨어를 노드(node)라는 작은 프로그램으로 나눕니다. 노드끼리 데이터를 주고받는 가장 '
                 + '기본적인 방법이 토픽(topic)입니다. 토픽은 <code>이름 + 메시지 타입</code> 이고, 라이다 노드가 '
                 + '<code>/scan</code> 으로 거리 데이터를 내보내면 SLAM 노드가 받습니다.',
             on: [], subs: 1, wired: false,
-            hud: [['발행 노드', 'lidar_node', ''], ['토픽', '/scan', ''], ['구독 노드', 'slam_node', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '발행자는 누가 받는지 지정하지 않고 토픽에 내보낼 뿐입니다. 받는 쪽도 누가 보냈는지 몰라도 됩니다.' }
+            hud: [
+                ['발행 노드', 'lidar_node', ''],
+                ['토픽', '/scan', ''],
+                ['구독 노드', 'slam_node', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '발행자는 누가 받는지 지정하지 않고 토픽에 내보낼 뿐입니다. 받는 쪽도 누가 보냈는지 몰라도 됩니다.'
+            },
+            wide: true
         },
         {
             key: 'create', name: '발행 · 구독 생성', kind: '원리', goal: 0,
             title: '양쪽이 같은 이름과 타입으로 만듭니다',
-            body: 'lidar_node 는 <code>create_publisher(LaserScan, "/scan", 10)</code> 로 발행자를 만듭니다. 마지막 인자 10 은 '
-                + '메시지를 쌓아 둘 큐의 크기(history depth)입니다. slam_node 는 같은 이름과 타입으로 구독자를 만들고, '
-                + '메시지가 올 때 호출될 콜백을 함께 등록합니다.',
+            body: 'lidar_node 는 <code>create_publisher(LaserScan, "/scan", 10)</code> 로 발행자를 '
+                + '만듭니다. 마지막 인자 10 은 메시지를 쌓아 둘 큐의 크기(history depth)입니다. slam_node 는 같은 이름과 타입으로 '
+                + '구독자를 만들고, 메시지가 올 때 호출될 콜백을 함께 등록합니다.',
             on: ['P', 'S1'], subs: 1, wired: false,
             notes: { P: ['publisher 생성', 'warn'], S1: ['subscription 생성', 'accent'] },
-            hud: [['발행자', '생성됨', 'good'], ['구독자', '생성됨', 'good'], ['연결', '아직', '']],
-            deltas: [['+', '/scan 에 발행자 등록'], ['+', '/scan 구독 등록, 콜백 대기']]
+            hud: [
+                ['발행자', '생성됨', 'good'],
+                ['구독자', '생성됨', 'good'],
+                ['연결', '아직', '']
+            ],
+            deltas: [
+                ['+', '/scan 에 발행자 등록'],
+                ['+', '/scan 구독 등록, 콜백 대기']
+            ]
         },
         {
             key: 'discover', name: '디스커버리', kind: '원리', goal: 1,
             title: 'DDS 가 둘을 찾아 잇습니다',
             body: '통신 계층인 DDS 가 디스커버리로 같은 토픽 이름과 같은 타입을 가진 발행자와 구독자를 서로 찾아 연결합니다. '
                 + '기본 디스커버리에는 ROS 1 의 ROS master 같은 중앙 마스터가 필요 없습니다. 두 쪽의 QoS 설정도 호환돼야 합니다.',
-            on: ['T'], subs: 1, wired: true,
-            notes: { T: ['DDS 디스커버리', 'accent'] },
-            hud: [['발행자', '1 개', 'good'], ['구독자', '1 개', 'good'], ['연결', 'DDS 디스커버리', 'good']],
-            deltas: [['+', '이름 · 타입 · QoS 가 맞으면 연결'], ['-', '중앙 마스터 없음']]
+            on: ['T'], subs: 1, wired: true, notes: { T: ['DDS 디스커버리', 'accent'] },
+            hud: [
+                ['발행자', '1 개', 'good'],
+                ['구독자', '1 개', 'good'],
+                ['연결', 'DDS 디스커버리', 'good']
+            ],
+            deltas: [
+                ['+', '이름 · 타입 · QoS 가 맞으면 연결'],
+                ['-', '중앙 마스터 없음']
+            ]
         },
         {
             key: 'publish', name: '발행과 콜백', kind: '원리', goal: 0,
@@ -71,10 +92,20 @@
                 + '요청에 대한 응답이라는 개념이 없습니다.',
             on: ['P'], subs: 1, wired: true, flow: 1,
             notes: { P: ['publish(scan #1)', 'warn'], S1: ['callback(scan #1)', 'ok'] },
-            hud: [['발행', 'scan #1', ''], ['수신', 'scan #1', 'good'], ['응답', '없음', '']],
-            deltas: [['+', '콜백 호출: scan #1'], ['-', '발행자는 응답을 기다리지 않음']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '센서 값처럼 계속 흐르는 데이터는 토픽에 맞습니다. 요청과 응답이 필요하면 서비스나 액션을 씁니다.' }
+            hud: [
+                ['발행', 'scan #1', ''],
+                ['수신', 'scan #1', 'good'],
+                ['응답', '없음', '']
+            ],
+            deltas: [
+                ['+', '콜백 호출: scan #1'],
+                ['-', '발행자는 응답을 기다리지 않음']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '센서 값처럼 계속 흐르는 데이터는 토픽에 맞습니다. 요청과 응답이 필요하면 서비스나 액션을 씁니다.'
+            }
         },
         {
             key: 'queue', name: '느린 구독자', kind: '트레이드오프', goal: 2,
@@ -84,10 +115,20 @@
                 + '밀려납니다.',
             on: ['S1'], subs: 1, wired: true, flow: SENT, queue: true,
             notes: { S1: ['콜백이 느림', 'accent'] },
-            hud: [['큐 크기', String(DEPTH), ''], ['큐', '#3 #4 #5', 'warn'], ['폐기', '#1 #2', 'bad']],
-            deltas: [['-', '메시지 1, 2 는 영영 받지 못함'], ['+', '발행자는 막히지 않음']],
-            callout: { kind: 'warn', title: '주의',
-                       body: '하나도 놓치면 안 되는 데이터라면 큐 크기를 늘리거나 QoS 를 조정하고 콜백 처리 시간을 줄여야 합니다.' }
+            hud: [
+                ['큐 크기', String(DEPTH), ''],
+                ['큐', '#3 #4 #5', 'warn'],
+                ['폐기', '#1 #2', 'bad']
+            ],
+            deltas: [
+                ['-', '메시지 1, 2 는 영영 받지 못함'],
+                ['+', '발행자는 막히지 않음']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: '하나도 놓치면 안 되는 데이터라면 큐 크기를 늘리거나 QoS 를 조정하고 콜백 처리 시간을 줄여야 합니다.'
+            }
         },
         {
             key: 'many', name: '구독자 추가', kind: '원리', goal: 3,
@@ -97,21 +138,38 @@
                 + '노드 하나가 빠져도 나머지는 계속 동작합니다.',
             on: ['S2'], subs: 2, wired: true, flow: 1,
             notes: { S1: ['callback #1', 'ok'], S2: ['callback #1', 'ok'] },
-            hud: [['발행자', '1 개', ''], ['구독자', '2 개', 'good'], ['수신', '둘 다', 'good']],
-            deltas: [['+', 'obstacle_node 구독 추가'], ['~', '발행은 한 번, 콜백은 두 번']]
+            hud: [
+                ['발행자', '1 개', ''],
+                ['구독자', '2 개', 'good'],
+                ['수신', '둘 다', 'good']
+            ],
+            deltas: [
+                ['+', 'obstacle_node 구독 추가'],
+                ['~', '발행은 한 번, 콜백은 두 번']
+            ]
         },
         {
             key: 'mismatch', name: '타입 불일치', kind: '함정', goal: 3,
             title: '이름이 같아도 타입이 다르면 연결되지 않습니다',
             body: '어떤 노드가 <code>/scan</code> 을 String 타입으로 구독하면 LaserScan 발행자와 연결되지 않아 콜백이 호출되지 '
-                + '않습니다. 오류 없이 데이터만 오지 않으니, 연결이 안 될 때는 <code>ros2 topic info /scan --verbose</code> 로 '
-                + '양쪽 타입을 확인합니다.',
+                + '않습니다. 오류 없이 데이터만 오지 않으니, 연결이 안 될 때는 <code>ros2 topic info /scan '
+                + '--verbose</code> 로 양쪽 타입을 확인합니다.',
             on: ['S3'], subs: 3, wired: true,
             notes: { S3: ['String ≠ LaserScan', 'bad'] },
-            hud: [['토픽 타입', 'LaserScan', ''], ['구독 타입', 'String', 'bad'], ['연결', '안 됨', 'bad']],
-            deltas: [['-', 'log_node 는 데이터를 받지 못함'], ['+', '타입은 양쪽을 맞춰야 함']],
-            callout: { kind: 'warn', title: '함정',
-                       body: '이름이 같으니 연결됐으리라 짐작하기 쉽습니다. 타입 확인이 첫 번째 점검입니다.' }
+            hud: [
+                ['토픽 타입', 'LaserScan', ''],
+                ['구독 타입', 'String', 'bad'],
+                ['연결', '안 됨', 'bad']
+            ],
+            deltas: [
+                ['-', 'log_node 는 데이터를 받지 못함'],
+                ['+', '타입은 양쪽을 맞춰야 함']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '함정',
+                body: '이름이 같으니 연결됐으리라 짐작하기 쉽습니다. 타입 확인이 첫 번째 점검입니다.'
+            }
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 3,
@@ -120,8 +178,15 @@
                 + '그래서 노드를 더하거나 빼도 다른 노드의 코드는 그대로입니다. 대신 느린 구독자의 손실과 타입 불일치는 '
                 + '직접 점검해야 합니다.',
             on: [], subs: 3, wired: true,
-            hud: [['토픽', '단방향 스트림', ''], ['구독자', 'N 개', 'good'], ['점검', '타입 · 큐', 'warn']],
-            deltas: [['+', '발행자와 구독자는 서로를 몰라도 됨'], ['-', '타입 불일치와 큐 손실은 직접 확인']]
+            hud: [
+                ['토픽', '단방향 스트림', ''],
+                ['구독자', 'N 개', 'good'],
+                ['점검', '타입 · 큐', 'warn']
+            ],
+            deltas: [
+                ['+', '발행자와 구독자는 서로를 몰라도 됨'],
+                ['-', '타입 불일치와 큐 손실은 직접 확인']
+            ]
         }
     ];
 
@@ -146,7 +211,9 @@
      * @param p 진행도
      * @returns 진행 중이면 p, 아니면 undefined
      */
-    function ringAt(p) { return p > 0 && p < 1 ? p : undefined; }
+    function ringAt(p) {
+        return p > 0 && p < 1 ? p : undefined;
+    }
 
     /**
      * 블록 a 의 오른쪽 옆면에서 블록 b 의 왼쪽 옆면으로 가는 선의 양 끝.
@@ -188,9 +255,10 @@
             { tone: 'ok', text: '콜백으로 전달된 메시지' },
             { tone: 'bad', text: '연결 안 됨 · 폐기' }
         ],
+
         /**
-         * 발행 노드, /scan 토픽, 구독 노드를 한 줄로 놓고 단계마다 구독 노드를 늘린다. 메시지는 선 위의 고리로 흐르고 구독 노드 아래에 콜백이 뜬다. 느린 구독자 단계에서는
-         * 구독 큐와 밀려난 메시지를, 타입 불일치 단계에서는 끊어진 연결을 그린다.
+         * 발행 노드, /scan 토픽, 구독 노드를 한 줄로 놓고 단계마다 구독 노드를 늘린다. 메시지는 선 위의 고리로 흐르고 구독 노드 아래에 콜백이 뜬다. 느린
+         * 구독자 단계에서는 구독 큐와 밀려난 메시지를, 타입 불일치 단계에서는 끊어진 연결을 그린다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계
@@ -235,9 +303,13 @@
                     cx: n.cx, cy: n.cy, hw: HW, hh: HH, body: BODY,
                     tone: n.tone, state: state, rise: rise
                 });
-                notes.push({ x: n.cx, y: y + 1, text: n.name, size: 9, bold: true, dim: state === 'idle', plate: false });
                 notes.push({
-                    x: n.cx, y: n.cy + HH + BODY + 34, text: over ? over[0] : n.note, size: 9, plate: true,
+                    x: n.cx, y: y + 1, text: n.name, size: 9, bold: true, dim: state === 'idle',
+                    plate: false
+                });
+                notes.push({
+                    x: n.cx, y: n.cy + HH + BODY + 34, text: over ? over[0] : n.note, size: 9,
+                    plate: true,
                     tone: over ? over[1] : undefined, dim: !over && state === 'idle',
                     pin: over ? (!was || was[0] !== over[0]) : !!was
                 });
@@ -261,8 +333,13 @@
                 var dropX = S1.cx - 2.5 * pitch - 14;
                 q.dropped.forEach(function (d, di) {
                     var dx = dropX - di * pitch;
-                    k.cell(svg, { x: dx - sw / 2, y: SLOT_Y - SLOT_H / 2, w: sw, h: SLOT_H, r: 5, tone: 'bad', state: 'now' });
-                    k.text(svg, { x: dx, y: SLOT_Y, text: '#' + d, size: 9, bold: true, tone: 'bad' });
+                    k.cell(svg, {
+                        x: dx - sw / 2, y: SLOT_Y - SLOT_H / 2, w: sw, h: SLOT_H, r: 5, tone: 'bad',
+                        state: 'now'
+                    });
+                    k.text(svg, {
+                        x: dx, y: SLOT_Y, text: '#' + d, size: 9, bold: true, tone: 'bad'
+                    });
                 });
                 pin.push(k.text(svg, {
                     x: S1.cx, y: SLOT_Y - 40, text: '구독 큐 (depth ' + DEPTH + ')', size: 9, dim: true
@@ -277,16 +354,21 @@
 
             notes.forEach(function (n) {
                 var node = k.text(svg, {
-                    x: n.x, y: n.y, text: n.text, size: n.size, bold: n.bold, tone: n.tone, dim: n.dim, plate: n.plate
+                    x: n.x, y: n.y, text: n.text, size: n.size, bold: n.bold, tone: n.tone,
+                    dim: n.dim, plate: n.plate
                 });
                 if (n.pin) k.mark(node, 'label');
             });
-            pin.forEach(function (node) { k.mark(node, 'label'); });
+            pin.forEach(function (node) {
+                k.mark(node, 'label');
+            });
 
             if (step.subs === 3) {
                 var bw = wire(NODES.T, NODES.S3);
                 var mx = (bw.x1 + bw.x2) / 2, my = (bw.y1 + bw.y2) / 2;
-                if (step.on.indexOf('S3') >= 0) k.fx(svg, { cx: mx, cy: my, r: 11, kind: 'burst', tone: 'bad' });
+                if (step.on.indexOf('S3') >= 0) k.fx(svg, {
+                    cx: mx, cy: my, r: 11, kind: 'burst', tone: 'bad'
+                });
                 k.fxCross(svg, { cx: mx, cy: my, r: 7 });
             }
         }

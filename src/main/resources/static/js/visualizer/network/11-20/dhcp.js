@@ -8,7 +8,7 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var HH = 18;
     var CY = -40;
@@ -21,10 +21,12 @@
         N: { name: '다른 호스트', tone: 'calm', cx: 0 },
         S: { name: 'DHCP 서버', tone: 'ok', cx: 250 }
     };
+
     var CONFIG = [
         'IP 주소  192.168.0.105', '서브넷 마스크  255.255.255.0', '게이트웨이  192.168.0.1',
         'DNS 서버  8.8.8.8', '임대 시간  8시간', '서버 식별자  192.168.0.1'
     ];
+
     var LEASE_H = 8;
 
     var GOALS = [
@@ -36,15 +38,23 @@
 
     var STEPS = [
         {
-            key: 'start', name: '시작', kind: '원리', goal: 0, wide: true,
+            key: 'start', name: '시작', kind: '원리', goal: 0,
             title: '새로 연결된 클라이언트는 IP 가 없습니다',
             body: '클라이언트의 IP 는 <code>0.0.0.0</code> 입니다. 같은 LAN 에 DHCP 서버가 있지만 그 주소도 모릅니다. '
                 + 'DHCP 는 이 상태에서 IP 주소와 네트워크 설정을 자동으로 받는 프로토콜입니다.',
-            now: ['C'], done: [], badge: { C: 'IP 없음' }, ip: '0.0.0.0',
-            cap: '주소도 서버 위치도 모른다', frame: '', cfg: 0, lease: 0,
-            hud: [['클라이언트 IP', '0.0.0.0', 'warn'], ['오간 메시지', '0 개', ''], ['임대', '없음', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '자기 주소도 서버 위치도 모르니 첫 메시지는 브로드캐스트로 보낼 수밖에 없습니다.' }
+            now: ['C'], done: [], badge: { C: 'IP 없음' }, ip: '0.0.0.0', cap: '주소도 서버 위치도 모른다',
+            frame: '', cfg: 0, lease: 0,
+            hud: [
+                ['클라이언트 IP', '0.0.0.0', 'warn'],
+                ['오간 메시지', '0 개', ''],
+                ['임대', '없음', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '자기 주소도 서버 위치도 모르니 첫 메시지는 브로드캐스트로 보낼 수밖에 없습니다.'
+            },
+            wide: true
         },
         {
             key: 'discover', name: 'Discover', kind: '원리', goal: 1,
@@ -53,9 +63,16 @@
                 + '목적지는 <code>255.255.255.255</code>(UDP 서버 포트 67, 클라이언트 포트 68)입니다.',
             now: ['S', 'N'], done: ['C'], badge: { C: '서버 찾는 중' }, ip: '0.0.0.0',
             flow: [{ from: 'C', to: ['N', 'S'], tone: 'warn', a: 0.05, b: 0.8 }],
-            cap: 'DHCPDISCOVER (브로드캐스트)', frame: '0.0.0.0:68 → 255.255.255.255:67', cfg: 0, lease: 0,
-            hud: [['클라이언트 IP', '0.0.0.0', 'warn'], ['오간 메시지', '1 개', ''], ['임대', '없음', '']],
-            deltas: [['+', 'DHCPDISCOVER 브로드캐스트']]
+            cap: 'DHCPDISCOVER (브로드캐스트)', frame: '0.0.0.0:68 → 255.255.255.255:67', cfg: 0,
+            lease: 0,
+            hud: [
+                ['클라이언트 IP', '0.0.0.0', 'warn'],
+                ['오간 메시지', '1 개', ''],
+                ['임대', '없음', '']
+            ],
+            deltas: [
+                ['+', 'DHCPDISCOVER 브로드캐스트']
+            ]
         },
         {
             key: 'offer', name: 'Offer', kind: '원리', goal: 1,
@@ -65,8 +82,14 @@
             now: ['C'], done: ['S'], badge: { S: '제안 보냄', C: '제안 받음' }, ip: '0.0.0.0',
             flow: [{ from: 'S', to: ['C'], tone: 'accent', a: 0.05, b: 0.8 }],
             cap: 'DHCPOFFER (서버의 제안)', frame: '제안 IP 192.168.0.105 · 임대 8시간', cfg: 0, lease: 0,
-            hud: [['클라이언트 IP', '0.0.0.0', 'warn'], ['오간 메시지', '2 개', ''], ['제안된 IP', '192.168.0.105', 'good']],
-            deltas: [['+', '서버가 192.168.0.105 를 제안']]
+            hud: [
+                ['클라이언트 IP', '0.0.0.0', 'warn'],
+                ['오간 메시지', '2 개', ''],
+                ['제안된 IP', '192.168.0.105', 'good']
+            ],
+            deltas: [
+                ['+', '서버가 192.168.0.105 를 제안']
+            ]
         },
         {
             key: 'request', name: 'Request', kind: '원리', goal: 1,
@@ -75,9 +98,17 @@
                 + '안에 선택한 서버를 적어 다른 서버가 자기 제안이 거절됐음을 알게 합니다.',
             now: ['S', 'N'], done: ['C'], badge: { C: '제안 수락', S: '선택됨' }, ip: '0.0.0.0',
             flow: [{ from: 'C', to: ['N', 'S'], tone: 'warn', a: 0.05, b: 0.8 }],
-            cap: 'DHCPREQUEST (브로드캐스트)', frame: '요청 IP 192.168.0.105 · 서버 192.168.0.1 선택', cfg: 0, lease: 0,
-            hud: [['클라이언트 IP', '0.0.0.0', 'warn'], ['오간 메시지', '3 개', ''], ['선택한 서버', '192.168.0.1', '']],
-            deltas: [['+', 'DHCPREQUEST 브로드캐스트']]
+            cap: 'DHCPREQUEST (브로드캐스트)',
+            frame: '요청 IP 192.168.0.105 · 서버 192.168.0.1 선택',
+            cfg: 0, lease: 0,
+            hud: [
+                ['클라이언트 IP', '0.0.0.0', 'warn'],
+                ['오간 메시지', '3 개', ''],
+                ['선택한 서버', '192.168.0.1', '']
+            ],
+            deltas: [
+                ['+', 'DHCPREQUEST 브로드캐스트']
+            ]
         },
         {
             key: 'ack', name: 'Ack', kind: '원리', goal: 1,
@@ -86,9 +117,17 @@
                 + '이 클라이언트에 빌려진 주소입니다. 네 단계의 앞 글자를 따 DORA 라고 부릅니다.',
             now: ['C'], done: ['S'], badge: { S: '확정 보냄', C: '확정 받음' }, ip: '192.168.0.105',
             flow: [{ from: 'S', to: ['C'], tone: 'accent', a: 0.05, b: 0.8 }],
-            cap: 'DHCPACK (확정)', frame: 'IP 192.168.0.105 · 임대 8시간 · 마스크 · 게이트웨이 · DNS', cfg: 0, lease: 0,
-            hud: [['클라이언트 IP', '192.168.0.105', 'good'], ['오간 메시지', '4 개', ''], ['임대', '8 시간', 'good']],
-            deltas: [['~', '클라이언트 IP: 0.0.0.0 → 192.168.0.105']]
+            cap: 'DHCPACK (확정)',
+            frame: 'IP 192.168.0.105 · 임대 8시간 · 마스크 · 게이트웨이 · DNS',
+            cfg: 0, lease: 0,
+            hud: [
+                ['클라이언트 IP', '192.168.0.105', 'good'],
+                ['오간 메시지', '4 개', ''],
+                ['임대', '8 시간', 'good']
+            ],
+            deltas: [
+                ['~', '클라이언트 IP: 0.0.0.0 → 192.168.0.105']
+            ]
         },
         {
             key: 'config', name: '할당 정보', kind: '원리', goal: 2,
@@ -97,10 +136,19 @@
                 + 'DNS(옵션 6), 임대 시간(옵션 51), 서버 식별자(옵션 54)가 들어 있습니다. 클라이언트가 이 값을 인터페이스에 적용합니다.',
             now: ['C'], done: ['S'], badge: { C: '설정 적용' }, ip: '192.168.0.105',
             cap: '받은 값을 인터페이스에 적용', frame: '', cfg: 6, lease: 0, spot: 'cfg',
-            hud: [['클라이언트 IP', '192.168.0.105', 'good'], ['받은 설정', '6 항목', 'good'], ['임대', '8 시간', 'good']],
-            deltas: [['+', '마스크 · 게이트웨이 · DNS · 임대 시간을 함께 받음']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '주소가 이미 쓰이고 있는지 ARP 로 확인한 뒤 쓰는 것이 권장됩니다.' }
+            hud: [
+                ['클라이언트 IP', '192.168.0.105', 'good'],
+                ['받은 설정', '6 항목', 'good'],
+                ['임대', '8 시간', 'good']
+            ],
+            deltas: [
+                ['+', '마스크 · 게이트웨이 · DNS · 임대 시간을 함께 받음']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '주소가 이미 쓰이고 있는지 ARP 로 확인한 뒤 쓰는 것이 권장됩니다.'
+            }
         },
         {
             key: 'renew', name: '갱신', kind: '원리', goal: 3,
@@ -112,9 +160,17 @@
                 { from: 'C', to: ['S'], tone: 'accent', a: 0.05, b: 0.45 },
                 { from: 'S', to: ['C'], tone: 'ok', a: 0.5, b: 0.95 }
             ],
-            cap: 'DHCPREQUEST → DHCPACK (유니캐스트)', frame: '새 임대 8시간 시작', cfg: 6, lease: 2, spot: 'lease',
-            hud: [['클라이언트 IP', '192.168.0.105', 'good'], ['경과', 'T1 (4 시간)', 'warn'], ['임대', '새로 8 시간', 'good']],
-            deltas: [['~', '임대: 남은 4 시간 → 새로 8 시간'], ['+', '통신이 끊기지 않고 연장']]
+            cap: 'DHCPREQUEST → DHCPACK (유니캐스트)', frame: '새 임대 8시간 시작', cfg: 6, lease: 2,
+            spot: 'lease',
+            hud: [
+                ['클라이언트 IP', '192.168.0.105', 'good'],
+                ['경과', 'T1 (4 시간)', 'warn'],
+                ['임대', '새로 8 시간', 'good']
+            ],
+            deltas: [
+                ['~', '임대: 남은 4 시간 → 새로 8 시간'],
+                ['+', '통신이 끊기지 않고 연장']
+            ]
         },
         {
             key: 'expire', name: '만료', kind: '트레이드오프', goal: 3,
@@ -123,9 +179,15 @@
                 + '끝내 연장하지 못하고 임대 시간이 끝나면 주소 사용을 멈추고 Discover 부터 다시 합니다.',
             now: [], done: ['C', 'S', 'N'], badge: {}, ip: '192.168.0.105',
             cap: 'T1 4시간 → T2 7시간 → 만료 8시간', frame: '', cfg: 6, lease: 3,
-            hud: [['클라이언트 IP', '만료 시 반납', 'warn'], ['단계', 'BOUND → RENEWING → REBINDING', ''],
-                  ['다음', 'INIT (Discover)', 'bad']],
-            deltas: [['-', '만료되면 주소를 쓸 수 없다'], ['~', '다시 DORA 부터']]
+            hud: [
+                ['클라이언트 IP', '만료 시 반납', 'warn'],
+                ['단계', 'BOUND → RENEWING → REBINDING', ''],
+                ['다음', 'INIT (Discover)', 'bad']
+            ],
+            deltas: [
+                ['-', '만료되면 주소를 쓸 수 없다'],
+                ['~', '다시 DORA 부터']
+            ]
         }
     ];
 
@@ -191,7 +253,9 @@
      */
     function drawConfig(svg, step, t, k, y0, lh) {
         var colW = 0, gap = lh;
-        CONFIG.forEach(function (c) { colW = Math.max(colW, k.textW(c, 8.5)); });
+        CONFIG.forEach(function (c) {
+            colW = Math.max(colW, k.textW(c, 8.5));
+        });
         var x0 = -(colW * 2 + gap) / 2;
         k.cell(svg, {
             x: x0 - gap * 0.5, y: y0 - lh * 0.65, w: colW * 2 + gap * 2, h: lh * 4.3, r: 6,
@@ -203,8 +267,10 @@
         if (step.spot) k.mark(head, 'label');
         for (var i = 0; i < step.cfg; i++) {
             k.text(svg, {
-                x: x0 + (i % 2) * (colW + gap), y: y0 + lh * (1.2 + Math.floor(i / 2) * 1.05), anchor: 'start',
-                text: CONFIG[i], size: 8.5, tone: 'ok', op: k.ez(k.seg(t, 0.1 + i * 0.1, 0.4 + i * 0.1))
+                x: x0 + (i % 2) * (colW + gap), y: y0 + lh * (1.2 + Math.floor(i / 2) * 1.05),
+                anchor: 'start',
+                text: CONFIG[i], size: 8.5, tone: 'ok',
+                op: k.ez(k.seg(t, 0.1 + i * 0.1, 0.4 + i * 0.1))
             });
         }
     }
@@ -221,7 +287,10 @@
      */
     function drawLease(svg, step, k, y, lh, em) {
         var tone = ['ok', 'ok', 'accent', 'warn'][step.lease];
-        k.text(svg, { x: LEASE_X0, y: y - lh * 1.1, anchor: 'start', text: '임대 시간 8시간', size: 8.5, bold: true, dim: true });
+        k.text(svg, {
+            x: LEASE_X0, y: y - lh * 1.1, anchor: 'start', text: '임대 시간 8시간', size: 8.5, bold: true,
+            dim: true
+        });
         k.cell(svg, {
             x: LEASE_X0, y: y - 6, w: leaseX(4) - LEASE_X0, h: 12, r: 4, tone: 'ok',
             state: step.lease === 1 ? 'now' : 'done'
@@ -236,13 +305,18 @@
         });
         [[4, 'T1 4시간'], [7, 'T2 7시간']].forEach(function (m) {
             k.text(svg, {
-                x: leaseX(m[0]), y: y + lh * 1.05, text: m[1], size: 9, dim: step.lease < 2 || m[0] > 4 && step.lease < 3
+                x: leaseX(m[0]), y: y + lh * 1.05, text: m[1], size: 9,
+                dim: step.lease < 2 || m[0] > 4 && step.lease < 3
             });
         });
-        k.text(svg, { x: LEASE_X1 + em * 0.6, y: y, anchor: 'start', text: '만료', size: 9, dim: step.lease < 3 });
+        k.text(svg, {
+            x: LEASE_X1 + em * 0.6, y: y, anchor: 'start', text: '만료', size: 9, dim: step.lease < 3
+        });
         var hx = step.lease === 1 ? leaseX(0) : (step.lease === 2 ? leaseX(4) : leaseX(8));
         k.circle(svg, { cx: hx, cy: y, r: 6, tone: tone, w: 2 });
-        if (step.spot === 'lease') k.fx(svg, { cx: leaseX(4), cy: y, r: 18, kind: 'pop', tone: 'accent' });
+        if (step.spot === 'lease') k.fx(svg, {
+            cx: leaseX(4), cy: y, r: 18, kind: 'pop', tone: 'accent'
+        });
     }
 
     window.CsFlow.viz25.stage({
@@ -257,6 +331,7 @@
             { tone: 'accent', text: '유니캐스트 (한 대에게)' },
             { tone: 'ok', text: 'DHCP 서버와 확정' }
         ],
+
         /**
          * 스위치에 매달린 클라이언트 · 다른 호스트 · DHCP 서버와 오가는 DORA 메시지를 그린다.
          * 받은 설정 목록과 임대 시간 막대(T1 · T2 · 만료)는 아래쪽에 보인다.
@@ -280,21 +355,32 @@
 
             Object.keys(NODES).forEach(function (key) {
                 var n = NODES[key];
-                k.line(svg, { x1: n.cx, y1: tap, x2: n.cx, y2: barY, tone: 'calm', w: 1.4, dash: '5 5', op: 0.34 });
+                k.line(svg, {
+                    x1: n.cx, y1: tap, x2: n.cx, y2: barY, tone: 'calm', w: 1.4, dash: '5 5',
+                    op: 0.34
+                });
             });
             k.cell(svg, {
                 x: BAR_X0, y: barY - 6, w: BAR_X1 - BAR_X0, h: 12, r: 4,
                 tone: 'calm', state: live ? 'now' : 'idle'
             });
-            k.text(svg, { x: BAR_X1 + 10, y: barY, anchor: 'start', text: 'SWITCH', size: 9.5, bold: true, tone: 'calm' });
+            k.text(svg, {
+                x: BAR_X1 + 10, y: barY, anchor: 'start', text: 'SWITCH', size: 9.5, bold: true,
+                tone: 'calm'
+            });
 
             Object.keys(NODES).forEach(function (key) {
                 var n = NODES[key];
-                var state = step.now.indexOf(key) >= 0 ? 'now' : (step.done.indexOf(key) >= 0 ? 'done' : 'idle');
+                var state = step.now.indexOf(key) >= 0 ? 'now'
+                    : (step.done.indexOf(key) >= 0 ? 'done' : 'idle');
                 var rise = state === 'now' ? 8 * k.back(k.seg(t, 0.1, 0.8)) : 0;
-                k.box(svg, { cx: n.cx, cy: CY, hw: hw, hh: HH, body: body, tone: n.tone, state: state, rise: rise });
+                k.box(svg, {
+                    cx: n.cx, cy: CY, hw: hw, hh: HH, body: body, tone: n.tone, state: state,
+                    rise: rise
+                });
                 k.text(svg, {
-                    x: n.cx, y: CY - rise + HH + body / 2 + 1, text: n.name, size: 10, bold: true, dim: state === 'idle'
+                    x: n.cx, y: CY - rise + HH + body / 2 + 1, text: n.name, size: 10, bold: true,
+                    dim: state === 'idle'
                 });
                 var b = step.badge[key];
                 if (b) {
@@ -306,7 +392,8 @@
                 }
             });
             k.text(svg, {
-                x: NODES.C.cx + em * 0.5, y: (tap + barY) / 2, anchor: 'start', text: step.ip, size: 8.5, bold: true,
+                x: NODES.C.cx + em * 0.5, y: (tap + barY) / 2, anchor: 'start', text: step.ip,
+                size: 8.5, bold: true,
                 tone: step.ip === '0.0.0.0' ? 'calm' : 'ok'
             });
 
@@ -325,7 +412,9 @@
                     }
                     var q = at(pts, p);
                     k.circle(svg, { cx: q.x, cy: q.y, r: 7.5, tone: f.tone, w: 2 });
-                    k.circle(svg, { cx: q.x - 2, cy: q.y - 2.4, r: 2, fill: 'var(--lift)', op: 0.55 });
+                    k.circle(svg, {
+                        cx: q.x - 2, cy: q.y - 2.4, r: 2, fill: 'var(--lift)', op: 0.55
+                    });
                 });
             });
 
@@ -333,7 +422,9 @@
                 x: 0, y: capY, text: step.cap, size: 9.5, bold: true,
                 tone: live ? step.flow[0].tone : 'calm'
             }), 'label');
-            if (step.frame) k.text(svg, { x: 0, y: frameY, text: step.frame, size: 8.5, dim: true, wrap: FRAME_WRAP });
+            if (step.frame) k.text(svg, {
+                x: 0, y: frameY, text: step.frame, size: 8.5, dim: true, wrap: FRAME_WRAP
+            });
 
             if (step.cfg) drawConfig(svg, step, t, k, cfgY, lh);
             if (step.lease) drawLease(svg, step, k, leaseY, lh, em);

@@ -8,24 +8,36 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var APP = { cx: 0, cy: -82, hw: 32, hh: 17, body: 14 };
     var BKT = [-135, -45, 45, 135];
     var BKT_Y = 18;
     var BKT_HW = 42, BKT_HH = 18, BKT_BODY = 14;
     var DOC_Y = -42;
+
     var SUBS = [
-        { id: 'doc.user', cx: -125, name: '기본 정보', tone: 'accent', lines: ['name: Alice', 'grade: VIP'] },
-        { id: 'doc.orders', cx: 0, name: '주문 배열', tone: 'ok', lines: ['{ item: Book }', '{ item: Pen }'] },
+        {
+            id: 'doc.user', cx: -125, name: '기본 정보', tone: 'accent',
+            lines: ['name: Alice', 'grade: VIP']
+        },
+        {
+            id: 'doc.orders', cx: 0, name: '주문 배열', tone: 'ok',
+            lines: ['{ item: Book }', '{ item: Pen }']
+        },
         { id: 'doc.addr', cx: 125, name: '배송지', tone: 'calm', lines: ['city: Seoul'] }
     ];
+
     var NODES = {
-        alice: { x: -138, y: -32, name: 'Alice' }, order: { x: -138, y: 82, name: 'Order#1' },
-        book: { x: 20, y: 82, name: 'Book' }, bob: { x: 8, y: -72, name: 'Bob' },
-        carol: { x: 8, y: 8, name: 'Carol' }, dave: { x: 140, y: -72, name: 'Dave' },
+        alice: { x: -138, y: -32, name: 'Alice' },
+        order: { x: -138, y: 82, name: 'Order#1' },
+        book: { x: 20, y: 82, name: 'Book' },
+        bob: { x: 8, y: -72, name: 'Bob' },
+        carol: { x: 8, y: 8, name: 'Carol' },
+        dave: { x: 140, y: -72, name: 'Dave' },
         eve: { x: 140, y: 8, name: 'Eve' }
     };
+
     var EDGES = [
         ['alice', 'order', 'ORDERED', 'ord', [-128, 40, 'start']],
         ['order', 'book', 'CONTAINS', 'ord', [-59, 75, 'middle']],
@@ -34,6 +46,7 @@
         ['bob', 'dave', 'FRIEND', 'fr2', [74, -80, 'middle']],
         ['carol', 'eve', 'FRIEND', 'fr2', [74, 28, 'middle']]
     ];
+
     var NODE_HW = 38, NODE_HH = 17, NODE_BODY = 12;
     var FULL = '-1000 -1000 2000 2000';
 
@@ -46,86 +59,153 @@
 
     var STEPS = [
         {
-            key: 'intro', name: '세 가지 모델', now: ['kv.app'], goal: 0, kind: '원리', wide: true,
-            view: 'kv', put: [],
+            key: 'intro', name: '세 가지 모델', kind: '원리', goal: 0,
             title: '같은 데이터를 세 모델로 담아 봅니다',
-            body: '사용자 Alice 와 그 주문을 <code>Key-Value</code>, <code>Document</code>, <code>Graph</code> 로 각각 저장합니다. '
-                + '먼저 Key-Value 는 키 하나로 값 하나를 저장하고, 키를 해시해 값이 놓일 칸(버킷)을 정합니다.',
-            hud: [['모델', 'Key-Value', ''], ['버킷', '4 칸', ''], ['저장된 키', '0 개', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: 'NoSQL 은 한 가지가 아니라 데이터를 담는 모양이 다른 여러 모델의 묶음입니다.' }
+            body: '사용자 Alice 와 그 주문을 <code>Key-Value</code>, <code>Document</code>, '
+                + '<code>Graph</code> 로 각각 저장합니다. 먼저 Key-Value 는 키 하나로 값 하나를 저장하고, 키를 해시해 값이 놓일 '
+                + '칸(버킷)을 정합니다.',
+            now: ['kv.app'], view: 'kv', put: [],
+            hud: [
+                ['모델', 'Key-Value', ''],
+                ['버킷', '4 칸', ''],
+                ['저장된 키', '0 개', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: 'NoSQL 은 한 가지가 아니라 데이터를 담는 모양이 다른 여러 모델의 묶음입니다.'
+            },
+            wide: true
         },
         {
-            key: 'kvput', name: 'KV 저장', now: ['kv.b2', 'kv.b0'], goal: 0, kind: '원리',
-            view: 'kv', put: [[2, 'user:1001', 'Alice · VIP'], [0, 'orders:1001', '#1, #2']],
-            focus: FULL, hash: true,
+            key: 'kvput', name: 'KV 저장', kind: '원리', goal: 0,
             title: '키를 해시해 버킷에 넣습니다',
             body: '<code>user:1001</code> 을 해시하면 버킷 2, 주문 내역 <code>orders:1001</code> 은 버킷 0 입니다. '
                 + '사용자와 주문은 보통 서로 다른 키로 따로 저장합니다.',
-            hud: [['모델', 'Key-Value', ''], ['버킷', '4 칸', ''], ['저장된 키', '2 개', 'good']],
-            deltas: [['+', 'user:1001 → 버킷 2'], ['+', 'orders:1001 → 버킷 0']]
+            now: ['kv.b2', 'kv.b0'], view: 'kv',
+            put: [[2, 'user:1001', 'Alice · VIP'], [0, 'orders:1001', '#1, #2']],
+            hash: true,
+            hud: [
+                ['모델', 'Key-Value', ''],
+                ['버킷', '4 칸', ''],
+                ['저장된 키', '2 개', 'good']
+            ],
+            deltas: [
+                ['+', 'user:1001 → 버킷 2'],
+                ['+', 'orders:1001 → 버킷 0']
+            ],
+            focus: FULL
         },
         {
-            key: 'kvjoin', name: 'KV 조회', now: ['kv.app'], goal: 0, kind: '트레이드오프',
-            view: 'kv', put: [[2, 'user:1001', 'Alice · VIP'], [0, 'orders:1001', '#1, #2']],
-            focus: FULL, reads: 2,
+            key: 'kvjoin', name: 'KV 조회', kind: '트레이드오프', goal: 0,
             title: '둘을 보려면 앱이 직접 합칩니다',
             body: '키로 버킷을 바로 찾아가니 한 번 읽는 것은 빠릅니다. 그러나 사용자와 주문을 함께 보려면 '
                 + '<code>두 키를 각각 조회</code> 해서 애플리케이션이 직접 조합해야 합니다.',
-            hud: [['모델', 'Key-Value', ''], ['읽기', '2 번', 'warn'], ['관계 표현', '앱이 처리', 'warn']],
-            deltas: [['+', 'GET 두 번'], ['-', '조합은 애플리케이션의 몫']]
+            now: ['kv.app'], view: 'kv',
+            put: [[2, 'user:1001', 'Alice · VIP'], [0, 'orders:1001', '#1, #2']],
+            reads: 2,
+            hud: [
+                ['모델', 'Key-Value', ''],
+                ['읽기', '2 번', 'warn'],
+                ['관계 표현', '앱이 처리', 'warn']
+            ],
+            deltas: [
+                ['+', 'GET 두 번'],
+                ['-', '조합은 애플리케이션의 몫']
+            ],
+            focus: FULL
         },
         {
-            key: 'doc', name: 'Document', now: ['doc.user', 'doc.orders', 'doc.addr'], goal: 1, kind: '원리',
-            view: 'doc',
-            focus: FULL, docRead: true,
+            key: 'doc', name: 'Document', kind: '원리', goal: 1,
             title: '문서 하나에 중첩해서 담습니다',
             body: '<code>Document</code> 저장소는 관련 데이터를 JSON 문서 하나에 중첩합니다. 사용자 정보, 주문 배열, '
                 + '배송지 객체가 한 덩어리라 문서 하나만 읽으면 조인 없이 한 번에 옵니다.',
-            hud: [['모델', 'Document', ''], ['읽기', '1 번', 'good'], ['조인', '필요 없음', 'good']],
-            deltas: [['+', '주문이 문서 안 배열로 들어감'], ['+', '배송지가 문서 안 객체로 들어감']]
+            now: ['doc.user', 'doc.orders', 'doc.addr'],
+            view: 'doc', docRead: true,
+            hud: [
+                ['모델', 'Document', ''],
+                ['읽기', '1 번', 'good'],
+                ['조인', '필요 없음', 'good']
+            ],
+            deltas: [
+                ['+', '주문이 문서 안 배열로 들어감'],
+                ['+', '배송지가 문서 안 객체로 들어감']
+            ],
+            focus: FULL
         },
         {
-            key: 'docq', name: '문서 검색', now: ['doc.user', 'doc.orders', 'doc.addr'], goal: 1, kind: '원리',
-            view: 'doc',
-            focus: FULL, docHit: true,
+            key: 'docq', name: '문서 검색', kind: '원리', goal: 1,
             title: '문서 안의 필드로도 찾습니다',
             body: '중첩된 필드로도 조회할 수 있습니다. 주문 항목이 Book 인 문서를 찾는 질의입니다. '
                 + '다만 문서가 너무 커지거나 중첩이 깊어지면 오히려 다루기 어려워집니다.',
-            hud: [['모델', 'Document', ''], ['조건', 'orders.item = Book', 'good'], ['주의', '문서가 커지면 부담', 'warn']],
-            deltas: [['+', 'find({ "orders.item": "Book" })']]
+            now: ['doc.user', 'doc.orders', 'doc.addr'],
+            view: 'doc', docHit: true,
+            hud: [
+                ['모델', 'Document', ''],
+                ['조건', 'orders.item = Book', 'good'],
+                ['주의', '문서가 커지면 부담', 'warn']
+            ],
+            deltas: [
+                ['+', 'find({ "orders.item": "Book" })']
+            ],
+            focus: FULL
         },
         {
-            key: 'graph', name: 'Graph', now: ['g.alice', 'g.order', 'g.book'], goal: 2, kind: '원리',
-            view: 'graph', hop: 0, focus: FULL,
-            nodes: ['alice', 'order', 'book'],
+            key: 'graph', name: 'Graph', kind: '원리', goal: 2,
             title: '데이터는 노드, 관계는 선입니다',
             body: '<code>Graph</code> 저장소는 Alice 와 주문, 상품을 노드로 두고 <code>ORDERED</code>, '
                 + '<code>CONTAINS</code> 같은 관계(엣지) 로 잇습니다. 관계 자체가 데이터의 일부입니다.',
-            hud: [['모델', 'Graph', ''], ['노드', '3 개', ''], ['관계', '2 개', 'good']],
-            deltas: [['+', 'Alice, Order#1, Book 노드'], ['+', 'ORDERED, CONTAINS 관계']]
+            now: ['g.alice', 'g.order', 'g.book'], view: 'graph', hop: 0,
+            nodes: ['alice', 'order', 'book'],
+            hud: [
+                ['모델', 'Graph', ''],
+                ['노드', '3 개', ''],
+                ['관계', '2 개', 'good']
+            ],
+            deltas: [
+                ['+', 'Alice, Order#1, Book 노드'],
+                ['+', 'ORDERED, CONTAINS 관계']
+            ],
+            focus: FULL
         },
         {
-            key: 'hop1', name: '친구 찾기', now: ['g.alice', 'g.bob', 'g.carol'], goal: 2, kind: '원리',
-            view: 'graph', hop: 1, focus: FULL,
-            nodes: ['alice', 'order', 'book', 'bob', 'carol', 'dave', 'eve'],
+            key: 'hop1', name: '친구 찾기', kind: '원리', goal: 2,
             title: '선 한 번 따라가면 친구',
             body: '친구 관계도 같은 방식으로 이어 붙입니다. Alice 에서 <code>FRIEND</code> 선을 한 단계 따라가면 '
                 + 'Bob 과 Carol 이 나옵니다. 관계가 늘어도 구조를 바꾸지 않습니다.',
-            hud: [['모델', 'Graph', ''], ['따라간 단계', '1 단계', 'good'], ['찾은 사람', 'Bob, Carol', 'good']],
-            deltas: [['+', 'Alice → Bob, Carol']]
+            now: ['g.alice', 'g.bob', 'g.carol'], view: 'graph', hop: 1,
+            nodes: ['alice', 'order', 'book', 'bob', 'carol', 'dave', 'eve'],
+            hud: [
+                ['모델', 'Graph', ''],
+                ['따라간 단계', '1 단계', 'good'],
+                ['찾은 사람', 'Bob, Carol', 'good']
+            ],
+            deltas: [
+                ['+', 'Alice → Bob, Carol']
+            ],
+            focus: FULL
         },
         {
-            key: 'hop2', name: '정리', now: ['g.dave', 'g.eve'], goal: 3, kind: '트레이드오프', wide: true,
-            view: 'graph', hop: 2,
-            nodes: ['alice', 'order', 'book', 'bob', 'carol', 'dave', 'eve'],
+            key: 'hop2', name: '정리', kind: '트레이드오프', goal: 3,
             title: '한 단계 더 — 친구의 친구',
             body: '선을 한 단계 더 따라가면 Dave 와 Eve 가 나옵니다. <code>JOIN</code> 없이 선을 따라가기만 합니다. '
                 + '단순 조회는 Key-Value, 한 덩어리 읽기는 Document, 관계 탐색은 Graph 가 강합니다.',
-            hud: [['모델', 'Graph', ''], ['따라간 단계', '2 단계', 'good'], ['찾은 사람', 'Dave, Eve', 'good']],
-            deltas: [['+', '친구의 친구: Dave, Eve']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '질의가 키 하나, 문서 하나, 관계 탐색 중 어느 쪽에 가까운지로 모델을 고릅니다.' }
+            now: ['g.dave', 'g.eve'], view: 'graph', hop: 2,
+            nodes: ['alice', 'order', 'book', 'bob', 'carol', 'dave', 'eve'],
+            hud: [
+                ['모델', 'Graph', ''],
+                ['따라간 단계', '2 단계', 'good'],
+                ['찾은 사람', 'Dave, Eve', 'good']
+            ],
+            deltas: [
+                ['+', '친구의 친구: Dave, Eve']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '질의가 키 하나, 문서 하나, 관계 탐색 중 어느 쪽에 가까운지로 모델을 고릅니다.'
+            },
+            wide: true
         }
     ];
 
@@ -151,7 +231,9 @@
      * @param id 노드 이름
      * @returns 좌표 [x, y]
      */
-    function center(id) { return [NODES[id].x, NODES[id].y + NODE_BODY / 2]; }
+    function center(id) {
+        return [NODES[id].x, NODES[id].y + NODE_BODY / 2];
+    }
 
     /**
      * 두 노드 사이 선의 양 끝을 블록 가장자리로 줄인 좌표.
@@ -179,7 +261,9 @@
      * @param k 그리기 도구
      */
     function heading(svg, label, tone, k) {
-        k.text(svg, { x: -180, y: -125, text: label, size: 10.5, bold: true, tone: tone, anchor: 'start' });
+        k.text(svg, {
+            x: -180, y: -125, text: label, size: 10.5, bold: true, tone: tone, anchor: 'start'
+        });
     }
 
     /**
@@ -215,7 +299,9 @@
 
         var oldPut = prev && prev.put ? prev.put.length : 0;
         BKT.forEach(function (x, i) {
-            var put = step.put.filter(function (p) { return p[0] === i; })[0];
+            var put = step.put.filter(function (p) {
+                return p[0] === i;
+            })[0];
             k.box(svg, {
                 cx: x, cy: BKT_Y, hw: BKT_HW, hh: BKT_HH, body: BKT_BODY, tone: put ? 'ok' : 'calm',
                 state: stateOf(step, 'kv.b' + i)
@@ -227,14 +313,17 @@
             k.text(svg, { x: x, y: BKT_Y + 80, text: put[2], size: 9.5, op: op });
             if (step.hash) {
                 k.text(svg, {
-                    x: x < 0 ? -72 : 40, y: -32, text: 'hash = ' + i, size: 9.5, tone: 'accent', op: op,
+                    x: x < 0 ? -72 : 40, y: -32, text: 'hash = ' + i, size: 9.5, tone: 'accent',
+                    op: op,
                     anchor: x < 0 ? 'end' : 'start'
                 });
             }
         });
 
         if (step.reads) {
-            var rd = k.text(svg, { x: 0, y: 128, text: '읽기 2번 + 앱이 조합', size: 10, bold: true, tone: 'warn' });
+            var rd = k.text(svg, {
+                x: 0, y: 128, text: '읽기 2번 + 앱이 조합', size: 10, bold: true, tone: 'warn'
+            });
             k.mark(rd, 'label');
         }
     }
@@ -269,11 +358,14 @@
         });
 
         if (step.docRead) {
-            k.text(svg, { x: 0, y: 108, text: '읽기 1번 — 조인 없이 한 번에', size: 10, bold: true, tone: 'ok' });
+            k.text(svg, {
+                x: 0, y: 108, text: '읽기 1번 — 조인 없이 한 번에', size: 10, bold: true, tone: 'ok'
+            });
         }
         if (step.docHit) {
             var q = k.text(svg, {
-                x: 0, y: 108, text: 'find({ "orders.item": "Book" })', size: 10, bold: true, tone: 'warn'
+                x: 0, y: 108, text: 'find({ "orders.item": "Book" })', size: 10, bold: true,
+                tone: 'warn'
             });
             k.mark(q, 'label');
         }
@@ -301,11 +393,13 @@
             var l = trim(e[0], e[1]);
             k.link(svg, {
                 x1: l[0], y1: l[1], x2: l[2], y2: l[3], arrow: 'none', w: hot ? 3 : 2.2,
-                tone: hot ? (e[3] === 'fr' ? 'warn' : 'ok') : 'calm', op: (hot ? 0.95 : 0.7) * (fresh ? fade : 1)
+                tone: hot ? (e[3] === 'fr' ? 'warn' : 'ok') : 'calm',
+                op: (hot ? 0.95 : 0.7) * (fresh ? fade : 1)
             });
             var at = e[4];
             k.text(svg, {
-                x: at[0], y: at[1], text: e[2], size: 9, anchor: at[2], tone: 'calm', op: fresh ? fade : 1
+                x: at[0], y: at[1], text: e[2], size: 9, anchor: at[2], tone: 'calm',
+                op: fresh ? fade : 1
             });
         });
 
@@ -338,6 +432,7 @@
             { tone: 'ok', text: '주문 · 읽은 결과' },
             { tone: 'warn', text: '따라간 관계' }
         ],
+
         /**
          * 단계의 모델 판 하나를 그린다. Key-Value 는 앱과 버킷 네 칸, Document 는 중첩된 문서 틀,
          * Graph 는 노드와 관계 선이다.

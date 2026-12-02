@@ -8,19 +8,36 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var HW = 58, HH = 28, BODY = 40;
     var LINK_DY = 20;
 
     var NODES = {
-        CLIENT: { name: 'CLIENT', note: 'Browser',        tone: 'accent', icon: 'chip',  cx: -230, cy: 40 },
-        LOCAL:  { name: 'LOCAL',  note: '재귀 리졸버',     tone: 'ok',     icon: 'stack', cx: -30,  cy: 40 },
-        ROOT:   { name: 'ROOT',   note: '. (루트)',        tone: 'warn',   icon: 'disk',  cx: 200,  cy: -135 },
-        TLD:    { name: 'TLD',    note: '.com 네임서버',    tone: 'bad',    icon: 'disk',  cx: 200,  cy: 45 },
-        AUTH:   { name: 'AUTH',   note: 'example.com 권한', tone: 'calm',   icon: 'disk',  cx: 200,  cy: 225 }
+        CLIENT: {
+            name: 'CLIENT', note: 'Browser', tone: 'accent', icon: 'chip', cx: -230, cy: 40
+        },
+        LOCAL:  {
+            name: 'LOCAL', note: '재귀 리졸버', tone: 'ok', icon: 'stack', cx: -30, cy: 40
+        },
+        ROOT:   {
+            name: 'ROOT', note: '. (루트)', tone: 'warn', icon: 'disk', cx: 200, cy: -135
+        },
+        TLD:    {
+            name: 'TLD', note: '.com 네임서버', tone: 'bad', icon: 'disk', cx: 200, cy: 45
+        },
+        AUTH:   {
+            name: 'AUTH', note: 'example.com 권한', tone: 'calm', icon: 'disk', cx: 200, cy: 225
+        }
     };
-    var LINKS = [['CLIENT', 'LOCAL'], ['LOCAL', 'ROOT'], ['LOCAL', 'TLD'], ['LOCAL', 'AUTH']];
+
+    var LINKS = [
+        ['CLIENT', 'LOCAL'],
+        ['LOCAL', 'ROOT'],
+        ['LOCAL', 'TLD'],
+        ['LOCAL', 'AUTH']
+    ];
+
     var CHIPS = ['루트 .', '.com', 'example'];
 
     var GOALS = [
@@ -31,24 +48,39 @@
 
     var STEPS = [
         {
-            key: 'init', name: '질의 시작', kind: '원리', goal: 0, wide: true,
+            key: 'init', name: '질의 시작', kind: '원리', goal: 0,
             title: '브라우저가 example.com 을 입력받았습니다',
             body: 'OS 는 먼저 <code>/etc/hosts</code> 와 브라우저 캐시를 봅니다. 거기에 없으면 설정된 '
                 + '로컬 DNS 리졸버(보통 ISP 제공)에게 물어야 합니다.',
             now: ['CLIENT'], flow: [], res: 0, cache: 0, fx: null,
-            hud: [['질의 대상', '브라우저', ''], ['받은 답', '없음', ''], ['캐시', '비어 있음', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '브라우저는 한 번만 묻습니다. 여러 서버를 돌아다니는 일은 리졸버가 합니다.' }
+            hud: [
+                ['질의 대상', '브라우저', ''],
+                ['받은 답', '없음', ''],
+                ['캐시', '비어 있음', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '브라우저는 한 번만 묻습니다. 여러 서버를 돌아다니는 일은 리졸버가 합니다.'
+            },
+            wide: true
         },
         {
             key: 'client_to_local', name: '리졸버에 질의', kind: '원리', goal: 0,
             title: '클라이언트가 로컬 DNS 에 묻습니다',
             body: '브라우저가 리졸버에게 "example.com 의 IP 가 무엇인가요?" 하고 묻습니다. '
                 + '보통 UDP 53번 포트를 씁니다. 리졸버 캐시에도 없으면 직접 찾아 나섭니다.',
-            now: ['LOCAL'], flow: [['CLIENT', 'LOCAL', 'example.com ?', 'accent', 0, 0.8]],
+            now: ['LOCAL'],
+            flow: [['CLIENT', 'LOCAL', 'example.com ?', 'accent', 0, 0.8]],
             res: 0, cache: 0, fx: null,
-            hud: [['질의 대상', '로컬 DNS', ''], ['받은 답', '없음', ''], ['캐시', '미스', 'warn']],
-            deltas: [['+', '질의가 리졸버에 도착']]
+            hud: [
+                ['질의 대상', '로컬 DNS', ''],
+                ['받은 답', '없음', ''],
+                ['캐시', '미스', 'warn']
+            ],
+            deltas: [
+                ['+', '질의가 리졸버에 도착']
+            ]
         },
         {
             key: 'root', name: '루트 서버', kind: '원리', goal: 1,
@@ -59,8 +91,14 @@
             flow: [['LOCAL', 'ROOT', 'example.com ?', 'warn', 0, 0.4],
                    ['ROOT', 'LOCAL', '.com 네임서버는 여기', 'warn', 0.5, 0.9]],
             res: 1, cache: 0, fx: null,
-            hud: [['질의 대상', '루트 서버', ''], ['받은 답', '.com 위치', 'warn'], ['캐시', '미스', 'warn']],
-            deltas: [['~', '범위: 전체 → .com']]
+            hud: [
+                ['질의 대상', '루트 서버', ''],
+                ['받은 답', '.com 위치', 'warn'],
+                ['캐시', '미스', 'warn']
+            ],
+            deltas: [
+                ['~', '범위: 전체 → .com']
+            ]
         },
         {
             key: 'tld', name: 'TLD 서버', kind: '원리', goal: 1,
@@ -71,8 +109,14 @@
             flow: [['LOCAL', 'TLD', 'example.com ?', 'bad', 0, 0.4],
                    ['TLD', 'LOCAL', 'ns1.example.com 은 여기', 'bad', 0.5, 0.9]],
             res: 2, cache: 0, fx: null,
-            hud: [['질의 대상', 'TLD 서버', ''], ['받은 답', '권한 서버 위치', 'warn'], ['캐시', '미스', 'warn']],
-            deltas: [['~', '범위: .com → example.com']]
+            hud: [
+                ['질의 대상', 'TLD 서버', ''],
+                ['받은 답', '권한 서버 위치', 'warn'],
+                ['캐시', '미스', 'warn']
+            ],
+            deltas: [
+                ['~', '범위: .com → example.com']
+            ]
         },
         {
             key: 'auth', name: '권한 서버', kind: '원리', goal: 1,
@@ -83,8 +127,14 @@
             flow: [['LOCAL', 'AUTH', 'A 레코드 ?', 'calm', 0, 0.4],
                    ['AUTH', 'LOCAL', '93.184.216.34', 'ok', 0.5, 0.9]],
             res: 3, cache: 0, fx: null,
-            hud: [['질의 대상', '권한 서버', ''], ['받은 답', '93.184.216.34', 'good'], ['캐시', '아직 저장 전', '']],
-            deltas: [['+', 'example.com → 93.184.216.34 (TTL 3600)']]
+            hud: [
+                ['질의 대상', '권한 서버', ''],
+                ['받은 답', '93.184.216.34', 'good'],
+                ['캐시', '아직 저장 전', '']
+            ],
+            deltas: [
+                ['+', 'example.com → 93.184.216.34 (TTL 3600)']
+            ]
         },
         {
             key: 'cache', name: '캐시 저장', kind: '원리', goal: 2,
@@ -92,18 +142,32 @@
             body: '리졸버가 받은 답을 <code>TTL 3600</code> 초 동안 캐시에 둡니다. 이 시간 안에 같은 이름을 '
                 + '묻는 질의는 루트부터 다시 돌지 않고 여기서 끝납니다.',
             now: ['LOCAL'], flow: [], res: 3, cache: 1, fx: 'store',
-            hud: [['질의 대상', '로컬 DNS', ''], ['받은 답', '93.184.216.34', 'good'], ['캐시', 'TTL 3600 초', 'good']],
-            deltas: [['+', '캐시: 비어 있음 → example.com'], ['~', 'TTL 이 지나면 다시 질의']]
+            hud: [
+                ['질의 대상', '로컬 DNS', ''],
+                ['받은 답', '93.184.216.34', 'good'],
+                ['캐시', 'TTL 3600 초', 'good']
+            ],
+            deltas: [
+                ['+', '캐시: 비어 있음 → example.com'],
+                ['~', 'TTL 이 지나면 다시 질의']
+            ]
         },
         {
             key: 'local_to_client', name: '클라이언트에 응답', kind: '원리', goal: 0,
             title: '리졸버가 브라우저에 IP 를 돌려줍니다',
             body: '리졸버가 최종 IP 를 브라우저에 전달합니다. 브라우저는 이 주소로 TCP 연결을 시작합니다. '
                 + '브라우저가 한 번 물어 한 번 답을 받았을 뿐, 중간 과정은 보이지 않았습니다.',
-            now: ['CLIENT'], flow: [['LOCAL', 'CLIENT', '93.184.216.34', 'accent', 0, 0.8]],
+            now: ['CLIENT'],
+            flow: [['LOCAL', 'CLIENT', '93.184.216.34', 'accent', 0, 0.8]],
             res: 3, cache: 1, fx: null,
-            hud: [['질의 대상', '브라우저', ''], ['받은 답', '93.184.216.34', 'good'], ['캐시', 'TTL 3600 초', 'good']],
-            deltas: [['+', '브라우저가 TCP 연결을 시작']]
+            hud: [
+                ['질의 대상', '브라우저', ''],
+                ['받은 답', '93.184.216.34', 'good'],
+                ['캐시', 'TTL 3600 초', 'good']
+            ],
+            deltas: [
+                ['+', '브라우저가 TCP 연결을 시작']
+            ]
         },
         {
             key: 'cached', name: '캐시 히트', kind: '트레이드오프', goal: 2,
@@ -114,10 +178,20 @@
             flow: [['CLIENT', 'LOCAL', 'example.com ?', 'accent', 0, 0.4],
                    ['LOCAL', 'CLIENT', '93.184.216.34 (캐시)', 'ok', 0.5, 0.9]],
             res: 3, cache: 1, fx: 'hit',
-            hud: [['질의 대상', '로컬 DNS', 'good'], ['받은 답', '캐시에서', 'good'], ['캐시', 'TTL 3600 초', 'good']],
-            deltas: [['+', '서버 3 곳을 건너뜀'], ['-', '레코드 변경은 TTL 뒤에야 반영']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: 'IP 를 옮기기 전에 TTL 을 미리 낮춰 두면 전환이 빨라집니다.' }
+            hud: [
+                ['질의 대상', '로컬 DNS', 'good'],
+                ['받은 답', '캐시에서', 'good'],
+                ['캐시', 'TTL 3600 초', 'good']
+            ],
+            deltas: [
+                ['+', '서버 3 곳을 건너뜀'],
+                ['-', '레코드 변경은 TTL 뒤에야 반영']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: 'IP 를 옮기기 전에 TTL 을 미리 낮춰 두면 전환이 빨라집니다.'
+            }
         }
     ];
 
@@ -180,6 +254,7 @@
             { tone: 'ok', text: '로컬 리졸버' },
             { tone: 'warn', text: '루트 · TLD · 권한 서버' }
         ],
+
         /**
          * 클라이언트와 리졸버, 오른쪽에 세로로 놓은 루트 · TLD · 권한 서버를 그린다.
          * 질의와 응답 고리를 오가게 하고, 리졸버 아래 칩으로 도메인이 풀리는 진행과 캐시를 보인다.
@@ -194,7 +269,8 @@
             LINKS.forEach(function (pair) {
                 var r = route(NODES[pair[0]], NODES[pair[1]], 0);
                 k.line(svg, {
-                    x1: r.x1, y1: r.y1, x2: r.x2, y2: r.y2, tone: 'calm', w: 1.4, dash: '5 5', op: 0.34
+                    x1: r.x1, y1: r.y1, x2: r.x2, y2: r.y2, tone: 'calm', w: 1.4, dash: '5 5',
+                    op: 0.34
                 });
             });
 
@@ -208,8 +284,12 @@
                     tone: n.tone, state: state, rise: rise
                 });
                 var lit = state !== 'idle';
-                k.icon(svg, { x: n.cx, y: n.cy - rise - k.u(10), kind: n.icon, size: 13, op: lit ? 0.85 : 0.3 });
-                k.text(svg, { x: n.cx, y: n.cy - rise + k.u(10), text: n.name, size: 10, bold: true, dim: !lit });
+                k.icon(svg, {
+                    x: n.cx, y: n.cy - rise - k.u(10), kind: n.icon, size: 13, op: lit ? 0.85 : 0.3
+                });
+                k.text(svg, {
+                    x: n.cx, y: n.cy - rise + k.u(10), text: n.name, size: 10, bold: true, dim: !lit
+                });
                 notes.push({ x: n.cx, y: n.cy + HH + BODY + 28, text: n.note, dim: !lit });
             });
 
@@ -242,7 +322,9 @@
             }
 
             var live = -1;
-            step.flow.forEach(function (f, i) { if (t >= f[4]) live = i; });
+            step.flow.forEach(function (f, i) {
+                if (t >= f[4]) live = i;
+            });
             step.flow.forEach(function (f, i) {
                 if (t < f[4]) return;
                 var b = NODES[f[1]];

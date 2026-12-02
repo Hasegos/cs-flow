@@ -8,7 +8,7 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var V0 = 10, V1 = 20, V2 = 30;
 
@@ -16,6 +16,7 @@
         { cx: -170, cy: -90, hw: 58, hh: 25, body: 32, name: '코어 0' },
         { cx: 170, cy: -90, hw: 58, hh: 25, body: 32, name: '코어 1' }
     ];
+
     var MEM = { cx: 0, cy: 115, hw: 72, hh: 27, body: 34 };
 
     var STATE = {
@@ -34,70 +35,120 @@
 
     var STEPS = [
         {
-            key: 'init', name: '시작', c: [['I', null], ['I', null]], mem: V0, act: -1, msg: '',
-            value: V0, kind: '원리', goal: 0,
+            key: 'init', name: '시작', kind: '원리', goal: 0,
             title: '둘 다 아직 안 읽었습니다',
             body: '메모리의 변수 <code>X</code> 는 <code>' + V0 + '</code> 입니다. 코어 둘은 각자 캐시를 가지고 있지만 '
                 + '아직 X 를 읽지 않았습니다. 두 라인 모두 <code>무효(I)</code> 입니다.',
-            hud: [['코어 0', '무효(I)', ''], ['코어 1', '무효(I)', ''], ['메모리 X', String(V0), '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '캐시가 코어마다 따로 있으면 같은 주소의 복사본이 여러 벌 생깁니다. 그 복사본들을 맞춰 주는 약속이 필요합니다.' }
+            c: [['I', null], ['I', null]], mem: V0, act: -1, msg: '',
+            hud: [
+                ['코어 0', '무효(I)', ''],
+                ['코어 1', '무효(I)', ''],
+                ['메모리 X', String(V0), '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '캐시가 코어마다 따로 있으면 같은 주소의 복사본이 여러 벌 생깁니다. 그 복사본들을 맞춰 주는 약속이 필요합니다.'
+            },
+            value: V0
         },
         {
-            key: 'read0', name: '코어0 읽기', c: [['E', V0], ['I', null]], mem: V0, act: 0, msg: '읽기 요청',
-            value: V0, kind: '원리', goal: 1,
+            key: 'read0', name: '코어0 읽기', kind: '원리', goal: 1,
             title: '코어 0 이 읽습니다',
             body: '다른 캐시에 복사본이 없으므로 <code>단독(E)</code> 로 들어옵니다. 나만 가지고 있다는 뜻이라, '
                 + '나중에 고칠 때 아무에게도 알릴 필요가 없습니다.',
-            hud: [['코어 0', '단독(E)', 'good'], ['코어 1', '무효(I)', ''], ['메모리 X', String(V0), '']],
-            deltas: [['~', '코어 0: 무효(I) → 단독(E)'], ['+', '메모리에서 ' + V0 + ' 을 가져옴']]
+            c: [['E', V0], ['I', null]], mem: V0, act: 0, msg: '읽기 요청',
+            hud: [
+                ['코어 0', '단독(E)', 'good'],
+                ['코어 1', '무효(I)', ''],
+                ['메모리 X', String(V0), '']
+            ],
+            deltas: [
+                ['~', '코어 0: 무효(I) → 단독(E)'],
+                ['+', '메모리에서 ' + V0 + ' 을 가져옴']
+            ],
+            value: V0
         },
         {
-            key: 'write0', name: '코어0 쓰기', c: [['M', V1], ['I', null]], mem: V0, act: 0, msg: '신호 없음',
-            bus: -1,
-            value: V0, kind: '원리', goal: 2,
+            key: 'write0', name: '코어0 쓰기', kind: '원리', goal: 2,
             title: '단독 라인은 조용히 고칩니다',
             body: '코어 0 이 <code>' + V1 + '</code> 을 씁니다. 단독(E) 라인이라 다른 캐시에 알릴 필요가 없어 '
                 + '곧바로 <code>수정됨(M)</code> 이 됩니다. 이제 메모리의 ' + V0 + ' 은 낡은 값입니다.',
-            hud: [['코어 0', '수정됨(M)', 'warn'], ['코어 1', '무효(I)', ''], ['메모리 X', String(V0) + ' (낡음)', 'bad']],
-            deltas: [['~', '코어 0: 단독(E) → 수정됨(M)'], ['-', '메모리 값이 낡아짐']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '단독(E) 가 있는 이유가 이것입니다. 신호를 보내지 않고 바로 고칠 수 있습니다.' }
+            c: [['M', V1], ['I', null]], mem: V0, act: 0, msg: '신호 없음', bus: -1,
+            hud: [
+                ['코어 0', '수정됨(M)', 'warn'],
+                ['코어 1', '무효(I)', ''],
+                ['메모리 X', String(V0) + ' (낡음)', 'bad']
+            ],
+            deltas: [
+                ['~', '코어 0: 단독(E) → 수정됨(M)'],
+                ['-', '메모리 값이 낡아짐']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '단독(E) 가 있는 이유가 이것입니다. 신호를 보내지 않고 바로 고칠 수 있습니다.'
+            },
+            value: V0
         },
         {
-            key: 'read1', name: '코어1 읽기', c: [['S', V1], ['S', V1]], mem: V1, act: 1, msg: '데이터 제공',
-            bus: 0, peer: 'accent',
-            value: V1, kind: '원리', goal: 1,
+            key: 'read1', name: '코어1 읽기', kind: '원리', goal: 1,
             title: '최신 값은 메모리가 아니라 코어 0 에게 있습니다',
             body: '코어 1 이 X 를 읽으려 합니다. 수정됨(M) 라인을 가진 코어 0 이 최신 값 <code>' + V1 + '</code> 을 '
                 + '내줍니다. 메모리에도 함께 반영되고, 두 라인 모두 <code>공유(S)</code> 가 됩니다.',
-            hud: [['코어 0', '공유(S)', 'good'], ['코어 1', '공유(S)', 'good'], ['메모리 X', String(V1), 'good']],
-            deltas: [['~', '코어 0: 수정됨(M) → 공유(S)'], ['~', '코어 1: 무효(I) → 공유(S)'],
-                     ['~', '메모리 X: ' + V0 + ' → ' + V1]]
+            c: [['S', V1], ['S', V1]], mem: V1, act: 1, msg: '데이터 제공', bus: 0, peer: 'accent',
+            hud: [
+                ['코어 0', '공유(S)', 'good'],
+                ['코어 1', '공유(S)', 'good'],
+                ['메모리 X', String(V1), 'good']
+            ],
+            deltas: [
+                ['~', '코어 0: 수정됨(M) → 공유(S)'],
+                ['~', '코어 1: 무효(I) → 공유(S)'],
+                ['~', '메모리 X: ' + V0 + ' → ' + V1]
+            ],
+            value: V1
         },
         {
-            key: 'inval', name: '무효화', c: [['M', V2], ['I', null]], mem: V1, act: 0, msg: '무효화 신호',
-            bus: -1, peer: 'bad',
-            value: V1, kind: '함정', goal: 2,
+            key: 'inval', name: '무효화', kind: '함정', goal: 2,
             title: '공유 라인에 쓰려면 먼저 알려야 합니다',
             body: '코어 0 이 <code>' + V2 + '</code> 를 씁니다. 공유(S) 라인이므로 다른 복사본이 있습니다. '
                 + '먼저 무효화 신호를 보내 코어 1 의 라인을 <code>무효(I)</code> 로 만든 뒤에야 수정됨(M) 으로 바꿉니다.',
-            hud: [['코어 0', '수정됨(M)', 'warn'], ['코어 1', '무효(I)', 'bad'], ['메모리 X', String(V1) + ' (낡음)', 'bad']],
-            deltas: [['~', '코어 1: 공유(S) → 무효(I)'], ['~', '코어 0: 공유(S) → 수정됨(M)'],
-                     ['-', '무효화 신호가 버스를 한 번 탄다']],
-            callout: { kind: 'warn', title: '주의',
-                       body: '이 신호가 비용입니다. 여러 코어가 같은 라인에 번갈아 쓰면 라인이 계속 오가며 느려집니다.' }
+            c: [['M', V2], ['I', null]], mem: V1, act: 0, msg: '무효화 신호', bus: -1, peer: 'bad',
+            hud: [
+                ['코어 0', '수정됨(M)', 'warn'],
+                ['코어 1', '무효(I)', 'bad'],
+                ['메모리 X', String(V1) + ' (낡음)', 'bad']
+            ],
+            deltas: [
+                ['~', '코어 1: 공유(S) → 무효(I)'],
+                ['~', '코어 0: 공유(S) → 수정됨(M)'],
+                ['-', '무효화 신호가 버스를 한 번 탄다']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: '이 신호가 비용입니다. 여러 코어가 같은 라인에 번갈아 쓰면 라인이 계속 오가며 느려집니다.'
+            },
+            value: V1
         },
         {
-            key: 'rule', name: '정리', c: [['M', V2], ['I', null]], mem: V1, act: -1, msg: '',
-            value: V1, kind: '원리', goal: 3,
+            key: 'rule', name: '정리', kind: '원리', goal: 3,
             title: '수정됨 라인은 한 캐시에만',
             body: '쓰기 전에 반드시 다른 복사본을 무효로 만들기 때문에, 어느 시점에도 <code>수정됨(M)</code> 라인은 '
                 + '한 캐시에만 있습니다. 코어 1 이 다시 읽으면 코어 0 이 최신 값을 내줍니다. '
                 + '이 약속 덕분에 모든 코어가 같은 값을 봅니다.',
-            hud: [['코어 0', '수정됨(M)', 'warn'], ['코어 1', '무효(I)', ''], ['메모리 X', String(V1) + ' (낡음)', '']],
-            deltas: [['+', '어느 때든 최신 값을 가진 곳은 하나'],
-                     ['-', '복사본이 많을수록 맞추는 비용이 는다']]
+            c: [['M', V2], ['I', null]], mem: V1, act: -1, msg: '',
+            hud: [
+                ['코어 0', '수정됨(M)', 'warn'],
+                ['코어 1', '무효(I)', ''],
+                ['메모리 X', String(V1) + ' (낡음)', '']
+            ],
+            deltas: [
+                ['+', '어느 때든 최신 값을 가진 곳은 하나'],
+                ['-', '복사본이 많을수록 맞추는 비용이 는다']
+            ],
+            value: V1
         }
     ];
 
@@ -136,9 +187,10 @@
             { tone: 'warn', text: '수정됨 — 최신 값은 여기' },
             { tone: 'calm', text: '무효 — 쓸 수 없는 복사본' }
         ],
+
         /**
-         * 코어 둘의 캐시 라인 상태(I · E · S · M)와 메인 메모리 값을 그린다. 동작 중인 코어는 떠오르고 메시지가 뜨며, 무효화된 쪽에는 X 를 겹친다. 메모리 선은
-         * bus(없으면 act) 코어에서만 켜고, peer 단계는 코어 0 에서 코어 1 로 가는 선을 긋는다.
+         * 코어 둘의 캐시 라인 상태(I · E · S · M)와 메인 메모리 값을 그린다. 동작 중인 코어는 떠오르고 메시지가 뜨며, 무효화된 쪽에는 X 를 겹친다.
+         * 메모리 선은 bus(없으면 act) 코어에서만 켜고, peer 단계는 코어 0 에서 코어 1 로 가는 선을 긋는다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계
@@ -172,10 +224,15 @@
 
                 k.box(svg, {
                     cx: c.cx, cy: c.cy, hw: c.hw, hh: c.hh, body: c.body,
-                    tone: info.tone, state: st === 'I' ? 'idle' : (live ? 'now' : 'done'), rise: rise
+                    tone: info.tone, state: st === 'I' ? 'idle' : (live ? 'now' : 'done'),
+                    rise: rise
                 });
-                k.icon(svg, { x: c.cx, y: y - k.u(15), kind: 'chip', size: 13, op: st === 'I' ? 0.35 : 0.85 });
-                k.text(svg, { x: c.cx, y: y + k.u(11), text: c.name, size: 10.5, bold: true, dim: st === 'I' });
+                k.icon(svg, {
+                    x: c.cx, y: y - k.u(15), kind: 'chip', size: 13, op: st === 'I' ? 0.35 : 0.85
+                });
+                k.text(svg, {
+                    x: c.cx, y: y + k.u(11), text: c.name, size: 10.5, bold: true, dim: st === 'I'
+                });
 
                 var lw = k.textW('X = 30  M', 9.5) * 1.12 + 24, lh = k.u(30);
                 var ly = c.cy + c.hh + c.body + k.u(16);
@@ -232,7 +289,9 @@
             });
 
             if (step.msg === '무효화 신호') {
-                k.fx(svg, { cx: CORE[1].cx, cy: CORE[1].cy + CORE[1].hh + CORE[1].body + k.u(31), r: 24,
+                k.fx(svg, { cx: CORE[1].cx, cy: CORE[1].cy + CORE[
+                    1
+                ].hh + CORE[1].body + k.u(31), r: 24,
                     kind: 'burst', tone: 'bad' });
             }
         }
