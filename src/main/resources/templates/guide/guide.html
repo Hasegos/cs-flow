@@ -43,7 +43,7 @@
                         </thead>
                         <tbody>
                             <tr><td><strong>큰 그림</strong></td><td>이 개념이 왜 필요한지, 핵심 용어와 한계까지 글로 정리합니다.</td></tr>
-                            <tr><td><strong>작동 원리</strong></td><td>직접 넘겨 보는 시각화입니다. 그 아래 <strong>실제 코드에서</strong> 구분선 뒤에는 개념이 실제 코드에서 어떻게 드러나는지 짧은 예제가 이어집니다.</td></tr>
+                            <tr><td><strong>작동 원리</strong></td><td>직접 넘겨 보는 시각화입니다.</td></tr>
                             <tr><td><strong>퀴즈</strong></td><td>한 번 틀리면 힌트를, 다시 틀리면 해설을 보여줍니다.</td></tr>
                         </tbody>
                     </table>
@@ -54,24 +54,20 @@
             <!-- 시각화 -->
             <section class="policy-page__section">
                 <h2>시각화 다루기</h2>
-                <p><strong>작동 원리</strong> 탭에는 단추 세 개가 있습니다.</p>
+                <p><strong>작동 원리</strong> 탭의 시각화에는 단추 네 개가 있습니다.</p>
                 <div class="policy-page__table-wrap">
                     <table class="policy-page__table">
                         <thead>
                             <tr><th>단추</th><th>하는 일</th></tr>
                         </thead>
                         <tbody>
-                            <tr><td><strong>▶ PLAY</strong></td><td>처음부터 끝까지 자동으로 넘깁니다.</td></tr>
-                            <tr><td><strong>▶| STEP</strong></td><td>한 단계씩 직접 넘깁니다. 천천히 볼 때 씁니다.</td></tr>
-                            <tr><td><strong>↺ RESET</strong></td><td>처음 상태로 되돌립니다.</td></tr>
+                            <tr><td><strong>▶ 재생</strong></td><td>자동으로 넘깁니다. 다시 누르면 멈춥니다.</td></tr>
+                            <tr><td><strong>← →</strong></td><td>한 단계씩 직접 넘깁니다. 천천히 볼 때 씁니다.</td></tr>
+                            <tr><td><strong>↺ 처음으로</strong></td><td>처음 상태로 되돌립니다.</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p>
-                    오른쪽 위 <strong>SPEED</strong>에서 <code>1x</code> · <code>2x</code> · <code>3x</code>로 속도를 바꿀 수 있습니다.
-                    화면 아래 띠에는 지금 무슨 일이 일어나는 중인지가 한 줄로 적힙니다. 단추보다 이 줄을 따라 읽는 쪽이 이해가 빠릅니다.
-                </p>
-                <p>토픽에 따라 비교할 대상을 고르는 단추가 더 있습니다. 예를 들어 정렬 토픽에서는 병합 · 퀵 · 힙 정렬을 바꿔 가며 같은 배열로 비교할 수 있습니다.</p>
+                <p>시각화 아래의 단계 목록에서 번호를 누르면 그 단계로 바로 갑니다. 단계마다 설명이 함께 바뀌니 그림과 설명을 같이 읽는 쪽이 이해가 빠릅니다.</p>
             </section>
 
             <!-- 단축키 -->
@@ -85,7 +81,7 @@
                         </thead>
                         <tbody>
                             <tr><td><kbd>Space</kbd></td><td>재생하거나 멈춥니다. 멈춘 자리에서 다시 재생합니다.</td></tr>
-                            <tr><td><kbd>&rarr;</kbd></td><td>한 단계만 넘깁니다. <strong>▶| STEP</strong>과 같습니다.</td></tr>
+                            <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>한 단계 앞이나 뒤로 갑니다.</td></tr>
                             <tr><td><kbd>R</kbd></td><td>처음으로 되돌립니다.</td></tr>
                         </tbody>
                     </table>
@@ -108,23 +104,7 @@
                 </div>
                 <p>
                     글을 쓰는 칸에 커서가 있으면 단축키가 동작하지 않습니다. 글자가 그대로 입력됩니다.
-                    3D 화면을 연 동안에도 쓰지 않습니다. 그때는 3D 자체 조작을 씁니다.
                 </p>
-            </section>
-
-            <!-- 3D -->
-            <section class="policy-page__section">
-                <h2>3D로 보기</h2>
-                <p>
-                    컴퓨터 구조 토픽 20개에는 3D 화면이 하나씩 더 있습니다.
-                    시각화 오른쪽 위에 <strong>3D 공장 단면</strong>, <strong>3D 버스 도로</strong>처럼
-                    <code>3D</code>로 시작하는 단추가 있으면 그 토픽입니다.
-                </p>
-                <p>
-                    개념을 일상에 빗댄 장면입니다. 파이프라인을 공장 컨베이어로, 캐시를 도서관 책상으로 바꿔 보여 줍니다.
-                    끌어서 돌리고, 바퀴나 두 손가락으로 당겨 가까이 볼 수 있습니다. 닫으면 보던 2D 화면으로 돌아옵니다.
-                </p>
-                <p>기기가 3D를 그릴 수 없으면 단추가 나오지 않습니다. 2D 시각화만으로도 내용은 모두 담겨 있습니다.</p>
             </section>
 
             <!-- 학습 기록 -->
@@ -199,6 +179,6 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: base}"></th:block>
 </body>
 </html>
