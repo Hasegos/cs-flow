@@ -2,7 +2,7 @@
  * 2.5D 시각화 공통 — 그리기 도구.
  *
  * 상자, 연결선, 글자, 효과처럼 한 프레임에 장면을 채우는 함수들. 상태를 갖지 않는다.
- * core.js 다음에 읽는다.
+ * base.js 다음에 읽는다.
  */
 (function () {
     'use strict';
@@ -39,7 +39,9 @@
             });
         });
         [['soft', 6, '-70%', '240%'], ['tight', 2.2, '-40%', '180%']].forEach(function (f) {
-            var flt = el('filter', { id: uid + '-' + f[0], x: f[2], y: f[2], width: f[3], height: f[3] });
+            var flt = el('filter', {
+                id: uid + '-' + f[0], x: f[2], y: f[2], width: f[3], height: f[3]
+            });
             flt.appendChild(el('feGaussianBlur', { stdDeviation: f[1] }));
             d.appendChild(flt);
         });
@@ -148,7 +150,8 @@
         g.appendChild(el('path', {
             d: 'M' + x + ',' + y
                 + 'L' + (x - Math.cos(ang - 0.42) * s) + ',' + (y - Math.sin(ang - 0.42) * s)
-                + 'L' + (x - Math.cos(ang + 0.42) * s) + ',' + (y - Math.sin(ang + 0.42) * s) + 'Z',
+                + 'L' + (x - Math.cos(ang + 0.42) * s) + ','
+                + (y - Math.sin(ang + 0.42) * s) + 'Z',
             fill: 'var(--s-' + tone + ')', 'fill-opacity': op
         }));
     }
@@ -192,43 +195,11 @@
     }
 
     /**
-     * 등각 바닥 판. 상자가 바닥에 놓였다는 걸 보여 준다.
-     *
-     * @param g 그릴 부모 요소
-     * @param o 옵션 { cx, cy, u(칸 크기), n(칸 수), op }
-     * @returns 만든 그룹
-     */
-    function floor(g, o) {
-        var cx = o.cx || 0, cy = o.cy || 0, u = o.u || 26, n = o.n || 3;
-        var wrap = el('g', { opacity: o.op === undefined ? 1 : o.op });
-        /**
-         * 바닥 칸 (i, j) 의 꼭짓점을 화면 좌표로 바꾼다.
-         *
-         * @param i 가로 칸
-         * @param j 세로 칸
-         * @returns 점 [x, y]
-         */
-        function pt(i, j) { return [cx + (i - j) * u, cy + (i + j) * u * 0.5]; }
-        for (var i = -n; i <= n; i++) {
-            var a = pt(i, -n), b = pt(i, n), c = pt(-n, i), e = pt(n, i);
-            wrap.appendChild(el('line', {
-                x1: a[0], y1: a[1], x2: b[0], y2: b[1],
-                stroke: 'var(--v-grid)', 'stroke-width': 1
-            }));
-            wrap.appendChild(el('line', {
-                x1: c[0], y1: c[1], x2: e[0], y2: e[1],
-                stroke: 'var(--v-grid)', 'stroke-width': 1
-            }));
-        }
-        g.appendChild(wrap);
-        return wrap;
-    }
-
-    /**
      * 등각 상자. 윗면 · 옆면 · 안쪽 광 · 하이라이트 · 바닥 그림자.
      *
      * @param g 그릴 부모 요소
-     * @param o 옵션 { cx, cy, hw, hh, body(두께), tone, state(now · done · idle), rise(떠오른 높이), round }
+     * @param o 옵션 { cx, cy, hw, hh, body(두께), tone, state(now · done · idle),
+     *   rise(떠오른 높이), round }
      * @param uid 무대 번호
      * @param broad 글자가 놓일 윗면을 넓게 유지할지 여부
      * @returns 만든 상자 그룹
@@ -266,16 +237,23 @@
         var right = roundPoly([[cx + hw, cy], [seam, cy + hh],
             [seam, cy + hh + body], [cx + hw, cy + body]], r * 0.8);
 
-        box.appendChild(el('path', { d: side, fill: 'url(#' + uid + '-' + tone + '-side)', 'fill-opacity': a }));
+        box.appendChild(el('path', {
+            d: side, fill: 'url(#' + uid + '-' + tone + '-side)', 'fill-opacity': a
+        }));
         box.appendChild(el('path', { d: right, fill: 'var(--deep)', 'fill-opacity': a * 0.3 }));
-        box.appendChild(el('path', { d: top, fill: 'url(#' + uid + '-' + tone + '-top)', 'fill-opacity': a }));
+        box.appendChild(el('path', {
+            d: top, fill: 'url(#' + uid + '-' + tone + '-top)', 'fill-opacity': a
+        }));
 
         var k = 0.78;
         var light = [];
-        for (var j = 0; j < face.length; j++) light.push([cx + (face[j][0] - cx) * k, cy + (face[j][1] - cy) * k]);
+        for (var j = 0; j < face.length; j++) {
+            light.push([cx + (face[j][0] - cx) * k, cy + (face[j][1] - cy) * k]);
+        }
         box.appendChild(el('path', {
             d: roundPoly(light, r * k),
-            fill: 'none', stroke: 'var(--lift)', 'stroke-opacity': (on ? 0.5 : 0.22), 'stroke-width': 1
+            fill: 'none', stroke: 'var(--lift)',
+            'stroke-opacity': (on ? 0.5 : 0.22), 'stroke-width': 1
         }));
 
         var w = on ? 2.4 : (done ? 1.8 : 1.3);
@@ -378,8 +356,8 @@
      * SVG 글자 하나. 그린 글자의 자리를 drawnText 에 적어 가장자리 처리에 쓴다.
      *
      * @param g 그릴 부모 요소
-     * @param o 옵션 { x, y, text, size(화면 px), anchor, bold, tone, dim, op, wrap(좌표 폭), plate,
-     *   minStage(px) }
+     * @param o 옵션 { x, y, text, size(화면 px), anchor, bold, tone, dim, op, wrap(좌표 폭),
+     *   plate, minStage(px) }
      * @returns 만든 글자 요소
      */
     function text(g, o) {
@@ -387,12 +365,18 @@
         t.setAttribute('x', o.x);
         t.setAttribute('y', o.y);
         t.setAttribute('dominant-baseline', 'middle');
-        if (o.anchor) t.setAttribute('text-anchor', o.anchor);
-        else t.setAttribute('text-anchor', 'middle');
+        if (o.anchor) {
+            t.setAttribute('text-anchor', o.anchor);
+        } else {
+            t.setAttribute('text-anchor', 'middle');
+        }
         t.setAttribute('font-size', o.size || 12);
         if (o.bold) t.setAttribute('font-weight', 700);
-        if (o.tone) t.setAttribute('fill', 'var(--s-' + o.tone + ')');
-        else t.setAttribute('fill', 'var(--v-ink)');
+        if (o.tone) {
+            t.setAttribute('fill', 'var(--s-' + o.tone + ')');
+        } else {
+            t.setAttribute('fill', 'var(--v-ink)');
+        }
         var op = o.dim ? 0.62 : (o.op === undefined ? 1 : o.op);
         if (op !== 1) t.setAttribute('opacity', op);
         t.textContent = o.text;
@@ -433,14 +417,14 @@
         return g.appendChild(el('circle', {
             cx: o.cx, cy: o.cy, r: o.r,
             fill: o.fill === 'none' ? 'none' : (o.tone ? 'var(--t-' + o.tone + ')' : o.fill),
-            stroke: o.stroke === 'none' ? undefined : (o.tone ? 'var(--s-' + o.tone + ')' : o.stroke),
+            stroke: o.stroke === 'none' ? undefined
+                : (o.tone ? 'var(--s-' + o.tone + ')' : o.stroke),
             'stroke-width': o.w, opacity: o.op === undefined ? 1 : o.op
         }));
     }
 
     window.CsFlow.viz25Parts.draw = {
-        makeDefs: makeDefs, roundPoly: roundPoly, icon: icon, head: head, link: link,
-        floor: floor, isoBox: isoBox, fx: fx, fxCross: fxCross, mark: mark, cell: cell,
-        drawnText: drawnText, text: text, line: line, circle: circle
+        makeDefs: makeDefs, icon: icon, link: link, isoBox: isoBox, fx: fx, fxCross: fxCross,
+        mark: mark, cell: cell, drawnText: drawnText, text: text, line: line, circle: circle
     };
 })();
