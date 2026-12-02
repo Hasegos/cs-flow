@@ -7,7 +7,7 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var PHASES = [
         { key: 'fetch',  name: '인출', note: '명령어를 가져온다',
@@ -45,80 +45,137 @@
 
     var STEPS = [
         {
-            key: 'cycle', name: '사이클', kind: '원리', goal: 0, value: 0,
-            at: null, edge: null, cell: -1,
-            regs: { PC: '0x00', MAR: '—', MDR: '—', IR: '—', ACC: '—' },
+            key: 'cycle', name: '사이클', kind: '원리', goal: 0,
             title: '명령어 하나를 처리하는 세 단계',
             body: 'CPU 는 인출 → 해독 → 실행을 끊임없이 반복합니다. 이 반복이 프로그램이 실행된다는 말의 '
                 + '실제 내용입니다.',
-            hud: [['지금 단계', '시작 전', ''], ['IR', '—', ''], ['끝낸 명령어', '0 개', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '세 단계라는 구분은 설명을 위한 것입니다. 교재에 따라 피연산자 인출과 결과 저장을 '
-                           + '떼어 네다섯 단계로 나누기도 합니다.' }
+            at: null, edge: null, cell: -1,
+            regs: { PC: '0x00', MAR: '—', MDR: '—', IR: '—', ACC: '—' },
+            hud: [
+                ['지금 단계', '시작 전', ''],
+                ['IR', '—', ''],
+                ['끝낸 명령어', '0 개', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '세 단계라는 구분은 설명을 위한 것입니다. 교재에 따라 피연산자 인출과 결과 저장을 '
+                    + '떼어 네다섯 단계로 나누기도 합니다.'
+            },
+            value: 0
         },
         {
-            key: 'fetch-addr', name: '주소', kind: '원리', goal: 1, value: 0,
-            at: 'fetch', edge: null, cell: 0, dir: 'out', reg: 1, carry: '0x00',
-            regs: { PC: '0x00', MAR: '0x00', MDR: '—', IR: '—', ACC: '—' },
+            key: 'fetch-addr', name: '주소', kind: '원리', goal: 1,
             title: 'PC 의 주소를 메모리에 보냅니다',
             body: 'PC 가 가리키는 주소 <code>0x00</code> 이 MAR 로 옮겨 가고, 주소 버스를 타고 메모리에 '
                 + '전해집니다. 메모리에 접근하는 모든 길은 MAR 에서 시작합니다.',
-            hud: [['지금 단계', '인출', 'good'], ['IR', '—', ''], ['끝낸 명령어', '0 개', '']],
-            deltas: [['~', 'MAR: — → 0x00']]
+            at: 'fetch', edge: null, cell: 0, dir: 'out', reg: 1, carry: '0x00',
+            regs: { PC: '0x00', MAR: '0x00', MDR: '—', IR: '—', ACC: '—' },
+            hud: [
+                ['지금 단계', '인출', 'good'],
+                ['IR', '—', ''],
+                ['끝낸 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['~', 'MAR: — → 0x00']
+            ],
+            value: 0
         },
         {
-            key: 'fetch-get', name: '명령어', kind: '원리', goal: 1, value: 0,
-            at: 'fetch', edge: null, cell: 0, dir: 'in', reg: 2, carry: 'LOAD',
-            regs: { PC: '0x01', MAR: '0x00', MDR: 'LOAD', IR: 'LOAD', ACC: '—' },
+            key: 'fetch-get', name: '명령어', kind: '원리', goal: 1,
             title: '명령어를 받아 IR 에 담습니다',
             body: '메모리 <code>0x00</code> 칸의 <code>LOAD [0x05]</code> 가 MDR 을 거쳐 IR 로 들어옵니다. '
                 + '명령어를 읽는 즉시 PC 는 다음 명령어를 가리킵니다.',
-            hud: [['지금 단계', '인출', 'good'], ['IR', 'LOAD', 'good'], ['끝낸 명령어', '0 개', '']],
-            deltas: [['~', 'PC: 0x00 → 0x01'], ['~', 'IR: — → LOAD']],
-            callout: { kind: 'warn', title: '주의',
-                       body: 'PC 가 1 씩 늘어나는 것은 명령어 하나가 주소 한 칸을 쓰는 단순 모델이라서입니다. '
-                           + '실제로는 방금 읽은 명령어의 길이만큼 늘어납니다.' }
+            at: 'fetch', edge: null, cell: 0, dir: 'in', reg: 2, carry: 'LOAD',
+            regs: { PC: '0x01', MAR: '0x00', MDR: 'LOAD', IR: 'LOAD', ACC: '—' },
+            hud: [
+                ['지금 단계', '인출', 'good'],
+                ['IR', 'LOAD', 'good'],
+                ['끝낸 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['~', 'PC: 0x00 → 0x01'],
+                ['~', 'IR: — → LOAD']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: 'PC 가 1 씩 늘어나는 것은 명령어 하나가 주소 한 칸을 쓰는 단순 모델이라서입니다. '
+                    + '실제로는 방금 읽은 명령어의 길이만큼 늘어납니다.'
+            },
+            value: 0
         },
         {
-            key: 'decode', name: '해독', kind: '원리', goal: 2, value: 0,
-            at: 'decode', edge: 0, cell: 0,
-            regs: { PC: '0x01', MAR: '0x00', MDR: 'LOAD', IR: 'LOAD', ACC: '—' },
+            key: 'decode', name: '해독', kind: '원리', goal: 2,
             title: 'CU 가 명령어를 가릅니다',
             body: '제어 장치가 IR 의 값에서 연산 코드 <code>LOAD</code> 와 피연산자 주소 <code>0x05</code> 를 '
                 + '가릅니다. 무엇을 할지가 여기서 정해집니다.',
-            hud: [['지금 단계', '해독', 'good'], ['IR', 'LOAD', 'good'], ['끝낸 명령어', '0 개', '']],
-            deltas: [['+', '연산 코드와 피연산자 주소를 나눴습니다']]
+            at: 'decode', edge: 0, cell: 0,
+            regs: { PC: '0x01', MAR: '0x00', MDR: 'LOAD', IR: 'LOAD', ACC: '—' },
+            hud: [
+                ['지금 단계', '해독', 'good'],
+                ['IR', 'LOAD', 'good'],
+                ['끝낸 명령어', '0 개', '']
+            ],
+            deltas: [
+                ['+', '연산 코드와 피연산자 주소를 나눴습니다']
+            ],
+            value: 0
         },
         {
-            key: 'execute', name: '실행', kind: '원리', goal: 3, value: 1,
-            at: 'exec', edge: 1, cell: 4, dir: 'in', reg: 2, carry: '10',
-            regs: { PC: '0x01', MAR: '0x05', MDR: '10', IR: 'LOAD', ACC: '10' },
+            key: 'execute', name: '실행', kind: '원리', goal: 3,
             title: '피연산자를 읽어 ACC 에 넣습니다',
             body: '피연산자 주소 <code>0x05</code> 를 MAR 에 싣고, 그 칸의 값 <code>10</code> 을 MDR 로 받아 '
                 + 'ACC 에 넣습니다. 명령어 하나가 끝났습니다.',
-            hud: [['지금 단계', '실행', 'good'], ['IR', 'LOAD', ''], ['끝낸 명령어', '1 개', 'good']],
-            deltas: [['~', 'MAR: 0x00 → 0x05'], ['~', 'ACC: — → 10']]
+            at: 'exec', edge: 1, cell: 4, dir: 'in', reg: 2, carry: '10',
+            regs: { PC: '0x01', MAR: '0x05', MDR: '10', IR: 'LOAD', ACC: '10' },
+            hud: [
+                ['지금 단계', '실행', 'good'],
+                ['IR', 'LOAD', ''],
+                ['끝낸 명령어', '1 개', 'good']
+            ],
+            deltas: [
+                ['~', 'MAR: 0x00 → 0x05'],
+                ['~', 'ACC: — → 10']
+            ],
+            value: 1
         },
         {
-            key: 'again', name: '반복', kind: '원리', goal: 3, value: 2,
-            at: 'fetch', edge: 2, cell: 5, dir: 'in', reg: 2, carry: '20',
-            regs: { PC: '0x02', MAR: '0x06', MDR: '20', IR: 'ADD', ACC: '30' },
+            key: 'again', name: '반복', kind: '원리', goal: 3,
             title: '다음 명령어로 돌아갑니다',
             body: 'PC 가 가리키는 <code>0x01</code> 의 <code>ADD [0x06]</code> 도 같은 세 단계를 거치고, '
                 + 'ACC 는 <code>30</code> 이 됩니다. 사이클은 <code>HALT</code> 를 만날 때까지 돕니다.',
-            hud: [['지금 단계', '인출로 되돌아감', 'good'], ['IR', 'ADD', 'good'], ['끝낸 명령어', '2 개', 'good']],
-            deltas: [['~', 'ACC: 10 → 30'], ['+', '같은 세 단계를 다시 한 바퀴']]
+            at: 'fetch', edge: 2, cell: 5, dir: 'in', reg: 2, carry: '20',
+            regs: { PC: '0x02', MAR: '0x06', MDR: '20', IR: 'ADD', ACC: '30' },
+            hud: [
+                ['지금 단계', '인출로 되돌아감', 'good'],
+                ['IR', 'ADD', 'good'],
+                ['끝낸 명령어', '2 개', 'good']
+            ],
+            deltas: [
+                ['~', 'ACC: 10 → 30'],
+                ['+', '같은 세 단계를 다시 한 바퀴']
+            ],
+            value: 2
         },
         {
-            key: 'interrupt', name: '인터럽트', kind: '정리', goal: 3, value: 2,
-            at: 'exec', edge: null, cell: -1, isr: true,
-            regs: { PC: '0x02', MAR: '0x06', MDR: '20', IR: 'ADD', ACC: '30' },
+            key: 'interrupt', name: '인터럽트', kind: '정리', goal: 3,
             title: '한 바퀴가 끝나면 확인합니다',
             body: '실행이 끝난 뒤 인터럽트 요청이 있으면 지금 상태를 저장하고 ISR 로 넘어갑니다. '
                 + '명령어와 명령어 사이에서 확인하기 때문에, 저장되는 상태는 늘 깔끔합니다.',
-            hud: [['지금 단계', '사이클 사이', 'warn'], ['IR', 'ADD', ''], ['끝낸 명령어', '2 개', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '순차 실행했을 때와 같은 상태를 저장하는 인터럽트를 정밀 인터럽트라고 부릅니다.' }
+            at: 'exec', edge: null, cell: -1, isr: true,
+            regs: { PC: '0x02', MAR: '0x06', MDR: '20', IR: 'ADD', ACC: '30' },
+            hud: [
+                ['지금 단계', '사이클 사이', 'warn'],
+                ['IR', 'ADD', ''],
+                ['끝낸 명령어', '2 개', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '순차 실행했을 때와 같은 상태를 저장하는 인터럽트를 정밀 인터럽트라고 부릅니다.'
+            },
+            value: 2
         }
     ];
 
@@ -128,7 +185,9 @@
      * @param i 레지스터 칸 번호
      * @returns 왼쪽 x
      */
-    function regX(i) { return -200 + i * 82; }
+    function regX(i) {
+        return -200 + i * 82;
+    }
 
     /**
      * 메모리 칸 하나의 높이. 글자 크기를 따라간다. 폰에서는 글자에 최소 크기가 걸려
@@ -137,7 +196,9 @@
      * @param k 그리기 도구 묶음(kit)
      * @returns 높이
      */
-    function cellH(k) { return k.textW('가', 8) * 1.4; }
+    function cellH(k) {
+        return k.textW('가', 8) * 1.4;
+    }
 
     /**
      * 레지스터 칸의 높이.
@@ -145,7 +206,9 @@
      * @param k 그리기 도구 묶음(kit)
      * @returns 높이
      */
-    function regH(k) { return k.textW('가', 9) * 1.45; }
+    function regH(k) {
+        return k.textW('가', 9) * 1.45;
+    }
 
     /**
      * 메모리 칸 i 의 위쪽 y.
@@ -154,7 +217,9 @@
      * @param i 메모리 칸 번호
      * @returns 위쪽 y
      */
-    function cellY(k, i) { return -100 + i * (cellH(k) + 4); }
+    function cellY(k, i) {
+        return -100 + i * (cellH(k) + 4);
+    }
 
     /**
      * 레지스터 칸과 메모리 칸을 잇는 길. 모든 메모리 접근이 이 길을 지난다.
@@ -181,7 +246,9 @@
      */
     function along(pts, p) {
         var total = 0, i, len;
-        for (i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        for (i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[
+            i - 1
+        ][0], pts[i][1] - pts[i - 1][1]);
         var d = p * total;
         for (i = 1; i < pts.length; i++) {
             len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
@@ -234,6 +301,7 @@
             { tone: 'ok', text: '실행 — 데이터' },
             { tone: 'calm', text: '아직 지나지 않은 길' }
         ],
+
         /**
          * 인출 · 해독 · 실행 삼각형과 레지스터, 메모리 칸을 그린다.
          * 명령어 하나가 현재 단계에서 부품 사이를 오가고, 인터럽트 단계는 ISR 로 빠지는 길을 보인다.
@@ -246,7 +314,9 @@
          */
         scene: function (svg, step, prev, t, k) {
             var cur = -1;
-            PHASES.forEach(function (P, i) { if (P.key === step.at) cur = i; });
+            PHASES.forEach(function (P, i) {
+                if (P.key === step.at) cur = i;
+            });
 
             EDGES.forEach(function (E, i) {
                 var on = step.edge === i;
@@ -271,12 +341,17 @@
                     tone: hit ? 'accent' : 'calm', state: hit ? 'now' : 'done'
                 });
                 k.text(svg, {
-                    x: regX(i) + 36, y: -134 - k.textW('가', 8.5) * 0.75, text: key, size: 8.5, bold: true, dim: !hit
+                    x: regX(i) + 36, y: -134 - k.textW('가', 8.5) * 0.75, text: key, size: 8.5,
+                    bold: true, dim: !hit
                 });
-                var registerText = k.text(svg, { x: regX(i) + 36, y: -134 + rh / 2, text: step.regs[key], size: 9, bold: hit });
+                var registerText = k.text(svg, {
+                    x: regX(i) + 36, y: -134 + rh / 2, text: step.regs[key], size: 9, bold: hit
+                });
                 if (prev && prev.regs[key] !== step.regs[key]) k.mark(registerText, 'label');
             });
-            k.text(svg, { x: 0, y: -134 - k.textW('가', 8.5) * 2.2, text: 'CPU 안의 레지스터', size: 8.5, dim: true });
+            k.text(svg, {
+                x: 0, y: -134 - k.textW('가', 8.5) * 2.2, text: 'CPU 안의 레지스터', size: 8.5, dim: true
+            });
 
             PHASES.forEach(function (P, i) {
                 var state = cur < 0 ? 'idle' : (i === cur ? 'now' : (i < cur ? 'done' : 'idle'));
@@ -289,15 +364,21 @@
                 });
                 var lit = cur < 0 || state !== 'idle';
                 var y = P.cy - rise;
-                k.icon(svg, { x: P.cx, y: y - k.u(13), kind: P.icon, size: 14, op: lit ? 0.85 : 0.3 });
-                k.text(svg, { x: P.cx, y: y + k.u(12), text: P.name, size: 12, bold: true, dim: !lit });
+                k.icon(svg, {
+                    x: P.cx, y: y - k.u(13), kind: P.icon, size: 14, op: lit ? 0.85 : 0.3
+                });
+                k.text(svg, {
+                    x: P.cx, y: y + k.u(12), text: P.name, size: 12, bold: true, dim: !lit
+                });
                 k.text(svg, {
                     x: P.cx, y: P.cy + P.hh + P.body + 32,
                     text: P.note, size: 8.5, dim: !lit, plate: true, wrap: 200, minStage: 480
                 });
             });
 
-            k.text(svg, { x: 246, y: -116, anchor: 'start', text: '메모리 — 명령어와 데이터', size: 8.5, dim: true });
+            k.text(svg, {
+                x: 246, y: -116, anchor: 'start', text: '메모리 — 명령어와 데이터', size: 8.5, dim: true
+            });
             var ch = cellH(k), cpad = k.u(5), cgap = k.u(15), caw = 0, cvw = 0;
             CELLS.forEach(function (C) {
                 caw = Math.max(caw, k.textW(C.addr, 8));
@@ -307,13 +388,16 @@
             CELLS.forEach(function (C, i) {
                 var hit = step.cell === i;
                 var cy = cellY(k, i);
-                k.cell(svg, { x: 246, y: cy, w: ccw, h: ch, r: 4, tone: C.tone, state: hit ? 'now' : 'done' });
+                k.cell(svg, {
+                    x: 246, y: cy, w: ccw, h: ch, r: 4, tone: C.tone, state: hit ? 'now' : 'done'
+                });
                 k.text(svg, {
                     x: 246 + cpad, y: cy + ch / 2, text: C.addr, size: 8,
                     anchor: 'start', bold: true, dim: !hit
                 });
                 k.text(svg, {
-                    x: 246 + ccw - cpad, y: cy + ch / 2, text: C.val, size: 8, anchor: 'end', bold: hit
+                    x: 246 + ccw - cpad, y: cy + ch / 2, text: C.val, size: 8, anchor: 'end',
+                    bold: hit
                 });
             });
             k.line(svg, {
@@ -345,8 +429,12 @@
                     x1: 70, y1: 132, x2: 196, y2: 132,
                     tone: 'warn', w: 2.4, op: op * 0.9, dash: '8 5', arrow: 'end', head: 9
                 });
-                k.text(svg, { x: 136, y: 118, text: 'ISR 로', size: 9.5, bold: true, tone: 'warn', op: op });
-                k.mark(k.circle(svg, { cx: 70, cy: 132, r: 5, tone: 'warn', w: 1.6, op: op }), 'wait');
+                k.text(svg, {
+                    x: 136, y: 118, text: 'ISR 로', size: 9.5, bold: true, tone: 'warn', op: op
+                });
+                k.mark(k.circle(svg, {
+                    cx: 70, cy: 132, r: 5, tone: 'warn', w: 1.6, op: op
+                }), 'wait');
             }
         }
     });

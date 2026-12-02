@@ -8,7 +8,7 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var INS = [
         { name: 'I1 LOAD r1', dur: 6, dep: -1, tone: 'bad' },
@@ -17,10 +17,10 @@
         { name: 'I4 SUB  r4', dur: 1, dep: 2, tone: 'accent' },
         { name: 'I5 ADD  r7', dur: 1, dep: -1, tone: 'ok' }
     ];
+
     var IO_START = [1, 7, 8, 11, 12];
     var OO_START = [1, 7, 3, 6, 5];
     var IO_TOTAL = 12, OO_TOTAL = 7;
-
     var CYC = 13;
     var CW = 46;
     var LANE = 56;
@@ -35,68 +35,122 @@
 
     var STEPS = [
         {
-            key: 'stall', name: '막힘', sched: 'io', show: [0], value: 0,
-            kind: '원리', goal: 0,
+            key: 'stall', name: '막힘', kind: '원리', goal: 0,
             title: 'I1 이 메모리를 기다립니다',
             body: '<code>I1 LOAD</code> 가 캐시 미스로 <code>6</code> 사이클을 기다립니다. 뒤의 명령어들은 '
                 + '이미 도착해 있지만 순차 실행에서는 앞이 끝날 때까지 줄을 섭니다.',
-            hud: [['방식', '순차', ''], ['끝난 사이클', '0', ''], ['기다리는 명령', '4 개', 'bad']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: 'I3 · I5 는 r1 과 아무 상관이 없습니다. 기다릴 이유가 없는데 기다리고 있습니다.' }
+            sched: 'io', show: [0],
+            hud: [
+                ['방식', '순차', ''],
+                ['끝난 사이클', '0', ''],
+                ['기다리는 명령', '4 개', 'bad']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: 'I3 · I5 는 r1 과 아무 상관이 없습니다. 기다릴 이유가 없는데 기다리고 있습니다.'
+            },
+            value: 0
         },
         {
-            key: 'io', name: '순차', sched: 'io', show: [0, 1, 2, 3, 4], value: IO_TOTAL,
-            kind: '함정', goal: 0,
+            key: 'io', name: '순차', kind: '함정', goal: 0,
             title: '순차 실행 — 12 사이클',
             body: '다섯 명령을 적힌 순서 그대로 실행하면 <code>12</code> 사이클이 걸립니다. '
                 + 'I1 이 기다리는 동안 연산 장치는 아무 일도 하지 않습니다.',
-            hud: [['방식', '순차', 'bad'], ['끝난 사이클', '12', 'bad'], ['노는 사이클', '5 개', 'bad']],
-            deltas: [['-', '총 12 사이클'], ['-', 'I1 이 막는 동안 전부 정지']]
+            sched: 'io', show: [0, 1, 2, 3, 4],
+            hud: [
+                ['방식', '순차', 'bad'],
+                ['끝난 사이클', '12', 'bad'],
+                ['노는 사이클', '5 개', 'bad']
+            ],
+            deltas: [
+                ['-', '총 12 사이클'],
+                ['-', 'I1 이 막는 동안 전부 정지']
+            ],
+            value: IO_TOTAL
         },
         {
-            key: 'start', name: '끼어듦', sched: 'oo', show: [0, 2], value: 0,
-            kind: '원리', goal: 1,
+            key: 'start', name: '끼어듦', kind: '원리', goal: 1,
             title: '비순차 — 상관없는 명령을 먼저',
             body: '<code>I3 MUL</code> 은 피연산자 <code>r5 · r6</code> 이 이미 준비돼 있습니다. I1 과 아무 관계가 없으니 '
                 + '사이클 <code>3</code> 에 먼저 시작합니다. 순서를 어긴 것이 아니라 <strong>결과 순서만 지키면 됩니다</strong>.',
-            hud: [['방식', '비순차', 'good'], ['끝난 사이클', '0', ''], ['먼저 실행', 'I3', 'good']],
-            deltas: [['~', '방식: 순차 → 비순차'], ['+', 'I3 를 사이클 3 에 끼워 넣음']]
+            sched: 'oo', show: [0, 2],
+            hud: [
+                ['방식', '비순차', 'good'],
+                ['끝난 사이클', '0', ''],
+                ['먼저 실행', 'I3', 'good']
+            ],
+            deltas: [
+                ['~', '방식: 순차 → 비순차'],
+                ['+', 'I3 를 사이클 3 에 끼워 넣음']
+            ],
+            value: 0
         },
         {
-            key: 'fill', name: '채움', sched: 'oo', show: [0, 2, 4, 3], value: 0,
-            kind: '원리', goal: 2,
+            key: 'fill', name: '채움', kind: '원리', goal: 2,
             title: '빈 자리를 계속 채웁니다',
-            body: '<code>I5</code> 는 도착하자마자 실행합니다. <code>I4</code> 는 I3 의 결과 <code>r4</code> 가 나온 뒤인 '
-                + '사이클 <code>6</code> 에 실행합니다. 모두 I1 이 메모리를 기다리는 동안 끝난 일입니다.',
-            hud: [['방식', '비순차', 'good'], ['끝난 사이클', '0', ''], ['먼저 실행', 'I3 · I4 · I5', 'good']],
-            deltas: [['+', 'I5 는 도착 즉시'], ['+', 'I4 는 r4 가 준비된 뒤'],
-                     ['~', '노는 사이클이 줄어든다']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '무엇을 먼저 할 수 있는지는 피연산자가 준비됐는지로 가립니다. 준비된 것부터 내보냅니다.' }
+            body: '<code>I5</code> 는 도착하자마자 실행합니다. <code>I4</code> 는 I3 의 결과 <code>r4</code> 가 나온 '
+                + '뒤인 사이클 <code>6</code> 에 실행합니다. 모두 I1 이 메모리를 기다리는 동안 끝난 일입니다.',
+            sched: 'oo', show: [0, 2, 4, 3],
+            hud: [
+                ['방식', '비순차', 'good'],
+                ['끝난 사이클', '0', ''],
+                ['먼저 실행', 'I3 · I4 · I5', 'good']
+            ],
+            deltas: [
+                ['+', 'I5 는 도착 즉시'],
+                ['+', 'I4 는 r4 가 준비된 뒤'],
+                ['~', '노는 사이클이 줄어든다']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '무엇을 먼저 할 수 있는지는 피연산자가 준비됐는지로 가립니다. 준비된 것부터 내보냅니다.'
+            },
+            value: 0
         },
         {
-            key: 'oo', name: '비순차', sched: 'oo', show: [0, 1, 2, 3, 4], value: OO_TOTAL,
-            kind: '원리', goal: 2,
+            key: 'oo', name: '비순차', kind: '원리', goal: 2,
             title: '비순차 실행 — 7 사이클',
             body: 'I1 이 끝나자 기다리던 <code>I2</code> 가 사이클 <code>7</code> 에 실행되고 전부 끝납니다. '
                 + '<code>12</code> 사이클이 <code>7</code> 사이클로 줄었습니다.',
-            hud: [['방식', '비순차', 'good'], ['끝난 사이클', '7', 'good'], ['줄어든 사이클', '5 개', 'good']],
-            deltas: [['~', '총 사이클: 12 → 7'], ['+', '기다리는 시간을 다른 일로 채웠다']]
+            sched: 'oo', show: [0, 1, 2, 3, 4],
+            hud: [
+                ['방식', '비순차', 'good'],
+                ['끝난 사이클', '7', 'good'],
+                ['줄어든 사이클', '5 개', 'good']
+            ],
+            deltas: [
+                ['~', '총 사이클: 12 → 7'],
+                ['+', '기다리는 시간을 다른 일로 채웠다']
+            ],
+            value: OO_TOTAL
         },
         {
-            key: 'dep', name: '정리', sched: 'oo', show: [0, 1, 2, 3, 4], value: OO_TOTAL, mark: true,
-            kind: '함정', goal: 3,
+            key: 'dep', name: '정리', kind: '함정', goal: 3,
             title: '진짜 의존은 앞당길 수 없습니다',
             body: '<code>I2</code> 는 I1 이 만든 <code>r1</code> 이 있어야 합니다. 이런 의존은 비순차 실행으로도 '
                 + '앞당기지 못합니다. 비순차 실행은 <strong>기다리는 시간을 다른 독립 명령으로 채우는</strong> 방식이지, '
                 + '의존을 없애는 방식이 아닙니다.',
-            hud: [['방식', '비순차', 'good'], ['끝난 사이클', '7', 'good'], ['앞당길 수 없는 명령', 'I2', 'warn']],
-            deltas: [['-', 'I2 는 끝까지 사이클 7'], ['+', '독립 명령이 많을수록 이득이 크다']]
+            sched: 'oo', show: [0, 1, 2, 3, 4], mark: true,
+            hud: [
+                ['방식', '비순차', 'good'],
+                ['끝난 사이클', '7', 'good'],
+                ['앞당길 수 없는 명령', 'I2', 'warn']
+            ],
+            deltas: [
+                ['-', 'I2 는 끝까지 사이클 7'],
+                ['+', '독립 명령이 많을수록 이득이 크다']
+            ],
+            value: OO_TOTAL
         }
     ];
 
     var FOCUS = '-440 -250 760 480';
-    STEPS.forEach(function (s) { s.focus = FOCUS; });
+
+    STEPS.forEach(function (s) {
+        s.focus = FOCUS;
+    });
 
     /**
      * 사이클 c 의 왼쪽 끝 x.
@@ -104,7 +158,9 @@
      * @param c 사이클 번호(1 부터)
      * @returns 왼쪽 끝 x
      */
-    function cx(c) { return -CYC * CW / 2 + (c - 1) * CW; }
+    function cx(c) {
+        return -CYC * CW / 2 + (c - 1) * CW;
+    }
 
     window.CsFlow.viz25.stage({
         mount: mount,
@@ -120,6 +176,7 @@
             { tone: 'ok', text: '먼저 실행할 수 있는 명령' },
             { tone: 'warn', text: '앞 결과를 기다리는 명령' }
         ],
+
         /**
          * 명령어 다섯 개를 사이클 눈금 위의 막대로 그린다. 순차 · 비순차 배치, 의존 화살표,
          * 총 사이클을 보인다.
@@ -165,7 +222,9 @@
                         x: cx(1), y: y - 17, w: CW * ins.dur, h: 34, r: 3,
                         tone: 'calm', state: 'idle'
                     });
-                    if (ins.dur > 1) k.text(svg, { x: cx(1) + w / 2, y: y, text: '대기', size: 8.5, dim: true });
+                    if (ins.dur > 1) k.text(svg, {
+                        x: cx(1) + w / 2, y: y, text: '대기', size: 8.5, dim: true
+                    });
                     return;
                 }
 

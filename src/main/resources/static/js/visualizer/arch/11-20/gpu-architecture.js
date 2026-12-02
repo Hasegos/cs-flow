@@ -8,12 +8,11 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var ELEMS = 32;
     var CPU_CORES = 4;
     var GPU_CORES = 32;
-
     var CPU = { cx: -185, cy: -95, hw: 86, hh: 27, body: 34 };
     var GPU = { cx: 185, cy: -95, hw: 86, hh: 27, body: 34 };
 
@@ -26,53 +25,96 @@
 
     var STEPS = [
         {
-            key: 'work', name: '할 일', cpu: false, gpu: false, value: 0,
-            kind: '원리', goal: 0,
+            key: 'work', name: '할 일', kind: '원리', goal: 0,
             title: '원소 32 개를 더합니다',
             body: '길이 <code>32</code> 인 배열 둘을 원소끼리 더합니다. 원소마다 하는 일은 같고 서로 영향을 주지 않습니다. '
                 + '이런 일을 어떻게 나눠 하느냐가 CPU 와 GPU 의 갈림길입니다.',
-            hud: [['맡길 일', '원소 32 개', ''], ['필요한 횟수', '0 번', ''], ['코어 수', '—', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '원소끼리 독립이라 순서가 없습니다. 몇 개든 동시에 해도 됩니다.' }
+            cpu: false, gpu: false,
+            hud: [
+                ['맡길 일', '원소 32 개', ''],
+                ['필요한 횟수', '0 번', ''],
+                ['코어 수', '—', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '원소끼리 독립이라 순서가 없습니다. 몇 개든 동시에 해도 됩니다.'
+            },
+            value: 0
         },
         {
-            key: 'cpu', name: 'CPU', cpu: true, gpu: false, value: 8,
-            kind: '원리', goal: 1,
+            key: 'cpu', name: 'CPU', kind: '원리', goal: 1,
             title: 'CPU — 크고 영리한 코어 몇 개',
             body: '코어 <code>4</code> 개가 한 번에 4 개씩 맡으면 <code>8</code> 번 돌아야 끝납니다. '
                 + '대신 코어마다 큰 캐시와 복잡한 제어 장치가 있어 한 코어가 빠르고 영리합니다.',
-            hud: [['맡길 일', '원소 32 개', ''], ['필요한 횟수', '8 번', 'warn'], ['코어 수', '4 개', '']],
-            deltas: [['+', '코어 하나가 빠르고 똑똑하다'], ['-', '한 번에 4 개씩 — 8 번 반복']]
+            cpu: true, gpu: false,
+            hud: [
+                ['맡길 일', '원소 32 개', ''],
+                ['필요한 횟수', '8 번', 'warn'],
+                ['코어 수', '4 개', '']
+            ],
+            deltas: [
+                ['+', '코어 하나가 빠르고 똑똑하다'],
+                ['-', '한 번에 4 개씩 — 8 번 반복']
+            ],
+            value: 8
         },
         {
-            key: 'gpu', name: 'GPU', cpu: true, gpu: true, value: 1,
-            kind: '원리', goal: 1,
+            key: 'gpu', name: 'GPU', kind: '원리', goal: 1,
             title: 'GPU — 단순한 코어 아주 많이',
             body: '코어 <code>32</code> 개가 한 번에 32 개를 맡으면 <code>1</code> 번에 끝납니다. '
                 + '코어마다 제어 장치와 캐시를 줄이고 그 자리에 연산 장치를 더 넣은 구조입니다.',
-            hud: [['맡길 일', '원소 32 개', ''], ['필요한 횟수', '1 번', 'good'], ['코어 수', '32 개', 'good']],
-            deltas: [['~', '필요한 횟수: 8 → 1'], ['+', '같은 일을 한 번에 몰아 끝냄'],
-                     ['-', '코어 하나의 속도는 CPU 가 빠를 수 있다']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '같은 칩 면적에 큰 코어 몇 개를 넣을지, 작은 코어 수천 개를 넣을지의 선택입니다.' }
+            cpu: true, gpu: true,
+            hud: [
+                ['맡길 일', '원소 32 개', ''],
+                ['필요한 횟수', '1 번', 'good'],
+                ['코어 수', '32 개', 'good']
+            ],
+            deltas: [
+                ['~', '필요한 횟수: 8 → 1'],
+                ['+', '같은 일을 한 번에 몰아 끝냄'],
+                ['-', '코어 하나의 속도는 CPU 가 빠를 수 있다']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '같은 칩 면적에 큰 코어 몇 개를 넣을지, 작은 코어 수천 개를 넣을지의 선택입니다.'
+            },
+            value: 1
         },
         {
-            key: 'limit', name: '조건', cpu: true, gpu: true, value: 1, few: true,
-            kind: '함정', goal: 2,
+            key: 'limit', name: '조건', kind: '함정', goal: 2,
             title: '이득은 조건이 맞을 때만',
             body: '원소가 몇 개뿐이면 GPU 코어 대부분이 놉니다. 앞 결과를 써야 하는 일이라면 동시에 할 수도 없습니다. '
                 + '한 가지 일을 빨리 끝내는 것만 보면 코어 하나가 빠른 CPU 가 유리합니다.',
-            hud: [['맡길 일', '원소 4 개', 'bad'], ['필요한 횟수', '1 번', ''], ['코어 수', '32 개 중 4 개만 일함', 'bad']],
-            deltas: [['-', '원소가 적으면 코어 28 개가 논다'], ['-', '앞 결과에 기대면 나눌 수 없다']]
+            cpu: true, gpu: true, few: true,
+            hud: [
+                ['맡길 일', '원소 4 개', 'bad'],
+                ['필요한 횟수', '1 번', ''],
+                ['코어 수', '32 개 중 4 개만 일함', 'bad']
+            ],
+            deltas: [
+                ['-', '원소가 적으면 코어 28 개가 논다'],
+                ['-', '앞 결과에 기대면 나눌 수 없다']
+            ],
+            value: 1
         },
         {
-            key: 'tradeoff', name: '정리', cpu: true, gpu: true, value: 1,
-            kind: '트레이드오프', goal: 3,
+            key: 'tradeoff', name: '정리', kind: '트레이드오프', goal: 3,
             title: '지연이냐 처리량이냐',
             body: 'CPU 는 한 작업을 빨리 끝내는 쪽(지연), GPU 는 많은 작업을 한꺼번에 흘려보내는 쪽(처리량)에 맞춘 설계입니다. '
                 + '어느 쪽이 낫다기보다 <strong>알맞은 일이 다릅니다</strong>.',
-            hud: [['맡길 일', '원소 32 개', ''], ['필요한 횟수', '1 번', 'good'], ['코어 수', '32 개', 'good']],
-            deltas: [['+', 'CPU — 복잡하고 순서 있는 일'], ['+', 'GPU — 단순하고 양 많은 일']]
+            cpu: true, gpu: true,
+            hud: [
+                ['맡길 일', '원소 32 개', ''],
+                ['필요한 횟수', '1 번', 'good'],
+                ['코어 수', '32 개', 'good']
+            ],
+            deltas: [
+                ['+', 'CPU — 복잡하고 순서 있는 일'],
+                ['+', 'GPU — 단순하고 양 많은 일']
+            ],
+            value: 1
         }
     ];
 
@@ -120,6 +162,7 @@
             { tone: 'ok', text: 'GPU — 단순하고 많은 코어' },
             { tone: 'calm', text: '쉬고 있는 코어' }
         ],
+
         /**
          * 같은 합산 작업을 CPU 와 GPU 코어 격자에 나눠 그리고, 일하는 코어 수와 끝나는 데 걸리는 횟수를 보인다.
          * 원소가 적은 단계에서는 놀게 되는 GPU 코어에 효과를 낸다.
@@ -157,8 +200,12 @@
                     cx: b.cx, cy: b.cy, hw: b.hw, hh: b.hh, body: b.body,
                     tone: tone, state: on ? 'now' : 'idle'
                 });
-                k.icon(svg, { x: b.cx, y: b.cy - k.u(12), kind: 'chip', size: 13, op: on ? 0.85 : 0.35 });
-                k.text(svg, { x: b.cx, y: b.cy + k.u(11), text: name, size: 11, bold: true, dim: !on });
+                k.icon(svg, {
+                    x: b.cx, y: b.cy - k.u(12), kind: 'chip', size: 13, op: on ? 0.85 : 0.35
+                });
+                k.text(svg, {
+                    x: b.cx, y: b.cy + k.u(11), text: name, size: 11, bold: true, dim: !on
+                });
 
                 var gy = b.cy + b.hh + b.body + k.u(50);
                 var gh = grid(k, svg, b.cx, gy, cores, cols, size, tone, busy);

@@ -8,12 +8,11 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var BITS = '01000001010001100000000000000000';
     var SIGN_N = 1, EXP_N = 8, MANT_N = 23;
     var VALUE = 12.375;
-
     var BW = 21, BGAP = 2.5;
     var ROW_BIT = -170;
 
@@ -32,51 +31,107 @@
 
     var STEPS = [
         {
-            key: 'layout', name: '배치', at: -1, value: 0, kind: '원리', goal: 0,
+            key: 'layout', name: '배치', kind: '원리', goal: 0,
             title: '32비트를 세 토막으로 끊습니다',
             body: '단정밀도(<code>float</code>)는 맨 앞 <code>1</code> 비트가 부호, 다음 <code>8</code> 비트가 지수, '
                 + '나머지 <code>23</code> 비트가 가수입니다. 정수처럼 한 덩어리로 읽지 않습니다.',
-            hud: [['부호', '—', ''], ['지수', '—', ''], ['가수', '—', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '부동소수점은 수를 "부호 × 가수 × 2의 거듭제곱" 꼴로 나눠 담습니다. 과학적 표기법과 같은 생각입니다.' }
+            at: -1,
+            hud: [
+                ['부호', '—', ''],
+                ['지수', '—', ''],
+                ['가수', '—', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '부동소수점은 수를 "부호 × 가수 × 2의 거듭제곱" 꼴로 나눠 담습니다. 과학적 표기법과 같은 생각입니다.'
+            },
+            value: 0
         },
         {
-            key: 'sign', name: '부호', at: 0, value: 0, kind: '원리', goal: 0,
+            key: 'sign', name: '부호', kind: '원리', goal: 0,
             title: '맨 앞 한 비트가 부호',
             body: '부호 비트 <code>s = 0</code> 이므로 양수입니다. 값에 곱해지는 부호는 '
                 + '<code>(−1)<sup>0</sup> = +1</code> 입니다. 비트가 1 이면 음수가 됩니다.',
-            hud: [['부호', '0 → +', 'good'], ['지수', '—', ''], ['가수', '—', '']],
-            deltas: [['~', '부호: — → +1']]
+            at: 0,
+            hud: [
+                ['부호', '0 → +', 'good'],
+                ['지수', '—', ''],
+                ['가수', '—', '']
+            ],
+            deltas: [
+                ['~', '부호: — → +1']
+            ],
+            value: 0
         },
         {
-            key: 'exp', name: '지수', at: 1, value: 0, kind: '원리', goal: 1,
+            key: 'exp', name: '지수', kind: '원리', goal: 1,
             title: '지수에서 127 을 뺍니다',
-            body: '지수 비트 <code>10000010</code> 은 <code>130</code> 입니다. 여기서 바이어스 <code>127</code> 을 빼서 '
-                + '실제 지수 <code>3</code> 을 얻습니다. 음수 지수도 담으려고 이렇게 치우쳐 저장합니다.',
-            hud: [['부호', '0 → +', 'good'], ['지수', '130 − 127 = 3', 'good'], ['가수', '—', '']],
-            deltas: [['~', '지수: — → 2³ = 8'], ['+', '바이어스 덕분에 −126 까지 담을 수 있다']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '빼지 않고 그대로 두면 지수를 음수로 쓸 수 없습니다. 127 을 더해 저장하고 읽을 때 빼는 방식입니다.' }
+            body: '지수 비트 <code>10000010</code> 은 <code>130</code> 입니다. 여기서 바이어스 <code>127</code> '
+                + '을 빼서 실제 지수 <code>3</code> 을 얻습니다. 음수 지수도 담으려고 이렇게 치우쳐 저장합니다.',
+            at: 1,
+            hud: [
+                ['부호', '0 → +', 'good'],
+                ['지수', '130 − 127 = 3', 'good'],
+                ['가수', '—', '']
+            ],
+            deltas: [
+                ['~', '지수: — → 2³ = 8'],
+                ['+', '바이어스 덕분에 −126 까지 담을 수 있다']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '빼지 않고 그대로 두면 지수를 음수로 쓸 수 없습니다. 127 을 더해 저장하고 읽을 때 빼는 방식입니다.'
+            },
+            value: 0
         },
         {
-            key: 'mant', name: '가수', at: 2, value: 0, kind: '원리', goal: 2,
+            key: 'mant', name: '가수', kind: '원리', goal: 2,
             title: '앞의 1 은 적지 않습니다',
             body: '정규화된 수는 항상 <code>1.xxx</code> 꼴이라 맨 앞의 1 이 뻔합니다. 그래서 비트에 적지 않고 '
                 + '읽을 때 되살립니다. <code>1 + f / 2²³ = 1.546875</code> 입니다.',
-            hud: [['부호', '0 → +', 'good'], ['지수', '130 − 127 = 3', 'good'], ['가수', '1.546875', 'good']],
-            deltas: [['~', '가수: — → 1.546875'], ['+', '적지 않은 1 비트만큼 정밀도를 벌었다']]
+            at: 2,
+            hud: [
+                ['부호', '0 → +', 'good'],
+                ['지수', '130 − 127 = 3', 'good'],
+                ['가수', '1.546875', 'good']
+            ],
+            deltas: [
+                ['~', '가수: — → 1.546875'],
+                ['+', '적지 않은 1 비트만큼 정밀도를 벌었다']
+            ],
+            value: 0
         },
         {
-            key: 'value', name: '값', at: 3, value: VALUE, kind: '원리', goal: 3,
+            key: 'value', name: '값', kind: '원리', goal: 3,
             title: '셋을 곱하면 값이 나옵니다',
             body: '<code>+1 × 1.546875 × 2³ = 12.375</code> 입니다. 세 토막은 따로 뜻이 없고 곱해져야 수가 됩니다. '
                 + '그래서 부동소수점 비트를 정수처럼 비교하면 엉뚱한 결과가 나옵니다.',
-            hud: [['부호', '+', 'good'], ['지수', '2³ = 8', 'good'], ['가수', '1.546875', 'good']],
-            deltas: [['+', '값: 12.375'], ['-', '정수처럼 읽으면 전혀 다른 수']],
-            callout: { kind: 'warn', title: '함정',
-                       body: '10진 소수 0.1 은 2진수로 무한히 반복됩니다. 유한한 비트에는 가장 가까운 값만 담기므로 오차가 생깁니다.' }
+            at: 3,
+            hud: [
+                ['부호', '+', 'good'],
+                ['지수', '2³ = 8', 'good'],
+                ['가수', '1.546875', 'good']
+            ],
+            deltas: [
+                ['+', '값: 12.375'],
+                ['-', '정수처럼 읽으면 전혀 다른 수']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '함정',
+                body: '10진 소수 0.1 은 2진수로 무한히 반복됩니다. 유한한 비트에는 가장 가까운 값만 담기므로 오차가 생깁니다.'
+            },
+            value: VALUE
         }
     ];
+
+    var FOCUS = '-400 -250 800 620';
+
+    STEPS.forEach(function (st) {
+        st.focus = FOCUS;
+    });
 
     /**
      * i 번째 비트 칸의 가운데 x.
@@ -101,9 +156,6 @@
         return [SIGN_N + EXP_N, MANT_N];
     }
 
-    var FOCUS = '-400 -250 800 620';
-    STEPS.forEach(function (st) { st.focus = FOCUS; });
-
     window.CsFlow.viz25.stage({
         mount: mount,
         title: 'IEEE 754 부동소수점',
@@ -118,6 +170,7 @@
             { tone: 'accent', text: '지수 8비트' },
             { tone: 'ok', text: '가수 23비트' }
         ],
+
         /**
          * 32비트를 부호 · 지수 · 가수로 끊고, 각 토막이 만드는 값을 그린다.
          * 마지막 단계에서 세 값이 곱해져 12.375 가 되는 모습을 보인다.
@@ -150,7 +203,8 @@
                     tone: P.tone, w: on ? 2.2 : 1.4, op: on ? 0.9 : 0.3
                 });
                 k.text(svg, {
-                    x: p === 2 ? (x0 + x1) / 2 : x0 + (p === 1 ? 44 : 0), y: ROW_BIT - 52, anchor: p === 2 ? 'middle' : 'start',
+                    x: p === 2 ? (x0 + x1) / 2 : x0 + (p === 1 ? 44 : 0), y: ROW_BIT - 52,
+                    anchor: p === 2 ? 'middle' : 'start',
                     text: p === 0 ? P.name : P.name + ' ' + sp[1] + '비트', size: 10, bold: true,
                     tone: on ? P.tone : undefined, dim: !on
                 });

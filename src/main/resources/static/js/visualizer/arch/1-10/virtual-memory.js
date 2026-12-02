@@ -8,17 +8,33 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var PLANE = window.CsFlow.viz25.project.plane;
 
     var NODES = {
-        cpu:  { x: -235, y: -120, minHw: 46, hh: 22, body: 30, name: 'CPU',          tone: 'accent', icon: 'chip',  sub: null },
-        tlb:  { x: -70,  y: -120, minHw: 46, hh: 22, body: 30, name: 'TLB',          tone: 'accent', icon: 'bolt',  sub: '변환 캐시' },
-        ram:  { x: 125,  y: -120, minHw: 50, hh: 23, body: 31, name: '물리 메모리',   tone: 'ok',     icon: 'stack', sub: '프레임' },
-        pt:   { x: -5,   y: 44,   minHw: 54, hh: 24, body: 32, name: '페이지 테이블', tone: 'calm',   icon: 'file',  sub: 'VPN → PFN' },
-        disk: { x: 215,  y: 44,   minHw: 44, hh: 21, body: 29, name: '디스크',        tone: 'warn',   icon: 'disk',  sub: '스왑 영역' }
+        cpu:  {
+            x: -235, y: -120, minHw: 46, hh: 22, body: 30, name: 'CPU', tone: 'accent',
+            icon: 'chip', sub: null
+        },
+        tlb:  {
+            x: -70, y: -120, minHw: 46, hh: 22, body: 30, name: 'TLB', tone: 'accent', icon: 'bolt',
+            sub: '변환 캐시'
+        },
+        ram:  {
+            x: 125, y: -120, minHw: 50, hh: 23, body: 31, name: '물리 메모리', tone: 'ok', icon: 'stack',
+            sub: '프레임'
+        },
+        pt:   {
+            x: -5, y: 44, minHw: 54, hh: 24, body: 32, name: '페이지 테이블', tone: 'calm', icon: 'file',
+            sub: 'VPN → PFN'
+        },
+        disk: {
+            x: 215, y: 44, minHw: 44, hh: 21, body: 29, name: '디스크', tone: 'warn', icon: 'disk',
+            sub: '스왑 영역'
+        }
     };
+
     var ORDER = ['cpu', 'tlb', 'ram', 'pt', 'disk'];
 
     var GOALS = [
@@ -32,60 +48,102 @@
         {
             key: 'split', name: '주소 쪼개기', kind: '원리', goal: 0,
             title: '가상 주소를 둘로 나눕니다',
-            path: ['cpu'], vpn: 'VPN 1',
             body: 'CPU 는 물리 주소가 아니라 가상 주소로 요청합니다. 하드웨어는 이 주소를 페이지 번호(VPN)와 '
                 + '페이지 안의 위치(Offset)로 나눠, VPN 만 물리 프레임 번호(PFN)로 바꾸고 Offset 은 그대로 붙입니다. '
                 + '페이지 크기는 보통 <code>4KB</code>입니다.',
-            hud: [['가상 주소', '0x1000', ''], ['쪼개기', 'VPN 1 + Offset', ''], ['물리 주소', '변환 전', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '바꿀 것은 페이지 번호뿐입니다. 그래서 변환 표는 주소마다가 아니라 페이지마다 한 줄입니다.' }
+            path: ['cpu'], vpn: 'VPN 1',
+            hud: [
+                ['가상 주소', '0x1000', ''],
+                ['쪼개기', 'VPN 1 + Offset', ''],
+                ['물리 주소', '변환 전', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '바꿀 것은 페이지 번호뿐입니다. 그래서 변환 표는 주소마다가 아니라 페이지마다 한 줄입니다.'
+            }
         },
         {
             key: 'tlbhit', name: 'TLB 히트', kind: '원리', goal: 1,
             title: 'TLB 에 답이 있으면',
-            path: ['cpu', 'tlb', 'ram'], vpn: 'VPN 1',
             body: '가상 주소 <code>0x1000</code> 을 요청합니다. TLB 에 VPN 1 → PFN 5 가 들어 있어 히트입니다. '
                 + '페이지 테이블을 보지 않고 물리 주소 <code>0x5000</code> 으로 바꿔 바로 물리 메모리에 접근합니다.',
-            hud: [['가상 주소', '0x1000', ''], ['변환', 'VPN 1 → PFN 5', 'good'], ['물리 주소', '0x5000', 'good']],
-            deltas: [['~', '들른 곳: CPU → TLB → 물리 메모리']]
+            path: ['cpu', 'tlb', 'ram'], vpn: 'VPN 1',
+            hud: [
+                ['가상 주소', '0x1000', ''],
+                ['변환', 'VPN 1 → PFN 5', 'good'],
+                ['물리 주소', '0x5000', 'good']
+            ],
+            deltas: [
+                ['~', '들른 곳: CPU → TLB → 물리 메모리']
+            ]
         },
         {
             key: 'tlbmiss', name: 'TLB 미스', kind: '원리', goal: 2,
             title: 'TLB 에 없으면 표를 봅니다',
-            path: ['cpu', 'tlb', 'pt', 'tlb', 'ram'], vpn: 'VPN 2', fail: 'tlb', failT: 0.25,
             body: '<code>0x2000</code> 은 TLB 에 없습니다(미스). 페이지 테이블에서 VPN 2 → PFN 8 을 찾아 TLB 에 '
                 + '채워 넣고 물리 메모리에 접근합니다. 데이터는 이미 메모리에 있으니 디스크는 건드리지 않습니다.',
-            hud: [['가상 주소', '0x2000', ''], ['변환', 'VPN 2 → PFN 8', 'warn'], ['물리 주소', '0x8000', 'warn']],
-            deltas: [['~', '들른 곳: TLB → 페이지 테이블 → 물리 메모리'], ['+', 'TLB 에 VPN 2 → PFN 8 등록']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: 'TLB 미스는 표를 한 번 더 걸어 내려가는 비용(구조에 따라 대략 10~100 사이클)입니다. '
-                           + '페이지 폴트와는 다릅니다.' }
+            path: ['cpu', 'tlb', 'pt', 'tlb', 'ram'], vpn: 'VPN 2', fail: 'tlb', failT: 0.25,
+            hud: [
+                ['가상 주소', '0x2000', ''],
+                ['변환', 'VPN 2 → PFN 8', 'warn'],
+                ['물리 주소', '0x8000', 'warn']
+            ],
+            deltas: [
+                ['~', '들른 곳: TLB → 페이지 테이블 → 물리 메모리'],
+                ['+', 'TLB 에 VPN 2 → PFN 8 등록']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: 'TLB 미스는 표를 한 번 더 걸어 내려가는 비용(구조에 따라 대략 10~100 사이클)입니다. '
+                    + '페이지 폴트와는 다릅니다.'
+            }
         },
         {
             key: 'tlbhit2', name: '다시 히트', kind: '원리', goal: 2,
             title: '같은 페이지를 다시',
-            path: ['cpu', 'tlb', 'ram'], vpn: 'VPN 2',
             body: '같은 <code>0x2000</code> 을 다시 요청합니다. 방금 TLB 에 채워 둔 변환이 있으니 이번에는 '
                 + '페이지 테이블을 보지 않습니다. 지역성 덕분에 TLB 히트율은 대체로 아주 높습니다.',
-            hud: [['가상 주소', '0x2000', ''], ['변환', 'VPN 2 → PFN 8', 'good'], ['물리 주소', '0x8000', 'good']],
-            deltas: [['~', '페이지 테이블 조회: 1회 → 0회'], ['+', '같은 주소를 두 번째부터는 TLB 에서 끝냅니다']]
+            path: ['cpu', 'tlb', 'ram'], vpn: 'VPN 2',
+            hud: [
+                ['가상 주소', '0x2000', ''],
+                ['변환', 'VPN 2 → PFN 8', 'good'],
+                ['물리 주소', '0x8000', 'good']
+            ],
+            deltas: [
+                ['~', '페이지 테이블 조회: 1회 → 0회'],
+                ['+', '같은 주소를 두 번째부터는 TLB 에서 끝냅니다']
+            ]
         },
         {
             key: 'fault', name: '페이지 폴트', kind: '함정', goal: 3,
             title: '메모리에 페이지가 없을 때',
-            path: ['cpu', 'tlb', 'pt', 'disk', 'ram'], vpn: 'VPN 3', fail: 'pt', failT: 0.5,
             body: '<code>0x3000</code> 은 TLB 에도 페이지 테이블에도 쓸 수 있는 매핑이 없습니다. CPU 가 예외를 올리고, '
                 + '운영체제가 디스크에서 페이지를 읽어 빈 프레임에 올린 뒤 페이지 테이블과 TLB 를 갱신하고 '
                 + '폴트가 났던 명령어를 처음부터 다시 실행합니다.',
-            hud: [['가상 주소', '0x3000', ''], ['변환', 'VPN 3 → 없음', 'bad'], ['물리 주소', '0xC000', 'bad']],
-            deltas: [['~', '들른 곳: 페이지 테이블 → 디스크 → 물리 메모리'],
-                     ['-', '디스크 읽기: 메모리 접근보다 수백에서 수만 배 느림'],
-                     ['+', '표를 갱신하고 명령어를 다시 실행']],
-            callout: { kind: 'warn', title: '주의',
-                       body: '폴트 처리에 디스크 읽기가 끼면 그 한 번이 메모리 접근 수만 번 값입니다. '
-                           + '폴트가 너무 잦아 일보다 페이지 교체에 시간을 더 쓰는 상태를 스래싱이라 합니다.' }
+            path: ['cpu', 'tlb', 'pt', 'disk', 'ram'],
+            vpn: 'VPN 3', fail: 'pt', failT: 0.5,
+            hud: [
+                ['가상 주소', '0x3000', ''],
+                ['변환', 'VPN 3 → 없음', 'bad'],
+                ['물리 주소', '0xC000', 'bad']
+            ],
+            deltas: [
+                ['~', '들른 곳: 페이지 테이블 → 디스크 → 물리 메모리'],
+                ['-', '디스크 읽기: 메모리 접근보다 수백에서 수만 배 느림'],
+                ['+', '표를 갱신하고 명령어를 다시 실행']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: '폴트 처리에 디스크 읽기가 끼면 그 한 번이 메모리 접근 수만 번 값입니다. '
+                    + '폴트가 너무 잦아 일보다 페이지 교체에 시간을 더 쓰는 상태를 스래싱이라 합니다.'
+            }
         }
     ];
+
+    for (var si = 1; si < STEPS.length; si++) STEPS[si].focus = '-285 -175 545 330';
 
     /**
      * 요청이 떠다니는 자리. 블록 윗꼭지라 안의 글자를 가리지 않는다.
@@ -147,7 +205,6 @@
         return { x: z[1], y: z[2] };
     }
 
-    for (var si = 1; si < STEPS.length; si++) STEPS[si].focus = '-285 -175 545 330';
     window.CsFlow.viz25.stage({
         mount: mount,
         title: '가상 메모리',
@@ -161,6 +218,7 @@
             { tone: 'ok', text: '물리 메모리' },
             { tone: 'warn', text: '디스크(스왑)' }
         ],
+
         /**
          * CPU · TLB · 물리 메모리 윗줄과 페이지 테이블 · 디스크 아랫줄, 주소 쪼개기를 그린다.
          * 요청이 TLB 히트, TLB 미스, 페이지 폴트 중 어디까지 내려가는지 경로와 효과로 보인다.
@@ -204,11 +262,16 @@
                     tone: bad ? 'bad' : n.tone, state: state, rise: rise
                 });
                 var lit = state !== 'idle';
-                k.icon(svg, { x: n.x, y: n.y - rise - k.u(12), kind: n.icon, size: 13, op: lit ? 0.85 : 0.3 });
-                k.text(svg, { x: n.x, y: n.y - rise + k.u(11), text: n.name, size: 10.5, bold: true, dim: !lit });
+                k.icon(svg, {
+                    x: n.x, y: n.y - rise - k.u(12), kind: n.icon, size: 13, op: lit ? 0.85 : 0.3
+                });
+                k.text(svg, {
+                    x: n.x, y: n.y - rise + k.u(11), text: n.name, size: 10.5, bold: true, dim: !lit
+                });
                 if (n.sub) {
                     k.text(svg, {
-                        x: n.x + (key === 'tlb' ? -16 : 0), y: n.y + n.hh + n.body + 28, text: n.sub, size: 8.5, dim: !lit, plate: true
+                        x: n.x + (key === 'tlb' ? -16 : 0), y: n.y + n.hh + n.body + 28,
+                        text: n.sub, size: 8.5, dim: !lit, plate: true
                     });
                 }
             });
@@ -224,9 +287,15 @@
                 tone: 'accent', state: open ? 'now' : 'done'
             });
             k.cell(svg, { x: cpu.x + 2, y: splitY, w: vw2, h: vh, tone: 'calm', state: 'idle' });
-            k.text(svg, { x: cpu.x - vw1 / 2 - 2, y: splitY + vh / 2, text: step.vpn, size: 9, bold: true });
-            k.text(svg, { x: cpu.x + 2 + vw2 / 2, y: splitY + vh / 2, text: 'Offset', size: 9, dim: !open });
-            k.text(svg, { x: cpu.x, y: splitY + vh + k.u(17), text: '가상 주소', size: 8.5, dim: true });
+            k.text(svg, {
+                x: cpu.x - vw1 / 2 - 2, y: splitY + vh / 2, text: step.vpn, size: 9, bold: true
+            });
+            k.text(svg, {
+                x: cpu.x + 2 + vw2 / 2, y: splitY + vh / 2, text: 'Offset', size: 9, dim: !open
+            });
+            k.text(svg, {
+                x: cpu.x, y: splitY + vh + k.u(17), text: '가상 주소', size: 8.5, dim: true
+            });
 
             if (step.fail && t >= step.failT) {
                 var f = anchor(step.fail);
@@ -239,7 +308,9 @@
             var trail = k.el('g');
             for (var s = 0; s < 6; s++) {
                 var q = trace(k, t * (s / 6), pts);
-                k.circle(trail, { cx: q.x, cy: q.y, r: 3 + s * 0.8, fill: 'var(--s-accent)', op: 0.05 + s * 0.02 });
+                k.circle(trail, {
+                    cx: q.x, cy: q.y, r: 3 + s * 0.8, fill: 'var(--s-accent)', op: 0.05 + s * 0.02
+                });
             }
             svg.appendChild(trail);
 
