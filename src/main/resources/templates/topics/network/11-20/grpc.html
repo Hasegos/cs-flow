@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">gRPC 통신 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/network/11-20/2d/grpc.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "호출 방식" 탭에서 네 가지 호출의 메시지 수를, "직렬화 크기" 탭에서 JSON과의 바이트 차이를, "HTTP/2 다중화" 탭에서 연결 하나로 호출 여러 개가 진행되는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 원격 함수를 로컬 함수처럼 부르는 RPC 라는 것<br>② 요청과 응답 메시지 수에 따라 갈리는 네 가지 호출 방식<br>③ Protocol Buffers 가 JSON 보다 작은 이유<br>④ HTTP/2 한 연결에서 여러 호출이 동시에 진행되는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -253,9 +253,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/network/11-20/grpc-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -292,11 +289,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/network/11-20/grpc.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

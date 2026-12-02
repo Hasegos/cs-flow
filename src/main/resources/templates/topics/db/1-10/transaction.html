@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">트랜잭션 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/1-10/2d/transaction.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "ACID" 탭에서 네 성질을 먼저 훑고, "커밋(성공)"과 "롤백(실패)" 탭에서 같은 송금 시나리오가 어떻게 다르게 끝나는지, 특히 롤백 후 잔액이 시작 전과 완전히 같아지는 과정을 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 트랜잭션이 SQL 여러 개를 한 묶음으로 다루는 것<br>② 커밋 전의 중간 상태는 다른 트랜잭션에 보이지 않는다는 것(고립성)<br>③ 중간에 실패하면 이미 한 일도 전부 되돌아간다는 것(원자성)<br>④ 커밋하면 합계가 지켜지고(일관성) 정전에도 남는다는 것(지속성)<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -273,9 +273,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/1-10/transaction-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -312,11 +309,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/1-10/transaction.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

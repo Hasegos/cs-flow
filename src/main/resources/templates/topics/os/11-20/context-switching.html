@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">컨텍스트 스위칭 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/os/11-20/2d/context-switching.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -139,7 +140,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "저장과 복원" 탭에서 레지스터 값이 PCB로 저장되고 복원되는 과정을, "전환 비용" 탭에서 시간 조각에 따른 사용자 작업 시간의 비율을, "프로세스 vs 스레드" 탭에서 두 전환이 해야 하는 일의 차이를 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 전환할 때 무엇을 저장하고 복원하는지<br>② 시간 조각이 짧으면 전환 비용이 왜 커지는지<br>③ 프로세스 전환이 스레드 전환보다 무거운 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -251,9 +252,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/os/11-20/context-switching-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -290,11 +288,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/os/11-20/context-switching.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

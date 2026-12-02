@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">SQL JOIN | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/1-10/2d/sql-join.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -121,11 +121,11 @@
                     <div class="overview-points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주문이 없는 사용자, 사용자가 없는 주문</strong> — 이 시각화의 USERS에는 주문이 하나도 없는 사람이(박도윤) 있고, ORDERS에는 존재하지 않는 사용자를 가리키는 주문이(user_id=5) 하나 있습니다. 이 두 케이스가 각 JOIN에서 어떻게 다르게 처리되는지가 핵심입니다.</span>
+                            <span><strong>주문이 없는 사용자</strong> — 이 시각화의 USERS에는 주문이 하나도 없는 사용자(지우)가 있습니다. 이 사용자가 INNER JOIN과 LEFT JOIN에서 어떻게 다르게 처리되는지가 핵심입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>결과 행 개수부터 보세요</strong> — 같은 데이터인데도 INNER는 2행, LEFT/RIGHT는 3행, FULL은 4행이 나옵니다. 어떤 행이 "더 나온" 것인지, 어떤 행이 "빠진" 것인지를 확인하면 차이가 분명해집니다.</span>
+                            <span><strong>결과 행 개수부터 보세요</strong> — 같은 데이터인데도 INNER는 3행, LEFT는 4행, CROSS는 9행이 나옵니다. 어떤 행이 "더 나온" 것인지를 확인하면 차이가 분명해집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — 모드탭에서 JOIN 종류를 고르면 벤 다이어그램의 강조 영역이 바뀝니다. STEP을 눌러 결과 테이블이 한 행씩 채워지는 과정과, 그 행이 어떤 조건(일치 또는 NULL)으로 만들어졌는지 로그에서 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 사용자 키와 주문 키의 대응<br>② INNER와 LEFT의 결과 차이<br>③ 1:N 중복과 CROSS의 행 수<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,7 +155,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화의 행 수</strong> — 같은 데이터에서 INNER는 2행, LEFT와 RIGHT는 3행, FULL은 4행입니다. 짝이 없는 사용자 1명과 짝이 없는 주문 1건이 각각 더해지기 때문입니다.</span>
+                            <span><strong>이 시각화의 행 수</strong> — 같은 데이터에서 INNER는 3행, LEFT는 4행, CROSS는 9행입니다. LEFT는 주문이 없는 사용자의 행 1개가 더해지고, CROSS는 조건 없이 3 × 3 조합을 만듭니다.</span>
                         </div>
                     </div>
 
@@ -246,9 +246,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/1-10/sql-join-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -285,11 +282,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/1-10/sql-join.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

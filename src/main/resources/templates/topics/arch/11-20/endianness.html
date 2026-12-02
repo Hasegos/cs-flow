@@ -4,8 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">엔디언(빅/리틀) | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/arch/11-20/2d/endianness.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/viz3d-common.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -140,7 +139,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "바이트 저장 순서" 탭에서 같은 값이 놓이는 순서를, "네트워크 바이트 순서" 탭에서 변환이 필요한 이유를, "같은 바이트 다른 값" 탭에서 읽는 크기에 따른 값의 차이를 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 여러 바이트짜리 값이 메모리에 어떻게 놓이는지<br>② 빅 엔디언과 리틀 엔디언이 정확히 무엇이 다른지<br>③ 바뀌는 단위가 바이트이지 비트가 아니라는 것<br>④ 한 바이트짜리 값에는 왜 엔디언이 없는지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -237,13 +236,26 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"
-                         th:attr="data-three-src=@{/vendor/three/three-r128.min.js}, data-viz3d-common-src=@{/js/visualizer/viz3d-common.js}, data-viz3d-src=@{/js/visualizer/arch/11-20/3d/endianness.js}"></div>
+                <div class="viz-tags">
+                    <span class="viz-tag viz-tag--time">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+                        7분
+                    </span>
+                    <span class="viz-tag viz-tag--level" data-level="입문">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20v-5M10 20V9M16 20v-8M22 20V4"/></svg>
+                        입문
+                    </span>
+                    <span class="viz-tag viz-tag--step">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                        5단계
+                    </span>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/arch/11-20/endianness-code :: code}"></th:block>
+                <div class="visualizer-wrap">
+                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                </div>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -280,11 +292,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/arch/11-20/endianness.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

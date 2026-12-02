@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">락 / 동시성 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/1-10/2d/lock.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -121,7 +121,7 @@
                     <div class="overview-points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>락 대기는 정상, 데드락은 비정상</strong> — "락 대기" 탭처럼 한쪽이 끝날 때까지 기다리는 건 정상적인 동시성 제어입니다. 문제는 서로가 서로를 기다려 아무도 끝날 수 없을 때입니다.</span>
+                            <span><strong>락 대기는 정상, 데드락은 비정상</strong> — "S 와 X 충돌" 단계처럼 한쪽이 끝날 때까지 기다리는 건 정상적인 동시성 제어입니다. 문제는 서로가 서로를 기다려 아무도 끝날 수 없을 때입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "락의 종류" 탭에서 S/X 호환표를 먼저 익히고, "락 대기" 탭에서 정상적인 대기를, "데드락" 탭에서 두 화살표가 서로를 가리키는 순환이 만들어지는 순간과 그 이후 희생자 롤백을 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 공유락과 배타락이 각각 무엇을 위한 락인지<br>② 어떤 락끼리 함께 쓸 수 있고 어떤 락끼리 충돌하는지<br>③ 충돌하면 한쪽이 대기했다가 순서대로 진행한다는 것<br>④ 서로 기다리는 데드락이 생기는 이유와 DB 가 푸는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -241,9 +241,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/1-10/lock-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -280,11 +277,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/1-10/lock.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

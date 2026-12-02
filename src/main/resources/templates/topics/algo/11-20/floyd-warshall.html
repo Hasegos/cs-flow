@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">플로이드-워셜 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/11-20/2d/floyd-warshall.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "거리 행렬 갱신" 탭에서 경유지가 늘 때마다 행렬 칸이 노란색으로 갱신되는 모습을, "한 칸 계산" 탭에서 d[i][k] + d[k][j]와 기존 값을 비교하는 순간을, "경로 복원" 탭에서 next를 따라 실제 경로를 얻는 과정을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 경유지를 하나씩 허용하며 모든 쌍을 한꺼번에 갱신하는 것<br>② 한 칸이 "직접 가기" 와 "경유지를 거쳐 가기" 중 작은 값으로 정해지는 것<br>③ 경유지 k 를 가장 바깥 반복문에 두는 이유<br>④ 정점 쌍마다 최단 거리가 나오고 시간은 O(V³) 인 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -167,10 +168,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>경로 복원</strong> — next 행렬을 따라가면 A에서 D까지 경로는 A, B, C, D이고 간선 가중치 합이 3 + 2 + 1 = 6으로 d[A][D]와 같습니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바 구현이 같은 그래프에서 같은 행렬을 돌려줍니다. B → D(-20) 간선을 더하면 B → D → A → B의 합이 -15인 음수 사이클이 생겨 대각선에 음수가 나타납니다.</span>
                         </div>
                     </div>
 
@@ -269,9 +266,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/11-20/floyd-warshall-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -308,11 +302,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/11-20/floyd-warshall.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

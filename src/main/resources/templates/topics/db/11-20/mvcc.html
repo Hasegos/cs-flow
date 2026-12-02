@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">MVCC | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/11-20/2d/mvcc.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "버전 만들기" 탭에서 UPDATE마다 xmax가 찍히고 새 버전이 늘어나는 모습을, "스냅샷 읽기" 탭에서 세 읽기가 같은 행에서 서로 다른 값을 쓰기를 기다리지 않고 읽는 모습을, "VACUUM" 탭에서 열린 읽기가 회수를 막다가 끝나자 버전 3개가 회수되는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 새 행 버전의 생성<br>② 스냅샷이 읽을 버전 선택<br>③ 오래된 버전과 VACUUM<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -162,10 +162,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>VACUUM의 기준</strong> — 가장 오래된 스냅샷이 시각 2에 묶여 있을 때 회수 가능한 버전은 0개이고, 기준이 8로 올라오면 v1, v2, v3 세 개가 회수되어 v4만 남습니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바 모델 모두 시각 2, 4, 8에서 1000, 500, 100을 읽고, 기준 2에서는 0개, 기준 8에서는 3개를 지워 현재 버전 하나만 남깁니다.</span>
                         </div>
                     </div>
 
@@ -268,9 +264,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/11-20/mvcc-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -307,11 +300,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/11-20/mvcc.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

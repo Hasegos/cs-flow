@@ -1,0 +1,1022 @@
+/* === 2.5D 시각화 틀 === */
+
+/* === 색 === */
+.viz {
+  --t-accent: #4a3418;
+  --s-accent: #e0a84e;
+  --t-ok:     #24402a;
+  --s-ok:     #6fc87f;
+  --t-warn:   #4e2f16;
+  --s-warn:   #f08b48;
+  --t-bad:    #4a2320;
+  --s-bad:    #ef7a68;
+  --t-calm:   #2a3346;
+  --s-calm:   #8aa8d8;
+
+  --v-surf:  var(--color-surface);
+  --v-surf2: var(--color-surface-2);
+  --v-ink:   var(--color-text);
+  --v-sub:   var(--color-text-sub);
+  --v-line:  var(--color-border);
+  --v-line2: var(--color-border-hover);
+
+  --lift: #ffffff;
+  --deep: #000000;
+  --v-grid: rgba(242, 233, 219, 0.07);
+}
+
+[data-theme="light"] .viz {
+  --t-accent: #f6e3bd;
+  --s-accent: #8a5a0a;
+  --t-ok:     #dcefd6;
+  --s-ok:     #2f7a3e;
+  --t-warn:   #fadfc4;
+  --s-warn:   #a24d10;
+  --t-bad:    #fbdcd6;
+  --s-bad:    #b03a28;
+  --t-calm:   #dde5f2;
+  --s-calm:   #3f5d8f;
+
+  --deep: #6b4f2a;
+  --v-grid: rgba(107, 79, 42, 0.11);
+}
+
+/* === 머리 배지 === */
+.viz-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.viz__panel .viz-tags {
+  margin-bottom: 2px;
+}
+
+.viz-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--v-line2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--v-ink);
+}
+
+.viz-tag svg {
+  opacity: 0.85;
+}
+
+.viz-tag--time {
+  background: var(--t-accent);
+  border-color: var(--s-accent);
+}
+
+.viz-tag--step {
+  background: var(--t-calm);
+  border-color: var(--s-calm);
+}
+
+.viz-tag--level {
+  background: var(--t-ok);
+  border-color: var(--s-ok);
+}
+
+.viz-tag--level[data-level="중급"] {
+  background: var(--t-warn);
+  border-color: var(--s-warn);
+}
+
+.viz-tag--level[data-level="고급"] {
+  background: var(--t-bad);
+  border-color: var(--s-bad);
+}
+
+.viz {
+  padding: 16px 16px 6px;
+}
+
+/* === 2단 배치 === */
+.viz__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: start;
+}
+
+.viz__main {
+  min-width: 0;
+}
+
+@media (max-width: 1500px) {
+  .viz__cols {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .viz__cols {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 10px;
+  }
+}
+
+/* === 무대 === */
+.viz__measure {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  overflow: hidden;
+}
+
+.viz__stage {
+  position: relative;
+  background: var(--v-surf);
+  border: 1px solid var(--v-line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 200px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  contain: paint;
+}
+
+@media (max-width: 760px) {
+  .viz__stage {
+    min-width: 0;
+  }
+}
+
+.viz__stage svg {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  font-family: var(--font-mono);
+}
+
+.viz__stage svg text {
+  text-rendering: geometricPrecision;
+  paint-order: stroke;
+  stroke: var(--v-surf);
+  stroke-width: 0.26em;
+  stroke-linejoin: round;
+}
+
+.viz__hud {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.viz-chip {
+  position: relative;
+  background: var(--v-surf2);
+  border: 1px solid var(--v-line);
+  border-radius: 10px;
+  padding: 5px 11px 5px 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--v-sub);
+}
+
+.viz-chip::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--v-sub);
+  transition: background 0.25s;
+}
+
+.viz-chip[data-level="good"]::before {
+  background: var(--s-ok);
+}
+
+.viz-chip[data-level="warn"]::before {
+  background: var(--s-warn);
+}
+
+.viz-chip[data-level="bad"]::before {
+  background: var(--s-bad);
+}
+
+.viz-chip b {
+  display: block;
+  color: var(--v-ink);
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-chip[data-level="warn"] b {
+  color: var(--s-warn);
+}
+
+.viz-chip[data-level="bad"] b {
+  color: var(--s-bad);
+}
+
+.viz__legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 9px 2px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--v-sub);
+}
+
+/* === 무대 바닥 조작 줄 === */
+.viz__bar {
+  flex: 0 0 auto;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--v-line);
+  background: var(--v-surf);
+}
+
+.viz__bar-n {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--v-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.viz__bar-btn {
+  all: unset;
+  cursor: pointer;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--v-sub);
+  border: 1px solid var(--v-line2);
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+}
+
+.viz__bar-btn:hover {
+  color: var(--s-accent);
+  border-color: var(--s-accent);
+}
+
+.viz__bar-btn:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+
+.viz__bar-btn--play {
+  width: 36px;
+  height: 36px;
+  font-size: 0.86rem;
+}
+
+.viz__bar-btn.is-on {
+  color: var(--s-accent);
+  border-color: var(--s-accent);
+}
+
+.viz__bar-btn:disabled {
+  cursor: default;
+  opacity: 0.32;
+}
+
+.viz__bar-btn:disabled:hover {
+  color: var(--v-sub);
+  border-color: var(--v-line2);
+}
+
+.viz__ctl button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.viz__legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+  border: 1px solid;
+}
+
+.viz__legend i[data-tone="accent"] {
+  background: var(--t-accent);
+  border-color: var(--s-accent);
+}
+
+.viz__legend i[data-tone="ok"] {
+  background: var(--t-ok);
+  border-color: var(--s-ok);
+}
+
+.viz__legend i[data-tone="warn"] {
+  background: var(--t-warn);
+  border-color: var(--s-warn);
+}
+
+.viz__legend i[data-tone="bad"] {
+  background: var(--t-bad);
+  border-color: var(--s-bad);
+}
+
+.viz__legend i[data-tone="calm"] {
+  background: var(--t-calm);
+  border-color: var(--s-calm);
+}
+
+/* === 설명 패널 === */
+.viz__panel {
+  background: var(--v-surf);
+  border: 1px solid var(--v-line);
+  border-radius: var(--radius-md);
+  padding: 15px 17px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.viz__panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.viz__n {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--v-sub);
+  letter-spacing: 0.06em;
+}
+
+.viz-kind {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--v-line2);
+  color: var(--v-ink);
+  white-space: nowrap;
+}
+
+.viz-kind[data-kind="문제"] {
+  background: var(--t-bad);
+  border-color: var(--s-bad);
+}
+
+.viz-kind[data-kind="원리"] {
+  background: var(--t-calm);
+  border-color: var(--s-calm);
+}
+
+.viz-kind[data-kind="트레이드오프"] {
+  background: var(--t-warn);
+  border-color: var(--s-warn);
+}
+
+.viz-kind[data-kind="정리"] {
+  background: var(--t-accent);
+  border-color: var(--s-accent);
+}
+
+.viz__panel h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.viz__panel p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: var(--v-ink);
+  text-wrap: pretty;
+}
+
+.viz__panel code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--v-surf2);
+  border: 1px solid var(--v-line);
+  border-radius: 5px;
+  padding: 0.05em 0.4em;
+}
+
+/* === 알림 상자 === */
+.viz-callout {
+  display: flex;
+  gap: 10px;
+  border: 1px solid var(--v-line2);
+  border-radius: 10px;
+  padding: 10px 12px 11px;
+}
+
+.viz-callout__ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.viz-callout__t {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--v-sub);
+  margin-bottom: 3px;
+}
+
+.viz-callout p {
+  font-size: 0.82rem;
+  line-height: 1.68;
+}
+
+.viz-callout--warn {
+  background: var(--t-bad);
+  border-color: var(--s-bad);
+}
+
+.viz-callout--tip {
+  background: var(--t-ok);
+  border-color: var(--s-ok);
+}
+
+.viz-callout--insight {
+  background: var(--t-calm);
+  border-color: var(--s-calm);
+}
+
+.viz-callout--warn .viz-callout__ico {
+  background: var(--s-bad);
+  color: var(--v-surf);
+}
+
+.viz-callout--tip .viz-callout__ico {
+  background: var(--s-ok);
+  color: var(--v-surf);
+}
+
+.viz-callout--insight .viz-callout__ico {
+  background: var(--s-calm);
+  color: var(--v-surf);
+}
+
+/* === 달라진 점 === */
+.viz__deltas {
+  border-top: 1px solid var(--v-line);
+  padding-top: 11px;
+}
+
+.viz__deltas h4,
+.viz__goals h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v-sub);
+  font-weight: 600;
+}
+
+.viz__deltas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.viz__deltas li {
+  display: flex;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.viz__deltas em {
+  flex: none;
+  width: 13px;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.viz__deltas li[data-d="+"] em {
+  color: var(--s-ok);
+}
+
+.viz__deltas li[data-d="~"] em {
+  color: var(--s-warn);
+}
+
+.viz__deltas li[data-d="-"] em {
+  color: var(--s-bad);
+}
+
+/* === 배울 내용 === */
+.viz__goals {
+  border-top: 1px solid var(--v-line);
+  padding-top: 11px;
+}
+
+.viz__goals ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.viz__goals li {
+  display: flex;
+  gap: 9px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--v-sub);
+  transition: color 0.3s;
+}
+
+.viz__goals li.is-on {
+  color: var(--v-ink);
+}
+
+.viz-check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  border-radius: 4px;
+  border: 1.5px solid var(--v-line2);
+  display: grid;
+  place-items: center;
+  transition: all 0.3s;
+}
+
+.viz__goals li.is-on .viz-check {
+  background: var(--s-ok);
+  border-color: var(--s-ok);
+}
+
+.viz-check svg {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.viz__goals li.is-on .viz-check svg {
+  opacity: 1;
+}
+
+/* === 패널 안 이동 === */
+.viz__nav {
+  display: flex;
+  gap: 8px;
+}
+
+.viz__nav button {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 9px 14px;
+  border: 1px solid var(--v-line2);
+  border-radius: 8px;
+  color: var(--v-sub);
+  transition: all 0.18s;
+  text-align: center;
+}
+
+.viz__nav button:hover {
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+}
+
+.viz__nav .is-go {
+  flex: 1;
+  background: var(--s-accent);
+  border-color: var(--s-accent);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
+.viz__nav .is-go:hover {
+  color: var(--color-bg);
+  filter: brightness(1.08);
+}
+
+.viz__keys {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--v-sub);
+  text-align: center;
+}
+
+.viz__keys kbd {
+  font-family: inherit;
+  border: 1px solid var(--v-line2);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin: 0 1px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .viz__keys {
+    display: none;
+  }
+}
+
+/* === 단계 막대 === */
+.viz__rail {
+  margin-top: 10px;
+  border: 1px solid var(--v-line);
+  border-radius: var(--radius-md);
+  padding: 10px 16px 9px;
+  background: var(--v-surf);
+}
+
+.viz__rail-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v-sub);
+}
+
+.viz__track {
+  position: relative;
+  margin-top: 9px;
+}
+
+.viz__track-line {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 14px;
+  height: 2px;
+  background: var(--v-line);
+  border-radius: 2px;
+}
+
+.viz__track-fill {
+  position: absolute;
+  left: 3%;
+  top: 14px;
+  height: 2px;
+  background: var(--s-accent);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.viz__steps {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.viz__steps li {
+  flex: 1;
+}
+
+.viz__steps button {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.viz__steps button:focus-visible .viz__dot {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 3px;
+}
+
+.viz__dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--v-line2);
+  background: var(--v-surf);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--v-sub);
+  transition: all 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.viz__lbl {
+  font-size: 11px;
+  color: var(--v-sub);
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.viz__steps li.is-done .viz__dot {
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+}
+
+.viz__steps li.is-now .viz__dot {
+  border-color: var(--s-accent);
+  background: var(--s-accent);
+  color: var(--color-bg);
+  transform: scale(1.14);
+}
+
+.viz__steps li.is-now .viz__lbl {
+  color: var(--v-ink);
+  font-weight: 600;
+}
+
+/* === 재생 === */
+.viz__ctl {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0 14px;
+}
+
+.viz__ctl button {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 9px 18px;
+  border: 1px solid var(--v-line2);
+  border-radius: 8px;
+  color: var(--v-sub);
+  transition: all 0.18s;
+}
+
+.viz__ctl button:hover {
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+}
+
+.viz__ctl button.is-on {
+  border-color: var(--s-accent);
+  background: var(--s-accent);
+  color: var(--color-bg);
+}
+
+/* === 모션 어휘 === */
+@keyframes viz-pop {
+  from {
+    opacity: .9;
+    transform: scale(.8);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes viz-burst {
+  0% {
+    opacity: 1;
+    transform: scale(.7);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+@keyframes viz-fade {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes viz-spot {
+  0% {
+    opacity: 0;
+    transform: scale(.75);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes viz-wait {
+  0%,
+  100% {
+    opacity: .4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes viz-held {
+  0%,
+  100% {
+    stroke-width: 1.4px;
+  }
+
+  50% {
+    stroke-width: 3.4px;
+  }
+}
+
+@keyframes viz-moved {
+  from {
+    opacity: .9;
+    transform: scale(.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes viz-value-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes viz-chip-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--viz-slide, 10px));
+  }
+}
+
+.viz [data-fx="pop"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viz-pop .45s ease-out forwards;
+}
+
+.viz [data-fx="burst"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viz-burst .65s ease-out forwards;
+}
+
+.viz [data-fx="fade"] {
+  animation: viz-fade .65s ease-out forwards;
+}
+
+.viz [data-fx="spot"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viz-spot 1.5s ease-out forwards;
+}
+
+.viz [data-fx="wait"] {
+  animation: viz-wait 1.3s ease-in-out infinite;
+}
+
+.viz [data-fx="held"] {
+  animation: viz-held 1.3s ease-in-out infinite;
+}
+
+.viz [data-fx="moved"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viz-moved .55s ease-out forwards;
+}
+
+@keyframes viz-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--viz-slide, 12px));
+  }
+}
+
+.viz__panel.is-fresh [data-title],
+.viz__panel.is-fresh [data-body],
+.viz__panel.is-fresh [data-callout],
+.viz__panel.is-fresh [data-deltas] li {
+  animation: viz-slide-in .32s ease-out backwards;
+}
+
+.viz__panel.is-fresh [data-body] {
+  animation-delay: .04s;
+}
+
+.viz__panel.is-fresh [data-callout] {
+  animation-delay: .08s;
+}
+
+.viz__panel.is-fresh [data-deltas] li {
+  animation-delay: calc(.1s + var(--i, 0) * .05s);
+}
+
+.viz-chip.is-fresh b {
+  animation: viz-value-in .3s ease-out backwards;
+}
+
+/* === 반응형 === */
+@media (prefers-reduced-motion: reduce) {
+  .viz *,
+  .viz *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1300px) {
+  .viz__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .viz__main {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .viz__main > .viz__panel {
+    margin: 0 0 10px;
+  }
+
+  .viz__tail {
+    margin-top: 10px;
+    padding: 13px 16px 14px;
+    background: var(--v-surf);
+    border: 1px solid var(--v-line);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .viz__lbl {
+    display: none;
+  }
+
+  .viz__hud {
+    gap: 6px;
+  }
+
+  .viz-tags {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 760px) {
+  .viz__legend {
+    position: static;
+    padding: 2px 10px 10px;
+    gap: 10px;
+  }
+}

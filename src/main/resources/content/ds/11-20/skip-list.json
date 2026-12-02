@@ -5,7 +5,7 @@
   "templateName": "skip-list",
   "metaDescription": "스킵 리스트 CS 지식 정리 — 다중 레벨 연결 리스트로 평균 O(log n) 탐색을 확률적으로 달성하는 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
   "published": true,
-  "updatedOn": "2026-10-30",
+  "updatedOn": "2026-11-23",
   "order": 15,
   "seq": 95,
   "tags": [
@@ -16,8 +16,7 @@
   "roles": [],
   "exams": [],
   "visual": {
-    "key": "ds/11-20/2d/skip-list",
-    "has3d": false
+    "key": "ds/11-20/skip-list"
   },
   "quizzes": [
     {

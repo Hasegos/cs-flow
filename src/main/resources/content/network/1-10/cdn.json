@@ -5,7 +5,7 @@
   "templateName": "cdn",
   "metaDescription": "CDN CS 지식 정리 — 엣지 서버 분산, 캐시 히트·미스, Origin 풀백 동작 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
   "published": true,
-  "updatedOn": "2026-10-30",
+  "updatedOn": "2026-11-23",
   "order": 10,
   "seq": 30,
   "tags": [
@@ -16,8 +16,7 @@
   "roles": [],
   "exams": [],
   "visual": {
-    "key": "network/1-10/2d/cdn",
-    "has3d": false
+    "key": "network/1-10/cdn"
   },
   "quizzes": [
     {

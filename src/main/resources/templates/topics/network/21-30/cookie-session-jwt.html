@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">쿠키 · 세션 · JWT | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/network/21-30/2d/cookie-session-jwt.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "세션 + 쿠키" 탭에서 번호표가 오가는 흐름을, "JWT" 탭에서 서명 검증과 변조 거부를, "로그아웃과 폐기" 탭에서 두 방식의 무효화 차이를 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 서버가 세션을 저장하고 번호표를 쿠키로 보내는 과정<br>② 세션 조회 방식과 서명된 토큰(JWT) 발급의 차이<br>③ JWT 를 검증하는 항목과 쿠키 · 세션 · JWT 의 구분<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -154,7 +155,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예시 토큰의 구성</strong> — 이 시각화의 헤더 JSON은 27바이트이고 Base64url로 인코딩하면 36글자, 페이로드 JSON은 30바이트에 40글자, HMAC-SHA256 서명은 32바이트에 43글자(끝 패딩 제외)입니다. 점 2개를 더하면 토큰 전체가 121글자입니다.</span>
+                            <span><strong>예시 토큰의 구성</strong> — 예를 들어 헤더 JSON이 27바이트이면 Base64url로 인코딩하면 36글자, 페이로드 JSON은 30바이트에 40글자, HMAC-SHA256 서명은 32바이트에 43글자(끝 패딩 제외)입니다. 점 2개를 더하면 토큰 전체가 121글자입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -257,9 +258,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/network/21-30/cookie-session-jwt-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -296,11 +294,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/network/21-30/cookie-session-jwt.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

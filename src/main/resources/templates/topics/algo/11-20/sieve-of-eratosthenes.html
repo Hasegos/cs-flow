@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">에라토스테네스의 체 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/11-20/2d/sieve-of-eratosthenes.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "체 걸러내기" 탭에서 p = 2, 3, 5, 7이 차례로 배수를 지우고 남은 15개가 소수로 확정되는 모습을, "p²부터 지우는 이유" 탭에서 5의 배수 10, 15, 20이 이미 지워져 있어 25부터 지우는 모습을, "n이 커지면" 탭에서 n당 지우는 횟수가 천천히만 늘어나는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 남은 수에서 다음 소수를 고른다<br>② 소수의 제곱부터 배수를 지운다<br>③ 제곱근까지 검사한 뒤 남은 소수를 확인한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -166,10 +167,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>n을 키웠을 때</strong> — n = 100, 1,000, 10,000, 100,000, 1,000,000에서 접근 횟수는 104, 1,411, 16,981, 193,078, 2,122,048번이고 n당 1.04, 1.41, 1.70, 1.93, 2.12입니다. 소수는 25, 168, 1,229, 9,592, 78,498개입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바가 50 이하에서 같은 15개 소수를 내고, 두 언어 모두 n = 1,000,000 이하의 소수를 78,498개로 셉니다.</span>
                         </div>
                     </div>
 
@@ -268,9 +265,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/11-20/sieve-of-eratosthenes-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -307,11 +301,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/11-20/sieve-of-eratosthenes.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

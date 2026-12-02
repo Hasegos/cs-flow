@@ -5,7 +5,7 @@
   "templateName": "endianness",
   "metaDescription": "엔디언 CS 지식 정리 — 빅 엔디언과 리틀 엔디언의 바이트 저장 순서와 네트워크 바이트 순서를 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
   "published": true,
-  "updatedOn": "2026-10-30",
+  "updatedOn": "2026-12-02",
   "order": 20,
   "seq": 70,
   "tags": [
@@ -16,8 +16,7 @@
   "roles": [],
   "exams": [],
   "visual": {
-    "key": "arch/11-20/2d/endianness",
-    "has3d": false
+    "key": "arch/11-20/endianness"
   },
   "quizzes": [
     {

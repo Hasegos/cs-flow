@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">비트 조작 트릭 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/11-20/2d/bit-manipulation.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "비트 연산자" 탭에서 같은 두 수에 연산자를 적용했을 때 자리별로 어떻게 바뀌는지를, "n &amp; (n-1) 트릭" 탭에서 가장 낮은 1이 지워지는 과정을, "비트마스크 집합" 탭에서 비트 하나가 켜지고 꺼질 때 집합이 변하는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 비트 연산자가 자리마다 한꺼번에 일한다는 것<br>② 시프트가 2의 거듭제곱 곱셈 · 나눗셈이 되는 이유<br>③ n &amp; (n - 1) 이 가장 낮은 1 을 지우는 이유<br>④ 정수 하나로 집합을 다루는 비트마스크<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -167,10 +168,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>비트마스크</strong> — C, E, G를 넣으면 mask = 84(1010100)입니다. E를 확인하면 0이 아니라 있고 D는 0이라 없으며, E를 토글하고 C를 삭제하면 mask = 64로 G만 남습니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바가 같은 연산에서 같은 값을 냅니다. 배열 &#91;4, 1, 2, 1, 2&#93;를 모두 XOR하면 4가 남습니다.</span>
                         </div>
                     </div>
 
@@ -281,9 +278,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/11-20/bit-manipulation-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -320,11 +314,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/11-20/bit-manipulation.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

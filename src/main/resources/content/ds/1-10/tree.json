@@ -5,7 +5,7 @@
   "templateName": "tree",
   "metaDescription": "트리 CS 지식 정리 — 이진 트리, 전위·중위·후위 순회, 높이·깊이 개념을 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
   "published": true,
-  "updatedOn": "2026-10-30",
+  "updatedOn": "2026-11-23",
   "order": 4,
   "seq": 34,
   "tags": [
@@ -16,8 +16,7 @@
   "roles": [],
   "exams": [],
   "visual": {
-    "key": "ds/1-10/2d/tree",
-    "has3d": false
+    "key": "ds/1-10/tree"
   },
   "quizzes": [
     {

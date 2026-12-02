@@ -121,7 +121,7 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--color-text-muted);
-  background: rgba(108, 99, 255, 0.06);
+  background: var(--brand-soft);
 }
 
 .policy-page__note {

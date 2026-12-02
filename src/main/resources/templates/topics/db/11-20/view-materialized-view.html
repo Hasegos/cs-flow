@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">뷰 / 구체화 뷰 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/11-20/2d/view-materialized-view.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "일반 뷰" 탭에서 조회마다 원본 행을 읽어 최신 합계를 돌려주는 모습을, "구체화 뷰" 탭에서 저장된 결과를 읽다가 원본에 행이 늘어도 오래된 값이 나오고 REFRESH로 바뀌는 모습을, "REFRESH" 탭에서 일반 갱신 동안 조회가 기다리고 CONCURRENTLY에서는 조회가 이어지는 모습을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 쿼리 정의와 결과 저장 구별<br>② 원본 변경 후 저장본 지연<br>③ REFRESH의 비용과 조회 제약<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -157,15 +157,11 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>행 추가 뒤 조회</strong> — KR 150 행을 추가한 뒤 이 장난감 모델에서 일반 뷰는 원본 7행을 읽어 KR 500을 돌려주고, 구체화 뷰는 저장된 3행을 읽어 KR 350을 돌려줍니다.</span>
+                            <span><strong>행 추가 뒤 조회</strong> — KR 150 행을 추가한 뒤 이 예시에서 일반 뷰는 원본 7행을 읽어 KR 500을 돌려주고, 구체화 뷰는 저장된 3행을 읽어 KR 350을 돌려줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>REFRESH 뒤</strong> — 쿼리가 원본 7행을 다시 읽어 KR 합계가 500으로 바뀌고, 코드 모델의 읽은 행 누적은 뷰 조회 7행과 REFRESH 7행을 합쳐 14행입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바 모델 모두 뷰 500(읽은 행 7), 구체화 뷰 350(읽은 행 7), REFRESH 뒤 500(읽은 행 14)을 출력합니다.</span>
                         </div>
                     </div>
 
@@ -268,9 +264,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/11-20/view-materialized-view-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -307,11 +300,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/11-20/view-materialized-view.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

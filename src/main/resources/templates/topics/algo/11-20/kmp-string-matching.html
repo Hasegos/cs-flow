@@ -4,7 +4,8 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">KMP 문자열 검색 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/algo/11-20/2d/kmp-string-matching.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "실패 함수 만들기" 탭에서 패턴을 자기 자신 위에 밀며 π가 채워지는 모습을, "KMP 검색" 탭에서 불일치 때 i를 두고 j만 줄이는 모습을, "단순 검색과 비교" 탭에서 같은 입력의 비교 횟수 차이를 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 패턴의 접두사 정보를 읽는다<br>② 불일치할 때 접두사를 재사용해 이동한다<br>③ 검색을 이어가 겹치는 일치도 찾는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -167,10 +168,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>문자열의 주기</strong> — ABABAB의 π는 &#91;0, 0, 1, 2, 3, 4&#93;이고 길이 6에서 마지막 π 값 4를 뺀 2가 가장 짧은 반복 단위의 길이이며, 6이 2로 나누어떨어지므로 AB가 세 번 반복된 문자열입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬과 자바 구현이 같은 π와 일치 위치 &#91;2, 7&#93;을 돌려줍니다.</span>
                         </div>
                     </div>
 
@@ -265,9 +262,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/algo/11-20/kmp-string-matching-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -304,11 +298,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/algo/11-20/kmp-string-matching.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>
