@@ -51,7 +51,8 @@
         var opts = question.querySelectorAll('.quiz-option');
         for (var i = 0; i < opts.length; i++) {
             if (opts[i].getAttribute('data-option') === record.selected) {
-                opts[i].classList.add(record.correct ? 'quiz-option--correct' : 'quiz-option--wrong');
+                opts[i].classList.add(record.correct ? 'quiz-option--correct'
+                    : 'quiz-option--wrong');
             }
         }
 
@@ -154,7 +155,9 @@
                     showBlock(question, 'quiz-question__explanation');
                     showBlock(question, 'quiz-question__retry');
                     if (isAllCorrect()) {
-                        document.dispatchEvent(new CustomEvent('csflow:quiz-all-correct', { detail: { slug: topicSlug } }));
+                        document.dispatchEvent(new CustomEvent('csflow:quiz-all-correct', {
+                            detail: { slug: topicSlug }
+                        }));
                     }
                     return;
                 }

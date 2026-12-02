@@ -6,6 +6,7 @@
 (function () {
     'use strict';
 
+    /* ===================== 탭 전환 ===================== */
     const tabBtns = document.querySelectorAll('.topic-tabs__btn');
     const panels  = document.querySelectorAll('.topic-panel');
 
@@ -29,7 +30,9 @@
             }
         });
 
-        /** 활성 탭에만 aria-selected 와 tabindex 0 을 둔다. */
+        /**
+         * 활성 탭에만 aria-selected 와 tabindex 0 을 둔다.
+         */
         function syncTabState() {
             tabBtns.forEach(function (b) {
                 const on = b.classList.contains('is-active');
@@ -68,7 +71,9 @@
             if (opts && opts.scroll) scrollToTabTop();
             if (opts && opts.focus) btn.focus();
 
-            window.dispatchEvent(new CustomEvent('csflow-tab', { detail: { tab: target, from: from } }));
+            window.dispatchEvent(new CustomEvent('csflow-tab', {
+                detail: { tab: target, from: from }
+            }));
             return true;
         }
 
@@ -85,14 +90,18 @@
             btn.addEventListener('keydown', function (e) {
                 let next = null;
                 if (e.key === 'ArrowRight') next = tabBtns[(i + 1) % tabBtns.length];
-                else if (e.key === 'ArrowLeft') next = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+                else if (e.key === 'ArrowLeft') next = tabBtns[
+                    (i - 1 + tabBtns.length) % tabBtns.length
+                ];
                 else if (e.key === 'Home') next = tabBtns[0];
                 else if (e.key === 'End') next = tabBtns[tabBtns.length - 1];
                 if (!next) return;
                 e.preventDefault();
                 activateTab(next.dataset.tab, { scroll: false, focus: true });
                 if (window.history.replaceState) {
-                    window.history.replaceState({ tab: next.dataset.tab }, '', '#' + next.dataset.tab);
+                    window.history.replaceState({
+                        tab: next.dataset.tab
+                    }, '', '#' + next.dataset.tab);
                 }
             });
         });
@@ -115,8 +124,8 @@
     }
 
     /**
-     * 탭을 바꾼 뒤 새 내용이 맨 위부터 보이게 스크롤한다. 탭 막대는 헤더 아래에 붙어 있으므로, 막대가 원래 놓인 자리(히어로 바로 아래)까지만 올린다. 이미 그 위에 있으면
-     * 움직이지 않는다.
+     * 탭을 바꾼 뒤 새 내용이 맨 위부터 보이게 스크롤한다.
+     * 탭 막대가 원래 놓인 자리(히어로 바로 아래)까지만 올리고, 이미 그 위에 있으면 움직이지 않는다.
      */
     function scrollToTabTop() {
         const tabs = document.querySelector('.topic-tabs');
@@ -127,6 +136,7 @@
         if (window.scrollY > natural) window.scrollTo(0, Math.max(0, natural));
     }
 
+    /* ===================== 다음 단계 버튼 ===================== */
     if (tabBtns.length > 1) {
         const nextTopicMeta = document.querySelector('meta[name="csflow-next-topic"]');
 

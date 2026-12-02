@@ -1,4 +1,9 @@
-/*! © 2025-2026 CS Flow. All rights reserved. */
+/**
+ * 면접 계획 보관
+ *
+ * 계획 조건은 주소 해시와 localStorage 양쪽에 같은 글자로 둔다. 답변 기록은 이 기기에만 남는다.
+ * 링크 형식은 v1.be.20261118.20261218.60.67.2 (판.직무.시작일.면접일.하루분.쉬는요일비트.순서).
+ */
 (function (global) {
     'use strict';
 
@@ -128,7 +133,9 @@
     function isRealDate(iso) {
         var p = iso.split('-');
         var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
-        return d.getUTCFullYear() === +p[0] && d.getUTCMonth() + 1 === +p[1] && d.getUTCDate() === +p[2];
+        return d.getUTCFullYear() === +p[0] && d.getUTCMonth() + 1 === +p[
+            1
+        ] && d.getUTCDate() === +p[2];
     }
 
     /**
@@ -146,6 +153,8 @@
         }
         return Math.floor(Math.random() * max);
     }
+
+    /* ===================== 보관 ===================== */
 
     /**
      * localStorage 에서 글을 읽는다. 막혀 있으면 null.
@@ -196,7 +205,9 @@
         writeRaw(PLAN_KEY, format(spec));
     }
 
-    /** 보관된 계획과 답변을 지운다. */
+    /**
+     * 보관된 계획과 답변을 지운다.
+     */
     function clear() {
         writeRaw(PLAN_KEY, null);
         writeRaw(ANSWER_KEY, null);
@@ -235,6 +246,8 @@
         }
         writeRaw(ANSWER_KEY, JSON.stringify(list));
     }
+
+    /* ===================== 화면용 모양 ===================== */
 
     /**
      * 화면이 쓰는 계획 객체를 만든다. 서버가 내려주던 PlanView 와 같은 모양이다.
@@ -297,8 +310,10 @@
         });
 
         var left = Math.round(
-            (Date.UTC(+spec.targetDate.slice(0, 4), +spec.targetDate.slice(5, 7) - 1, +spec.targetDate.slice(8, 10), 12)
-                - Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10), 12)) / 86400000);
+            (Date.UTC(+spec.targetDate.slice(0, 4), +spec.targetDate.slice(5, 7) - 1,
+                +spec.targetDate.slice(8, 10), 12)
+                - Date.UTC(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10), 12))
+                / 86400000);
 
         return {
             link: format(spec),

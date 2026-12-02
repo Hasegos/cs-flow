@@ -8,6 +8,7 @@
 
     const storage = window.CsFlow.storage;
 
+    /* ===================== 테마 토글 ===================== */
     const themeBtn = document.getElementById('themeToggleBtn');
 
     const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
@@ -37,13 +38,17 @@
         for (let i = 0; i < 10; i++) {
             const r = i % 2 ? 21 : 50;
             const a = (Math.PI / 5) * i - Math.PI / 2;
-            pts.push((50 + Math.cos(a) * r).toFixed(2) + '% ' + (50 + Math.sin(a) * r).toFixed(2) + '%');
+            pts.push((50 + Math.cos(a) * r).toFixed(2) + '% ' + (50 + Math.sin(a) * r).toFixed(2)
+                + '%');
         }
         return 'polygon(' + pts.join(',') + ')';
     }
 
     if (themeBtn) {
-        /** 테마를 실제로 바꾼다. 저장하고 버튼 라벨을 고친 뒤 csflow-theme-change 이벤트를 쏜다. 모션과 분리해 둔다. */
+
+        /**
+         * 테마를 실제로 바꾼다. 저장하고 버튼 라벨을 고친 뒤 csflow-theme-change 이벤트를 쏜다. 모션과 분리해 둔다.
+         */
         const applyTheme = function () {
             const isLight = document.documentElement.getAttribute('data-theme') === 'light';
             if (isLight) {
@@ -61,7 +66,10 @@
         themeBtn.addEventListener('click', function () {
             const reduce = window.matchMedia
                 && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!document.startViewTransition || reduce) { applyTheme(); return; }
+            if (!document.startViewTransition || reduce) {
+                applyTheme();
+                return;
+            }
 
             const root = document.documentElement;
             root.style.setProperty('--theme-star', starClip());
@@ -85,11 +93,14 @@
                     }
                 );
             });
-            vt.finished.finally(function () { root.classList.remove('theme-swap'); });
+            vt.finished.finally(function () {
+                root.classList.remove('theme-swap');
+            });
         });
 
         themeBtn.setAttribute('aria-label',
-            document.documentElement.getAttribute('data-theme') === 'light' ? '다크 모드로 전환' : '라이트 모드로 전환'
+            document.documentElement.getAttribute('data-theme') === 'light' ? '다크 모드로 전환'
+                : '라이트 모드로 전환'
         );
     }
 })();

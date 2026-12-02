@@ -8,6 +8,7 @@
 
     const storage = window.CsFlow.storage;
 
+    /* ===================== 과목 토픽 목차 ===================== */
     const navEl = document.querySelector('.side-nav');
 
     if (navEl) {
@@ -79,7 +80,9 @@
              *
              * @param ev pointermove 이벤트
              */
-            function move(ev) { apply(ev.clientX, false); }
+            function move(ev) {
+                apply(ev.clientX, false);
+            }
 
             /**
              * 끌기를 마치고 마지막 너비를 저장한다.
@@ -108,7 +111,8 @@
         navResizer.addEventListener('keydown', function (e) {
             if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
             e.preventDefault();
-            const now = parseInt(getComputedStyle(root).getPropertyValue('--side-nav-w'), 10) || DEFAULT_W;
+            const now = parseInt(getComputedStyle(root).getPropertyValue('--side-nav-w'), 10)
+                || DEFAULT_W;
             apply(now + (e.key === 'ArrowRight' ? STEP : -STEP), true);
         });
     }

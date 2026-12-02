@@ -18,6 +18,7 @@
                 return false;
             }
         })(),
+
         /**
          * localStorage 에서 값을 읽는다. 막혀 있으면 null.
          *
@@ -25,8 +26,13 @@
          * @returns 저장된 글. 없거나 읽을 수 없으면 null
          */
         get: function (key) {
-            try { return localStorage.getItem(key); } catch (e) { return null; }
+            try {
+                return localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
         },
+
         /**
          * localStorage 에 값을 쓴다.
          *
@@ -35,16 +41,26 @@
          * @returns 저장했으면 true, 막혀 있으면 false
          */
         set: function (key, value) {
-            try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+            try {
+                localStorage.setItem(key, value);
+                return true;
+            } catch (e) {
+                return false;
+            }
         },
+
         /**
          * localStorage 에서 값을 지운다. 막혀 있어도 예외를 내지 않는다.
          *
          * @param key 키
          */
         remove: function (key) {
-            try { localStorage.removeItem(key); } catch (e) { }
+            try {
+                localStorage.removeItem(key);
+            } catch (e) {
+            }
         },
+
         /**
          * 저장된 JSON 을 읽는다.
          *
@@ -54,8 +70,13 @@
         getJSON: function (key) {
             const raw = storage.get(key);
             if (raw === null) return null;
-            try { return JSON.parse(raw); } catch (e) { return null; }
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
         },
+
         /**
          * 값을 JSON 으로 저장한다.
          *

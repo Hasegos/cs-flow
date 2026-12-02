@@ -46,6 +46,8 @@
     let editing = false;
     let questions = null;
 
+    /* ===================== 공용 ===================== */
+
     /**
      * 요소를 만든다.
      *
@@ -134,6 +136,8 @@
         });
     }
 
+    /* ===================== 계획 보관 ===================== */
+
     /**
      * 계획 조건을 메모리와 localStorage에 저장한다.
      *
@@ -180,6 +184,8 @@
         savePlan(shared);
         showToast('공유받은 계획을 불러왔어요');
     }
+
+    /* ===================== 화면 전환 ===================== */
 
     /**
      * 불러오는 중 · 폼 · 계획 중 하나만 보여 준다.
@@ -331,7 +337,9 @@
      * @param buttons 요청 중 비활성화할 버튼들
      */
     function recordAnswer(task, body, buttons) {
-        buttons.forEach(function (btn) { btn.disabled = true; });
+        buttons.forEach(function (btn) {
+            btn.disabled = true;
+        });
         const today = engine.todayKst();
         store.recordAnswer({
             questionId: task.id,
@@ -344,6 +352,8 @@
         showToast('기록했어요');
         loadPlan(false);
     }
+
+    /* ===================== 계획 화면 ===================== */
 
     /**
      * 요약, 오늘 할 일, 약한 과목, 달력을 모두 다시 그린다.
@@ -359,9 +369,11 @@
      * D-day와 직무 · 기간 · 진행 상황을 그린다.
      */
     function renderSummary() {
-        document.getElementById('interview-dday').textContent = plan.daysLeft === 0 ? 'D-DAY' : 'D-' + plan.daysLeft;
+        document.getElementById('interview-dday').textContent = plan.daysLeft === 0 ? 'D-DAY' : 'D-'
+            + plan.daysLeft;
         document.getElementById('interview-meta').textContent =
-            ROLE_TEXT[plan.role] + ' · 하루 ' + plan.dailyMinutes + '분 · ' + monthDay(plan.startDate) + ' ~ ' +
+            ROLE_TEXT[plan.role] + ' · 하루 ' + plan.dailyMinutes + '분 · ' + monthDay(plan.startDate)
+                + ' ~ ' +
             monthDay(plan.targetDate) + ' 면접';
 
         let total = 0;
@@ -537,8 +549,14 @@
         clear(legendEl);
         clear(calEl);
 
-        [['learn', '학습'], ['review', '약점 보충'], ['mock', '모의 면접 · 면접일'], ['rest', '휴식']].forEach(function (item) {
-            legendEl.appendChild(el('span', 'interview-legend__item interview-legend__item--' + item[0], item[1]));
+        [
+            ['learn', '학습'],
+            ['review', '약점 보충'],
+            ['mock', '모의 면접 · 면접일'],
+            ['rest', '휴식']
+        ].forEach(function (item) {
+            legendEl.appendChild(el('span', 'interview-legend__item interview-legend__item--'
+                + item[0], item[1]));
         });
 
         WEEKDAY_TEXT.forEach(function (name) {
@@ -553,7 +571,8 @@
             calEl.appendChild(buildDay(day.date, day.type.toLowerCase(), DAY_TYPE_TEXT[day.type],
                 day.total > 0 ? day.done + '/' + day.total : '', day.date === plan.today));
         });
-        calEl.appendChild(buildDay(plan.targetDate, 'dday', '면접', '', plan.targetDate === plan.today));
+        calEl.appendChild(buildDay(plan.targetDate, 'dday', '면접', '',
+            plan.targetDate === plan.today));
     }
 
     /**
@@ -567,13 +586,15 @@
      * @returns 달력 칸
      */
     function buildDay(iso, type, label, count, isToday) {
-        const cell = el('div', 'interview-day interview-day--' + type + (isToday ? ' is-today' : ''));
+        const cell = el('div', 'interview-day interview-day--' + type
+            + (isToday ? ' is-today' : ''));
         cell.appendChild(el('span', 'interview-day__date', monthDay(iso)));
         cell.appendChild(el('span', 'interview-day__label', label));
         if (count) cell.appendChild(el('span', 'interview-day__count', count));
         return cell;
     }
 
+    /* ===================== 버튼 ===================== */
     formEl.addEventListener('submit', submitForm);
 
     cancelBtn.addEventListener('click', function () {
@@ -605,6 +626,7 @@
         openSetup(false);
     });
 
+    /* ===================== 시작 ===================== */
     importFromHash();
     spec = spec || readPlan();
     if (spec) {

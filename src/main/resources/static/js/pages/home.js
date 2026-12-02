@@ -21,7 +21,8 @@
         for (var i = 0; i < cards.length; i++) {
             var slugEl = cards[i].querySelector('.subject-card__slug');
             var nameEl = cards[i].querySelector('.subject-card__name');
-            if (slugEl && nameEl && slugEl.textContent.trim() === slug) return nameEl.textContent.trim();
+            if (slugEl && nameEl
+                && slugEl.textContent.trim() === slug) return nameEl.textContent.trim();
         }
         return slug;
     }
@@ -66,7 +67,9 @@
         return true;
     }
 
-    /** 아직 아무 토픽도 안 본 사람에게 이용 가이드를 알린다. 한 번 닫으면 기억한다. */
+    /**
+     * 아직 아무 토픽도 안 본 사람에게 이용 가이드를 알린다. 한 번 닫으면 기억한다.
+     */
     function showWelcome() {
         if (!welcome) return;
         if (storage && storage.get(SEEN_KEY)) return;

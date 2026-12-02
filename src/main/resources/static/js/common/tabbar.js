@@ -6,7 +6,10 @@
 (function () {
     'use strict';
 
-    const sheetBtns = [document.getElementById('tabbarBrowse'), document.getElementById('gnbBrowse')]
+    /* ===================== 과목 시트 ===================== */
+    const sheetBtns = [
+        document.getElementById('tabbarBrowse'), document.getElementById('gnbBrowse')
+    ]
         .filter(Boolean);
     const sheet = document.getElementById('tabbarSheet');
     const scrim = document.getElementById('tabbarScrim');
