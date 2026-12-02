@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">트랜잭션 격리 수준 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/11-20/2d/isolation-levels.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "Dirty Read", "Non-repeatable Read", "Phantom Read" 탭에서 T1과 T2의 순서에 따라 T1의 읽기 결과가 격리 수준별로 어떻게 갈리는지를, "격리 수준 표" 탭에서 네 단계와 PostgreSQL의 동작을 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 미커밋과 커밋 상태 구분<br>② RC와 RR의 두 번째 읽기<br>③ 직렬화 충돌과 재시도<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -170,10 +170,6 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>JDBC 상수</strong> — Connection.TRANSACTION_READ_UNCOMMITTED, READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE의 값은 1, 2, 4, 8입니다.</span>
-                        </div>
-                        <div class="overview-point">
-                            <span class="overview-point__dot"></span>
-                            <span><strong>코드 확인</strong> — 파이썬 장난감 모델이 RU 500 (1000, 500), RC 1000 (1000, 500), RR 1000 (1000, 1000)을 출력하고, 이는 시각화의 Dirty Read와 Non-repeatable Read 결과와 같습니다.</span>
                         </div>
                     </div>
 
@@ -272,9 +268,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/11-20/isolation-levels-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -311,11 +304,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/11-20/isolation-levels.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

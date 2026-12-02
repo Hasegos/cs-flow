@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">인덱스 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/1-10/2d/index.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -121,7 +121,7 @@
                     <div class="overview-points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>같은 값을 두 방식으로 찾아보세요</strong> — 이 시각화는 정확히 같은 target 값을 "풀 스캔" 탭과 "인덱스 탐색" 탭에서 각각 찾습니다. 비교 횟수와, 무엇보다 "몇 개의 노드/값을 들여다봤는지"를 비교해보세요.</span>
+                            <span><strong>같은 값을 두 방식으로 찾아보세요</strong> — 이 시각화는 값 41을 인덱스로 찾은 뒤 마지막 단계에서 풀 스캔과 비교합니다. 비교 횟수와, 무엇보다 "몇 개의 페이지를 들여다봤는지"를 비교해보세요.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "인덱스 구조" 탭에서 루트/리프 용어와 정렬 순서를 먼저 익히고, "풀 스캔"과 "인덱스 탐색" 탭에서 같은 값을 찾는 과정을 STEP으로 하나씩 비교해보세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 정렬된 리프와 분기 기준<br>② 41을 찾는 두 페이지 경로<br>③ 풀 스캔과 읽기 비용 비교<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -246,9 +246,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/1-10/index-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -285,11 +282,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/1-10/index.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>

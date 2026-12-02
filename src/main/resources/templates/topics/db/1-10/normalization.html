@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">정규화 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/db/1-10/2d/normalization.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -120,11 +120,11 @@
                     <div class="overview-points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화는 하나의 예시를 계속 이어갑니다</strong> — "주문 + 상품 + 사용자 등급"이 뒤섞인 비정규형 테이블 하나를 1NF, 2NF, 3NF 탭에서 순서대로 정규화합니다. 각 탭의 시작 테이블은 이전 탭의 결과입니다.</span>
+                            <span><strong>이 시각화는 하나의 예시를 계속 이어갑니다</strong> — "주문 + 상품 + 사용자 등급"이 뒤섞인 비정규형 테이블 하나를 1NF, 2NF, 3NF 단계를 차례로 거쳐 정규화합니다. 각 단계의 시작 테이블은 앞 단계의 결과입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>"왜 문제인지"를 먼저 보세요</strong> — 각 탭은 위반 컬럼을 주황색으로 강조한 뒤에야 테이블을 분리합니다. 무엇을 고치는지보다 왜 고쳐야 하는지가 더 중요합니다.</span>
+                            <span><strong>"왜 문제인지"를 먼저 보세요</strong> — 시각화는 위반 단계를 먼저 보여 준 뒤에야 테이블을 분리합니다. 무엇을 고치는지보다 왜 고쳐야 하는지가 더 중요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — 1NF 탭에서 콤마로 묶인 값이 여러 행으로 펼쳐지는 과정, 2NF·3NF 탭에서 표 하나가 두 개로 갈라지는 과정과 그 이유(부분 종속 vs 이행 종속)의 차이를 비교하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 한 칸에는 값이 하나만 들어야 한다는 것(1NF)<br>② 기본키 일부에만 종속되는 열을 떼어 내는 이유(2NF)<br>③ 이행 종속을 끊어 같은 사실을 한 곳에만 두는 것(3NF)<br>④ 정규화의 대가로 조회할 때 JOIN 이 늘어난다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -244,9 +244,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/db/1-10/normalization-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -283,11 +280,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/1-10/normalization.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>
