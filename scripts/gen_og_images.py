@@ -25,11 +25,13 @@ OUT = Path(ARGS[0] if ARGS else "src/main/resources/static/img/og")
 FONT_DIR = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 
 W, H = 1200, 630
-BG = (15, 15, 26)
-TEXT = (232, 232, 240)
-SUB = (154, 154, 184)
+BG = (20, 16, 12)
+TEXT = (242, 233, 219)
+SUB = (184, 168, 144)
+LINE = (92, 74, 50)
+GREEN = (111, 200, 127)
 SUBJECTS = ("arch", "os", "network", "ds", "algo", "db", "robot")
-TABS = ("큰 그림", "작동 원리", "코드 연결", "퀴즈")
+TABS = ("큰 그림", "작동 원리", "퀴즈")
 CATEGORIES = {"algorithm": "알고리즘", "network": "네트워크", "web": "웹", "ros2": "ROS 2", "spring": "Spring Boot",
               "python": "Python", "java": "Java", "git": "Git", "postgresql": "PostgreSQL", "sqlite": "SQLite",
               "docker": "Docker", "ssh": "SSH"}
@@ -122,7 +124,7 @@ def chip(draw: ImageDraw.ImageDraw, xy: tuple[int, int], label: str, fnt: ImageF
         draw.rounded_rectangle(box, radius=23, fill=tuple(int(c * 0.22 + b * 0.78) for c, b in zip(color, BG)), outline=color, width=2)
         draw.text((x + 18, y + 6), label, font=fnt, fill=color)
     else:
-        draw.rounded_rectangle(box, radius=23, outline=(70, 70, 100), width=2)
+        draw.rounded_rectangle(box, radius=23, outline=LINE, width=2)
         draw.text((x + 18, y + 6), label, font=fnt, fill=SUB)
     return x + w
 
@@ -159,9 +161,9 @@ def render(kind: str, label: str, title: str, accent: tuple[int, int, int], mess
         msg_lines = wrap(draw, message, mono, W - 128 - 56, 2)
         top = max(y + 14, 380)
         height = 40 + 42 * len(msg_lines)
-        draw.rounded_rectangle((64, top, W - 64, top + height), radius=16, fill=(10, 10, 18), outline=(60, 60, 90), width=2)
+        draw.rounded_rectangle((64, top, W - 64, top + height), radius=16, fill=(30, 24, 19), outline=LINE, width=2)
         for i, line in enumerate(msg_lines):
-            draw.text((92, top + 22 + 42 * i), line, font=mono, fill=(255, 170, 120))
+            draw.text((92, top + 22 + 42 * i), line, font=mono, fill=(240, 170, 100))
 
     draw.text((64, 548), "csflow.kr", font=font("malgunbd.ttf", 34), fill=accent)
     tag = "시각화로 배우는 CS 지식" if kind in ("topic", "subject") else "직접 재현해 확인한 에러 사전"
@@ -186,7 +188,7 @@ def sitemap_paths() -> list[str]:
 
 def make_lists(paths: list[str], accents: dict, names: dict) -> tuple[int, int, list[str]]:
     """과목 홈, 에러 사전 목록, 에러 분류 페이지의 카드를 만든다. (생성, 건너뜀, 실패 목록)을 돌려준다."""
-    teal = (62, 207, 178)
+    teal = GREEN
     topic_counts: dict[str, int] = {}
     error_count = 0
     categories: list[str] = []
@@ -199,7 +201,7 @@ def make_lists(paths: list[str], accents: dict, names: dict) -> tuple[int, int, 
         elif len(parts) == 3 and parts[:2] == ["errors", "category"]:
             categories.append(parts[2])
 
-    jobs = [(g + "/_index", "subject", names[g], names[g], "토픽 %d개 · 시각화 · 코드 · 퀴즈" % topic_counts.get(g, 0), accents[g], "/" + g)
+    jobs = [(g + "/_index", "subject", names[g], names[g], "토픽 %d개 · 시각화 · 퀴즈" % topic_counts.get(g, 0), accents[g], "/" + g)
             for g in SUBJECTS if g in accents]
     jobs.append(("errors/_index", "list", "에러 사전", "에러 메시지 사전",
                  "직접 재현해 확인한 에러 %d개" % error_count, teal, "/errors"))
@@ -259,7 +261,7 @@ def main() -> int:
             if is_error:
                 message = first(r'<pre class="errdict-message">(.*?)</pre>', page).splitlines()[0]
                 category = first(r'topic-hero__slug">errors · ([^<]*)', page)
-                img = render("error", "에러 사전 · " + CATEGORIES.get(category, category), title, (62, 207, 178), message)
+                img = render("error", "에러 사전 · " + CATEGORIES.get(category, category), title, GREEN, message)
             else:
                 img = render("topic", names[group], title, accents[group])
             save(img, target)
