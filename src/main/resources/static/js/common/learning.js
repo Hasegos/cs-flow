@@ -12,6 +12,7 @@
     var SLUG_RE     = /^[a-z0-9-]{1,100}$/;
     var SUBJECT_RE  = /^[a-z]+$/;
 
+    /* ===================== 저장소 ===================== */
     /**
      * 토픽 슬러그 형식이 맞는지 본다.
      *
@@ -82,7 +83,9 @@
         storage.setJSON(STORAGE_KEY, data);
     }
 
-    /** 저장된 학습 기록을 모두 지운다. */
+    /**
+     * 저장된 학습 기록을 모두 지운다.
+     */
     function clear() {
         storage.remove(STORAGE_KEY);
     }
@@ -108,6 +111,7 @@
         });
     }
 
+    /* ===================== 공용 헬퍼 ===================== */
     window.CsFlow = window.CsFlow || {};
     window.CsFlow.learning = {
         available  : available,
@@ -119,6 +123,7 @@
         loadTopicIndex: loadTopicIndex
     };
 
+    /* ===================== 왼쪽 목차 진행 표시 ===================== */
     /**
      * 왼쪽 목차의 토픽마다 북마크 · 완료 · 학습 중 표시를 붙이고 읽어 줄 라벨을 단다.
      */
@@ -140,8 +145,14 @@
 
             var marks = [];
             if (rec.bm) marks.push('\u2605');
-            if (rec.st === 'done') { marks.push('\u2713'); done++; }
-            else { marks.push('\u25D7'); doing++; }
+            if (rec.st === 'done') {
+                marks.push('\u2713');
+                done++;
+            }
+            else {
+                marks.push('\u25D7');
+                doing++;
+            }
 
             item.setAttribute('data-state', rec.st);
             if (rec.bm) item.setAttribute('data-bm', '1');
@@ -176,6 +187,7 @@
         box.hidden = false;
     })();
 
+    /* ===================== 토픽 페이지 ===================== */
     var likeBtn = document.querySelector('.topic-like');
     if (!available || !likeBtn) return;
 
@@ -208,6 +220,7 @@
         return !!quiz && quiz.isAllCorrect();
     }
 
+    /* ===================== 버튼 ===================== */
     var SVG_NS = 'http://www.w3.org/2000/svg';
 
     /**
@@ -264,23 +277,30 @@
         progressBtn.textContent = done ? '✓ 학습 완료' : '학습 완료하기';
     }
 
+    /* ===================== 이벤트 ===================== */
     render(update(function (r) {
         r.t = Date.now();
         if (r.st !== 'done' && quizAllCorrect()) r.st = 'done';
     }));
 
     bookmarkBtn.addEventListener('click', function () {
-        render(update(function (r) { r.bm = !r.bm; }));
+        render(update(function (r) {
+            r.bm = !r.bm;
+        }));
     });
 
     progressBtn.addEventListener('click', function () {
-        render(update(function (r) { r.st = r.st === 'done' ? 'progress' : 'done'; }));
+        render(update(function (r) {
+            r.st = r.st === 'done' ? 'progress' : 'done';
+        }));
     });
 
     document.addEventListener('csflow:quiz-all-correct', function () {
         var current = read().topics[topicSlug];
         if (current && current.st === 'done') return;
-        render(update(function (r) { r.st = 'done'; }));
+        render(update(function (r) {
+            r.st = 'done';
+        }));
         window.CsFlow.showToast('학습 완료로 표시했어요');
     });
 })();

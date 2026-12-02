@@ -6,6 +6,7 @@
 (function () {
     'use strict';
 
+    /* ===================== 읽기 진행 바 ===================== */
     if (document.querySelector('.topic-content')) {
         const readBar = document.createElement('div');
         readBar.className = 'reading-progress';
@@ -17,7 +18,10 @@
         document.body.appendChild(readBar);
 
         let ticking = false;
-        /** 읽은 비율에 맞춰 읽기 진행 막대의 너비를 바꾼다. */
+
+        /**
+         * 읽은 비율에 맞춰 읽기 진행 막대의 너비를 바꾼다.
+         */
         function updateReadBar() {
             const max = document.documentElement.scrollHeight - window.innerHeight;
             const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;

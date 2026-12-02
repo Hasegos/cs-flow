@@ -6,19 +6,27 @@
 (function () {
     'use strict';
 
+    /* ===================== 폰트 CSS 적용 ===================== */
     document.querySelectorAll('link[data-async-css]').forEach(function (link) {
         link.media = 'all';
     });
 
     if (location.hash.length > 1) {
         let userMoved = false;
-        /** 사용자가 직접 움직였다고 적는다. 주소(#) 자리 맞춤을 그만두게 한다. */
-        const markMoved = function () { userMoved = true; };
+
+        /**
+         * 사용자가 직접 움직였다고 적는다. 주소(#) 자리 맞춤을 그만두게 한다.
+         */
+        const markMoved = function () {
+            userMoved = true;
+        };
         window.addEventListener('wheel',     markMoved, { passive: true, once: true });
         window.addEventListener('touchmove', markMoved, { passive: true, once: true });
         window.addEventListener('keydown',   markMoved, { once: true });
 
-        /** 사용자가 아직 안 움직였으면 #주소가 가리키는 자리로 다시 맞춘다. */
+        /**
+         * 사용자가 아직 안 움직였으면 #주소가 가리키는 자리로 다시 맞춘다.
+         */
         function settleHash() {
             if (userMoved) return;
             const target = document.getElementById(location.hash.slice(1));
