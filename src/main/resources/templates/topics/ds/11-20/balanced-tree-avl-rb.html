@@ -4,7 +4,7 @@
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">균형 이진트리 AVL과 레드-블랙 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
-    <link rel="stylesheet" th:href="@{/css/visualizer/ds/11-20/2d/balanced-tree-avl-rb.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -138,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — "AVL 트리" 탭에서 균형 인수가 깨지고 회전으로 복구되는 순간을, "레드-블랙 트리" 탭에서 삼촌의 색에 따른 처리 차이를, "높이 비교" 탭에서 정렬된 입력의 높이 차이를 STEP으로 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 균형 인수가 깨지는 순간과 회전으로 고치는 방법<br>② 레드-블랙이 색 바꾸기와 회전으로 균형을 맞추는 방법<br>③ 두 트리 모두 높이가 O(log n) 으로 묶이는 이유<br>④ AVL 과 레드-블랙을 어떻게 골라 쓰는지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -254,9 +254,6 @@
                 <div class="visualizer-wrap">
                     <div class="visualizer-canvas-area" id="visualizer-container"></div>
                 </div>
-
-                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
-                <th:block th:replace="~{fragments/code/ds/11-20/balanced-tree-avl-rb-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
@@ -293,11 +290,11 @@
     <!-- 푸터 -->
     <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
-    <script th:src="@{/js/common.js}"></script>
-    <script th:src="@{/js/visualizer/viz-common.js}"></script>
-    <script th:src="@{'/js/visualizer/' + ${jsFileKey} + '.js'}"></script>
-    <script th:src="@{/js/quiz.js}"></script>
-    <script th:src="@{/js/like.js}"></script>
-    <script th:src="@{/js/share.js}"></script>
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/ds/11-20/balanced-tree-avl-rb.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
 </body>
 </html>
