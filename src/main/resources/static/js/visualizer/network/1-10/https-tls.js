@@ -8,17 +8,28 @@
     'use strict';
 
     var mount = document.getElementById('visualizer-container');
-    if (!mount || !window.CsFlow.viz25) return;
+    if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var HH = 28, BODY = 40;
     var LINK_DY = 20;
 
     var NODES = {
-        CLIENT: { name: 'CLIENT', note: 'Browser',     tone: 'accent', icon: 'chip',  cx: -165, cy: 40,  hw: 56 },
-        SERVER: { name: 'SERVER', note: 'example.com', tone: 'ok',     icon: 'disk',  cx: 165,  cy: 40,  hw: 56 },
-        CA:     { name: 'CA',     note: '인증 기관',   tone: 'warn',   icon: 'stack', cx: 0,    cy: -110, hw: 46 }
+        CLIENT: {
+            name: 'CLIENT', note: 'Browser', tone: 'accent', icon: 'chip', cx: -165, cy: 40, hw: 56
+        },
+        SERVER: {
+            name: 'SERVER', note: 'example.com', tone: 'ok', icon: 'disk', cx: 165, cy: 40, hw: 56
+        },
+        CA:     {
+            name: 'CA', note: '인증 기관', tone: 'warn', icon: 'stack', cx: 0, cy: -110, hw: 46
+        }
     };
-    var LINKS = [['CLIENT', 'SERVER'], ['CLIENT', 'CA']];
+
+    var LINKS = [
+        ['CLIENT', 'SERVER'],
+        ['CLIENT', 'CA']
+    ];
+
     var PHASES = ['TCP', 'TLS 핸드셰이크', 'HTTP'];
 
     var GOALS = [
@@ -29,27 +40,41 @@
 
     var STEPS = [
         {
-            key: 'init', name: '준비', kind: '원리', goal: 0, wide: true,
+            key: 'init', name: '준비', kind: '원리', goal: 0,
             title: 'HTTPS 는 HTTP 를 TLS 로 감싼 것입니다',
             body: '브라우저가 <code>https://example.com</code> 에 접속합니다. TLS 는 TCP 위에서 돌기 때문에 '
                 + 'TCP 연결을 먼저 맺고, 그 위에서 TLS 핸드셰이크를 한 뒤에야 HTTP 를 암호화해 보냅니다.',
             now: ['CLIENT', 'SERVER'], legs: [], phase: -1, keys: 0,
-            hud: [['지금', '접속 시작', ''], ['세션 키', '없음', ''], ['통신 내용', '—', '']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: 'TCP 가 길을 놓고, TLS 가 길 위의 내용을 암호로 감쌉니다.' }
+            hud: [
+                ['지금', '접속 시작', ''],
+                ['세션 키', '없음', ''],
+                ['통신 내용', '—', '']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: 'TCP 가 길을 놓고, TLS 가 길 위의 내용을 암호로 감쌉니다.'
+            },
+            wide: true
         },
         {
             key: 'tcp', name: 'TCP 연결', kind: '원리', goal: 0,
             title: '먼저 TCP 3-way 핸드셰이크로 길을 엽니다',
-            body: '443 번 포트로 <code>SYN</code> → <code>SYN+ACK</code> → <code>ACK</code> 를 주고받아 TCP 연결을 맺습니다. '
-                + '이 단계에서는 아직 암호화가 없습니다.',
+            body: '443 번 포트로 <code>SYN</code> → <code>SYN+ACK</code> → <code>ACK</code> 를 주고받아 '
+                + 'TCP 연결을 맺습니다. 이 단계에서는 아직 암호화가 없습니다.',
             now: ['SERVER'],
             legs: [['CLIENT', 'SERVER', 'SYN', 'calm', 0, 0.25, ''],
                    ['SERVER', 'CLIENT', 'SYN+ACK', 'calm', 0.33, 0.58, ''],
                    ['CLIENT', 'SERVER', 'ACK', 'calm', 0.66, 0.9, '']],
             phase: 0, keys: 0,
-            hud: [['지금', 'TCP 연결', ''], ['세션 키', '없음', ''], ['통신 내용', '평문', 'warn']],
-            deltas: [['+', 'TCP 연결 수립 (1 왕복)']]
+            hud: [
+                ['지금', 'TCP 연결', ''],
+                ['세션 키', '없음', ''],
+                ['통신 내용', '평문', 'warn']
+            ],
+            deltas: [
+                ['+', 'TCP 연결 수립 (1 왕복)']
+            ]
         },
         {
             key: 'client_hello', name: 'ClientHello', kind: '원리', goal: 2,
@@ -59,8 +84,14 @@
             now: ['SERVER'],
             legs: [['CLIENT', 'SERVER', 'ClientHello', 'accent', 0, 0.8, 'TLS 1.3 · ECDHE 공개키']],
             phase: 1, keys: 0,
-            hud: [['지금', 'ClientHello', ''], ['세션 키', '없음', ''], ['통신 내용', '평문', 'warn']],
-            deltas: [['+', '버전 · 암호 스위트 · 공개키를 제안']]
+            hud: [
+                ['지금', 'ClientHello', ''],
+                ['세션 키', '없음', ''],
+                ['통신 내용', '평문', 'warn']
+            ],
+            deltas: [
+                ['+', '버전 · 암호 스위트 · 공개키를 제안']
+            ]
         },
         {
             key: 'server_hello', name: 'ServerHello', kind: '원리', goal: 2,
@@ -70,10 +101,20 @@
             now: ['CLIENT'],
             legs: [['SERVER', 'CLIENT', 'ServerHello', 'ok', 0, 0.8, '암호 스위트 · ECDHE 공개키']],
             phase: 1, keys: 1,
-            hud: [['지금', 'ServerHello', ''], ['세션 키', '양쪽 계산 완료', 'good'], ['통신 내용', '이후 암호화', 'good']],
-            deltas: [['+', '세션 키: 없음 → 양쪽이 각자 계산'], ['+', '이후 핸드셰이크는 암호화']],
-            callout: { kind: 'insight', title: '핵심',
-                       body: '비밀 키는 네트워크를 지나가지 않습니다. 공개키 조각만 오가고 키는 양쪽에서 계산됩니다.' }
+            hud: [
+                ['지금', 'ServerHello', ''],
+                ['세션 키', '양쪽 계산 완료', 'good'],
+                ['통신 내용', '이후 암호화', 'good']
+            ],
+            deltas: [
+                ['+', '세션 키: 없음 → 양쪽이 각자 계산'],
+                ['+', '이후 핸드셰이크는 암호화']
+            ],
+            callout: {
+                kind: 'insight',
+                title: '핵심',
+                body: '비밀 키는 네트워크를 지나가지 않습니다. 공개키 조각만 오가고 키는 양쪽에서 계산됩니다.'
+            }
         },
         {
             key: 'certificate', name: '인증서 검증', kind: '원리', goal: 1,
@@ -84,10 +125,19 @@
             legs: [['SERVER', 'CLIENT', 'Certificate', 'ok', 0, 0.4, '서버 공개키 + CA 서명'],
                    ['CLIENT', 'CA', 'CA 서명 검증', 'warn', 0.5, 0.9, '']],
             phase: 1, keys: 1,
-            hud: [['지금', '인증서 검증', ''], ['세션 키', '양쪽 계산 완료', 'good'], ['서버 신원', '확인 중', 'warn']],
-            deltas: [['+', '서버 신원을 CA 서명으로 확인']],
-            callout: { kind: 'warn', title: '주의',
-                       body: '암호화만으로는 가짜 서버를 못 막습니다. 인증서 검증이 빠지면 중간자 공격에 열립니다.' }
+            hud: [
+                ['지금', '인증서 검증', ''],
+                ['세션 키', '양쪽 계산 완료', 'good'],
+                ['서버 신원', '확인 중', 'warn']
+            ],
+            deltas: [
+                ['+', '서버 신원을 CA 서명으로 확인']
+            ],
+            callout: {
+                kind: 'warn',
+                title: '주의',
+                body: '암호화만으로는 가짜 서버를 못 막습니다. 인증서 검증이 빠지면 중간자 공격에 열립니다.'
+            }
         },
         {
             key: 'finished', name: 'Finished', kind: '원리', goal: 2,
@@ -98,8 +148,15 @@
             legs: [['SERVER', 'CLIENT', 'Finished', 'ok', 0, 0.4, ''],
                    ['CLIENT', 'SERVER', 'Finished', 'accent', 0.5, 0.9, '']],
             phase: 1, keys: 1,
-            hud: [['지금', 'Finished 교환', ''], ['세션 키', '확정', 'good'], ['서버 신원', '확인됨', 'good']],
-            deltas: [['+', '핸드셰이크 무결성 확인'], ['~', 'TLS 1.3: 1 왕복으로 완료']]
+            hud: [
+                ['지금', 'Finished 교환', ''],
+                ['세션 키', '확정', 'good'],
+                ['서버 신원', '확인됨', 'good']
+            ],
+            deltas: [
+                ['+', '핸드셰이크 무결성 확인'],
+                ['~', 'TLS 1.3: 1 왕복으로 완료']
+            ]
         },
         {
             key: 'data', name: '암호화된 HTTP', kind: '원리', goal: 2,
@@ -110,19 +167,35 @@
             legs: [['CLIENT', 'SERVER', 'GET /index.html', 'warn', 0, 0.4, '암호문으로 전송'],
                    ['SERVER', 'CLIENT', '200 OK', 'warn', 0.5, 0.9, '암호문으로 전송']],
             phase: 2, keys: 1,
-            hud: [['지금', '암호화된 HTTP', ''], ['세션 키', '사용 중', 'good'], ['통신 내용', '암호문', 'good']],
-            deltas: [['+', 'HTTP 요청 · 응답이 암호화']]
+            hud: [
+                ['지금', '암호화된 HTTP', ''],
+                ['세션 키', '사용 중', 'good'],
+                ['통신 내용', '암호문', 'good']
+            ],
+            deltas: [
+                ['+', 'HTTP 요청 · 응답이 암호화']
+            ]
         },
         {
             key: 'done', name: '정리', kind: '트레이드오프', goal: 2,
             title: '인증 · 기밀성 · 무결성이 모두 갖춰졌습니다',
-            body: '인증서가 <code>인증</code>, 세션 키 암호화가 <code>기밀성</code>, MAC 과 인증 태그가 <code>무결성</code> 을 '
-                + '맡습니다. 대가는 TCP 와 TLS 를 합친 연결 준비 시간입니다.',
+            body: '인증서가 <code>인증</code>, 세션 키 암호화가 <code>기밀성</code>, MAC 과 인증 태그가 '
+                + '<code>무결성</code> 을 맡습니다. 대가는 TCP 와 TLS 를 합친 연결 준비 시간입니다.',
             now: ['CLIENT', 'SERVER'], legs: [], phase: 3, keys: 1, guards: true,
-            hud: [['인증', '인증서 · CA', 'good'], ['기밀성', '세션 키 암호화', 'good'], ['무결성', 'MAC · 인증 태그', 'good']],
-            deltas: [['+', '세 가지 보장'], ['-', '연결 준비 시간이 늘어남']],
-            callout: { kind: 'tip', title: '알아두면 좋아요',
-                       body: '세션 재개와 0-RTT 로 두 번째 접속부터는 준비 시간을 줄일 수 있습니다.' }
+            hud: [
+                ['인증', '인증서 · CA', 'good'],
+                ['기밀성', '세션 키 암호화', 'good'],
+                ['무결성', 'MAC · 인증 태그', 'good']
+            ],
+            deltas: [
+                ['+', '세 가지 보장'],
+                ['-', '연결 준비 시간이 늘어남']
+            ],
+            callout: {
+                kind: 'tip',
+                title: '알아두면 좋아요',
+                body: '세션 재개와 0-RTT 로 두 번째 접속부터는 준비 시간을 줄일 수 있습니다.'
+            }
         }
     ];
 
@@ -186,6 +259,7 @@
             { tone: 'ok', text: '서버가 보내는 것' },
             { tone: 'warn', text: 'CA 검증 · 암호화된 데이터' }
         ],
+
         /**
          * 클라이언트 · 서버 · CA 를 삼각형으로 놓고 메시지 고리를 보낸다.
          * 위쪽 칩으로 TCP · TLS · HTTP 의 진행을 보이고, 두 블록 아래 칸에 세션 키가 생기는 때를 표시한다.
@@ -200,18 +274,27 @@
             LINKS.forEach(function (pair) {
                 var r = route(NODES[pair[0]], NODES[pair[1]], 0);
                 k.line(svg, {
-                    x1: r.x1, y1: r.y1, x2: r.x2, y2: r.y2, tone: 'calm', w: 1.4, dash: '5 5', op: 0.34
+                    x1: r.x1, y1: r.y1, x2: r.x2, y2: r.y2, tone: 'calm', w: 1.4, dash: '5 5',
+                    op: 0.34
                 });
             });
 
             var gap = 8, py = -176;
-            var cws = PHASES.map(function (label) { return Math.ceil(k.textW(label, 9) * 1.12) + 18; });
-            var x = -(cws.reduce(function (a, b) { return a + b; }, 0) + (PHASES.length - 1) * gap) / 2;
+            var cws = PHASES.map(function (label) {
+                return Math.ceil(k.textW(label, 9) * 1.12) + 18;
+            });
+            var x = -(cws.reduce(function (a, b) {
+                return a + b;
+            }, 0) + (PHASES.length - 1) * gap) / 2;
             PHASES.forEach(function (label, i) {
                 var state = i < step.phase ? 'done' : (i === step.phase ? 'now' : 'idle');
-                k.cell(svg, { x: x, y: py - 14, w: cws[i], h: 28, r: 6, tone: i === 2 ? 'ok' : 'accent', state: state });
+                k.cell(svg, {
+                    x: x, y: py - 14, w: cws[i], h: 28, r: 6, tone: i === 2 ? 'ok' : 'accent',
+                    state: state
+                });
                 k.text(svg, {
-                    x: x + cws[i] / 2, y: py, text: label, size: 9, bold: state === 'now', dim: state === 'idle'
+                    x: x + cws[i] / 2, y: py, text: label, size: 9, bold: state === 'now',
+                    dim: state === 'idle'
                 });
                 x += cws[i] + gap;
             });
@@ -222,14 +305,21 @@
                 var state = stateOf(id, step, prev);
                 var rise = riseOf(id, step, prev, t, k);
                 k.box(svg, {
-                    cx: n.cx, cy: n.cy, hw: n.hw, hh: id === 'CA' ? 22 : HH, body: id === 'CA' ? 30 : BODY,
+                    cx: n.cx, cy: n.cy, hw: n.hw, hh: id === 'CA' ? 22 : HH,
+                    body: id === 'CA' ? 30 : BODY,
                     tone: n.tone, state: state, rise: rise
                 });
                 var lit = state !== 'idle';
-                k.icon(svg, { x: n.cx, y: n.cy - rise - k.u(10), kind: n.icon, size: 13, op: lit ? 0.85 : 0.3 });
-                k.text(svg, { x: n.cx, y: n.cy - rise + k.u(10), text: n.name, size: 10, bold: true, dim: !lit });
+                k.icon(svg, {
+                    x: n.cx, y: n.cy - rise - k.u(10), kind: n.icon, size: 13, op: lit ? 0.85 : 0.3
+                });
+                k.text(svg, {
+                    x: n.cx, y: n.cy - rise + k.u(10), text: n.name, size: 10, bold: true, dim: !lit
+                });
                 if (id === 'CA') {
-                    notes.push({ x: n.cx + n.hw + 10, y: n.cy, text: n.note, dim: !lit, anchor: 'start' });
+                    notes.push({
+                        x: n.cx + n.hw + 10, y: n.cy, text: n.note, dim: !lit, anchor: 'start'
+                    });
                 } else {
                     notes.push({ x: n.cx, y: n.cy + HH + BODY + 30, text: n.note, dim: !lit });
                 }
@@ -250,15 +340,20 @@
             if (step.guards) {
                 ['인증 · CA', '기밀성 · AES', '무결성 · MAC'].forEach(function (g, i) {
                     var gy = -22 + i * 34;
-                    k.cell(svg, { x: -85, y: gy - 14, w: 170, h: 28, r: 6, tone: 'ok', state: 'done' });
+                    k.cell(svg, {
+                        x: -85, y: gy - 14, w: 170, h: 28, r: 6, tone: 'ok', state: 'done'
+                    });
                     k.text(svg, {
-                        x: 0, y: gy, text: g, size: 9, bold: true, op: k.ez(k.seg(t, 0.2 + i * 0.15, 0.6 + i * 0.15))
+                        x: 0, y: gy, text: g, size: 9, bold: true,
+                        op: k.ez(k.seg(t, 0.2 + i * 0.15, 0.6 + i * 0.15))
                     });
                 });
             }
 
             var live = -1;
-            step.legs.forEach(function (f, i) { if (t >= f[4]) live = i; });
+            step.legs.forEach(function (f, i) {
+                if (t >= f[4]) live = i;
+            });
             step.legs.forEach(function (f, i) {
                 if (t < f[4]) return;
                 var b = NODES[f[1]];
@@ -275,7 +370,8 @@
                 var mx = (r.x1 + r.x2) / 2, my = (r.y1 + r.y2) / 2;
                 var slant = Math.abs(r.y2 - r.y1) > 20;
                 notes.push({
-                    x: slant ? mx - 14 : mx, y: slant ? my : my - 30, text: f[2], tone: f[3], bold: true, size: 9,
+                    x: slant ? mx - 14 : mx, y: slant ? my : my - 30, text: f[2], tone: f[3],
+                    bold: true, size: 9,
                     anchor: slant ? 'end' : undefined
                 });
                 if (f[6]) notes.push({ x: mx, y: my + 32, text: f[6], size: 8, dim: true });
