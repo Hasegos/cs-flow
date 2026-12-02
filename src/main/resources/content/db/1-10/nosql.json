@@ -5,7 +5,7 @@
   "templateName": "nosql",
   "metaDescription": "NoSQL CS 지식 정리 — Key-Value·Document·Column·Graph 모델 비교, CAP 정리와 BASE 특성을 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
   "published": true,
-  "updatedOn": "2026-10-30",
+  "updatedOn": "2026-11-23",
   "order": 10,
   "seq": 60,
   "tags": [
@@ -16,8 +16,7 @@
   "roles": [],
   "exams": [],
   "visual": {
-    "key": "db/1-10/2d/nosql",
-    "has3d": false
+    "key": "db/1-10/nosql"
   },
   "quizzes": [
     {
