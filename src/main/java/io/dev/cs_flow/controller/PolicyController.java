@@ -37,7 +37,7 @@ public class PolicyController {
         model.addAttribute("canonicalUrl", "https://csflow.kr/guide");
         model.addAttribute("pageTitle", "이용 가이드 | CS Flow");
         model.addAttribute("pageDescription",
-                "CS Flow 사용법. 토픽 화면 구성, 시각화 조작과 키보드 단축키, 3D 보기, 학습 기록과 목차 · 검색을 안내합니다.");
+                "CS Flow 사용법. 토픽 화면 구성, 시각화 조작과 키보드 단축키, 학습 기록과 목차 · 검색을 안내합니다.");
         return "guide/guide";
     }
 
