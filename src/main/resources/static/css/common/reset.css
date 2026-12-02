@@ -2,7 +2,6 @@
 
 /* === 변수 === */
 :root {
-    /* 브라우저가 칠하는 바탕. 없으면 테마 전환 때 흰 화면이 한 프레임 비친다 */
     color-scheme: dark;
 
     /* 배경 */
@@ -19,7 +18,6 @@
     --color-purple-dim: rgba(224, 168, 78, 0.14);
     --color-teal:       #6fc87f;
     --color-teal-dim:   rgba(111, 200, 127, 0.14);
-    /* 반투명 브랜드 — 면과 테두리에 쓴다. 테마마다 값이 갈린다 */
     --brand-soft:       rgba(224, 168, 78, 0.12);
     --brand-strong:     rgba(224, 168, 78, 0.30);
     --bg-blur:          rgba(20, 16, 12, 0.88);
@@ -31,8 +29,6 @@
 
     /* 폰트 */
     --font-sans: 'Noto Sans KR', system-ui, sans-serif;
-    /* 코드 글꼴에는 한글이 없다. 비워 두면 Windows 가 굴림체(작은 크기에서 점 글꼴)로 그려 글자가 깨져 보인다. */
-    /* 맑은 고딕은 웹 글꼴 조각이 도착하기 전에도 굴림체가 나오지 않게 한다 */
     --font-mono: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', monospace;
 
     /* 반경 */
@@ -62,13 +58,10 @@
 }
 
 /* === 라이트 모드 변수 === */
-/* 테마 전환 — 옛 화면을 별 모양으로 오려 두고 돌리며 줄여 지운다. */
-/* 모양은 고정이고 크기만 transform 으로 바뀌어야 끊기지 않는다. 모션은 common.js 가 건다 */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 1; }
 ::view-transition-group(root) { animation: none; }
-/* 전환 동안은 요소마다 걸린 색 transition 을 멈춘다. 같이 돌면 별이 끊긴다 */
 .theme-swap *, .theme-swap *::before, .theme-swap *::after { transition: none !important; }
 ::view-transition-old(root) {
     z-index: 2;

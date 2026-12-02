@@ -489,8 +489,6 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  /* clip 은 hidden 과 같아 보이지만 스크롤 컨테이너를 만들지 않는다. */
-  /* hidden 이면 안쪽 sticky 가 먹지 않는다 */
   overflow: clip;
   min-height: 480px;
   position: relative;
