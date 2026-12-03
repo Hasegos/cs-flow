@@ -66,7 +66,7 @@ public class SubjectController {
         model.addAttribute("breadcrumbLd", BreadcrumbLd.build(List.of(
                 new BreadcrumbLd.Crumb(subject.name(), "https://csflow.kr/" + subjectSlug))));
         model.addAttribute("pageTitle", subject.name() + " CS 지식 정리 | CS Flow");
-        model.addAttribute("pageDescription", subject.name() + " 핵심 개념을 인터랙티브 시각화, 코드 연결, 퀴즈로 정리합니다. 개발자 면접 대비 " + subject.name() + " CS 지식 총정리.");
+        model.addAttribute("pageDescription", subject.name() + " 핵심 개념을 인터랙티브 시각화와 퀴즈로 정리합니다. 개발자 면접 대비 " + subject.name() + " CS 지식 총정리.");
         model.addAttribute("topics", topics);
         model.addAttribute("totalElements", topics.size());
         model.addAttribute("currentSubject", subjectSlug);
