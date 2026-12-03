@@ -194,7 +194,6 @@
   margin-top: -3px;
   border-radius: 50%;
   background: var(--v-sub);
-  transition: background 0.25s;
 }
 
 .viz-chip[data-level="good"]::before {
@@ -271,7 +270,6 @@
   line-height: 1;
   color: var(--v-sub);
   border: 1px solid var(--v-line2);
-  transition: color 0.18s, border-color 0.18s, background 0.18s;
 }
 
 .viz__bar-btn:hover {
@@ -562,7 +560,6 @@
   font-size: 0.8rem;
   line-height: 1.55;
   color: var(--v-sub);
-  transition: color 0.3s;
 }
 
 .viz__goals li.is-on {
@@ -578,7 +575,6 @@
   border: 1.5px solid var(--v-line2);
   display: grid;
   place-items: center;
-  transition: all 0.3s;
 }
 
 .viz__goals li.is-on .viz-check {
@@ -588,7 +584,6 @@
 
 .viz-check svg {
   opacity: 0;
-  transition: opacity 0.25s;
 }
 
 .viz__goals li.is-on .viz-check svg {
@@ -610,7 +605,6 @@
   border: 1px solid var(--v-line2);
   border-radius: 8px;
   color: var(--v-sub);
-  transition: all 0.18s;
   text-align: center;
 }
 
@@ -694,7 +688,6 @@
   height: 2px;
   background: var(--s-accent);
   border-radius: 2px;
-  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .viz__steps {
@@ -735,14 +728,12 @@
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--v-sub);
-  transition: all 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 
 .viz__lbl {
   font-size: 11px;
   color: var(--v-sub);
   text-align: center;
-  transition: color 0.2s;
 }
 
 .viz__steps li.is-done .viz__dot {
@@ -778,7 +769,6 @@
   border: 1px solid var(--v-line2);
   border-radius: 8px;
   color: var(--v-sub);
-  transition: all 0.18s;
 }
 
 .viz__ctl button:hover {
@@ -900,37 +890,21 @@
 .viz [data-fx="pop"] {
   transform-box: fill-box;
   transform-origin: center;
-  animation: viz-pop .45s ease-out forwards;
 }
 
 .viz [data-fx="burst"] {
   transform-box: fill-box;
   transform-origin: center;
-  animation: viz-burst .65s ease-out forwards;
-}
-
-.viz [data-fx="fade"] {
-  animation: viz-fade .65s ease-out forwards;
 }
 
 .viz [data-fx="spot"] {
   transform-box: fill-box;
   transform-origin: center;
-  animation: viz-spot 1.5s ease-out forwards;
-}
-
-.viz [data-fx="wait"] {
-  animation: viz-wait 1.3s ease-in-out infinite;
-}
-
-.viz [data-fx="held"] {
-  animation: viz-held 1.3s ease-in-out infinite;
 }
 
 .viz [data-fx="moved"] {
   transform-box: fill-box;
   transform-origin: center;
-  animation: viz-moved .55s ease-out forwards;
 }
 
 @keyframes viz-slide-in {
@@ -940,38 +914,7 @@
   }
 }
 
-.viz__panel.is-fresh [data-title],
-.viz__panel.is-fresh [data-body],
-.viz__panel.is-fresh [data-callout],
-.viz__panel.is-fresh [data-deltas] li {
-  animation: viz-slide-in .32s ease-out backwards;
-}
-
-.viz__panel.is-fresh [data-body] {
-  animation-delay: .04s;
-}
-
-.viz__panel.is-fresh [data-callout] {
-  animation-delay: .08s;
-}
-
-.viz__panel.is-fresh [data-deltas] li {
-  animation-delay: calc(.1s + var(--i, 0) * .05s);
-}
-
-.viz-chip.is-fresh b {
-  animation: viz-value-in .3s ease-out backwards;
-}
-
 /* === 반응형 === */
-@media (prefers-reduced-motion: reduce) {
-  .viz *,
-  .viz *::before {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
 @media (max-width: 1300px) {
   .viz__cols {
     grid-template-columns: minmax(0, 1fr);
@@ -1018,5 +961,99 @@
     position: static;
     padding: 2px 10px 10px;
     gap: 10px;
+  }
+}
+
+/* === 모션 (모션 줄이기를 켠 사용자에게는 적용하지 않는다) === */
+@media (prefers-reduced-motion: no-preference) {
+  .viz-chip::before {
+    transition: background 0.25s;
+  }
+
+  .viz__bar-btn {
+    transition: color 0.18s, border-color 0.18s, background 0.18s;
+  }
+
+  .viz__goals li {
+    transition: color 0.3s;
+  }
+
+  .viz-check {
+    transition: all 0.3s;
+  }
+
+  .viz-check svg {
+    transition: opacity 0.25s;
+  }
+
+  .viz__nav button {
+    transition: all 0.18s;
+  }
+
+  .viz__track-fill {
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .viz__dot {
+    transition: all 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+
+  .viz__lbl {
+    transition: color 0.2s;
+  }
+
+  .viz__ctl button {
+    transition: all 0.18s;
+  }
+
+  .viz [data-fx="pop"] {
+    animation: viz-pop .45s ease-out forwards;
+  }
+
+  .viz [data-fx="burst"] {
+    animation: viz-burst .65s ease-out forwards;
+  }
+
+  .viz [data-fx="fade"] {
+    animation: viz-fade .65s ease-out forwards;
+  }
+
+  .viz [data-fx="spot"] {
+    animation: viz-spot 1.5s ease-out forwards;
+  }
+
+  .viz [data-fx="wait"] {
+    animation: viz-wait 1.3s ease-in-out infinite;
+  }
+
+  .viz [data-fx="held"] {
+    animation: viz-held 1.3s ease-in-out infinite;
+  }
+
+  .viz [data-fx="moved"] {
+    animation: viz-moved .55s ease-out forwards;
+  }
+
+  .viz__panel.is-fresh [data-title],
+  .viz__panel.is-fresh [data-body],
+  .viz__panel.is-fresh [data-callout],
+  .viz__panel.is-fresh [data-deltas] li {
+    animation: viz-slide-in .32s ease-out backwards;
+  }
+
+  .viz__panel.is-fresh [data-body] {
+    animation-delay: .04s;
+  }
+
+  .viz__panel.is-fresh [data-callout] {
+    animation-delay: .08s;
+  }
+
+  .viz__panel.is-fresh [data-deltas] li {
+    animation-delay: calc(.1s + var(--i, 0) * .05s);
+  }
+
+  .viz-chip.is-fresh b {
+    animation: viz-value-in .3s ease-out backwards;
   }
 }
