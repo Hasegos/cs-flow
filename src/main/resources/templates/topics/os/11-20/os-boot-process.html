@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">부팅 과정(BIOS→커널)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,17 +77,17 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         컴퓨터의 전원을 켜면 운영체제가 곧바로 실행되는 것처럼 보이지만, 실제로는 여러 단계의 프로그램이 차례로 다음 단계를 불러내는 과정을 거칩니다. 전원이 막 들어온 시점에는 메모리에 아무 프로그램도 올라와 있지 않고, 디스크의 파일 시스템도 쓸 수 없습니다. 그래서 메인보드에 미리 저장된 작은 프로그램(펌웨어)이 먼저 실행되어 하드웨어를 점검하고, 운영체제를 불러올 수 있는 최소한의 환경을 만든 뒤 제어권을 넘깁니다.
                         이 과정을 <strong>부팅(booting, bootstrapping)</strong>이라고 부릅니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         부팅은 크게 <strong>펌웨어(BIOS 또는 UEFI) → 부트로더(예: GRUB) → 커널 → 첫 사용자 프로세스(init, systemd)</strong> 순서로 제어가 넘어갑니다. 이 토픽에서는 전통적인 BIOS(MBR) 방식과 최근의 UEFI 방식이 어떻게 다른지, 그리고 커널이 시작된 뒤 로그인 화면이 나오기까지 어떤 일이 일어나는지를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">펌웨어 (BIOS · UEFI)</h3>
@@ -120,7 +120,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>작은 프로그램이 큰 프로그램을 부릅니다</strong> — 펌웨어, 부트로더, 커널 순으로 점점 큰 프로그램이 올라오며 각 단계가 다음 단계에 제어를 넘깁니다.</span>
@@ -143,13 +143,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">부팅의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">부팅의 배경</h2>
+                    <p class="overview__lead">
                         BIOS(Basic Input/Output System)는 초기 IBM PC 호환기의 펌웨어 방식에서 이어져 온 것입니다. 이 방식은 디스크 첫 섹터의 512바이트에 부트 코드를 두고 파티션 정보를 MBR 안에 담는 구조여서, 부트 코드가 쓸 수 있는 공간이 작고 MBR 파티션은 디스크 크기에도 한계가 있었습니다. UEFI는 BIOS의 제약을 넘어 큰 디스크(GPT), 파일 시스템 기반 부팅, 서명 검증(Secure Boot) 같은 기능을 지원하는 규격입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>MBR의 크기</strong> — 첫 섹터 512바이트 가운데 부트 코드가 약 446바이트, 파티션 항목 4개가 64바이트, 끝의 부트 시그니처가 2바이트(0x55 0xAA)입니다. 446 + 64 + 2 = 512입니다.</span>
@@ -164,8 +164,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>전원을 켜면 운영체제가 가장 먼저 실행된다</strong> — 가장 먼저 실행되는 것은 메인보드의 펌웨어입니다. 운영체제는 펌웨어와 부트로더를 거친 뒤에야 올라옵니다.</span>
@@ -186,8 +186,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>GRUB</strong> — 리눅스 배포판에서 널리 쓰이는 부트로더로, 설정 파일의 항목에 따라 커널과 initramfs를 고르고 커널 명령줄을 전달합니다.</span>
@@ -206,8 +206,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/system-call}">시스템 콜과 커널</a> — 부팅 뒤 커널이 맡는 역할을 봅니다.</span>
@@ -228,8 +228,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>UEFI</strong> — <a href="https://uefi.org/specifications" target="_blank" rel="noopener">UEFI Specifications</a></span>
@@ -248,8 +248,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -263,9 +263,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

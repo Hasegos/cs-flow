@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">모노토닉 스택</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         모노토닉 스택(monotonic stack)은 스택 안의 값이 항상 한 방향으로만 변하도록, 곧 <strong>단조 증가 또는 단조 감소</strong> 순서를 유지하며 쓰는 스택입니다. 새 원소가 들어올 때 순서를 깨는 원소들을 먼저 꺼낸 뒤에 넣는 것이 핵심입니다. 자료구조가 새로운 것은 아니고 일반 스택에 규칙 하나를 더한 사용법입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 규칙 덕분에 "오른쪽에서 처음 나오는 더 큰 값"처럼 이중 반복문으로 O(n²)이 걸릴 문제를 <strong>O(n)</strong>에 풉니다. 반복문 안에 while이 있어서 이중 반복처럼 보여도 각 원소가 스택에 한 번 들어가고 한 번만 나오기 때문입니다. 이 토픽에서는 다음 큰 원소, 히스토그램의 가장 큰 직사각형, 주가 스팬을 같은 스택으로 풀어 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">단조 스택</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시간은 O(n)입니다</strong> — 원소마다 한 번 넣고 한 번 꺼내는 것이 전부라서 전체 push와 pop은 많아야 2n번입니다. 이중 반복문의 O(n²)을 줄입니다.</span>
@@ -142,13 +142,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">모노토닉 스택의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">모노토닉 스택의 배경</h2>
+                    <p class="overview__lead">
                         모노토닉 스택은 교재나 논문의 정식 용어라기보다 알고리즘 문제 풀이에서 흔히 쓰는 이름이고, 특정 알고리즘 하나가 아니라 "각 원소에 대해 가장 가까운 더 작은(또는 더 큰) 원소를 찾는 문제"를 푸는 스택 기법을 가리킵니다. 이 문제는 전체 가장 가까운 작은 값(all nearest smaller values) 문제로 연구되었고, 병렬 알고리즘 분야에서 베르크만(Berkman), 쉬버(Schieber), 비슈킨(Vishkin)이 1993년 이 문제를 바탕으로 한 알고리즘을 발표했습니다. 비슷한 스택 기법은 배열에서 카르테시안 트리(Cartesian tree)를 선형 시간에 만드는 데에도 쓰입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>다음 큰 원소</strong> — 배열 &#91;2, 7, 3, 5, 4, 6, 8&#93;의 답은 &#91;7, 8, 5, 6, 6, 8, -1&#93;입니다. 7이 오면 2가 꺼내지고, 5가 오면 3이, 6이 오면 4와 5가, 8이 오면 6과 7이 꺼내집니다. 8은 끝까지 남아 답이 -1입니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>while 안의 반복 때문에 O(n²)이다</strong> — 안쪽 while이 원소를 꺼내는 횟수를 모두 더해도 각 원소가 한 번만 나오므로 전체는 O(n)입니다. 반복문의 겉모양이 아니라 총 push와 pop 횟수로 셉니다.</span>
@@ -193,8 +193,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>가장 큰 직사각형</strong> — 0과 1로 된 행렬에서 1로만 이루어진 가장 큰 직사각형을 찾을 때, 행마다 쌓인 높이를 히스토그램으로 보고 같은 스택을 적용하는 풀이가 알려져 있습니다.</span>
@@ -209,8 +209,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/stack-queue}">스택과 큐</a> — 후입선출 스택의 기본 연산을 봅니다.</span>
@@ -231,8 +231,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Berkman, O., Schieber, B., Vishkin, U., "Optimal doubly logarithmic parallel algorithms based on finding all nearest smaller values", Journal of Algorithms 14(3), 1993</span>
@@ -267,8 +267,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -282,9 +282,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

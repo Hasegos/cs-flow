@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">락 / 동시성</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         여러 트랜잭션이 <strong>동시에</strong> 같은 데이터를 건드리면 값이 꼬일 수 있습니다.
                         락(Lock)은 트랜잭션이 데이터를 다루는 동안 다른 트랜잭션이 끼어들지 못하게 막는 장치입니다.
                         그런데 락을 서로 다른 순서로 요청하면, 두 트랜잭션이 <strong>서로가 가진 락을 기다리며 영원히 멈추는</strong>
                         데드락(Deadlock)이 생길 수 있습니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">공유락 (Shared Lock, S)</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>락 대기는 정상, 데드락은 비정상</strong> — "S 와 X 충돌" 단계처럼 한쪽이 끝날 때까지 기다리는 건 정상적인 동시성 제어입니다. 문제는 서로가 서로를 기다려 아무도 끝날 수 없을 때입니다.</span>
@@ -138,8 +138,8 @@
                     </div>
 
 
-                    <h2 class="overview-heading">락의 단위와 종류 더 보기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">락의 단위와 종류 더 보기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>락 단위(granularity)</strong> — 락은 행, 페이지, 테이블 같은 단위로 걸 수 있습니다. 단위가 작을수록 동시에 처리할 수 있는 일이 많지만 락을 관리하는 비용이 늘어납니다.</span>
@@ -154,8 +154,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>SELECT는 항상 공유락을 건다</strong> — PostgreSQL, Oracle, MySQL InnoDB처럼 MVCC를 쓰는 DB는 기본 격리 수준에서 일반 SELECT가 행 읽기 락 없이 스냅샷을 읽습니다(autocommit을 끈 InnoDB SERIALIZABLE처럼 예외가 있습니다). 읽기에 락을 거는 것은 SELECT ... FOR SHARE(PostgreSQL, MySQL)나 FOR UPDATE처럼 명시했을 때나, 락 기반으로 격리를 구현하는 DB에서입니다.</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL</strong> — 락을 기다린 시간이 deadlock_timeout(기본 1초)을 넘으면 데드락 검사를 시작하고, 데드락이면 한 트랜잭션에 "deadlock detected" 오류를 냅니다. pg_locks 뷰로 현재 락 상태를 볼 수 있습니다.</span>
@@ -196,8 +196,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/transaction}">트랜잭션</a> — 락이 격리 수준과 어떻게 이어지는지 봅니다.</span>
@@ -218,8 +218,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL 명시적 락</strong> — <a href="https://www.postgresql.org/docs/current/explicit-locking.html" target="_blank" rel="noopener">Explicit Locking — PostgreSQL Documentation</a>, <a href="https://www.postgresql.org/docs/current/runtime-config-locks.html" target="_blank" rel="noopener">Lock Management (deadlock_timeout)</a>, <a href="https://www.postgresql.org/docs/current/mvcc-intro.html" target="_blank" rel="noopener">Concurrency Control — Introduction (MVCC)</a></span>
@@ -238,8 +238,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -253,9 +253,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

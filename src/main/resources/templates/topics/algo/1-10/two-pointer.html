@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">투 포인터 / 슬라이딩 윈도우</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         투 포인터와 슬라이딩 윈도우는 둘 다 <strong>배열을 이중 반복문 없이 한 번만 훑어서(O(n))</strong> 답을 찾는 기법입니다.
                         무작정 모든 경우를 확인하면(O(n²)) 느려지는 문제를, 포인터 두 개의 위치 관계만으로 훨씬 빠르게 풀 수 있습니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">투 포인터</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>포인터가 뒤로 가지 않는 이유</strong> — 투 포인터에서 왼쪽 포인터를 한 번 오른쪽으로 옮겼다면, 그 이전 위치로 되돌아갈 필요가 없습니다(정렬되어 있으면 그 쪽 값으로는 더 이상 답을 만들 수 없기 때문입니다). 이 "뒤로 가지 않음"이 O(n)을 보장합니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">어떤 문제에 쓰나</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">어떤 문제에 쓰나</h2>
+                    <p class="overview__lead">
                         투 포인터는 정렬된 배열에서 합이 목표인 두 수를 찾는 문제처럼 '두 위치의 관계'를 다루는 문제에, 슬라이딩 윈도우는 연속 구간의 합이나 길이를 다루는 문제에 쓰입니다. 공통점은 한 번 지나간 위치를 다시 보지 않아서 전체 이동 횟수가 입력 크기에 비례한다는 점입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>n = 100,000일 때 쌍 비교 횟수</strong> — 모든 쌍을 확인하면 n(n − 1) / 2 = 4,999,950,000번(약 50억 번)입니다. 양 끝에서 좁혀 오는 투 포인터는 두 포인터의 이동 횟수를 더해 최대 n − 1 = 99,999번이면 끝납니다.</span>
@@ -154,8 +154,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>정렬 안 된 배열에도 양 끝 투 포인터를 쓸 수 있다</strong> — '합이 작으면 왼쪽을 옮긴다'는 판단은 정렬을 전제로 합니다. 정렬되지 않았다면 먼저 정렬해야 하고, 그 비용 O(n log n)이 전체 시간에 더해집니다.</span>
@@ -176,8 +176,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>병합 정렬의 병합 단계</strong> — 정렬된 두 배열을 합칠 때 각 배열에 포인터를 하나씩 두고 작은 값을 먼저 꺼내는 방식이 투 포인터와 같은 구조입니다.</span>
@@ -192,8 +192,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/algo/binary-search}">이진 탐색</a> — 정렬된 배열을 다루는 다른 접근을 비교합니다.</span>
@@ -218,8 +218,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>병합 조인</strong> — <a href="https://www.postgresql.org/docs/current/planner-optimizer.html" target="_blank" rel="noopener">Planner/Optimizer — PostgreSQL Documentation</a></span>
@@ -234,8 +234,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -249,9 +249,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

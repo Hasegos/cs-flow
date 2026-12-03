@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">OSI 7계층</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,15 +76,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         OSI 7계층 모델은 <strong>네트워크 통신을 7개의 계층으로 표준화한 참조 모델</strong>입니다.
                         각 계층은 독립적인 역할을 수행하며, 송신 측에서 데이터를 아래 계층으로 내려보내며 헤더를 추가(캡슐화)하고,
                         수신 측에서는 위 계층으로 올라가며 헤더를 제거(역캡슐화)합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">7계층 — Application</p>
                             <h3 class="overview-card__title">응용 계층</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>1계층 — Physical (물리 계층)</strong> — 비트를 전기·광·무선 신호로 변환해 전송합니다. 케이블의 전압 레벨, 핀 배치, 신호 타이밍을 정의합니다. 허브·리피터·케이블이 이 계층의 장치이고, NIC는 1계층과 2계층에 걸칩니다. 데이터 단위는 비트(Bit)입니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">OSI 모델이 나온 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">OSI 모델이 나온 배경</h2>
+                    <p class="overview__lead">
                         OSI 참조 모델은 서로 다른 제조사의 장비와 소프트웨어가 통신할 수 있도록 통신 기능을 7개 계층으로 나눈 모델입니다. ISO가 표준(ISO/IEC 7498-1)으로 정했고 ITU-T도 같은 내용을 X.200으로 권고합니다. 실제 인터넷은 이 모델이 아니라 TCP/IP 구조로 만들어졌지만, 문제를 계층별로 나눠 말하는 공통 언어로 널리 쓰입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>캡슐화로 늘어나는 헤더</strong> — 이더넷 프레임의 데이터 필드는 최대 1,500바이트입니다(IP 입장에서는 MTU 1,500). IPv4 헤더는 옵션이 없으면 20바이트이고 TCP 헤더도 옵션이 없으면 20바이트라서, 옵션이 없을 때 TCP 한 세그먼트가 실을 수 있는 데이터는 1,500 − 20 − 20 = 1,460바이트입니다(IP·TCP 옵션이 붙으면 줄어듭니다).</span>
@@ -158,8 +158,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>인터넷은 OSI 7계층 위에서 돌아간다</strong> — 실제 프로토콜은 TCP/IP 구조를 따릅니다. OSI는 참조 모델이어서 프로토콜을 설명하는 틀로 쓰입니다.</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>AWS 로드 밸런서</strong> — AWS 문서는 Application Load Balancer가 OSI 모델의 7번째 계층(응용 계층)에서, Network Load Balancer가 4번째 계층(전송 계층)에서 동작한다고 설명합니다. <a th:href="@{/network/load-balancer}">로드 밸런서</a> 토픽에서 이어서 봅니다.</span>
@@ -196,8 +196,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — 실제로 쓰이는 4계층 구조와 핸드셰이크를 봅니다.</span>
@@ -222,8 +222,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RFC 1122</strong> — <a href="https://www.rfc-editor.org/rfc/rfc1122" target="_blank" rel="noopener">RFC 1122 — Requirements for Internet Hosts — Communication Layers</a></span>
@@ -250,8 +250,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -265,9 +265,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

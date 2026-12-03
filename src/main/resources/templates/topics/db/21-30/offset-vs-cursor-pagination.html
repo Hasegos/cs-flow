@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">오프셋 vs 커서 페이지네이션</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         목록을 여러 페이지로 나누어 가져올 때, 다음 데이터를 어떻게 이어서 가져오는가가 <strong>페이지네이션</strong> 방식입니다. 방식에 따라 뒤쪽 페이지로 갈수록 느려지거나, 목록을 넘기는 동안 데이터가 바뀌면 방금 본 글이 다음 페이지에 또 나오는 문제가 생깁니다. 흔히 쓰는 <strong>OFFSET 방식</strong>은 위치를 번호로 기억하고, <strong>커서(keyset) 방식</strong>은 마지막으로 본 행의 키를 기억합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 토픽에서는 100만 행 테이블을 10개씩 나누어 보며, OFFSET이 뒤쪽 페이지로 갈수록 거치는 행이 늘어나는 모습, 커서 방식이 위치와 상관없이 일정한 비용으로 이어지는 모습, 그리고 페이지를 넘기는 사이 데이터가 바뀔 때 두 방식의 결과가 어떻게 달라지는지를 단계별로 비교합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OFFSET / LIMIT</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>OFFSET은 구현이 쉽고 페이지 번호 UI에 맞습니다</strong> — 임의의 페이지로 바로 이동할 수 있고 전체 페이지 수도 계산할 수 있어, 데이터가 작거나 깊은 페이지까지 가지 않는 화면에서는 충분합니다.</span>
@@ -141,13 +141,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
                         PostgreSQL과 MySQL은 LIMIT와 OFFSET 문법으로, SQL:2008 표준은 OFFSET ... FETCH FIRST ... ROWS ONLY로 결과의 일부만 돌려받는 기능을 제공합니다. 페이지 번호를 offset으로 바꾸기 쉬워 목록 페이지네이션에 쓰입니다. GraphQL 공식 문서는 오프셋 방식이 큰 데이터에서 성능과 보안 면의 단점이 있고, 새 레코드가 추가되면 이후 페이지의 오프셋 계산이 모호해질 수 있다고 설명합니다. 그래서 마지막으로 본 행을 기준으로 이어 가는 커서 방식을 권하며, GraphQL의 Relay 커넥션 규약도 커서를 기본 모델로 삼습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>OFFSET 값</strong> — 페이지 크기 10에서 100,000번째 페이지는 offset이 999,990입니다. DB는 앞의 999,990행을 거쳐 건너뛴 뒤 10행을 돌려주므로 처리하는 행이 약 100만 개입니다.</span>
@@ -166,8 +166,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>인덱스를 걸면 OFFSET도 빨라진다</strong> — 인덱스는 정렬을 생략하게 해 줄 뿐, offset만큼의 행을 거치는 비용은 남아서 큰 offset에서는 인덱스를 써도 느려질 수 있습니다.</span>
@@ -188,8 +188,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Spring Data</strong> — Pageable과 Page는 OFFSET 방식이고 Page는 보통 전체 개수를 위한 count 쿼리를 추가로 실행합니다(결과가 덜 찬 경우 등에는 생략될 수 있음). 개수가 필요 없으면 Slice를 쓰고, 최근 버전의 Spring Data는 키셋 기반 스크롤(ScrollPosition, Window)도 제공합니다.</span>
@@ -208,8 +208,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/index}">인덱스</a> — 커서 조건이 인덱스로 위치를 찾는 원리를 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL</strong> — <a href="https://www.postgresql.org/docs/current/queries-limit.html" target="_blank" rel="noopener">LIMIT and OFFSET</a>, <a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON" target="_blank" rel="noopener">Row Constructor Comparison</a></span>
@@ -250,8 +250,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -265,9 +265,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

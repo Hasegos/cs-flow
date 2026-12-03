@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">실시간 스케줄링(RM/EDF)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,17 +77,17 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         일반 운영체제의 스케줄러는 평균 응답 시간이나 공정성을 높이는 데 초점을 둡니다. 반면 자동차 제동 제어나 항공기 제어, 오디오 재생 같은 <strong>실시간 시스템</strong>에서는 계산이 정해진 시간(마감, deadline) 안에 끝나는 것이 결과의 정확성만큼 중요합니다. 마감을 반드시 지켜야 하는 경우를 경성(hard) 실시간, 마감을 가끔 놓쳐도 응답 시간의 분포가 허용 범위 안이면 되는 경우를 연성(soft) 실시간이라고 부릅니다.
                         그래서 실시간 시스템은 "평균적으로 빠른가"가 아니라 "최악의 경우에도 마감을 지키는가"를 따집니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 토픽에서는 주기적으로 반복되는 작업(주기 작업)을 대상으로 한 두 가지 대표 알고리즘을 봅니다. <strong>RM(Rate Monotonic)</strong>은 주기가 짧을수록 높은 고정 우선순위를 주고, <strong>EDF(Earliest Deadline First)</strong>는 마감이 가장 가까운 작업에 가장 높은 우선순위를 줍니다. 같은 작업 집합을 두 방식으로 실행해 어느 쪽이 마감을 지키는지, 그리고 CPU 이용률이 어디까지 올라가도 보장되는지 비교합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">경성 · 연성 실시간</h3>
@@ -120,7 +120,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>빠르다가 아니라 예측 가능하다</strong> — 실시간의 핵심은 최악의 경우에도 마감을 지키는 것이고, 평균 속도는 부차적입니다.</span>
@@ -143,13 +143,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">실시간 스케줄링의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">실시간 스케줄링의 배경</h2>
+                    <p class="overview__lead">
                         RM과 EDF는 1973년 Liu와 Layland가 논문 "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment"에서 분석해 널리 알려졌습니다. 이 논문은 단일 프로세서에서 주기 작업을 대상으로 두 알고리즘의 최적성과 이용률 한계를 보였고(논문에서는 EDF를 deadline driven 알고리즘이라 불렀습니다), 이후 실시간 스케줄링 이론의 대표적인 기초가 되었습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>작업 집합 예시</strong> — T1은 실행 시간 2에 주기 5, T2는 실행 시간 4에 주기 7입니다. 이용률은 2/5 + 4/7 ≈ 97.1%이고, 마감은 각 작업의 다음 주기 시작 시점입니다(시간 단위는 예시).</span>
@@ -168,8 +168,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>실시간 시스템은 빠른 시스템이다</strong> — 빠른 것이 아니라 마감을 예측 가능하게 지키는 시스템입니다. 느린 장치라도 마감 안에 끝나면 실시간 요구를 만족합니다.</span>
@@ -190,8 +190,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 실시간 정책</strong> — SCHED_FIFO와 SCHED_RR은 정적 우선순위(1~99)를 쓰는 실시간 정책이어서, 개발자가 작업의 주기에 따라 우선순위를 정하면 RM을 구현할 수 있습니다.</span>
@@ -210,8 +210,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — 선점과 우선순위 스케줄링의 기본을 봅니다.</span>
@@ -228,8 +228,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Liu, Layland, "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment", Journal of the ACM 20(1), 1973</span>
@@ -248,8 +248,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -263,9 +263,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

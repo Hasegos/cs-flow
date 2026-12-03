@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">WebSocket</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         WebSocket은 <strong>하나의 TCP 연결 위에서 클라이언트와 서버가 양방향으로 실시간 통신할 수 있는 프로토콜</strong>입니다.
                         HTTP Upgrade 핸드셰이크로 연결을 수립한 뒤, 이후부터는 HTTP 오버헤드 없이 프레임 단위로 데이터를 주고받습니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">HTTP vs WebSocket</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>폴링 vs 롱폴링 vs WebSocket</strong> — 폴링은 주기적으로 요청을 보냅니다. 롱폴링은 서버가 데이터가 생길 때까지 응답을 지연합니다. WebSocket은 연결을 유지하며 즉시 전달합니다. 메시지가 잦을수록 요청마다 헤더와 핸드셰이크를 반복하지 않는 WebSocket이 유리하지만, 연결을 유지하는 서버 자원이 듭니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">HTTP만으로는 왜 부족했나</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">HTTP만으로는 왜 부족했나</h2>
+                    <p class="overview__lead">
                         HTTP는 클라이언트가 요청해야 서버가 응답하는 구조라서, 서버가 먼저 소식을 전하려면 클라이언트가 계속 물어보는 폴링에 기대야 했습니다. WebSocket은 HTTP 요청으로 시작한 연결을 양방향 메시지 채널로 바꿔 이 문제를 줄입니다. 프로토콜은 2011년 RFC 6455로 표준화되었고, 브라우저의 JavaScript API는 WHATWG HTML 표준이 정의합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>프레임 헤더 크기</strong> — 페이로드가 125바이트 이하이면 서버에서 클라이언트로 가는 프레임 헤더는 2바이트입니다. 길이가 126~65,535바이트이면 확장 길이 2바이트가 붙어 4바이트, 그보다 크면 확장 길이 8바이트가 붙어 10바이트입니다. 클라이언트에서 서버로 가는 프레임은 마스킹 키 4바이트가 더해져 6~14바이트입니다.</span>
@@ -158,8 +158,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>WebSocket은 HTTP와 완전히 별개다</strong> — 연결은 HTTP 요청으로 시작합니다. 서버가 101 응답을 주면 같은 TCP 연결에서 프로토콜이 바뀝니다.</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Spring 설정</strong> — Spring Framework 문서는 WebSocket 핸들러와 STOMP 메시지 브로커 설정을 설명하며, 허용 출처는 <code>setAllowedOrigins</code>로 지정하고 SockJS는 WebSocket을 쓸 수 없을 때의 대체 전송을 제공한다고 안내합니다.</span>
@@ -196,8 +196,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/http}">HTTP</a> — WebSocket이 시작되는 업그레이드 요청과 상태 코드를 봅니다.</span>
@@ -222,8 +222,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>WebSocket 프로토콜</strong> — <a href="https://www.rfc-editor.org/rfc/rfc6455" target="_blank" rel="noopener">RFC 6455 — The WebSocket Protocol</a></span>
@@ -254,8 +254,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -269,9 +269,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

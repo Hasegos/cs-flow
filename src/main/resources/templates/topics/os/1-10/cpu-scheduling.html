@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">CPU 스케줄링</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         CPU 스케줄링은 <strong>Ready Queue에 있는 프로세스 중 어느 것을 CPU에 올릴지 결정</strong>하는 OS의 핵심 기능입니다.
                         좋은 스케줄링은 CPU 이용률을 높이고, 응답 시간·대기 시간·반환 시간을 최소화합니다.
                         알고리즘에 따라 공정성과 효율 사이의 트레이드오프가 달라집니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스케줄링 성능 지표</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Convoy Effect (호위 효과)</strong> — FCFS에서 CPU 버스트가 긴 프로세스 하나가 Ready Queue를 막아 짧은 프로세스들이 줄줄이 대기하는 현상. 전체 평균 대기 시간이 크게 늘고, I/O 장치도 유휴 상태가 되어 자원 활용이 떨어집니다.</span>
@@ -142,13 +142,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">스케줄러는 무엇을 고르는가</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">스케줄러는 무엇을 고르는가</h2>
+                    <p class="overview__lead">
                         프로세스는 CPU를 쓰는 구간(CPU 버스트)과 입출력을 기다리는 구간을 번갈아 가집니다. CPU가 놀지 않게 하려고 운영체제는 여러 프로세스를 메모리에 두고, Ready 큐에서 다음에 CPU를 줄 프로세스를 고릅니다. 이 선택 기준이 스케줄링 알고리즘이고, 기준에 따라 평균 대기 시간, 응답 시간, 공정성이 달라집니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>같은 작업, 다른 순서</strong> — P1(24), P2(3), P3(3)이 모두 시각 0에 도착한다고 합시다. FCFS로 P1, P2, P3 순서이면 대기 시간이 0, 24, 27이라 평균 17이고 평균 반환 시간은 (24 + 27 + 30) / 3 = 27입니다. 짧은 것부터 P2, P3, P1 순서(SJF)이면 대기 시간이 0, 3, 6이라 평균 3이고 평균 반환 시간은 (3 + 6 + 30) / 3 = 13입니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>SJF가 최적이니 그대로 쓰면 된다</strong> — 평균 대기 시간이 최소인 것은 버스트 길이를 정확히 알 때의 이야기입니다. 실제로는 예측해야 하고, 짧은 작업이 계속 오면 긴 작업이 기아에 빠질 수 있습니다.</span>
@@ -189,8 +189,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>우선순위 조절</strong> — <code>nice</code>와 <code>renice</code>로 일반 프로세스의 우선순위 값을 바꾸고, <code>chrt</code>로 스케줄링 정책(SCHED_FIFO, SCHED_RR 등)을 지정합니다. 정책의 설명은 sched(7) 매뉴얼에 있습니다.</span>
@@ -205,8 +205,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — Ready 상태와 컨텍스트 스위칭을 봅니다.</span>
@@ -235,8 +235,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Linux sched(7)</strong> — <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener">sched(7) — Linux manual page</a>, <a href="https://man7.org/linux/man-pages/man2/sched_rr_get_interval.2.html" target="_blank" rel="noopener">sched_rr_get_interval(2) — Linux manual page</a></span>
@@ -267,8 +267,8 @@
 
             <!-- 탭 2: 작동 원리 (시각화) -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -282,9 +282,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

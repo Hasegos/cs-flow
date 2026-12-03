@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">Copy-on-Write(COW)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,18 +77,18 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         유닉스 계열 운영체제에서 새 프로세스를 만드는 기본 방법은 fork입니다. fork는 호출한 프로세스(부모)의 복제본(자식)을 만들고, 자식은 부모와 같은 코드와 데이터를 가진 채 fork 다음 줄부터 실행합니다. 부모의 메모리가 수백 메가바이트라면 이를 전부 복사하는 일은 시간과 메모리를 많이 씁니다.
                         <strong>Copy-on-Write(COW, 쓰기 시 복사)</strong>는 이 복사를 미루는 기법입니다. fork 때는 메모리를 복사하지 않고 부모와 자식이 같은 물리 페이지를 읽기 전용으로 공유하다가, 어느 한쪽이 그 페이지에 <strong>쓰려고 하는 순간</strong> 그 페이지만 복사합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         COW 덕분에 fork가 빨라지고, 자식이 실제로 건드리지 않는 페이지는 끝까지 공유되어 메모리도 아낍니다. 특히 fork 직후 exec으로 다른 프로그램을 실행하는 흔한 패턴에서는, 곧 버려질 메모리를 복사하는 낭비가 사라집니다.
                         이 토픽에서는 fork 직후 부모와 자식이 메모리를 공유하는 모습, 쓰기 순간에 페이지가 복사되는 과정, fork 뒤 exec 패턴에서의 이점을 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">fork</h3>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>복사를 쓰는 시점까지 미룹니다</strong> — fork 때 메모리를 복사하지 않고 공유하다가 쓰는 순간 그 페이지만 복사합니다.</span>
@@ -144,13 +144,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">COW의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">COW의 배경</h2>
+                    <p class="overview__lead">
                         초기 유닉스의 fork는 부모의 메모리를 통째로 복사했고, 자식이 곧바로 exec으로 메모리를 버리는 경우가 많아 낭비가 컸습니다. 이를 줄이려고 vfork 같은 변형이 쓰였고, 이후 가상 메모리와 페이지 폴트를 이용해 복사를 미루는 COW가 리눅스를 비롯한 많은 fork 구현에 쓰입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>fork 직후(페이지 4개 가정)</strong> — 모두 복사하면 물리 프레임 8개를 쓰고 4개를 복사합니다. COW는 프레임 4개를 공유하고 복사는 0개입니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>COW는 fork 때 아무 비용이 없다</strong> — 메모리 내용은 복사하지 않지만 페이지 테이블 복제와 프로세스 구조 생성 비용은 남습니다.</span>
@@ -187,8 +187,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 fork</strong> — fork(2) 문서는 리눅스가 COW 페이지로 fork를 구현하며, 부모의 페이지 테이블을 복제하고 자식의 태스크 구조를 만드는 시간과 메모리만 든다고 설명합니다.</span>
@@ -203,8 +203,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — fork로 만들어지는 프로세스와 그 주소 공간을 봅니다.</span>
@@ -225,8 +225,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스</strong> — <a href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noopener">fork(2)</a>, <a href="https://man7.org/linux/man-pages/man3/posix_spawn.3.html" target="_blank" rel="noopener">posix_spawn(3)</a></span>
@@ -245,8 +245,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -260,9 +260,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

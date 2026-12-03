@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">NAT</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,17 +77,17 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         집이나 사무실의 컴퓨터, 스마트폰, 노트북은 모두 인터넷에 접속하지만, 그 장치들이 각자 공인 IP 주소를 가지고 있지는 않습니다. 보통 공유기 하나가 통신사에서 받은 공인 IP 주소 하나를 가지고, 안쪽 장치들에는 192.168.0.10 같은 <strong>사설 IP 주소</strong>를 나눠 줍니다. 사설 주소는 인터넷에서 라우팅되지 않으므로 그대로는 외부 서버와 통신할 수 없는데, 이 둘 사이에서 주소를 바꿔 주는 것이 <strong>NAT(Network Address Translation, 네트워크 주소 변환)</strong>입니다.
                         NAT 장치는 안에서 밖으로 나가는 패킷의 출발지 주소를 공인 주소로 바꾸고, 밖에서 돌아오는 응답의 목적지를 다시 원래의 사설 주소로 되돌립니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         여러 내부 장치가 하나의 공인 IP를 함께 쓰려면 주소만 바꿔서는 부족합니다. 같은 공인 IP에서 나가는 연결이 여러 개이면 응답이 어느 장치의 것인지 구분할 수 없기 때문입니다. 그래서 가정 · 사무실의 NAT는 대부분 포트 번호까지 함께 바꾸는 <strong>PAT(Port Address Translation, NAPT)</strong>로 동작합니다. 이 토픽에서는 주소와 포트가 바뀌는 과정, 변환 표를 이용한 응답 처리와 외부 접속 차단, 외부에서 내부 서버로 접속하게 하는 포트 포워딩을 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">사설 IP와 공인 IP</h3>
@@ -120,7 +120,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>주소를 아끼는 기술입니다</strong> — IPv4 주소는 32비트로 약 43억 개뿐이라, 내부에서는 사설 주소를 쓰고 공인 주소는 공유합니다.</span>
@@ -143,13 +143,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">NAT의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">NAT의 배경</h2>
+                    <p class="overview__lead">
                         1990년대 초 인터넷이 빠르게 커지면서 IPv4 주소가 부족해질 것이라는 우려가 커졌고, 그 대응책 중 하나로 RFC 1631(1994)이 NAT를 제안했습니다. 이후 RFC 2663이 NAT의 용어를 정리했고, RFC 3022가 포트까지 바꾸는 NAPT를 포함한 전통적인 NAT를 설명했습니다. 사설 주소 대역은 RFC 1918이 정합니다. 통신사가 가입자에게 공인 IP를 하나씩 주지 않고 여러 가입자를 하나의 공인 IP 뒤에 두는 방식(CGNAT)을 위한 공유 주소 대역 100.64.0.0/10은 RFC 6598이 정합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>주소와 포트의 크기</strong> — IPv4 주소는 32비트로 2^32 = 4,294,967,296개이고, 포트 번호는 16비트로 0부터 65535까지입니다.</span>
@@ -168,8 +168,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>NAT는 방화벽이다</strong> — 일반적인 NAT에서 외부에서 먼저 접속할 수 없는 것은 변환 표에 항목이 없기 때문일 뿐입니다. 접근 정책을 정하는 방화벽과는 목적이 다릅니다.</span>
@@ -190,8 +190,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>가정용 공유기</strong> — 가정용 공유기의 NAT는 대부분 PAT로 내부 장치들을 하나의 공인 IP에 묶고, 설정 화면에서 포트 포워딩을 지원합니다.</span>
@@ -210,8 +210,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — IP 주소와 포트 번호가 하는 일을 봅니다.</span>
@@ -232,8 +232,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RFC</strong> — <a href="https://www.rfc-editor.org/rfc/rfc3022" target="_blank" rel="noopener">RFC 3022 Traditional IP Network Address Translator</a>, <a href="https://www.rfc-editor.org/rfc/rfc2663" target="_blank" rel="noopener">RFC 2663 IP NAT Terminology and Considerations</a>, <a href="https://www.rfc-editor.org/rfc/rfc1918" target="_blank" rel="noopener">RFC 1918 Address Allocation for Private Internets</a></span>
@@ -252,8 +252,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -267,9 +267,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

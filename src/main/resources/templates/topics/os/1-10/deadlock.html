@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">교착 상태</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,14 +76,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         교착 상태(Deadlock)는 두 개 이상의 프로세스가 <strong>서로 상대방이 보유한 자원을 기다리며 영원히 진행되지 못하는 상태</strong>입니다.
                         OS는 교착 상태를 예방·회피·탐지·복구 같은 전략으로 다루며, 교재에 따라 무시하는 방식까지 함께 분류합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">교착 상태 4조건 (코프만)</h3>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>상호 배제</strong> — 자원을 한 번에 하나의 프로세스만 사용할 수 있습니다. 읽기 전용 자원은 공유 가능하므로 교착 상태 대상이 아닙니다.</span>
@@ -140,13 +140,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">교착 상태는 어떻게 생기나</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">교착 상태는 어떻게 생기나</h2>
+                    <p class="overview__lead">
                         락이나 자원을 하나 잡은 채 다른 것을 기다리는데, 서로가 상대가 가진 것을 기다리면 누구도 진행하지 못합니다. 교재는 상호 배제, 점유와 대기, 비선점, 순환 대기의 네 가지 조건이 모두 성립할 때 교착 상태가 생긴다고 설명하며, 이를 Coffman 조건이라고도 부릅니다(관련 문헌: Coffman 등, 'System Deadlocks', ACM Computing Surveys, 1971).
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>락 두 개의 교착</strong> — 스레드 1이 A를 잡고 B를 기다리고, 스레드 2가 B를 잡고 A를 기다리면 둘 다 영원히 진행하지 못합니다. 두 스레드가 모두 A, B 순서로 잡도록 규칙을 정하면 이 사슬은 만들어지지 않습니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>오래 걸리면 교착 상태다</strong> — 교착 상태는 외부 도움 없이는 영원히 풀리지 않는 대기이고, 단순히 느린 것과 다릅니다.</span>
@@ -187,8 +187,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL</strong> — PostgreSQL 문서는 교착 상태를 자동으로 탐지해 관련 트랜잭션 중 하나를 중단시킨다고 설명하고, 일반적으로 가장 좋은 방어는 모든 응용이 같은 순서로 락을 잡는 것이라고 안내합니다. 탐지를 시작하기까지 기다리는 시간은 <code>deadlock_timeout</code>이며 기본값이 1초입니다.</span>
@@ -203,8 +203,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process-sync}">프로세스 동기화</a> — 교착 상태가 생기게 하는 락과 세마포어를 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL 락</strong> — <a href="https://www.postgresql.org/docs/current/explicit-locking.html" target="_blank" rel="noopener">Explicit Locking — PostgreSQL Documentation</a></span>
@@ -257,8 +257,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -272,9 +272,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

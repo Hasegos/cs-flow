@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">백트래킹</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,14 +76,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         백트래킹(Backtracking)은 <strong>가능한 선택을 하나씩 시도하다가, 막다른 길임이 확인되면 즉시 되돌아가 다른 선택을 시도하는</strong> 탐색 기법입니다.
                         BFS / DFS 토픽의 DFS와 원리가 비슷하지만, "이 갈래가 가망 없다"고 판단되는 순간 더 깊이 들어가지 않고 바로 포기(가지치기)한다는 점이 다릅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">N-Queens 문제</h3>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>DFS + 가지치기</strong> — 백트래킹은 사실상 "유망하지 않은 갈래는 아예 들어가지 않는 DFS"입니다. algo-04에서 배운 DFS의 스택 기반 탐색에, "이 갈래가 가망 없는지" 미리 확인하는 판단이 추가된 것입니다.</span>
@@ -136,13 +136,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">N-Queens의 유래</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">N-Queens의 유래</h2>
+                    <p class="overview__lead">
                         N-Queens는 체스판에서 퀸 N개를 서로 공격하지 못하게 놓는 문제입니다. 8×8 보드의 8-퀸 문제는 19세기 중반(1848년 막스 베젤의 제안)부터 알려진 퍼즐로 소개되고, 해가 모두 92개라고 알려져 있습니다. 백트래킹은 이런 '여러 선택을 이어 붙이는' 문제를 푸는 대표적인 방법입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>4×4 보드</strong> — 퀸이 칸마다 올 수 있는 모든 경우를 따지면 4⁴ = 256가지이고, 같은 열에 두 번 놓지 않는 경우만 세어도 4! = 24가지입니다. 백트래킹은 이 시각화에서 22개의 탐색 노드(퀸을 놓은 시도, 막다른 길, 해)로 두 해를 모두 찾습니다. 해는 [1, 3, 0, 2]와 [2, 0, 3, 1] 두 가지입니다.</span>
@@ -157,8 +157,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>백트래킹은 항상 빠르다</strong> — 가지치기가 잘 안 되면 완전탐색과 큰 차이가 없고 최악의 시간 복잡도는 여전히 지수 또는 팩토리얼 수준입니다. 얼마나 일찍 가망 없는 갈래를 자를 수 있는지가 성능을 가릅니다.</span>
@@ -179,8 +179,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>정규 표현식 엔진</strong> — 일부 정규 표현식 구현은 일치하지 않으면 이전 선택으로 되돌아가 다른 경로를 시도하는 백트래킹 방식입니다. Google의 RE2는 README에서 매칭 시간이 입력 길이에 비례하도록 설계되었다고 설명하며, 그 대신 백트래킹이 필요한 일부 기능은 지원하지 않습니다.</span>
@@ -191,8 +191,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/algo/bfs-dfs}">BFS와 DFS</a> — 백트래킹의 바탕이 되는 깊이 우선 탐색을 봅니다.</span>
@@ -213,8 +213,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RE2</strong> — <a href="https://github.com/google/re2" target="_blank" rel="noopener">google/re2 — RE2 is a fast, safe, thread-friendly alternative to backtracking regular expression engines</a></span>
@@ -233,8 +233,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -248,9 +248,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

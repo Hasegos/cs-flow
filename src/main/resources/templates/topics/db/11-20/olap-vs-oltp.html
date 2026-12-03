@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">OLAP vs OLTP</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         OLTP(Online Transaction Processing)는 주문, 결제, 재고 갱신처럼 짧고 빈번한 읽기·쓰기 트랜잭션을 빠르고 안정적으로 처리하는 업무입니다. 반대로 OLAP(Online Analytical Processing)은 대량의 이력 데이터를 여러 기준으로 집계하고 분석하는, 읽기 중심의 업무입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         두 업무는 쿼리의 모양이 달라서 데이터베이스의 설계와 저장 방식도 다르게 가져갑니다. OLTP는 행 하나를 다루는 일이 많아 정규화된 스키마와 인덱스, 행 지향 저장이 어울리고, OLAP은 일부 열을 많은 행에 걸쳐 읽는 일이 많아 컬럼 지향 저장이 유리합니다. 이 토픽에서는 두 업무의 차이와 저장 방식의 차이를 시각화로 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OLTP</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>쿼리의 모양이 다릅니다</strong> — OLTP는 소수의 행을 인덱스로 찾아 읽고 쓰고, OLAP은 많은 행을 훑어 소수의 요약 행을 만듭니다.</span>
@@ -141,16 +141,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">OLTP와 OLAP의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">OLTP와 OLAP의 배경</h2>
+                    <p class="overview__lead">
                         OLAP이라는 용어는 1993년 E. F. 코드(E. F. Codd) 등이 쓴 백서에서 사용되었습니다. 앞서 1992년에는 빌 인먼(Bill Inmon)이 『Building the Data Warehouse』에서 데이터 웨어하우스를 주제 지향, 통합, 시간 가변, 비휘발성 데이터 모음으로 정리했고, 이후 업무 처리와 분석을 나누는 구조가 널리 쓰였습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         컬럼 지향 저장은 분석 부하에 맞춰 발전했습니다. 2005년 스톤브레이커(M. Stonebraker) 등이 발표한 C-Store 논문이 읽기에 최적화한 컬럼 지향 DBMS의 설계를 제시했고(그 이전에도 컬럼 저장을 쓰는 제품이 있었습니다), 이후 분석용 데이터베이스와 저장 형식에 널리 쓰이고 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>OLTP는 행 1개</strong> — 주문 6건이 든 표에서 INSERT, UPDATE, SELECT가 각각 건드리는 행은 6행 중 1행입니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>OLAP은 쓰기를 전혀 하지 않는다</strong> — 읽기가 중심일 뿐이고, 웨어하우스에는 ETL(또는 ELT)이 보통 배치로 대량의 데이터를 적재합니다. 스트리밍으로 적재하는 시스템도 있습니다.</span>
@@ -191,8 +191,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>업무 시스템</strong> — 쇼핑몰의 주문, 결제, 재고, 은행의 이체처럼 정확성과 동시성이 중요한 서비스는 OLTP입니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/transaction}">트랜잭션</a> — OLTP가 지켜야 하는 ACID를 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Stonebraker, M. et al., "C-Store: A Column-oriented DBMS", VLDB 2005</span>
@@ -265,8 +265,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -280,9 +280,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

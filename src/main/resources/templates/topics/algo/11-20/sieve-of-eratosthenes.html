@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">에라토스테네스의 체</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         에라토스테네스의 체(sieve of Eratosthenes)는 2부터 시작해 소수의 배수를 차례로 지워 나가며 n 이하의 소수를 한꺼번에 찾는 알고리즘입니다. 지워지지 않고 끝까지 남은 수가 소수입니다. 수 하나하나를 나눠 보지 않고 배수만 건너뛰며 지우므로 나눗셈이 필요 없습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         시간은 <strong>O(n log log n)</strong>으로 선형에 매우 가깝고, 공간은 n 크기의 배열 O(n)입니다. 이 토픽에서는 50 이하의 수로 체가 걸러내는 과정과 p² 부터 지우는 이유, 그리고 n을 키울 때 지우는 횟수가 얼마나 늘어나는지를 직접 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">배수 지우기</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시간은 O(n log log n)입니다</strong> — 지우는 횟수의 합이 n × (1/2 + 1/3 + 1/5 + ...)에 가깝고, √n 이하의 소수만 다루므로 실제로는 n에 조금 더 곱해진 정도입니다.</span>
@@ -142,16 +142,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">에라토스테네스의 체의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">에라토스테네스의 체의 배경</h2>
+                    <p class="overview__lead">
                         이 방법은 고대 그리스의 수학자 키레네의 에라토스테네스(Eratosthenes of Cyrene)에게서 이름을 얻었습니다. 그의 저작 대부분은 전해지지 않고, 체는 이후 니코마코스(Nicomachus of Gerasa)의 『산술 입문』에서 그의 방법으로 소개됩니다. 소수의 배수를 지워 가는 방식 자체는 오늘날에도 같은 구조로 쓰입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         시간 복잡도에 나오는 log log n은 소수의 역수의 합과 관련이 있습니다. 메르텐스의 정리(Mertens' theorems)에 따르면 x 이하의 소수 p에 대한 1/p의 합은 ln ln x에 상수를 더한 값에 가깝게 자랍니다. 체를 개선한 알고리즘도 있습니다. 1978년 Gries와 Misra는 정수 곱셈을 단위 시간으로 볼 때 n에 비례하는 시간에 동작하는 선형 체를 발표했습니다. 이 방식은 합성수를 한 번씩만 지우는 구조로 알려져 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>50 이하의 소수</strong> — 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47로 모두 15개입니다. 처리한 소수는 2, 3, 5, 7뿐이고 다음 소수 11의 제곱 121이 50보다 커서 멈춥니다.</span>
@@ -170,8 +170,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>모든 수의 배수를 지워야 한다</strong> — 소수의 배수만 지우면 됩니다. 합성수의 배수는 그 합성수의 소인수가 이미 지웠습니다.</span>
@@ -196,8 +196,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>소수 표 전처리</strong> — 여러 수의 소수 여부를 반복해서 물어야 할 때 한 번 만든 표로 판정을 O(1)에 합니다.</span>
@@ -212,8 +212,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/algo/complexity}">시간 복잡도</a> — O(n log log n)이 어떤 위치에 있는지 봅니다.</span>
@@ -234,8 +234,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Gries, D., Misra, J., "A linear sieve algorithm for finding prime numbers", Communications of the ACM 21(12), 1978</span>
@@ -262,8 +262,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -277,9 +277,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

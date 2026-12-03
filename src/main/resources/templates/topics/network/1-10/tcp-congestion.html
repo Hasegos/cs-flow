@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">TCP 혼잡 제어</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         TCP 혼잡 제어는 <strong>네트워크 과부하를 방지하기 위해 송신 속도를 동적으로 조절하는 메커니즘</strong>입니다.
                         혼잡 윈도우(cwnd)를 통해 한 번에 보낼 수 있는 데이터 양을 제어하며,
                         Slow Start·Congestion Avoidance·Fast Retransmit·Fast Recovery 4단계로 동작합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Slow Start</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>ssthresh (Slow Start Threshold)</strong> — 혼잡 감지 시 대략 절반으로 줄여 설정됩니다. Slow Start 단계에서 cwnd가 ssthresh에 도달하면 Congestion Avoidance로 전환하는 임계값입니다. 초기값은 RFC 5681이 임의로 크게 잡도록 하고, 수신 윈도우 크기를 쓰는 것을 예로 듭니다.</span>
@@ -138,13 +138,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">혼잡 제어는 왜 생겼나</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">혼잡 제어는 왜 생겼나</h2>
+                    <p class="overview__lead">
                         송신자가 네트워크 용량을 모른 채 보내기만 하면 라우터 큐가 넘치고, 손실된 패킷의 재전송이 다시 부하를 키워 모두의 처리량이 무너지는 혼잡 붕괴(congestion collapse)가 생길 수 있습니다. 1980년대 중반 실제 인터넷에서 이 현상이 관찰되었고, 1988년 Van Jacobson의 논문 'Congestion Avoidance and Control'이 슬로 스타트와 혼잡 회피 같은 해법을 제안했습니다. 지금의 표준 설명은 RFC 5681에 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>슬로 스타트의 성장</strong> — cwnd가 1 MSS에서 RTT마다 2배가 되면 1, 2, 4, 8, 16, 32, 64로 늘어 64 MSS에 닿는 데 6 RTT가 걸립니다. RTT가 100ms이면 600ms입니다.</span>
@@ -163,8 +163,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>슬로 스타트는 느리게 증가한다</strong> — 시작 값이 작을 뿐 RTT마다 2배가 되는 지수 증가입니다. 이름은 한꺼번에 큰 양을 쏟던 초기 방식과 비교해 붙은 것입니다.</span>
@@ -185,8 +185,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Linux에서 알고리즘 확인</strong> — <code>tcp(7)</code> 매뉴얼은 <code>tcp_congestion_control</code> 설정으로 기본 혼잡 제어 알고리즘을 고른다고 설명하고, 소켓마다 <code>TCP_CONGESTION</code> 옵션으로 바꿀 수도 있습니다. <code>ss -ti</code>로 연결별 cwnd 같은 내부 정보를 볼 수 있습니다.</span>
@@ -201,8 +201,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — 흐름 제어와 재전송 등 혼잡 제어의 바탕이 되는 TCP 기본을 봅니다.</span>
@@ -223,8 +223,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>혼잡 제어 표준</strong> — <a href="https://www.rfc-editor.org/rfc/rfc5681" target="_blank" rel="noopener">RFC 5681 — TCP Congestion Control</a></span>
@@ -255,8 +255,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -270,9 +270,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

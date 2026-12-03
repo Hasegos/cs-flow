@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">gRPC 통신</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         서비스가 여러 개로 나뉘면 서비스끼리 서로의 기능을 호출해야 합니다. 이때 다른 서버에 있는 함수를 내 코드의 함수처럼 부르게 해 주는 방식이 <strong>RPC(Remote Procedure Call, 원격 프로시저 호출)</strong>이고, <strong>gRPC</strong>는 구글이 만든 오픈 소스 RPC 프레임워크입니다. 호출할 함수와 주고받을 데이터의 구조를 <strong>.proto</strong> 파일에 한 번 정의하면, 여러 언어의 클라이언트와 서버 코드를 자동으로 만들어 줍니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         gRPC는 전송에 <strong>HTTP/2</strong>를, 메시지 직렬화에 기본적으로 <strong>Protocol Buffers</strong>를 씁니다. 이진 형식이라 JSON보다 작고 빠르며, HTTP/2의 스트림 덕분에 요청과 응답이 꼭 1:1일 필요가 없어 서버 스트리밍, 클라이언트 스트리밍, 양방향 스트리밍도 지원합니다. 이 토픽에서는 네 가지 호출 방식, 직렬화 크기 차이, HTTP/2 다중화를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">RPC</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>스키마 우선입니다</strong> — 호출과 데이터 구조를 .proto로 먼저 정의하고 코드를 생성하므로, 서버와 클라이언트의 계약이 파일 하나로 고정되고 언어가 달라도 어긋나지 않습니다.</span>
@@ -141,13 +141,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">gRPC의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">gRPC의 배경</h2>
+                    <p class="overview__lead">
                         구글은 내부 서비스끼리 통신하는 데 Stubby라는 RPC 시스템을 오래 써 왔고, 2015년에 이를 바탕으로 한 gRPC를 오픈 소스로 공개했습니다. 이후 CNCF(Cloud Native Computing Foundation)의 프로젝트가 되었고, 마이크로서비스 사이의 통신에 쓰이기도 합니다. 웹 브라우저는 gRPC의 HTTP/2 기능을 그대로 쓸 수 없어, 브라우저용으로는 변환 계층을 둔 gRPC-Web을 사용합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>호출 방식별 메시지 수</strong> — 시각화에서 단항은 요청 1개 · 응답 1개, 서버 스트리밍은 1개 · 3개, 클라이언트 스트리밍은 3개 · 1개, 양방향 스트리밍은 3개 · 3개를 주고받습니다.</span>
@@ -166,8 +166,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>gRPC는 항상 REST보다 빠르다</strong> — 작은 이진 메시지와 연결 재사용 덕분에 유리한 경우가 많지만, 성능은 메시지 크기, 네트워크, 구현에 따라 달라집니다. 공개 API나 브라우저 직접 호출에서는 REST가 더 편하기도 합니다.</span>
@@ -188,8 +188,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>마이크로서비스</strong> — 서비스 사이의 내부 호출에 gRPC를 쓰고, 외부에는 REST API를 제공하는 구성이 흔합니다. 스프링 부트에서도 gRPC 서버와 클라이언트를 만들 수 있습니다.</span>
@@ -208,8 +208,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/http}">HTTP</a> — gRPC가 올라타는 HTTP의 구조를 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>gRPC</strong> — <a href="https://grpc.io/docs/what-is-grpc/core-concepts/" target="_blank" rel="noopener">gRPC Core concepts</a>, <a href="https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md" target="_blank" rel="noopener">gRPC over HTTP2</a></span>
@@ -250,8 +250,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -265,9 +265,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

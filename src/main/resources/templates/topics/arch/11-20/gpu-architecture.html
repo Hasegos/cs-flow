@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">GPU 아키텍처</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,20 +76,20 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         GPU(Graphics Processing Unit)는 이름 그대로 화면의 수많은 픽셀을 한꺼번에 계산하려고 만들어진 프로세서입니다. 픽셀마다 하는 계산은 비슷하고 서로 독립이라서, 단순한 연산 유닛을 아주 많이 두고 같은 계산을 수많은 데이터에 동시에 적용하는 구조가 알맞았습니다.
                         CPU가 몇 개의 크고 영리한 코어로 <strong>한 작업을 빨리</strong> 끝내는 데 맞춰져 있다면, GPU는 단순한 코어를 수천 개 두고 <strong>많은 작업을 한꺼번에</strong> 처리하는 처리량에 맞춰져 있습니다.
                         행렬 곱셈 같은 계산이 픽셀 계산과 닮아 있어, 오늘날 GPU는 그래픽뿐 아니라 과학 계산과 딥러닝에도 널리 쓰입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         NVIDIA GPU에서는 스레드 32개가 <strong>워프(warp)</strong>로 묶여 한 번에 같은 명령어를 실행합니다. 이 방식을 <strong>SIMT(Single Instruction, Multiple Threads)</strong>라고 부릅니다. CPU의 SIMD와 비슷하지만 스레드마다 분기할 수 있다는 점이 다릅니다.
                         대신 한 워프 안에서 분기가 갈리면 각 경로가 차례로 실행되어 효율이 떨어집니다. 또 GPU에도 캐시가 있지만 CPU처럼 큰 캐시에 면적을 쓰지 않고, 메모리를 기다리는 워프를 두고 다른 워프를 실행하는 식으로 지연을 숨깁니다.
                         이 토픽에서는 CPU와 GPU의 구조 차이, 워프와 분기, 지연 숨기기를 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">지연 지향과 처리량 지향</h3>
@@ -122,7 +122,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>같은 연산을 많은 독립 데이터에 적용할 때 유리합니다</strong> — 큰 행렬 곱셈, 이미지 픽셀 처리, 벡터 덧셈처럼 원소마다 계산이 같고 서로 의존하지 않는 일이 대표적입니다.</span>
@@ -145,13 +145,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">GPU의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">GPU의 배경</h2>
+                    <p class="overview__lead">
                         GPU는 3차원 그래픽의 계산을 빠르게 하려는 전용 하드웨어에서 출발했습니다. 정점과 픽셀을 하나씩 처리하는 일은 서로 독립이라서 병렬화하기 쉬웠고, 그래픽 처리 장치는 점점 프로그래밍할 수 있게 되었습니다. 그래픽이 아닌 계산에도 GPU를 쓰는 범용 GPU 컴퓨팅(GPGPU)이 CUDA 같은 프로그래밍 환경과 함께 퍼지면서, 과학 계산과 딥러닝으로 쓰임이 넓어졌습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>같은 덧셈, 다른 반복 횟수</strong> — 원소 64개를 더할 때 코어 4개가 한 번에 4개씩이면 64 ÷ 4 = 16번, 코어 64개가 한 번에 64개씩이면 1번입니다. 코어 수는 설명을 위한 가정입니다.</span>
@@ -166,8 +166,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>GPU가 CPU보다 항상 빠르다</strong> — 병렬로 나눌 수 있는 큰 계산에서 빠를 뿐입니다. 작은 계산, 분기가 많은 계산, 데이터 전송이 지배적인 계산은 CPU가 더 빠를 수 있습니다.</span>
@@ -188,8 +188,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>CUDA</strong> — NVIDIA의 CUDA 프로그래밍 가이드는 SIMT 구조와 워프 실행, 분기하는 워프가 각 경로를 차례로 실행하는 방식을 설명합니다. 모범 사례 가이드는 충분한 워프로 지연을 숨기는 방법을 다룹니다.</span>
@@ -204,8 +204,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/simd-vectorization}">SIMD 벡터 연산</a> — CPU 안에서 하나의 명령으로 여러 데이터를 처리하는 방식을 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>NVIDIA</strong> — <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/index.html" target="_blank" rel="noopener">CUDA Programming Guide</a>, <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html" target="_blank" rel="noopener">CUDA C++ Best Practices Guide</a></span>
@@ -267,8 +267,8 @@
                         5단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -282,9 +282,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">폰 노이만 구조</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         폰 노이만 구조는 <strong>프로그램 내장 방식(Stored Program)</strong>을 기반으로 한
                         컴퓨터 설계 원칙입니다. 데이터와 명령어를 동일한 메모리에 저장하고,
                         CPU가 순차적으로 명령어를 꺼내 실행하는 방식으로 현대 컴퓨터의 근간입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 구성</p>
                             <h3 class="overview-card__title">CPU</h3>
@@ -108,7 +108,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>프로그램 내장 방식</strong> — 명령어를 메모리에 저장해두고 순서대로 실행합니다. 하드웨어 변경 없이 소프트웨어만 바꿔 다른 작업을 수행할 수 있습니다.</span>
@@ -127,16 +127,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">폰 노이만 구조가 나온 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">폰 노이만 구조가 나온 배경</h2>
+                    <p class="overview__lead">
                         1945년 6월 존 폰 노이만이 정리한 「EDVAC 보고서 초안(First Draft of a Report on the EDVAC)」이 명령어와 데이터를 같은 메모리에 두는
                         프로그램 내장 방식 컴퓨터의 논리 설계를 처음으로 문서로 남겼습니다. 초기 전자식 계산기인 ENIAC은 작업을 바꾸려면 배선과 스위치를 다시 설정해야 했지만,
                         프로그램을 메모리에 넣어 두면 <strong>프로그램을 바꾸는 일이 메모리 내용을 바꾸는 일</strong>이 됩니다. 이 설계에는 J. 프레스퍼 에커트와 존 모클리도 기여해서,
                         '폰 노이만 구조'라는 이름이 공정한지에 대한 논쟁이 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>폰 노이만 구조는 이제 안 쓰는 옛날 구조다</strong> — 오늘날 범용 컴퓨터도 대부분 프로그램 내장 방식입니다. 달라진 점은 그 위에 캐시, 파이프라이닝, 비순차 실행 같은 장치를 얹어 병목을 줄였다는 것입니다.</span>
@@ -157,8 +157,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>마이크로컨트롤러</strong> — Microchip의 8비트 AVR 마이크로컨트롤러는 프로그램을 저장하는 플래시 메모리와 데이터를 저장하는 SRAM이 서로 다른 주소 공간에 있는 수정된 하버드 구조입니다.</span>
@@ -173,8 +173,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>CPU 구성 요소</strong> — <a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 폰 노이만 구조의 CPU 안에서 ALU, CU, 레지스터가 어떻게 협력하는지 봅니다.</span>
@@ -199,8 +199,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>EDVAC 보고서 초안(1945)</strong> — <a href="https://archive.org/details/vnedvac" target="_blank" rel="noopener">First Draft of a Report on the EDVAC — Internet Archive</a></span>
@@ -241,8 +241,8 @@
                         8단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -255,9 +255,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">인덱스</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         인덱스는 <strong>데이터를 정렬된 트리(B-Tree) 구조로 따로 관리</strong>해서, 특정 값을 찾을 때
                         테이블 전체를 뒤지지 않고 트리를 몇 단계만 타고 내려가도록 해주는 자료구조입니다.
                         인덱스가 없으면 원하는 값을 찾기 위해 처음부터 끝까지 한 행씩 확인해야 합니다(Full Table Scan) —
                         인덱스는 바로 이 비교 횟수를 극적으로 줄여줍니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">B-Tree 구조</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>같은 값을 두 방식으로 찾아보세요</strong> — 이 시각화는 값 41을 인덱스로 찾은 뒤 마지막 단계에서 풀 스캔과 비교합니다. 비교 횟수와, 무엇보다 "몇 개의 페이지를 들여다봤는지"를 비교해보세요.</span>
@@ -138,13 +138,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">B-Tree가 쓰이는 이유</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">B-Tree가 쓰이는 이유</h2>
+                    <p class="overview__lead">
                         정렬된 배열은 이진 탐색으로 빠르게 찾지만 중간에 끼워 넣을 때마다 뒤를 모두 밀어야 합니다. B-Tree는 한 노드에 키를 여러 개 담는 균형 트리라서, 삽입과 삭제 뒤에도 트리 높이를 낮게 유지하면서 정렬 순서를 지킵니다. 노드 하나가 디스크 페이지 하나에 대응하도록 만들 수 있어서, 디스크에서 읽는 횟수를 줄이는 데 맞는 구조입니다. 이 구조는 Bayer와 McCreight가 1970년대 초에 제안한 것으로 알려져 있고, 많은 데이터베이스가 이 B-Tree 계열(리프에 데이터 위치를 두는 B+Tree형)을 씁니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>트리 높이 계산(설명용 가정)</strong> — 8KB 페이지에 키와 포인터를 합쳐 16바이트씩 넣는다고 가정하면 노드 하나에 약 512개를 담습니다. 512개씩 갈라지는 트리는 3단계로 512³ = 134,217,728건(약 1.3억)까지 가리킵니다. 그래서 수백만 건이어도 몇 단계만 내려가면 됩니다.</span>
@@ -155,8 +155,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>WHERE에 컬럼이 있으면 항상 인덱스를 탄다</strong> — 컬럼에 함수를 씌우면 일반 인덱스를 쓰지 못할 수 있습니다. PostgreSQL 문서는 <code>lower(col1) = 'value'</code> 조건이 <code>col1</code> 일반 인덱스를 쓰지 못하고, <code>lower(col1)</code>에 만든 인덱스(표현식 인덱스)가 있으면 쓸 수 있다고 안내합니다.</span>
@@ -177,8 +177,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL의 인덱스 사용 확인</strong> — <code>pg_stat_user_indexes</code> 뷰의 <code>idx_scan</code> 값으로 인덱스가 스캔된 횟수를 볼 수 있습니다(IN이나 OR 조건에서는 쿼리 하나가 여러 번으로 셀 수 있습니다). 한 번도 쓰이지 않은 인덱스는 정리 후보로 볼 수 있습니다.</span>
@@ -193,8 +193,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/query-plan}">쿼리 실행 계획</a> — 옵티마이저가 인덱스를 쓸지 풀 스캔을 할지 고르는 기준을 봅니다.</span>
@@ -219,8 +219,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL 인덱스</strong> — <a href="https://www.postgresql.org/docs/current/indexes.html" target="_blank" rel="noopener">Indexes — PostgreSQL Documentation</a></span>
@@ -243,8 +243,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -258,9 +258,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

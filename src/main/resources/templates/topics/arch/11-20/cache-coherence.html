@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">캐시 일관성(MESI)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,22 +76,22 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         멀티코어 CPU에서는 코어마다 자기 캐시를 가지고 있어서, 같은 메모리 주소의 복사본이 여러 캐시에 동시에 들어 있을 수 있습니다.
                         한 코어가 그 값을 바꿨는데 다른 코어의 캐시에는 예전 값이 남아 있다면, 코어마다 같은 변수를 다른 값으로 읽게 됩니다.
                         이 문제를 막는 하드웨어 규칙이 <strong>캐시 일관성(cache coherence) 프로토콜</strong>입니다.
                         프로그래머가 따로 코드를 쓰지 않아도 하드웨어가 알아서 유지하지만, 공짜는 아닙니다. 여러 코어가 같은 데이터를 자주 쓰면 캐시 라인이 코어 사이를 오가며 지연이 생깁니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         대표적인 프로토콜이 <strong>MESI</strong>입니다. 캐시 라인을 Modified(수정됨), Exclusive(단독), Shared(공유), Invalid(무효) 네 상태 중 하나로 두고,
                         읽기와 쓰기가 일어날 때마다 상태를 바꾸며 다른 캐시와 신호를 주고받습니다. 한 코어가 쓰기 전에 다른 코어의 복사본을 무효화하는 것이 핵심입니다.
                         코어 수가 많아지면 모든 캐시가 버스를 지켜보는 방식(스누핑) 대신 라인마다 누가 가지고 있는지 기록해 두는 디렉터리 방식이 쓰이기도 합니다.
                         이 구조 때문에 서로 다른 변수가 우연히 같은 캐시 라인에 놓이면 성능이 크게 떨어지는 <strong>거짓 공유(false sharing)</strong>가 생깁니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">캐시 일관성</h3>
@@ -124,7 +124,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>일관성은 하드웨어가 자동으로 유지합니다</strong> — 소프트웨어는 캐시가 몇 개인지 신경 쓰지 않고 같은 주소를 읽고 쓸 수 있습니다. 대신 그 비용은 코어 사이에 캐시 라인을 옮기는 지연으로 나타납니다.</span>
@@ -147,14 +147,14 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">캐시 일관성의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">캐시 일관성의 배경</h2>
+                    <p class="overview__lead">
                         캐시 일관성 문제는 프로세서마다 개인 캐시를 두는 멀티프로세서에서 생겼습니다. 코어가 하나일 때는 값을 쓰고 읽는 주체가 한 곳이라 하드웨어가 캐시 계층을 하나의 일관된 메모리처럼 보이게 하기 쉽지만(DMA 같은 장치가 메모리에 직접 쓰는 경우는 별도의 문제입니다), 코어마다 개인 캐시가 있으면 같은 주소의 복사본들이 서로 어긋날 수 있기 때문입니다.
                         MESI 같은 상태 기반 프로토콜은 이런 복사본을 개별 라인의 상태로 추적해 어긋남을 막습니다. 제품마다 이름이 조금씩 다른 변형(예: Owned 상태를 더한 MOESI, Forward 상태를 더한 MESIF)이 쓰이므로, 이 토픽의 MESI는 기본 형태로 이해하면 됩니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>라인 안의 변수 개수</strong> — 캐시 라인이 64바이트이고 배열이 라인 경계에 맞춰져 있다면 long(8바이트) 8개가 한 라인을 채웁니다. 연속된 long 배열에서 두 스레드가 서로 이웃한 원소를 쓰면 같은 라인을 두고 다투게 됩니다.</span>
@@ -169,8 +169,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>캐시 일관성이 있으니 락이나 volatile은 필요 없다</strong> — 일관성은 한 주소의 복사본을 맞추는 규칙일 뿐입니다. 여러 단계로 이뤄진 연산의 원자성과, 컴파일러·CPU의 재배치 때문에 생기는 순서 문제는 동기화로 해결해야 합니다.</span>
@@ -191,8 +191,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>자바 LongAdder</strong> — 자바 문서는 LongAdder가 여러 변수로 합계를 나눠 갖고, 갱신이 여러 스레드에서 경합하면 변수 집합이 늘어나 경합을 줄인다고 설명합니다. 통계 수집처럼 여러 스레드가 공통 합계를 갱신하는 용도에서는 보통 AtomicLong보다 낫다고 하며, sum()은 원자적 스냅샷이 아닙니다. OpenJDK 소스에서 각 변수(Cell)는 거짓 공유를 줄이려고 @Contended로 패딩돼 있습니다.</span>
@@ -211,8 +211,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 캐시 라인과 적중·미스의 기본을 봅니다.</span>
@@ -237,8 +237,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>자바</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html" target="_blank" rel="noopener">LongAdder — Java SE 21 API</a></span>
@@ -278,8 +278,8 @@
                         6단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -293,9 +293,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

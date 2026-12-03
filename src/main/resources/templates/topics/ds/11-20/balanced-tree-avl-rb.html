@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">균형 이진트리 AVL과 레드-블랙</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,17 +76,17 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이진 탐색 트리(BST)는 키를 정렬된 상태로 두고 평균 O(log n)에 찾을 수 있게 해 주지만, 키가 이미 정렬된 순서로 들어오면 한쪽으로만 가지가 자라 연결 리스트처럼 높이가 n이 되고 탐색이 O(n)으로 떨어집니다. <strong>균형 이진 탐색 트리</strong>는 삽입과 삭제 뒤에 트리를 스스로 다듬어, 입력 순서와 관계없이 높이를 O(log n)으로 유지하는 트리입니다.
                         가장 널리 알려진 두 가지가 <strong>AVL 트리</strong>와 <strong>레드-블랙 트리</strong>이고, 둘 다 <strong>회전(rotation)</strong>으로 모양을 바꿔 균형을 되찾습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         AVL 트리는 모든 노드에서 왼쪽과 오른쪽 서브트리의 높이 차이를 1 이하로 엄격하게 유지합니다. 레드-블랙 트리는 노드에 빨강과 검정 색을 두고 몇 가지 규칙으로 느슨하게 균형을 맞춥니다. 이 토픽에서는 AVL 트리의 불균형이 회전으로 복구되는 과정, 레드-블랙 트리의 색 바꾸기와 회전, 두 트리와 일반 이진 탐색 트리의 높이 차이를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">균형 인수</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>순서가 나빠도 느려지지 않습니다</strong> — 정렬된 입력처럼 일반 이진 탐색 트리에 가장 나쁜 입력도, 균형 트리는 회전으로 높이를 O(log n)에 묶어 둡니다.</span>
@@ -142,13 +142,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">균형 트리의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">균형 트리의 배경</h2>
+                    <p class="overview__lead">
                         AVL 트리는 1962년 소련의 수학자 아델손-벨스키(Adelson-Velsky)와 란디스(Landis)가 발표한 자가 균형 이진 탐색 트리이고, 두 사람 성의 첫 글자를 따 이름이 붙었습니다. 레드-블랙 트리는 1972년 루돌프 바이어(Rudolf Bayer)가 대칭 이진 B-트리로 제안했고, 1978년 귀바스(Guibas)와 세지윅(Sedgewick)이 빨강과 검정 색을 쓰는 지금의 형태로 정리했습니다. 이후 교재(CLRS 등)와 여러 언어의 표준 라이브러리에 널리 채택되었습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>AVL 삽입 시나리오</strong> — 키 10, 20, 30, 40, 50, 25를 넣으면 RR 두 번(30 삽입 때와 50 삽입 때)과 RL 한 번(25 삽입 때)이 일어나 회전은 모두 4번(RL은 이중 회전이라 2번)이고, 최종 높이는 3입니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>레드-블랙 트리는 AVL보다 항상 빠르다</strong> — 삽입과 삭제가 많을 때 회전이 적어 유리하다고 평가되지만, 탐색이 많으면 더 낮은 AVL이 유리할 수 있습니다. 워크로드에 따라 다릅니다.</span>
@@ -189,8 +189,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>자바 컬렉션</strong> — TreeMap과 TreeSet이 레드-블랙 트리를 쓰고, HashMap은 한 버킷에 충돌이 많이 쌓이면(기본 8개 이상, 테이블 용량 64 이상) 그 버킷을 레드-블랙 트리로 바꿔 최악의 경우를 완화합니다.</span>
@@ -209,8 +209,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/bst}">이진 탐색 트리</a> — 균형 트리가 고치려는 기본 구조와 한쪽으로 치우치는 문제를 봅니다.</span>
@@ -231,8 +231,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>교재</strong> — Cormen 외, Introduction to Algorithms(CLRS, 3판 · 4판)의 레드-블랙 트리 장, Sedgewick과 Wayne의 Algorithms 4판 3.3절 균형 탐색 트리(왼쪽 기울기 레드-블랙)</span>
@@ -251,8 +251,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -266,9 +266,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">
