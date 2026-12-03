@@ -104,6 +104,11 @@
     padding: 0;
 }
 
+/* display 를 지정한 클래스가 hidden 속성을 덮어쓰지 못하게 한다 */
+[hidden] {
+    display: none !important;
+}
+
 html {
     scroll-behavior: smooth;
 }
