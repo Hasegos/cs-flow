@@ -246,7 +246,7 @@
 }
 
 /* === 과목 카드 3열 그리드 === */
-.subject-grid {
+.subjects__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
@@ -340,7 +340,7 @@
   margin: 0 auto;
 }
 
-.about-grid {
+.about__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
@@ -425,11 +425,11 @@
 
 /* === 반응형 === */
 @media (max-width: 1024px) {
-  .subject-grid {
+  .subjects__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .about-grid   {
+  .about__grid   {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -439,11 +439,11 @@
 }
 
 @media (max-width: 640px) {
-  .subject-grid {
+  .subjects__grid {
     grid-template-columns: 1fr;
   }
 
-  .about-grid   {
+  .about__grid   {
     grid-template-columns: 1fr;
   }
 }
