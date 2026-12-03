@@ -40,7 +40,7 @@
                     <span class="subject-hero__slug" th:text="${category} ? ${category} : 'errors'">errors</span>
                 </div>
                 <h1 class="subject-hero__title" th:text="${category} ? (${categoryLabel} + ' 에러 메시지') : '에러 메시지 사전'">에러 메시지 사전</h1>
-                <p class="errdict-lead">에러 메시지 원문으로 원인과 해결 방법을 찾습니다. 발생 환경과 근거 링크를 함께 적고, 직접 재현해 확인한 항목만 검증 표시를 붙입니다.</p>
+                <p class="errdict__lead">에러 메시지 원문으로 원인과 해결 방법을 찾습니다. 발생 환경과 근거 링크를 함께 적고, 직접 재현해 확인한 항목만 검증 표시를 붙입니다.</p>
                 <p class="subject-hero__count">
                     <span th:text="${totalElements}">0</span><th:block th:text="${filtered} ? '개 검색 결과' : '개 항목'">개 항목</th:block>
                 </p>

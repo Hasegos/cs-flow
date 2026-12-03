@@ -5,8 +5,8 @@
   --subject-accent: var(--color-teal);
 }
 
-/* === .errdict-lead — 목록 히어로 설명 === */
-.errdict-lead {
+/* === .errdict__lead — 목록 히어로 설명 === */
+.errdict__lead {
   max-width: 640px;
   margin-bottom: 1rem;
   font-size: 0.95rem;
@@ -51,8 +51,8 @@
   background: var(--color-surface);
 }
 
-/* === .errdict-notice — 미검증 안내 === */
-.errdict-notice {
+/* === .errdict__notice — 미검증 안내 === */
+.errdict__notice {
   margin-bottom: 2rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--color-border);
@@ -64,13 +64,13 @@
   color: var(--color-text-sub);
 }
 
-/* === .errdict-heading--first — 첫 제목 위 여백 제거 === */
-.errdict-heading--first {
+/* === .errdict__heading — 첫 제목 위 여백 제거 === */
+.errdict__heading {
   margin-top: 0;
 }
 
-/* === .errdict-message — 에러 메시지 원문 === */
-.errdict-message {
+/* === .errdict__message — 에러 메시지 원문 === */
+.errdict__message {
   margin: 0;
   padding: 1.25rem 1.5rem;
   border: 1px solid var(--color-border);
@@ -84,8 +84,8 @@
   overflow-wrap: anywhere;
 }
 
-/* === .errdict-text — 원인 · 해결 · 재현 본문 === */
-.errdict-text {
+/* === .errdict__text — 원인 · 해결 · 재현 본문 === */
+.errdict__text {
   font-size: 0.95rem;
   font-weight: 300;
   line-height: 1.9;

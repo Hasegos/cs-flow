@@ -23,7 +23,7 @@ body::before {
 }
 
 /* === 중앙 콘텐츠 === */
-.error-container {
+.error {
   position: relative;
   text-align: center;
   padding: 2rem;
@@ -76,7 +76,7 @@ body::before {
 }
 
 /* === 텍스트 === */
-.error-code {
+.error__code {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-teal);
@@ -85,7 +85,7 @@ body::before {
   margin-bottom: 1rem;
 }
 
-.error-title {
+.error__title {
   font-family: var(--font-sans);
   font-size: 1.6rem;
   font-weight: 500;
@@ -94,7 +94,7 @@ body::before {
   line-height: 1.4;
 }
 
-.error-message {
+.error__message {
   font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--color-text-muted);
@@ -107,7 +107,7 @@ body::before {
 }
 
 /* === 홈으로 버튼 === */
-.error-btn {
+.error__btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -124,19 +124,19 @@ body::before {
   transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
-.error-btn:hover {
+.error__btn:hover {
   background: var(--color-purple);
   border-color: var(--color-purple);
   color: #fff;
 }
 
-.error-btn svg {
+.error__btn svg {
   width: 16px;
   height: 16px;
   transition: transform var(--transition);
 }
 
-.error-btn:hover svg {
+.error__btn:hover svg {
   transform: translateX(-3px);
 }
 

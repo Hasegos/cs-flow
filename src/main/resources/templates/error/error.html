@@ -13,7 +13,7 @@
     <span class="error-decoration error-decoration--tl">cs_flow // error</span>
     <span class="error-decoration error-decoration--br">system.halt()</span>
 
-    <div class="error-container">
+    <div class="error">
 
         <!-- 아이콘 -->
         <div class="error-icon">
@@ -31,14 +31,14 @@
         </div>
 
         <!-- 텍스트 -->
-        <p class="error-code">signal lost</p>
-        <h1 class="error-title">앗, 문제가 발생했어요.</h1>
-        <p class="error-message" th:text="${message}">
+        <p class="error__code">signal lost</p>
+        <h1 class="error__title">앗, 문제가 발생했어요.</h1>
+        <p class="error__message" th:text="${message}">
             요청하신 페이지를 찾을 수 없거나 서버에 오류가 발생했어요.
         </p>
 
         <!-- 홈으로 버튼 -->
-        <a href="/" class="error-btn">
+        <a href="/" class="error__btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="15 18 9 12 15 6"/>
