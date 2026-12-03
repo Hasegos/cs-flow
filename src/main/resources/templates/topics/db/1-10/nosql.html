@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">NoSQL</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,15 +76,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         RDBMS는 고정된 스키마와 JOIN에 강하지만, 데이터 형태가 자주 바뀌거나 여러 서버로 수평 확장해야 하는
                         상황에는 맞지 않을 수 있습니다. <strong>NoSQL</strong>은 이런 상황을 위해 나온, 서로 다른 데이터 모델을 가진
                         여러 DB 종류를 묶어 부르는 이름입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">RDBMS vs NoSQL</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>"대체"가 아니라 "용도가 다름"</strong> — NoSQL이 RDBMS보다 무조건 낫거나 못한 게 아니라, 데이터 형태와 조회 패턴에 따라 더 잘 맞는 도구가 다를 뿐입니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">NoSQL이 나온 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">NoSQL이 나온 배경</h2>
+                    <p class="overview__lead">
                         2000년대 중반 웹 서비스가 커지면서 트래픽과 데이터를 여러 서버로 나눠 처리해야 하는 일이 늘었습니다. 구글의 <strong>Bigtable</strong>(2006) 논문과 아마존의 <strong>Dynamo</strong>(2007) 논문이 관계형 모델을 따르지 않는 분산 저장소의 설계를 공개했고, 이 논문들의 영향을 받은 Cassandra(Dynamo의 분산 방식과 Bigtable의 데이터 모델), HBase(Bigtable 모델) 같은 오픈소스가 나왔고 같은 시기에 MongoDB 같은 문서 DB도 등장했습니다. 'NoSQL'이라는 이름은 2009년 6월 샌프란시스코에서 열린 오픈소스 분산 비관계형 DB 모임의 이름에서 퍼졌고, 이후 'Not Only SQL'로 풀이하는 경우가 많습니다.
                     </p>
 
-                    <h2 class="overview-heading">모델과 일관성 용어 더 보기</h2>
-                    <div class="overview-grid">
+                    <h2 class="overview__heading">모델과 일관성 용어 더 보기</h2>
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">개념</p>
                             <h3 class="overview-card__title">와이드 컬럼 (Wide-column)</h3>
@@ -161,8 +161,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>NoSQL은 SQL을 쓰지 않는다</strong> — Cassandra는 CQL이라는 SQL과 비슷한 질의 언어를 씁니다. 'Not Only SQL'이라는 풀이도 SQL을 아예 버린다는 뜻이 아니라는 의미로 쓰입니다.</span>
@@ -187,8 +187,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Redis</strong> — 메모리에 데이터를 두는 키-값 저장소로, 값에 문자열뿐 아니라 해시, 리스트, 집합, 정렬 집합 같은 자료구조를 쓸 수 있습니다. 캐시나 순위표(리더보드)가 대표적인 용도입니다.</span>
@@ -203,8 +203,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/sharding}">샤딩</a> — 데이터를 여러 서버로 나누는 기준과 그 비용을 봅니다.</span>
@@ -225,8 +225,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Dynamo 논문(2007)</strong> — <a href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener">Dynamo: Amazon's Highly Available Key-value Store</a></span>
@@ -257,8 +257,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -272,9 +272,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

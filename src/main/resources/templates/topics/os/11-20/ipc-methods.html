@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">프로세스 간 통신(IPC)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,18 +77,18 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         프로세스는 서로 독립된 주소 공간을 가지므로 한 프로세스는 다른 프로세스의 메모리를 마음대로 읽거나 쓸 수 없습니다. 이 격리는 안정성과 보안에 좋지만, 프로세스끼리 데이터를 주고받거나 서로의 작업을 맞춰야 할 때는 걸림돌이 됩니다. 그래서 운영체제는 프로세스 사이의 통신을 위한 방법을 제공하는데, 이를 <strong>IPC(Inter-Process Communication, 프로세스 간 통신)</strong>라고 부릅니다.
                         IPC는 크게 커널이 중개하는 <strong>메시지 전달</strong> 방식(파이프, 메시지 큐, 소켓)과, 프로세스들이 메모리 영역을 함께 쓰는 <strong>공유 메모리</strong> 방식으로 나뉩니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         방식마다 통신 범위, 데이터 형태, 속도, 동기화 책임이 다릅니다. 파이프는 셸에서 명령어를 | 로 이을 때 쓰는 단방향 통로이고, 공유 메모리는 같은 메모리를 직접 읽고 써서 가장 빠른 편이지만 동기화를 직접 해야 하며, 소켓은 다른 컴퓨터의 프로세스와도 통신할 수 있습니다.
                         이 토픽에서는 파이프가 커널 버퍼를 거치며 동작하는 과정, 공유 메모리와 파이프의 비용 차이, 여러 IPC 방식의 범위와 특징을 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">파이프</h3>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>격리된 프로세스 사이의 통로입니다</strong> — 프로세스끼리는 메모리가 격리되어 있어 운영체제가 마련한 통로를 거쳐야 데이터를 주고받습니다.</span>
@@ -144,13 +144,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">IPC의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">IPC의 배경</h2>
+                    <p class="overview__lead">
                         유닉스는 작은 프로그램을 파이프로 이어 큰 일을 하게 하는 철학으로 알려져 있고, 셸의 | 연산자가 그 예입니다. 이후 시스템 V 계열의 메시지 큐, 세마포어, 공유 메모리와 POSIX의 같은 기능, 그리고 BSD에서 온 소켓이 더해져 오늘날 유닉스 계열 운영체제의 IPC 수단이 되었습니다. 윈도우에도 이름 있는 파이프, 공유 메모리(파일 매핑), 소켓 같은 대응 수단이 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파이프 버퍼</strong> — 이 시각화는 버퍼를 4칸으로 그립니다. 칸 수는 설명용이며, 리눅스의 파이프 용량은 보통 65,536바이트(4KiB 페이지 16개)이고 설정으로 바꿀 수 있습니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파이프는 양방향이다</strong> — 기본 파이프는 한 방향입니다. 양방향이 필요하면 파이프를 두 개 쓰거나 소켓을 씁니다.</span>
@@ -187,8 +187,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>셸의 파이프</strong> — ls | grep txt처럼 | 로 이은 명령어들은 한 명령어의 표준 출력을 다음 명령어의 표준 입력에 파이프로 연결합니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — 독립된 주소 공간을 가진 프로세스가 무엇인지 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스</strong> — <a href="https://man7.org/linux/man-pages/man7/pipe.7.html" target="_blank" rel="noopener">pipe(7)</a>, <a href="https://man7.org/linux/man-pages/man7/shm_overview.7.html" target="_blank" rel="noopener">shm_overview(7)</a>, <a href="https://man7.org/linux/man-pages/man7/mq_overview.7.html" target="_blank" rel="noopener">mq_overview(7)</a>, <a href="https://man7.org/linux/man-pages/man7/unix.7.html" target="_blank" rel="noopener">unix(7)</a></span>
@@ -249,8 +249,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -264,9 +264,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

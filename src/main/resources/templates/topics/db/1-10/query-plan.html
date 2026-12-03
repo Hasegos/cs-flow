@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">쿼리 실행 계획</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
-                        db-03(인덱스)에서 인덱스가 <strong>어떻게</strong> 빠르게 찾는지를 봤다면, 이번엔
+                    <p class="overview__lead">
+                        인덱스 토픽에서 인덱스가 <strong>어떻게</strong> 빠르게 찾는지를 봤다면, 이번엔
                         DB가 <strong>언제 인덱스를 실제로 쓰기로 결정하는지</strong>를 다룹니다.
                         인덱스가 있다고 항상 쓰이는 건 아닙니다 — DB의 <strong>쿼리 옵티마이저</strong>는 풀 스캔과 인덱스 스캔의
                         예상 비용을 계산해서 <strong>더 싼 쪽</strong>을 고릅니다. 그 선택 결과를 보여주는 것이 <strong>EXPLAIN</strong>입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">쿼리 옵티마이저</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>같은 인덱스, 다른 결정</strong> — 이 시각화는 같은 인덱스를 두고 VIP(10행) 조건에서는 인덱스를, NORMAL(800행) 조건에서는 풀 스캔을 고르는 모습을 보여 줍니다. WHERE 조건에 어떤 값이 오느냐에 따라 옵티마이저의 선택이 달라집니다.</span>
@@ -138,13 +138,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">비용 기반 옵티마이저</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">비용 기반 옵티마이저</h2>
+                    <p class="overview__lead">
                         관계형 DB는 쿼리를 어떻게 실행할지 사용자가 아니라 옵티마이저가 정합니다. 가능한 실행 계획마다 예상 비용을 계산해 가장 싼 계획을 고르는 비용 기반 방식은 IBM System R 연구의 접근 경로 선택 논문(Selinger 등, 1979)에서 널리 알려졌습니다. 비용 계산에는 테이블 행 수와 값의 분포 같은 통계가 쓰이므로, 통계가 실제와 다르면 계획이 어긋날 수 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL의 기본 비용 가정</strong> — 순차 페이지 읽기 비용을 1.0, 임의 페이지 읽기 비용을 4.0으로 두는 것이 기본 설정(<code>seq_page_cost</code>, <code>random_page_cost</code>)입니다. 임의 접근이 순차 접근의 4배라는 가정이라, 일치하는 행이 많으면 인덱스 스캔이 불리해집니다.</span>
@@ -155,8 +155,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>EXPLAIN은 쿼리를 실행해서 결과를 보여 준다</strong> — 그냥 EXPLAIN은 실행 계획만 보여 주고 쿼리를 실행하지 않습니다. PostgreSQL의 <code>EXPLAIN ANALYZE</code>는 실제로 실행하므로, INSERT·UPDATE·DELETE에 쓰면 데이터가 바뀝니다.</span>
@@ -177,8 +177,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL</strong> — <code>EXPLAIN (ANALYZE, BUFFERS)</code>로 실제 실행 시간과 읽은 버퍼 수까지 볼 수 있습니다. 계획에는 Seq Scan, Index Scan 같은 노드 이름이 나옵니다.</span>
@@ -193,8 +193,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/index}">인덱스</a> — B-Tree가 값을 찾는 방식과 쓰기 비용을 봅니다.</span>
@@ -211,8 +211,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>EXPLAIN 사용</strong> — <a href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener">Using EXPLAIN — PostgreSQL Documentation</a></span>
@@ -235,8 +235,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -250,9 +250,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">IEEE 754 부동소수점</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,21 +76,21 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         컴퓨터는 0.1이나 3.14 같은 실수를 어떻게 저장할까요? 대부분의 컴퓨터는 <strong>IEEE 754</strong> 표준의 부동소수점 형식을 씁니다.
                         수를 과학 표기법처럼 <strong>부호, 지수, 가수</strong> 세 부분으로 나눠 저장하고, 소수점의 위치를 지수로 옮긴다는 뜻에서 부동(floating)소수점이라 부릅니다.
                         32비트 단정밀도(float)는 부호 1비트, 지수 8비트, 가수 23비트이고, 64비트 배정밀도(double)는 부호 1비트, 지수 11비트, 가수 52비트입니다.
                         비트 수가 정해져 있으므로 모든 실수를 정확히 담을 수는 없고, 가장 가까운 값으로 반올림해 저장합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         그래서 여러 언어에서 0.1 + 0.2 == 0.3이 거짓이 되는 일이 생깁니다. 계산이 틀린 것이 아니라 10진수 0.1, 0.2, 0.3이 2진수로는 무한히 반복되는 소수라서 각각 가까운 근사값으로 저장되고,
                         그 근사값끼리 계산하면 0.3의 근사값과 아주 조금 다른 결과가 나오기 때문입니다. 이 토픽에서는 값이 비트로 어떻게 저장되는지, 오차가 어디서 생기는지,
                         실수를 비교하고 더할 때 무엇을 조심해야 하는지 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">부동소수점 표현</h3>
@@ -123,7 +123,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>유한한 이진 소수이고 유효숫자가 가수 비트에 들어가는 수만 정확히 저장됩니다</strong> — 0.5, 0.25, 0.125는 정확하지만 0.1, 0.2, 0.3은 2진수로 무한히 반복되어 근사값이 됩니다. 10진수로 보기에 짧은 소수라도 2진수에서는 아닐 수 있습니다.</span>
@@ -146,13 +146,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">부동소수점의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">부동소수점의 배경</h2>
+                    <p class="overview__lead">
                         컴퓨터마다 부동소수점 형식이 달라 같은 프로그램이 기계마다 다른 결과를 내던 시기가 있었고, 이를 통일하려는 표준이 IEEE 754입니다. 이 표준은 값의 형식뿐 아니라 반올림 규칙, 무한대와 NaN 같은 특수한 값의 처리, 예외 상황까지 정해 두어서 표준을 따르는 하드웨어와 언어는 같은 계산에 같은 결과를 내도록 했습니다. 표준은 여러 번 개정되었습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>6.5를 float으로</strong> — 6.5 = 1.625 × 2^2입니다. 지수는 2 + 127 = 129(이진수 10000001), 가수는 0.625 × 2^23 = 5,242,880이고 부호는 0입니다. 값은 +1 × 1.625 × 4 = 6.5입니다.</span>
@@ -171,8 +171,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>부동소수점 연산은 버그가 있어서 부정확하다</strong> — 표준이 정한 반올림 규칙에 따른 결과이고, 같은 입력에는 같은 결과가 나옵니다. 오차는 값을 유한한 비트로 저장하는 데서 생깁니다.</span>
@@ -193,8 +193,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파이썬</strong> — 파이썬 공식 튜토리얼은 0.1이 2진 분수로 정확히 표현되지 않는 이유와 decimal 모듈, math.isclose를 설명합니다.</span>
@@ -209,8 +209,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 연산을 수행하는 연산 장치와 레지스터를 봅니다.</span>
@@ -223,8 +223,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파이썬과 자바스크립트</strong> — <a href="https://docs.python.org/3/tutorial/floatingpoint.html" target="_blank" rel="noopener">Floating-Point Arithmetic: Issues and Limitations — Python documentation</a>, <a href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html" target="_blank" rel="noopener">What Every Computer Scientist Should Know About Floating-Point Arithmetic (Oracle 재수록)</a>, <a href="https://tc39.es/ecma262/#sec-ecmascript-language-types-number-type" target="_blank" rel="noopener">The Number Type — ECMAScript Language Specification</a></span>
@@ -247,7 +247,7 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -264,8 +264,8 @@
                         5단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -279,9 +279,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

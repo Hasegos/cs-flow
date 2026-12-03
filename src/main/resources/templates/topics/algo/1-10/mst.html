@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">최소 신장 트리</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         최소 신장 트리(Minimum Spanning Tree, MST)는 <strong>그래프의 모든 노드를 사이클 없이 연결하면서, 사용한 간선의 가중치 합을 최소로 만드는</strong> 부분 그래프입니다.
-                        algo-05(다익스트라)와 같은 그래프를 쓰지만, 다익스트라는 "한 지점에서 각 지점까지의 최단 거리"를 구하고 MST는 "전체를 잇는 가장 싼 연결망"을 구한다는 점이 다릅니다.
+                        다익스트라 토픽과 같은 그래프를 쓰지만, 다익스트라는 "한 지점에서 각 지점까지의 최단 거리"를 구하고 MST는 "전체를 잇는 가장 싼 연결망"을 구한다는 점이 다릅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">신장 트리(Spanning Tree)</h3>
@@ -98,7 +98,7 @@
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">프림(Prim) — 노드 중심</h3>
-                            <p class="overview-card__desc">시작 노드에서 출발해, 지금까지 만든 트리와 트리 밖 노드를 잇는 가장 싼 간선을 매번 골라 트리를 한 노드씩 키워나갑니다. algo-05 다익스트라와 거의 같은 골격입니다.</p>
+                            <p class="overview-card__desc">시작 노드에서 출발해, 지금까지 만든 트리와 트리 밖 노드를 잇는 가장 싼 간선을 매번 골라 트리를 한 노드씩 키워나갑니다. 다익스트라 토픽과 거의 같은 골격입니다.</p>
                         </div>
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
@@ -108,7 +108,7 @@
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">둘 다 그리디다</h3>
-                            <p class="overview-card__desc">크루스칼은 "가장 싼 간선"을, 프림은 "트리에 연결하는 가장 싼 간선"을 매번 선택하고 절대 번복하지 않습니다. algo-07(그리디)과 달리, MST 문제에서는 이 그리디 선택이 최적해를 보장한다고 증명되어 있습니다.</p>
+                            <p class="overview-card__desc">크루스칼은 "가장 싼 간선"을, 프림은 "트리에 연결하는 가장 싼 간선"을 매번 선택하고 절대 번복하지 않습니다. 그리디 토픽과 달리, MST 문제에서는 이 그리디 선택이 최적해를 보장한다고 증명되어 있습니다.</p>
                         </div>
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>다익스트라와 헷갈리기 쉬운 지점</strong> — 프림의 코드는 다익스트라와 거의 동일합니다. 차이는 딱 하나, 다익스트라는 "시작 노드부터의 누적 거리"를 기준으로 고르고, 프림은 "트리에 새로 연결하는 그 간선 하나의 가중치"만 기준으로 고릅니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">최소 신장 트리의 역사</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">최소 신장 트리의 역사</h2>
+                    <p class="overview__lead">
                         최소 신장 트리(MST) 알고리즘은 20세기 전반부터 여러 사람이 따로 발견한 것으로 알려져 있습니다. 보루프카(Borůvka)가 1926년에, 크루스칼(Kruskal)이 1956년에, 프림(Prim)이 1957년에 발표했습니다. 프림의 알고리즘은 이보다 앞서 야르니크(Jarník)가 1930년에 발표한 것과 같아서 프림–야르니크 알고리즘이라고도 부릅니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>이 시각화의 그래프</strong> — 노드 6개, 간선 9개에서 MST는 간선 5개(노드 수 − 1)로 총 가중치가 13입니다. 크루스칼은 가중치 순으로 간선을 보다가 5개를 고르면 멈추는데, 이 시각화에서는 9개 중 7개를 살펴보고 그중 5개를 고릅니다(가중치가 같은 간선의 순서에 따라 살펴보는 개수는 달라질 수 있습니다)(0-2: 1, 1-2: 2, 2-4: 2, 3-4: 3, 4-5: 5).</span>
@@ -158,8 +158,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>MST는 항상 하나뿐이다</strong> — 총 가중치는 하나로 정해지지만 같은 가중치의 간선이 있으면 간선 구성이 여러 개일 수 있습니다. 다만 동률이 있다고 항상 여러 개인 것은 아니어서, 이 시각화의 그래프는 같은 가중치 간선(1-2와 2-4)이 있어도 MST가 하나뿐입니다.</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>NetworkX</strong> — 파이썬 그래프 라이브러리 NetworkX의 <code>minimum_spanning_tree</code>는 알고리즘으로 kruskal(기본), prim, boruvka를 고를 수 있습니다.</span>
@@ -192,8 +192,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/algo/dijkstra}">다익스트라</a> — 프림과 같은 골격이지만 기준이 다른 알고리즘입니다.</span>
@@ -218,8 +218,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>NetworkX</strong> — <a href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.tree.mst.minimum_spanning_tree.html" target="_blank" rel="noopener">minimum_spanning_tree — NetworkX documentation</a></span>
@@ -242,8 +242,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -257,9 +257,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

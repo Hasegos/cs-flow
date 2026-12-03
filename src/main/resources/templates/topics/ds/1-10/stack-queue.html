@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">스택 / 큐</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         스택(Stack)과 큐(Queue)는 <strong>데이터 삽입·삭제 순서를 제한하는 선형 자료구조</strong>입니다.
                         스택은 마지막에 넣은 데이터를 먼저 꺼내고(LIFO), 큐는 먼저 넣은 데이터를 먼저 꺼냅니다(FIFO).
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스택 — LIFO</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Stack Overflow / Underflow</strong> — 스택이 가득 찬 상태에서 Push하면 Stack Overflow, 빈 상태에서 Pop하면 Underflow가 발생합니다. Java 문서는 Stack 대신 Deque 구현을 쓰라고 안내합니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">스택과 큐가 쓰이는 곳</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">스택과 큐가 쓰이는 곳</h2>
+                    <p class="overview__lead">
                         스택과 큐는 데이터를 넣고 꺼내는 순서를 제한한 자료구조입니다. 이 제한 덕분에 연산이 단순해지고, 함수 호출, 작업 대기열, 그래프 탐색처럼 순서가 곧 의미인 문제에 바로 맞습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>원형 큐의 사용 가능 칸</strong> — 한 칸을 비워 두는 방식(front == rear이면 빈 큐, (rear + 1) % capacity == front이면 가득 참)에서는 용량 8짜리 배열에 7개까지만 담깁니다. 가득 찬 것과 빈 것을 구별하려고 한 칸을 쓰지 않기 때문입니다.</span>
@@ -158,8 +158,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java에서는 Stack 클래스를 쓰는 게 기본이다</strong> — 문서가 Stack 대신 Deque 구현을 쓰라고 안내합니다. Stack은 Vector를 상속해 오래된 설계의 흔적이 남아 있습니다.</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java Deque</strong> — <code>Deque</code> 문서는 LIFO 스택 연산을 더 완전하고 일관되게 제공한다며 Stack 클래스보다 Deque를 쓰라고 안내합니다. <code>ArrayDeque</code>는 스택으로 쓸 때 Stack보다, 큐로 쓸 때 LinkedList보다 빠를 가능성이 높다고 설명합니다.</span>
@@ -196,8 +196,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/array-linkedlist}">배열 vs 연결 리스트</a> — 스택과 큐의 바탕이 되는 구현 방식을 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java Deque</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Deque.html" target="_blank" rel="noopener">Deque — Java SE 21 API</a></span>
@@ -258,8 +258,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -273,9 +273,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

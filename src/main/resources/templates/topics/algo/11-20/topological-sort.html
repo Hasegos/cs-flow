@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">위상 정렬</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         위상 정렬(topological sort)은 방향 그래프의 정점을 <strong>모든 간선이 앞쪽 정점에서 뒤쪽 정점으로 향하도록</strong> 한 줄로 세우는 일입니다. 간선 u → v를 "u를 v보다 먼저 해야 한다"는 뜻으로 읽으면, 위상 정렬의 결과는 선후 관계를 모두 지키는 작업 순서가 됩니다. 수강 신청의 선수 과목, 빌드 도구의 작업 의존 관계, 데이터 파이프라인의 단계 순서가 모두 이 문제입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         선후 관계가 서로를 기다리며 돌고 있으면 순서를 정할 수 없습니다. 그래서 위상 정렬은 <strong>사이클이 없는 방향 그래프(DAG)</strong>에서만 가능합니다. 대표적인 방법은 진입 차수가 0인 정점부터 꺼내는 Kahn 알고리즘과 깊이 우선 탐색이 끝나는 순서를 뒤집는 DFS 방식입니다. 두 방법 모두 사이클 여부를 함께 알려 줍니다. 이 토픽에서는 같은 그래프에 두 방법을 적용하고, 사이클이 있는 그래프에서 어떻게 멈추는지도 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">위상 순서</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시간은 O(V + E)입니다</strong> — 두 방법 모두 정점마다 한 번, 간선마다 한 번씩만 처리합니다. 인접 리스트로 그래프를 저장했을 때의 값입니다.</span>
@@ -142,16 +142,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">위상 정렬의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">위상 정렬의 배경</h2>
+                    <p class="overview__lead">
                         Kahn 알고리즘은 1962년 A. B. Kahn의 논문 "Topological sorting of large networks"에서 소개되었습니다. 이 논문은 대규모 네트워크의 정점을 선후 관계에 맞춰 늘어놓는 절차를 제시합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         깊이 우선 탐색으로 위상 정렬을 하는 방법은 알고리즘 교재의 표준 내용입니다. 방향 그래프가 DAG일 필요충분조건이 깊이 우선 탐색에서 되돌아오는 간선(back edge)이 없는 것이라는 사실이 이 방법의 바탕입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>예시 그래프</strong> — 정점 A부터 F까지 6개와 간선 6개(A → C, B → C, B → D, C → E, D → E, D → F)입니다. 진입 차수는 A 0, B 0, C 2, D 1, E 2, F 1입니다.</span>
@@ -178,8 +178,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>위상 순서는 하나뿐이다</strong> — 선후 관계가 없는 정점 쌍이 있으면 순서가 여러 개입니다. 간선이 하나도 없는 정점 3개는 3! = 6가지 순서가 모두 올바릅니다.</span>
@@ -204,8 +204,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>빌드 도구</strong> — Gradle은 태스크 사이의 의존 관계로 방향 비순환 그래프를 만들고, 그 그래프에 따라 실행 순서를 정합니다.</span>
@@ -224,8 +224,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/graph}">그래프</a> — 방향 그래프와 진입 차수, 인접 리스트를 봅니다.</span>
@@ -246,8 +246,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Kahn, A. B., "Topological sorting of large networks", Communications of the ACM 5(11), 1962</span>
@@ -274,8 +274,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -289,9 +289,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

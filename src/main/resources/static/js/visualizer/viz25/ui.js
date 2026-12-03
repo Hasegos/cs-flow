@@ -136,7 +136,7 @@
         ]);
         var panel = h('aside', 'viz__panel', [
             h('div', 'viz__panel-top', [
-                marked('span', 'viz__n', 'data-n'), marked('span', 'viz-kind', 'data-kind')
+                marked('span', 'viz__n', 'data-n'), marked('span', 'viz__kind', 'data-kind')
             ]),
             marked('h3', null, 'data-title'), marked('p', null, 'data-body'),
             marked('div', null, 'data-callout'),
@@ -157,7 +157,7 @@
         panel.setAttribute('aria-live', 'polite');
 
         var host = mount.closest ? mount.closest('.topic-panel') : null;
-        var tags = host && host.querySelector('.viz-tags');
+        var tags = host && host.querySelector('.viz__tags');
         if (tags) panel.insertBefore(tags, panel.firstChild);
 
         cols.appendChild(leftCol);
@@ -222,7 +222,7 @@
             cfg.goals.forEach(function (g) {
                 var text = h('span');
                 rich(text, g);
-                var check = h('span', 'viz-check', [svgIcon(CHECK)]);
+                var check = h('span', 'viz__check', [svgIcon(CHECK)]);
                 q('[data-goals]').appendChild(h('li', null, [check, text]));
             });
         }

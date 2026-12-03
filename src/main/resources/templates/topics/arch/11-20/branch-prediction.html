@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">분기 예측</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,15 +76,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         파이프라인 CPU는 명령어를 겹쳐 실행하기 위해 다음 명령어를 미리 가져옵니다.
                         그런데 <strong>분기(branch) 명령</strong>은 어디로 갈지가 실행 단계 무렵에야(구현에 따라 단계는 다릅니다) 확정되므로, 그 전에 다음 명령어를 가져오려면
                         결과를 <strong>예측</strong>해야 합니다. 맞으면 파이프라인이 멈추지 않고, 틀리면 잘못 가져온 명령어를 버리고 다시 시작해야 합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">분기 해저드</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파이프라인이 깊을수록 실패가 비쌉니다</strong> — 이 시각화는 5단계에서 2사이클을 잃지만, 실제 고성능 CPU는 파이프라인이 훨씬 깊어 예측 실패 한 번에 십수 사이클을 잃습니다.</span>
@@ -137,16 +137,16 @@
                     </div>
 
 
-                    <h2 class="overview-heading">예측기가 맞혀야 하는 두 가지</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">예측기가 맞혀야 하는 두 가지</h2>
+                    <p class="overview__lead">
                         예측기가 맞혀야 할 것은 두 가지입니다. 하나는 분기가 일어날지(taken) 아닐지(not-taken)이고, 다른 하나는 일어난다면 <strong>어느 주소로 갈지</strong>입니다. 방향은 이 토픽에서 본 1비트 · 2비트 예측기가 맡고, 목표 주소는 분기 명령어 주소별 목적지를 기억하는 분기 목표 버퍼(BTB, Branch Target Buffer)가 맡습니다. 함수에서 돌아오는 return은 호출한 곳이 매번 달라 BTB로는 잘 맞지 않아서, 호출 때 반환 주소를 쌓아 두는 반환 주소 스택(RAS)을 따로 두는 CPU가 많습니다.
                     </p>
 
-                    <h2 class="overview-heading">예측 실패의 비용을 숫자로 보면</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">예측 실패의 비용을 숫자로 보면</h2>
+                    <p class="overview__lead">
                         설명용 값으로 계산해 보겠습니다. 분기가 전체 명령어의 20%이고 예측이 틀리면 15사이클을 잃는다고 가정하면, 명령어당 평균 손실은 0.2 × (1 − 적중률) × 15사이클입니다.
                     </p>
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>적중률 95%</strong> — 0.2 × 0.05 × 15 = 명령어당 0.15사이클</span>
@@ -161,8 +161,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>예측이 틀리면 프로그램 결과가 틀려진다</strong> — 예측해서 실행한 명령어의 결과는 분기가 확정될 때까지 확정(커밋)되지 않고, 예측이 틀리면 폐기됩니다. 프로그램 결과의 정확성은 유지되고 손해는 낭비된 시간입니다. 다만 캐시 같은 내부 상태에는 흔적이 남을 수 있고, Spectre가 이를 이용합니다.</span>
@@ -183,8 +183,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 커널의 likely / unlikely</strong> — <code>__builtin_expect</code>를 감싼 매크로로, 참일 가능성이 높거나 낮은 조건을 컴파일러에 알려 줍니다.</span>
@@ -203,8 +203,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — 분기 예측이 왜 필요한지, 제어 해저드가 무엇인지 봅니다.</span>
@@ -225,8 +225,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Spectre 논문(2018 공개, IEEE S&amp;P 2019)</strong> — <a href="https://spectreattack.com/spectre.pdf" target="_blank" rel="noopener">Spectre Attacks: Exploiting Speculative Execution</a></span>
@@ -253,7 +253,7 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -270,8 +270,8 @@
                         6단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -285,9 +285,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

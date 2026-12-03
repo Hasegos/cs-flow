@@ -35,7 +35,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">다익스트라</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -75,14 +75,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         다익스트라(Dijkstra) 알고리즘은 <strong>가중치가 있는 그래프에서 시작 노드로부터 모든 노드까지의 최단 거리</strong>를 구합니다.
                         핵심은 "아직 확정되지 않은 노드 중 현재까지 알려진 거리가 가장 짧은 노드를 하나씩 확정해나간다"는 것입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">거리 추정값 (dist)</h3>
@@ -115,10 +115,10 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BFS와의 관계</strong> — algo-04(BFS/DFS)에서 본 BFS는 모든 간선의 가중치가 1이라고 가정한 다익스트라의 특수한 경우로 볼 수 있습니다. 가중치가 모두 같다면 "가장 적게 거친 노드"와 "가장 짧은 거리"가 같은 의미이기 때문입니다.</span>
+                            <span><strong>BFS와의 관계</strong> — BFS / DFS 토픽에서 본 BFS는 모든 간선의 가중치가 1이라고 가정한 다익스트라의 특수한 경우로 볼 수 있습니다. 가중치가 모두 같다면 "가장 적게 거친 노드"와 "가장 짧은 거리"가 같은 의미이기 때문입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -135,13 +135,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">다익스트라가 풀려던 문제</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">다익스트라가 풀려던 문제</h2>
+                    <p class="overview__lead">
                         다익스트라 알고리즘은 에츠허르 다익스트라(Edsger W. Dijkstra)가 1959년 Numerische Mathematik에 실은 짧은 논문 "A note on two problems in connexion with graphs"에서 소개한 것으로 알려져 있습니다. 가중치가 있는 그래프에서 한 시작점으로부터 다른 모든 노드까지의 최단 거리를 구합니다. 오늘날에는 네트워크 라우팅 프로토콜의 경로 계산에도 쓰입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>이 시각화의 그래프</strong> — 노드 6개, 간선 9개로, 노드 0에서 시작하면 최종 거리는 노드 0~5 순서대로 0, 3, 1, 6, 3, 8입니다. 노드 3까지의 최단 경로는 0 → 2 → 4 → 3(1 + 2 + 3 = 6)입니다.</span>
@@ -156,8 +156,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>음수 간선이 하나만 있어도 다익스트라로 조금 돌려 쓰면 된다</strong> — 확정한 노드의 거리가 나중에 줄어들 수 있어 알고리즘의 전제가 깨집니다. 음수 간선이 있으면 벨만-포드 알고리즘처럼 다른 알고리즘을 씁니다.</span>
@@ -178,8 +178,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>OSPF 라우팅</strong> — RFC 2328은 OSPF의 경로 계산에 다익스트라 알고리즘을 쓴다고 설명합니다. 라우터가 링크 상태 데이터베이스로 그래프를 만들고 자신을 시작점으로 최단 경로 트리를 계산합니다. 자세한 내용은 <a th:href="@{/network/routing}">라우팅</a> 토픽에서 봅니다.</span>
@@ -194,8 +194,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/algo/bfs-dfs}">BFS와 DFS</a> — 가중치가 없는 그래프의 최단 거리는 BFS로 구합니다.</span>
@@ -224,8 +224,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>OSPF</strong> — <a href="https://www.rfc-editor.org/rfc/rfc2328" target="_blank" rel="noopener">RFC 2328 — OSPF Version 2</a></span>
@@ -256,8 +256,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -271,9 +271,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

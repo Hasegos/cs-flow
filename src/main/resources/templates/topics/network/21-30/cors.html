@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">CORS</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         브라우저에서 다른 사이트의 API를 호출했다가 "blocked by CORS policy"라는 오류를 만난 적이 있을 겁니다. 브라우저는 보안을 위해 한 출처의 페이지에서 실행되는 스크립트가 다른 출처의 응답을 마음대로 읽지 못하게 막습니다(동일 출처 정책). 하지만 프런트엔드와 API 서버를 서로 다른 주소에 두는 구성은 흔하므로, 서버가 "이 출처의 페이지에는 응답을 보여 줘도 좋다"고 HTTP 헤더로 허락하는 약속이 필요합니다. 그 약속이 <strong>CORS(Cross-Origin Resource Sharing, 교차 출처 리소스 공유)</strong>입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 토픽에서는 출처가 무엇인지, 단순 요청에서 브라우저가 Origin과 Access-Control-Allow-Origin을 비교하는 과정, PUT이나 JSON 요청에서 OPTIONS로 먼저 묻는 <strong>사전 요청(preflight)</strong>, 그리고 쿠키를 함께 보낼 때 와일드카드(*)가 막히는 이유를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">출처(origin)</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>CORS를 집행하는 것은 브라우저입니다</strong> — 서버는 허락을 헤더로 표시할 뿐이고, 브라우저가 그 헤더를 보고 응답을 스크립트에 넘길지 정합니다. curl이나 서버끼리의 호출에는 적용되지 않습니다.</span>
@@ -142,13 +142,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
                         출처(origin)의 개념은 2011년 12월에 나온 RFC 6454(The Web Origin Concept)에 정의돼 있습니다. 교차 출처 요청을 허락하는 CORS 프로토콜은 지금 WHATWG의 Fetch 표준에서 정의합니다. 웹 페이지가 여러 서비스의 API를 조합해 쓰는 일이 늘면서, 동일 출처 정책이 지키는 보안과 필요한 교차 출처 통신 사이의 균형을 서버의 명시적 허락으로 맞추는 방식이 자리 잡았습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>경로가 달라도 같은 출처</strong> — https://app.example.com/a와 https://app.example.com/b는 스킴, 호스트, 포트가 모두 같아 같은 출처입니다.</span>
@@ -171,8 +171,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>CORS는 서버를 보호하는 보안 기능이다</strong> — CORS는 사용자의 브라우저가 다른 출처의 응답을 스크립트에 넘길지 정하는 규칙입니다. 단순 요청은 서버로 전송되어 처리될 수 있으므로 서버를 지키려면 인증과 권한 검사가 따로 필요합니다.</span>
@@ -193,8 +193,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Spring</strong> — 컨트롤러에 @CrossOrigin을 붙이거나 WebMvcConfigurer의 addCorsMappings로 전역 설정합니다. allowCredentials(true)일 때는 allowedOrigins에 *를 쓸 수 없어 정확한 출처나 allowedOriginPatterns를 써야 합니다. Spring Security를 쓰면 사전 요청에는 쿠키가 없어 인증에 막히므로, http.cors로 CORS를 Spring Security보다 먼저 처리하도록 켜야 합니다.</span>
@@ -213,8 +213,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/http}">HTTP</a> — 요청 · 응답 헤더와 메서드의 기본 구조를 봅니다.</span>
@@ -235,8 +235,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>표준</strong> — <a href="https://fetch.spec.whatwg.org/#http-cors-protocol" target="_blank" rel="noopener">Fetch Standard: CORS protocol</a>, <a href="https://www.rfc-editor.org/rfc/rfc6454" target="_blank" rel="noopener">RFC 6454 The Web Origin Concept</a></span>
@@ -255,8 +255,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -270,9 +270,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

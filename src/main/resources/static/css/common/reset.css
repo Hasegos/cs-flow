@@ -62,7 +62,6 @@
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 1; }
 ::view-transition-group(root) { animation: none; }
-.theme-swap *, .theme-swap *::before, .theme-swap *::after { transition: none !important; }
 ::view-transition-old(root) {
     z-index: 2;
     clip-path: var(--theme-star, none);

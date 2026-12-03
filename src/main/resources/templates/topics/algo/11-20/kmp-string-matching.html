@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">KMP 문자열 검색</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         KMP 알고리즘은 긴 텍스트에서 패턴이 나타나는 모든 위치를 찾는 문자열 검색 알고리즘입니다. 이름은 만든 사람인 크누스(Knuth), 모리스(Morris), 프랫(Pratt)의 첫 글자에서 왔습니다. 핵심은 <strong>이미 맞춰 본 글자를 다시 비교하지 않는 것</strong>이고, 그 덕분에 텍스트 길이 n, 패턴 길이 m에 대해 O(n + m) 시간에 검색합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         단순한 방법은 텍스트의 모든 위치에서 패턴을 처음부터 비교하다가 불일치가 나면 한 칸 밀고 처음부터 다시 비교합니다. 앞에서 맞춘 글자 정보를 버리기 때문에 최악에는 O(n × m)이 걸립니다. KMP는 패턴을 미리 분석해 "불일치가 났을 때 패턴을 어디까지 밀어도 안전한가"를 <strong>실패 함수</strong>라는 표로 만들어 두고, 텍스트 위치를 뒤로 되돌리지 않은 채 패턴만 이동합니다. 이 토픽에서는 실패 함수를 만드는 과정, 그것을 쓰는 검색 과정, 단순 검색과의 비교를 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">문자열 검색</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시간은 O(n + m)입니다</strong> — 실패 함수를 만드는 데 O(m), 검색에 O(n)입니다. i는 앞으로만 가고 j는 늘어난 만큼만 줄어들기 때문에 총 이동 횟수가 선형으로 묶입니다.</span>
@@ -142,13 +142,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">KMP의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">KMP의 배경</h2>
+                    <p class="overview__lead">
                         KMP 알고리즘은 1977년 크누스, 모리스, 프랫이 "Fast pattern matching in strings"라는 논문으로 함께 발표했고, SIAM Journal on Computing에 실렸습니다. 같은 해 보이어(Boyer)와 무어(Moore)도 평균적으로 아주 빠른 다른 검색 알고리즘을 발표했습니다. KMP의 실패 함수 아이디어는 1975년 아호-코라식(Aho-Corasick) 알고리즘이 여러 패턴을 한꺼번에 찾도록 확장하는 데 쓰였고, KMP는 그보다 앞선 1974년 기술 보고서로 먼저 알려졌습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>실패 함수</strong> — 패턴 ABABC의 π는 &#91;0, 0, 1, 2, 0&#93;입니다. ABAB의 끝 AB가 앞 AB와 같아 π[3] = 2이고, C에서는 겹치는 부분이 사라져 π[4] = 0입니다. 같은 글자만 이어지는 AAAA는 &#91;0, 1, 2, 3&#93;입니다.</span>
@@ -171,8 +171,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>접두사와 접미사에 자기 자신도 포함한다</strong> — 자기 자신은 제외합니다. 포함하면 모든 π[i]가 i+1이 되어 아무 정보도 주지 못합니다.</span>
@@ -197,8 +197,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야와 확장</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야와 확장</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>다중 패턴 검색</strong> — 아호-코라식 알고리즘은 KMP의 실패 함수 아이디어를 패턴 여러 개를 담은 트라이로 확장해, 사전의 모든 단어를 텍스트에서 한 번에 찾습니다.</span>
@@ -213,8 +213,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/trie}">트라이</a> — 여러 문자열을 한 번에 다루는 자료구조와 아호-코라식의 바탕을 봅니다.</span>
@@ -235,8 +235,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Knuth, D. E., Morris, J. H., Pratt, V. R., "Fast pattern matching in strings", SIAM Journal on Computing 6(2), 1977</span>
@@ -259,8 +259,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -274,9 +274,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

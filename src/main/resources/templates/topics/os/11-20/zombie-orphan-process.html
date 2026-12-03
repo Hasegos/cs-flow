@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">좀비 / 고아 프로세스</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,18 +77,18 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         프로세스는 종료해도 곧바로 흔적 없이 사라지지 않습니다. 부모 프로세스가 자식이 어떻게 끝났는지(정상 종료인지, 오류 코드가 무엇인지) 알 수 있어야 하기 때문에, 커널은 종료한 자식의 종료 상태를 부모가 가져갈 때까지 프로세스 테이블에 남겨 둡니다. 실행은 끝났지만 부모가 아직 종료 상태를 회수하지 않아 이렇게 기록만 남은 프로세스를 <strong>좀비 프로세스(zombie process)</strong>라고 부릅니다.
                         반대로 부모가 자식보다 먼저 종료해서 부모를 잃은 채 계속 실행 중인 프로세스는 <strong>고아 프로세스(orphan process)</strong>입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         두 이름은 비슷해 보이지만 상태가 전혀 다릅니다. 좀비는 이미 끝난 프로세스이고 고아는 아직 살아 있는 프로세스입니다. 고아는 init(PID 1)이 입양해서 종료될 때 회수해 주므로 보통 문제가 되지 않지만, 좀비는 부모가 회수하지 않으면 프로세스 테이블 항목을 계속 차지하다가 쌓이면 새 프로세스를 만들지 못하게 할 수 있습니다.
                         이 토픽에서는 좀비가 생기고 사라지는 과정, 고아가 입양되는 과정, 좀비가 쌓일 때의 문제를 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">종료 상태 회수</h3>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>좀비는 죽은 프로세스의 기록입니다</strong> — CPU나 메모리를 거의 쓰지 않지만 프로세스 테이블 항목과 PID를 차지합니다.</span>
@@ -144,13 +144,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">좀비와 고아의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">좀비와 고아의 배경</h2>
+                    <p class="overview__lead">
                         커널은 종료한 자식의 상태를 부모가 나중에 가져갈 수 있도록 보관하고, 이 보관 상태가 좀비입니다. 부모가 먼저 끝나면 고아는 init(또는 서브리퍼로 지정된 조상 프로세스)이 입양합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PPID 변화</strong> — 부모(PID 200)가 먼저 종료하면 자식(PID 201)의 PPID가 보통 200에서 1로 바뀝니다. 프로세스 번호는 예시입니다.</span>
@@ -161,8 +161,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>좀비는 자원을 많이 먹는다</strong> — 메모리나 CPU는 거의 쓰지 않습니다. 문제는 프로세스 테이블 항목과 PID를 차지한다는 점입니다.</span>
@@ -183,8 +183,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>wait(2) 문서</strong> — 좀비는 부모가 회수하기 전까지 커널 프로세스 테이블의 한 칸을 차지하고, 테이블이 차면 더 만들 수 없다고 설명합니다. SIGCHLD를 무시하도록 설정하면 종료한 자식이 좀비가 되지 않는다는 규정도 있습니다.</span>
@@ -203,8 +203,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — 프로세스 상태와 PCB, 프로세스 테이블이 무엇인지 봅니다.</span>
@@ -221,8 +221,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 man 페이지</strong> — <a href="https://man7.org/linux/man-pages/man2/wait.2.html" target="_blank" rel="noopener">wait(2)</a>, <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener">signal(7)</a>, <a href="https://man7.org/linux/man-pages/man2/prctl.2.html" target="_blank" rel="noopener">prctl(2)</a>, <a href="https://man7.org/linux/man-pages/man1/ps.1.html" target="_blank" rel="noopener">ps(1)</a></span>
@@ -241,8 +241,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -256,9 +256,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

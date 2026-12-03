@@ -82,7 +82,7 @@
                     <p class="section-header__desc"><span th:text="${#lists.size(subjects)}">6</span>개 과목, 핵심 개념만 골라 시각화했어요.</p>
                 </div>
 
-                <div class="subject-grid">
+                <div class="subjects__grid">
                     <a th:each="subject : ${subjects}"
                        th:href="@{/{slug}(slug=${subject.slug})}"
                        class="subject-card"
@@ -126,7 +126,7 @@
                     <h2 class="section-header__title">왜 CS Flow인가요?</h2>
                 </div>
 
-                <div class="about-grid">
+                <div class="about__grid">
                     <div class="about-card">
                         <div class="about-card__icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -135,19 +135,20 @@
                             </svg>
                         </div>
                         <h3 class="about-card__title">인터랙티브 시각화</h3>
-                        <p class="about-card__desc">Canvas API와 SVG 기반의 시각화로 개념의 동작 원리를 직접 눈으로 확인하세요.</p>
+                        <p class="about-card__desc">SVG 2.5D 시각화로 개념의 동작 원리를 한 단계씩 직접 넘겨 보며 확인하세요.</p>
                     </div>
 
                     <div class="about-card">
                         <div class="about-card__icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="16 18 22 12 16 6"/>
-                                <polyline points="8 6 2 12 8 18"/>
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                <polyline points="2 17 12 22 22 17"/>
+                                <polyline points="2 12 12 17 22 12"/>
                             </svg>
                         </div>
-                        <h3 class="about-card__title">코드 연결</h3>
-                        <p class="about-card__desc">개념 이해에서 실제 코드까지, 3단계 학습 흐름으로 완결된 학습 경험을 제공합니다.</p>
+                        <h3 class="about-card__title">3단계 학습 흐름</h3>
+                        <p class="about-card__desc">큰 그림으로 개념을 잡고, 작동 원리로 직접 돌려 보고, 퀴즈로 확인하는 흐름으로 학습을 마무리합니다.</p>
                     </div>
 
                     <div class="about-card">

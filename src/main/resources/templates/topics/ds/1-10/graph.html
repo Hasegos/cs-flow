@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">그래프</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         그래프(Graph)는 <strong>정점(Vertex)과 간선(Edge)으로 이루어진 자료구조</strong>입니다.
                         트리와 달리 루트가 없고 사이클이 존재할 수 있으며, 하나의 정점이 여러 정점과 자유롭게 연결될 수 있습니다.
                         소셜 네트워크의 친구 관계, 지도의 도로망, 웹페이지의 하이퍼링크처럼 복잡하게 얽힌 관계를 표현하는 데 사용됩니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">정점과 간선</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>트리는 그래프의 특수한 형태</strong> — 트리는 연결되어 있고 사이클이 없는 그래프로, 정점 N개에 간선이 정확히 N-1개입니다. 반대로 모든 그래프가 트리인 것은 아니며, 사이클과 다중 경로가 자유롭게 존재할 수 있습니다.</span>
@@ -138,13 +138,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">그래프로 모델링하는 이유</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">그래프로 모델링하는 이유</h2>
+                    <p class="overview__lead">
                         그래프는 '무언가와 무언가가 연결되어 있다'는 관계를 그대로 담는 자료구조입니다. 도시와 도로, 웹 페이지와 링크, 사람과 친구 관계, 작업과 선행 작업처럼 현실의 많은 문제가 정점과 간선으로 옮겨지면 같은 알고리즘(탐색, 최단 경로, 위상 정렬)으로 풀립니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>간선의 최대 개수</strong> — 정점이 V개인 무방향 단순 그래프는 간선이 최대 V(V − 1) / 2개이고, 방향 그래프는 최대 V(V − 1)개입니다. V = 1,000이면 무방향 최대 499,500개입니다.</span>
@@ -163,8 +163,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>그래프와 트리는 서로 다른 자료구조다</strong> — 트리는 사이클이 없는 연결 그래프입니다. 트리에 쓰는 탐색을 그래프에도 쓰되, 그래프는 사이클 때문에 방문 표시가 필요합니다.</span>
@@ -185,8 +185,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Git</strong> — Git 용어집은 커밋 객체가 부모를 가진 방향 그래프이면서 사이클이 없는 DAG를 이룬다고 설명합니다.</span>
@@ -201,8 +201,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/algo/bfs-dfs}">BFS / DFS</a> — 그래프 탐색의 두 기본 방식을 비교합니다.</span>
@@ -227,8 +227,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Git 용어집</strong> — <a href="https://git-scm.com/docs/gitglossary" target="_blank" rel="noopener">gitglossary — Git Documentation</a></span>
@@ -251,8 +251,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -266,9 +266,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

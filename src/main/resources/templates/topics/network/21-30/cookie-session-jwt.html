@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">쿠키 · 세션 · JWT</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         웹 서버는 로그인한 사용자를 어떻게 알아볼까요? HTTP는 요청 하나하나를 독립적으로 처리하는 상태 없는(stateless) 프로토콜이어서, 서버는 방금 로그인한 사람이 지금 보낸 요청의 주인인지를 스스로 기억하지 못합니다. 그래서 요청마다 "나는 아까 로그인한 그 사용자다"를 증명할 방법이 따로 필요합니다. 가장 오래되고 흔한 방법은 서버가 사용자 상태를 저장하고 <strong>쿠키(cookie)</strong>로 그 번호표인 <strong>세션 ID</strong>만 건네는 <strong>쿠키 + 세션</strong> 방식입니다. 또 하나의 선택지는 서버가 상태를 저장하지 않고 사용자 정보를 담아 서명한 <strong>JWT(JSON Web Token)</strong>를 건네는 방식입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 토픽에서는 세션이 서버에, 번호표가 쿠키에 놓이는 구조와 JWT가 헤더 · 페이로드 · 서명 세 부분으로 이루어져 서명으로만 변조를 막는 구조를 단계별로 봅니다. 그리고 로그아웃하거나 쿠키 · 토큰이 유출됐을 때 두 방식이 왜 다르게 행동하는지도 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">쿠키</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>상태가 어디에 있는가가 핵심입니다</strong> — 세션 방식은 사용자 정보가 서버에 있고, JWT 방식은 사용자 정보가 토큰에 담겨 클라이언트가 들고 다닙니다.</span>
@@ -142,13 +142,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
                         쿠키의 현재 표준은 2011년 4월에 나온 RFC 6265(HTTP State Management Mechanism)입니다. 서버가 Set-Cookie 헤더로 상태 정보를 보내고, 사용자 에이전트(브라우저)가 이후 요청의 Cookie 헤더로 돌려보내는 방식을 정의합니다. JWT는 2015년 5월에 RFC 7519로 표준화됐습니다. 두 방식 모두 "상태 없는 HTTP 위에서 상태를 이어 붙이는" 방법이지만, 상태를 두는 위치가 다릅니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>세션 ID의 크기</strong> — 128비트 난수는 16바이트이고, 16진수로 쓰면 한 자리가 4비트이므로 32글자입니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>쿠키가 곧 세션이다</strong> — 쿠키는 브라우저가 저장하고 보내는 작은 데이터이고, 세션은 서버가 보관하는 사용자 상태입니다. 세션 ID를 쿠키에 담아 나르는 경우가 많아 같은 것처럼 보일 뿐입니다.</span>
@@ -189,8 +189,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>자바 서블릿 컨테이너</strong> — 서블릿 명세에서 세션 추적 쿠키의 이름은 JSESSIONID이고, Tomcat도 기본으로 이 이름의 쿠키로 세션 ID를 주고받습니다. Spring Boot에서는 server.servlet.session.cookie.* 설정으로 HttpOnly, Secure, SameSite를 조정하며, 지정하지 않으면 서블릿 컨테이너의 기본을 따릅니다.</span>
@@ -209,8 +209,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/http}">HTTP</a> — 요청과 응답의 구조, 그리고 상태가 없다는 성질의 출발점을 봅니다.</span>
@@ -231,8 +231,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RFC</strong> — <a href="https://www.rfc-editor.org/rfc/rfc6265" target="_blank" rel="noopener">RFC 6265 HTTP State Management Mechanism</a>, <a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">RFC 7519 JSON Web Token (JWT)</a>, <a href="https://www.rfc-editor.org/rfc/rfc8725" target="_blank" rel="noopener">RFC 8725 JSON Web Token Best Current Practices</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 HTTP Semantics</a></span>
@@ -255,8 +255,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -270,9 +270,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

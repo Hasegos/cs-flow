@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">VM vs 컨테이너</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,18 +77,18 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         서버 한 대에서 여러 애플리케이션을 서로 방해하지 않게 돌리려면 격리가 필요합니다. 오랫동안 쓰인 방법이 <strong>가상 머신(VM)</strong>입니다. 하이퍼바이저가 하드웨어를 가상화해 가상의 컴퓨터를 여러 대 만들고, 각 가상 컴퓨터에 게스트 운영체제를 따로 설치해 실행합니다. 격리는 강하지만 앱마다 운영체제 한 벌을 통째로 띄우는 비용이 듭니다.
                         <strong>컨테이너</strong>는 다른 접근입니다. 운영체제를 새로 띄우지 않고, 호스트의 커널을 공유한 채 프로세스를 격리해 마치 독립된 환경처럼 보이게 합니다. 게스트 운영체제가 없어서 가볍고 빠르게 시작합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         컨테이너는 앱과 그 실행에 필요한 라이브러리, 설정을 이미지로 묶어 어디서나 같은 환경으로 실행하게 해 주어 배포와 확장에 널리 쓰입니다. 대신 호스트 커널을 공유하므로 격리 경계가 VM보다 얇고, 호스트와 같은 종류의 커널 위에서만 돌 수 있습니다.
                         이 토픽에서는 두 방식이 쌓이는 층의 차이, 자원과 시작 시간의 차이, 격리 경계의 차이를 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">가상 머신</h3>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>VM은 컴퓨터를, 컨테이너는 프로세스를 격리합니다</strong> — VM은 하드웨어 수준에서 컴퓨터 전체를 가상화하고, 컨테이너는 운영체제 수준에서 프로세스의 시야와 자원을 격리합니다.</span>
@@ -144,13 +144,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">가상화와 컨테이너의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">가상화와 컨테이너의 배경</h2>
+                    <p class="overview__lead">
                         서버 가상화는 한 대의 물리 서버를 여러 대처럼 쓰려는 필요에서 널리 퍼졌고, 하이퍼바이저가 그 기반입니다. 이후 리눅스 커널에 격리 기능(네임스페이스)과 자원 제한 기능(cgroups)이 갖춰지면서 프로세스 수준의 격리가 가능해졌고, 이를 쉽게 쓰게 해 주는 도구(예: Docker)가 나오면서 컨테이너가 널리 쓰이게 되었습니다. 컨테이너 이미지와 런타임의 형식은 OCI(Open Container Initiative) 표준으로 정리되어 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>커널 수</strong> — 앱 3개를 VM으로 격리하면 게스트 커널이 3개 더 생기고, 컨테이너로 격리하면 호스트 커널 하나를 공유해 추가 커널이 0개입니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>컨테이너는 작은 VM이다</strong> — 컨테이너에는 게스트 운영체제가 없습니다. 호스트 커널 위에서 격리된 프로세스로 실행됩니다.</span>
@@ -187,8 +187,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Docker</strong> — Docker 문서는 컨테이너를 격리된 프로세스로 설명하고 모든 컨테이너가 같은 커널을 공유한다고 설명합니다. 윈도우와 맥의 Docker Desktop은 리눅스 컨테이너를 위해 내부에서 리눅스 VM을 사용합니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — 컨테이너가 격리하는 대상인 프로세스가 무엇인지 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Docker</strong> — <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">What is a container?</a>, <a href="https://docs.docker.com/desktop/features/vmm/" target="_blank" rel="noopener">Docker Desktop virtual machine manager</a></span>
@@ -253,8 +253,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -268,9 +268,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

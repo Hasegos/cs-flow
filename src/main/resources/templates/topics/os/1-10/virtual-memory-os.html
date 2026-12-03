@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">가상 메모리</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         가상 메모리는 <strong>실제 물리 메모리보다 더 큰 주소 공간을 프로세스에 제공</strong>하는 기법입니다.
                         필요한 페이지만 물리 메모리에 올리고(Demand Paging), 부족하면 교체 알고리즘으로 어떤 페이지를 내보낼지 결정합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">요구 페이징 (Demand Paging)</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Belady's Anomaly</strong> — FIFO에서 프레임 수를 늘렸는데 오히려 페이지 폴트가 증가하는 현상입니다. LRU·OPT는 이 현상이 없는 것으로 알려져 있으며 스택 알고리즘(Stack Algorithm)으로 분류됩니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">가상 메모리가 주는 것</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">가상 메모리가 주는 것</h2>
+                    <p class="overview__lead">
                         가상 메모리는 프로세스마다 크고 연속된 자신만의 주소 공간을 주고, 실제로 쓰는 페이지만 물리 메모리에 올리는 기법입니다. 덕분에 프로세스끼리 서로의 메모리를 볼 수 없고, 물리 메모리보다 큰 프로그램도 실행할 수 있으며, 같은 물리 페이지를 여러 프로세스가 공유할 수도 있습니다. 주소 변환의 기본은 <a th:href="@{/os/memory-management}">메모리 관리</a> 토픽에서 다룹니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Belady의 모순 예제</strong> — 참조 열이 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5일 때 FIFO는 프레임 3개에서 페이지 폴트가 9번, 프레임 4개에서 10번입니다. 프레임을 늘렸는데 폴트가 늘었습니다.</span>
@@ -162,8 +162,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>가상 메모리는 디스크를 메모리처럼 쓰는 기능이다</strong> — 디스크 스왑은 가상 메모리를 구현하는 수단 중 하나이고, 가상 메모리의 본질은 프로세스별 주소 공간의 추상화와 격리입니다.</span>
@@ -184,8 +184,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>메모리 상태 보기</strong> — <code>/proc/meminfo</code>는 시스템 전체 메모리와 스왑 사용량을, <code>/proc/PID/status</code>의 <code>VmSize</code>와 <code>VmRSS</code>는 프로세스의 가상 크기와 실제 올라온 크기를 보여 줍니다(proc_meminfo(5), proc_pid_status(5) 매뉴얼).</span>
@@ -200,8 +200,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/memory-management}">메모리 관리</a> — 페이징과 주소 변환의 기본을 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>getrusage(2)</strong> — <a href="https://man7.org/linux/man-pages/man2/getrusage.2.html" target="_blank" rel="noopener">getrusage(2) — Linux manual page</a></span>
@@ -258,8 +258,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -273,9 +273,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

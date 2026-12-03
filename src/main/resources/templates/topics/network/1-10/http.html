@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">HTTP</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,14 +76,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         HTTP(HyperText Transfer Protocol)는 <strong>웹에서 클라이언트와 서버가 데이터를 주고받는 애플리케이션 계층 프로토콜</strong>입니다.
                         무상태(Stateless) 프로토콜로 각 요청은 독립적이며, 버전별로 성능과 기능이 크게 발전해왔습니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">요청 / 응답 구조</h3>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>HOL(Head-of-Line) 블로킹</strong> — HTTP/1.1에서 첫 번째 요청이 느리면 뒤의 요청들이 대기해야 합니다. 브라우저는 이를 우회하기 위해 도메인당 여러 개(흔히 6개)의 TCP 연결을 병렬로 열었습니다. HTTP/2의 멀티플렉싱은 TCP 레벨의 HOL은 해결하지 못하고, HTTP/3(QUIC)에서야 완전히 해결됩니다.</span>
@@ -136,13 +136,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">HTTP는 어떻게 발전했나</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">HTTP는 어떻게 발전했나</h2>
+                    <p class="overview__lead">
                         HTTP는 웹에서 문서를 요청하고 응답하는 단순한 텍스트 프로토콜로 시작해, 같은 요청과 응답의 의미를 유지한 채 전송 방식만 바꿔 가며 발전해 왔습니다. HTTP/1.1은 1997년 RFC 2068로 처음 발표되었고 지금은 RFC 9110(공통 의미)과 RFC 9112(1.1 메시지 형식)로 정리되어 있습니다. HTTP/2(RFC 9113)와 HTTP/3(RFC 9114)는 같은 의미 위에서 더 효율적인 전송을 제공합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>새 연결에서 첫 응답까지의 왕복 수(DNS 조회와 패킷 손실은 뺀 단순화)</strong> — TCP 연결에 1 RTT, TLS 1.2 핸드셰이크에 2 RTT(메시지 흐름에서 센 값), 요청과 응답에 1 RTT로 총 4 RTT입니다. TLS 1.3이면 핸드셰이크가 1 RTT라서 3 RTT, HTTP/3은 전송과 TLS 설정을 한 번에 해서 2 RTT입니다. RTT가 100ms이면 400ms, 300ms, 200ms입니다.</span>
@@ -157,8 +157,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>HTTP/2나 HTTP/3이면 항상 더 빠르다</strong> — 요청이 많고 작을 때 이득이 크지만, 요청 수가 적거나 네트워크가 좋으면 차이가 작습니다. 손실이 많은 환경에서는 HTTP/3이 유리한 경우가 많습니다.</span>
@@ -179,8 +179,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>캐시</strong> — RFC 9111이 HTTP 캐시의 규칙을 정의하고, <code>Cache-Control</code>, <code>ETag</code>, 조건부 요청(<code>If-None-Match</code>)으로 304 응답을 이끌어냅니다.</span>
@@ -195,8 +195,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — HTTP가 올라타는 연결 설정과 전송 방식을 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>HTTP 의미</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 — HTTP Semantics</a></span>
@@ -261,8 +261,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -276,9 +276,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

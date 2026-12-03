@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">NUMA 아키텍처</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,21 +76,21 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         서버에는 CPU 소켓이 둘 이상 달린 경우가 많고, 소켓마다 자기 메모리가 직접 붙어 있습니다.
                         CPU가 자기에게 붙은 메모리(로컬 메모리)를 읽을 때는 빠르지만, 다른 소켓에 붙은 메모리(원격 메모리)를 읽으려면 소켓 사이의 연결(인터커넥트)을 거쳐야 해서 더 오래 걸립니다.
                         이렇게 <strong>메모리가 어디에 있느냐에 따라 접근 시간이 달라지는 구조</strong>가 <strong>NUMA(Non-Uniform Memory Access)</strong>입니다.
                         프로그램에서는 모든 메모리가 하나의 주소 공간으로 보이지만, 성능은 데이터가 어느 노드에 있는지에 영향을 받습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         반대 개념이 <strong>UMA(Uniform Memory Access)</strong>입니다. 모든 프로세서가 같은 메모리를 같은 지연으로 접근하는 구조입니다.
                         프로세서가 늘어나면 하나의 메모리 경로를 나눠 써야 해서 병목이 생기므로, 메모리를 여러 개로 나눠 프로세서에 직접 붙이는 NUMA 구조가 서버에서 쓰입니다.
                         운영체제는 CPU와 그 CPU에 붙은 메모리를 묶어 <strong>노드(node)</strong>라고 부르고, 데이터를 쓰는 스레드와 같은 노드에 두는 것이 성능의 핵심입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">UMA와 NUMA</h3>
@@ -123,7 +123,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>NUMA는 확장성을 위한 구조입니다</strong> — 메모리를 노드마다 따로 붙이면 접근이 노드에 고르게 분산될 때 메모리 경로가 노드 수만큼 늘어 전체 대역폭이 커질 수 있고, 한 메모리에 접근이 몰리는 병목이 줄어듭니다.</span>
@@ -146,13 +146,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">NUMA의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">NUMA의 배경</h2>
+                    <p class="overview__lead">
                         프로세서 수가 적을 때는 하나의 공용 메모리를 모두가 같은 지연으로 나눠 쓰는 형태(UMA, SMP)가 흔했습니다. 프로세서 수가 늘면 그 메모리 경로가 병목이 되므로, 메모리를 프로세서 쪽으로 나눠 붙이고 필요하면 서로의 메모리를 접근하게 하는 구조가 나왔습니다. 메모리 컨트롤러가 CPU 칩에 들어 있어 소켓이 둘 이상인 서버는 보통 소켓마다 로컬 메모리를 가진 NUMA 구조가 됩니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>로컬과 원격의 총 거리</strong> — 거리를 로컬 10, 원격 21이라고 하면 같은 데이터를 100번 읽을 때 로컬은 10 × 100 = 1,000, 원격은 21 × 100 = 2,100이라 원격이 2.1배입니다. 거리를 비용으로 본 단순 모델이며 실제 비율은 하드웨어마다 다릅니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>원격 메모리는 네트워크나 디스크에 있는 메모리다</strong> — 같은 컴퓨터 안의 다른 소켓에 붙은 메모리입니다. 같은 주소 공간으로 일반 로드·스토어 명령으로 접근하고, 단지 더 먼 경로를 거칩니다.</span>
@@ -189,8 +189,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 메모리 정책</strong> — 리눅스 커널 문서는 NUMA 메모리 정책을 설명하며, 기본 정책이 요청 CPU의 노드에 할당하는 로컬 할당이고 interleave 정책은 페이지 단위로 노드들에 돌아가며 할당한다고 합니다. numactl 매뉴얼은 --cpunodebind, --membind, --interleave 옵션을 설명합니다.</span>
@@ -205,8 +205,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층</a> — 가까운 메모리가 빠르다는 원리를 봅니다.</span>
@@ -231,8 +231,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스</strong> — <a href="https://docs.kernel.org/admin-guide/mm/numa_memory_policy.html" target="_blank" rel="noopener">NUMA Memory Policy — The Linux Kernel documentation</a>, <a href="https://man7.org/linux/man-pages/man8/numactl.8.html" target="_blank" rel="noopener">numactl(8) — Linux manual page</a>, <a href="https://docs.kernel.org/admin-guide/sysctl/kernel.html" target="_blank" rel="noopener">Documentation for /proc/sys/kernel — numa_balancing</a></span>
@@ -251,7 +251,7 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -268,8 +268,8 @@
                         6단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -283,9 +283,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

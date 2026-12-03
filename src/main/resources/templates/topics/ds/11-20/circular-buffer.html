@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">원형 버퍼</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         배열로 큐를 만들면 앞에서 꺼낼 때마다 문제가 생깁니다. 맨 앞 원소를 지우면 나머지를 한 칸씩 당겨야 해서 O(n)이 되고, 당기지 않고 앞쪽 칸을 비워 두면 뒤쪽 끝이 차서 앞쪽이 남아 있어도 더 쓸 수 없습니다. <strong>원형 버퍼(circular buffer, ring buffer)</strong>는 고정 크기 배열의 끝과 처음을 이어 붙여 원처럼 쓰는 큐입니다. 읽을 위치(head)와 쓸 위치(tail) 두 인덱스만 움직이고 원소는 옮기지 않으므로 쓰기와 읽기가 모두 O(1)입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         인덱스가 배열 끝에 닿으면 나머지 연산(% 용량)으로 0으로 돌아가고, 읽혀서 비워진 앞쪽 칸이 다시 쓰입니다. 그래서 메모리가 처음 잡은 크기에서 늘지 않고, 실행 중에 메모리를 새로 할당하지 않아도 됩니다. 이 토픽에서는 head와 tail이 움직이는 모습, 끝에서 처음으로 돌아가는 순간, 그리고 head == tail이 비어 있음과 가득 참을 모두 뜻할 수 있는 문제를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">head와 tail</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>쓰기와 읽기가 모두 O(1)입니다</strong> — 인덱스 하나를 올리고 칸 하나를 쓰거나 읽을 뿐 다른 원소를 건드리지 않습니다. 배열로 만든 단순 큐에서 앞을 꺼낼 때 나머지를 당기는 O(n)과 대비됩니다.</span>
@@ -141,13 +141,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">원형 버퍼의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">원형 버퍼의 배경</h2>
+                    <p class="overview__lead">
                         원형 버퍼는 생산자가 쓰는 속도와 소비자가 읽는 속도가 다를 때 둘 사이의 완충 지대로 쓰입니다. 크기가 고정이고 원소를 옮기지 않아서 장치 드라이버나 오디오 처리처럼 지연이 일정해야 하는 곳에 일반적으로 쓰입니다. 리눅스 커널 문서는 생산자와 소비자가 각각 하나일 때 양쪽 끝이 공유하는 하나의 락 없이, 메모리 배리어로 순서를 맞춰 쓰는 원형 버퍼 사용법을 따로 설명합니다. 커널의 CIRC_CNT와 CIRC_SPACE 매크로는 크기가 2의 거듭제곱인 버퍼를 전제로 합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>쓰기와 읽기</strong> — 용량 8에서 A, B, C, D를 쓰면 tail이 0에서 4가 되고, 두 번 읽으면 head가 2가 됩니다. 원소는 2개이고 칸 0과 1은 비워진 채 다시 쓸 수 있습니다.</span>
@@ -170,8 +170,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>실제로 원형으로 생긴 메모리가 있다</strong> — 메모리는 일직선입니다. 원은 인덱스를 나머지 연산으로 되감아서 만든 논리적인 모양일 뿐입니다.</span>
@@ -192,8 +192,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 커널</strong> — 커널 문서가 원형 버퍼의 사용법을 설명하고, 쓰는 쪽과 읽는 쪽이 하나씩일 때 락 없이 쓰는 방법과 메모리 배리어의 필요성을 다룹니다. 들어 있는 개수(CIRC_CNT)와 남은 공간(CIRC_SPACE)을 계산하는 매크로도 이 문서에 나옵니다. 이 문서는 쓰는 쪽 인덱스를 head, 읽는 쪽 인덱스를 tail이라고 불러서, 이 페이지의 head와 tail과는 반대입니다.</span>
@@ -212,8 +212,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/stack-queue}">스택과 큐</a> — 원형 버퍼가 구현하는 큐의 기본 동작을 봅니다.</span>
@@ -234,8 +234,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>공식 문서</strong> — <a href="https://docs.kernel.org/core-api/circular-buffers.html" target="_blank" rel="noopener">Linux Kernel Circular Buffers</a></span>
@@ -254,8 +254,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -269,9 +269,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

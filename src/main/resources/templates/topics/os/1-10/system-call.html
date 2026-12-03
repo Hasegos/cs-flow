@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">시스템 콜</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         시스템 콜은 <strong>사용자 프로그램이 OS 커널의 서비스를 요청하는 표준 통로</strong>입니다.
                         프로세스는 파일 읽기·네트워크·프로세스 생성 등 하드웨어 접근이 필요한 모든 작업에서 반드시 시스템 콜을 통해 커널에 요청합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">유저 모드 / 커널 모드</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>syscall 명령어 (x86-64)</strong> — RAX에 시스템 콜 번호, RDI·RSI·RDX 등에 인수를 넣고 syscall을 실행합니다. 커널은 처리 후 RAX에 반환값을 저장하고 유저 모드로 복귀합니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">왜 시스템 콜이 있는가</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">왜 시스템 콜이 있는가</h2>
+                    <p class="overview__lead">
                         사용자 프로그램이 하드웨어나 다른 프로세스의 메모리를 마음대로 다루면 시스템 전체가 위험해집니다. 그래서 CPU는 권한이 다른 모드를 두고, 권한이 필요한 일은 커널에 요청하도록 합니다. 시스템 콜은 이 요청이 커널로 들어가는 정해진 입구이고, 리눅스는 시스템 콜 목록을 syscalls(2) 매뉴얼에 정리합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>write 한 번의 레지스터</strong> — x86-64 리눅스에서 <code>write(1, buf, 3)</code>은 RAX에 1(write 번호), RDI에 1(표준 출력), RSI에 버퍼 주소, RDX에 3을 넣고 <code>syscall</code>을 실행합니다. 3바이트를 썼다면 RAX에 3이 돌아옵니다.</span>
@@ -158,8 +158,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>printf는 시스템 콜이다</strong> — printf는 C 라이브러리 함수입니다. 출력을 stdout 버퍼에 모으고, 터미널이면 줄바꿈 때, 파일이나 파이프면 버퍼가 차거나 닫힐 때 내보내며 이때 보통 write를 호출합니다(strace로 확인할 수 있습니다).</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>strace</strong> — <code>strace -c 명령</code>은 시스템 콜별 횟수와 시간을 요약하고, <code>strace -e trace=openat 명령</code>은 특정 시스템 콜만 보여 줍니다.</span>
@@ -196,8 +196,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — fork, exec, wait 시스템 콜의 흐름을 봅니다.</span>
@@ -218,8 +218,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>syscall(2)</strong> — <a href="https://man7.org/linux/man-pages/man2/syscall.2.html" target="_blank" rel="noopener">syscall(2) — Linux manual page</a>, <a href="https://man7.org/linux/man-pages/man2/intro.2.html" target="_blank" rel="noopener">intro(2) — Linux manual page</a></span>
@@ -258,8 +258,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -273,9 +273,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

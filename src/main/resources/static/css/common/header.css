@@ -241,7 +241,7 @@
 }
 
 /* === 시각화 라이트 모드 === */
-[data-theme="light"] .visualizer-canvas-area {
+[data-theme="light"] .topic-visualizer__area {
   background: var(--color-surface);
   border-color: var(--brand-strong);
 }

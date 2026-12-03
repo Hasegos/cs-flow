@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">서브네팅 / CIDR</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,17 +77,17 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         IP 주소 192.168.1.130만 보아서는 이 주소가 어느 네트워크에 속하는지 알 수 없습니다. 같은 네트워크 안의 장치끼리는 라우터 없이 직접 통신하고, 다른 네트워크의 장치에는 라우터를 거쳐 가야 하므로, 장치는 목적지가 "같은 네트워크"인지 먼저 판단해야 합니다. 이 판단의 기준이 <strong>서브넷 마스크</strong>입니다. 마스크가 1로 채워진 앞쪽 비트는 네트워크를 가리키는 부분이고, 0인 뒤쪽 비트는 그 네트워크 안의 호스트를 가리키는 부분입니다.
                         큰 네트워크를 필요한 크기의 작은 네트워크(서브넷)로 나누는 것을 <strong>서브네팅</strong>이라고 합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         예전에는 주소의 앞쪽 비트 패턴으로 A, B, C 클래스를 정해 네트워크 크기가 고정되어 있었습니다. 이 방식은 크기가 맞지 않아 주소가 낭비되었고, 이를 풀기 위해 접두사 길이를 자유롭게 정하는 <strong>CIDR(Classless Inter-Domain Routing)</strong> 표기(192.168.1.0/24처럼 주소 뒤에 슬래시와 접두사 길이를 붙임)가 쓰이게 되었습니다. 이 토픽에서는 마스크로 네트워크 주소를 계산하는 법, 네트워크를 서브넷으로 나누는 법, 여러 네트워크를 접두사 하나로 합치는 CIDR 요약을 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">네트워크 부분과 호스트 부분</h3>
@@ -120,7 +120,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>/n이 크면 네트워크가 작습니다</strong> — 접두사가 길수록 호스트 비트가 적어 주소 수가 줄어듭니다. /24는 254개, /26은 62개, /30은 2개의 호스트를 둡니다.</span>
@@ -143,13 +143,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">서브네팅과 CIDR의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">서브네팅과 CIDR의 배경</h2>
+                    <p class="overview__lead">
                         서브넷 개념은 RFC 950(1985)이 IP 네트워크를 안쪽에서 나누는 방법으로 정했습니다. 그 뒤 클래스 방식의 주소 낭비와 라우팅 표의 급증이 문제가 되자 1993년 RFC 1519가 CIDR을 도입했고, 현재의 규격은 RFC 4632입니다. CIDR은 클래스 구분 없이 접두사 길이로 네트워크를 나타내고 여러 네트워크를 접두사 하나로 합칠 수 있게 했습니다. 오늘날 인터넷 라우팅은 CIDR을 기본으로 합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>호스트 수 계산</strong> — /24는 호스트 비트가 8개라 2^8 = 256개 주소 중 2개를 빼 254개, /26은 호스트 비트 6개라 2^6 − 2 = 62개, /30은 2^2 − 2 = 2개입니다.</span>
@@ -172,8 +172,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>/24는 호스트가 256개다</strong> — 주소는 256개이지만 네트워크 주소와 브로드캐스트 주소를 빼고 호스트에 줄 수 있는 것은 254개입니다. 점대점 링크용 /31(RFC 3021)처럼 예외 규칙이 있는 경우도 있습니다.</span>
@@ -194,8 +194,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>호스트의 판단</strong> — 운영체제는 자기 IP와 마스크로 목적지가 같은 서브넷인지 확인해, 같으면 ARP로 상대의 MAC을 찾아 직접 보내고 아니면 기본 게이트웨이로 보냅니다.</span>
@@ -214,8 +214,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — IP 주소의 구조와 전달 흐름을 봅니다.</span>
@@ -236,8 +236,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RFC</strong> — <a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener">RFC 4632 Classless Inter-domain Routing (CIDR)</a>, <a href="https://www.rfc-editor.org/rfc/rfc950" target="_blank" rel="noopener">RFC 950 Internet Standard Subnetting Procedure</a>, <a href="https://www.rfc-editor.org/rfc/rfc3021" target="_blank" rel="noopener">RFC 3021 Using 31-Bit Prefixes on IPv4 Point-to-Point Links</a></span>
@@ -256,8 +256,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -271,9 +271,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

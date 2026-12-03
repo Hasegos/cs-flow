@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">디스크 스케줄링</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,14 +76,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         디스크 스케줄링은 <strong>여러 I/O 요청이 들어왔을 때 디스크 헤드의 이동 순서를 결정해 총 이동 거리(탐색 시간)를 최소화</strong>하는 OS 기법입니다.
                         HDD에서는 기계적으로 움직이는 탐색과 회전 지연이 I/O 시간의 큰 부분을 차지하기 때문에 스케줄링이 중요합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">FCFS (First-Come, First-Served)</h3>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>디스크 구조</strong> — 플래터(원판)가 회전하고 헤드가 방사형으로 움직입니다. 트랙(동심원)→섹터(트랙 분할) 순으로 구성됩니다(클러스터는 보통 파일 시스템의 할당 단위입니다). 7200RPM HDD의 평균 회전 지연은 약 4.17ms입니다(한 바퀴 8.33ms의 절반).</span>
@@ -136,13 +136,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">디스크 I/O 시간은 어디서 걸리나</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">디스크 I/O 시간은 어디서 걸리나</h2>
+                    <p class="overview__lead">
                         HDD에서 데이터를 읽는 시간은 헤드를 원하는 트랙으로 옮기는 탐색 시간, 원판이 돌아 원하는 섹터가 헤드 아래로 오는 회전 지연, 실제 전송 시간의 합입니다. 이 중 기계적으로 움직이는 탐색과 회전이 큰 부분이라, 요청이 여러 개일 때 처리 순서를 바꿔 헤드 이동을 줄이는 것이 디스크 스케줄링입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>같은 요청, 다른 이동 거리</strong> — 헤드가 53번 실린더에 있고 요청이 98, 183, 37, 122, 14, 124, 65, 67번(0~199번 범위)이라고 합시다. FCFS는 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640칸을 움직입니다. SSTF는 65, 67, 37, 14, 98, 122, 124, 183 순서로 가까운 것부터 처리해 236칸입니다.</span>
@@ -161,8 +161,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>SSTF가 가장 좋은 알고리즘이다</strong> — 매번 가까운 것을 고르는 탐욕적 방식이라 전체 이동 거리가 최소임을 보장하지 않고, 위 예에서 LOOK보다 더 움직였습니다. 먼 요청이 계속 밀리는 기아도 생깁니다.</span>
@@ -183,8 +183,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>스케줄러 확인</strong> — 리눅스 커널 문서는 <code>/sys/block/장치/queue/scheduler</code>에서 현재 I/O 스케줄러를 보고 바꿀 수 있다고 설명합니다. <code>lsblk -d -o NAME,ROTA</code>의 ROTA 열은 커널이 보고하는 회전식 여부(<code>queue/rotational</code>)를 보여 줍니다.</span>
@@ -199,8 +199,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/file-system}">파일 시스템</a> — 디스크 요청이 만들어지는 위쪽 계층을 봅니다.</span>
@@ -221,8 +221,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>I/O 스케줄러 전환</strong> — <a href="https://docs.kernel.org/block/switching-sched.html" target="_blank" rel="noopener">Switching Scheduler — The Linux Kernel documentation</a></span>
@@ -245,8 +245,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -260,9 +260,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">포워드 / 리버스 프록시</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,17 +77,17 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         웹사이트에 접속할 때 클라이언트가 항상 서버와 직접 연결되는 것은 아닙니다. 중간에 요청을 대신 받아 다른 쪽으로 전달하고 응답을 돌려주는 서버가 끼어 있는 경우가 많고, 이 중계 서버를 <strong>프록시(proxy)</strong>라고 합니다. 프록시는 요청과 응답을 중간에서 보고, 걸러 내고, 저장하고, 바꿀 수 있는 위치에 있어서 보안, 성능, 관리 면에서 여러 가지 일을 맡습니다.
                         프록시는 어느 편을 대신하느냐에 따라 크게 두 가지로 나뉩니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         <strong>포워드 프록시(forward proxy)</strong>는 클라이언트 쪽에 놓여 클라이언트를 대신해 외부 서버에 요청을 보냅니다. 회사 사내망에서 인터넷으로 나가는 요청을 한곳으로 모아 통제하는 구성이 대표적입니다. <strong>리버스 프록시(reverse proxy)</strong>는 서버 쪽에 놓여 서버를 대신해 클라이언트의 요청을 받습니다. 클라이언트에게는 프록시가 곧 서버로 보이고, 요청을 실제로 처리하는 백엔드 서버는 그 뒤에 숨어 있습니다. 이 토픽에서는 포워드 프록시의 중계와 캐시, 리버스 프록시의 분산과 TLS 종료, 두 프록시의 차이를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">프록시</h3>
@@ -120,7 +120,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>누구의 대리인인지가 구분 기준입니다</strong> — 같은 Squid도 사내 클라이언트 앞에서는 포워드, 웹 서버 앞에서는 리버스(accelerator 모드) 프록시로 쓸 수 있습니다. 소프트웨어가 아니라 놓인 위치와 역할로 나뉩니다.</span>
@@ -143,13 +143,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">프록시의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">프록시의 배경</h2>
+                    <p class="overview__lead">
                         HTTP 명세(RFC 9110)는 프록시를 클라이언트가 보통 설정으로 골라 쓰는 메시지 중계자로, 게이트웨이(리버스 프록시)를 바깥쪽에서는 원래 서버처럼 행동하는 중계자로 구분합니다. RFC 9110은 프록시를 조직의 HTTP 요청을 한곳으로 모아 보안과 공유 캐시를 맡기는 데 쓴다고, 게이트웨이를 서버 성능 개선과 여러 서버로의 분산에 쓴다고 설명합니다. 많은 웹 서비스가 앞단에 리버스 프록시나 로드 밸런서를 두고, CDN도 넓게 보면 전 세계에 분산된 리버스 프록시입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>포워드 프록시 시각화</strong> — 사내 클라이언트 10.0.0.5가 보낸 요청 3개 가운데 외부 서버에 도달한 것은 1개입니다. 나머지는 캐시 적중 1개와 차단 도메인 1개를 프록시가 처리했습니다.</span>
@@ -168,8 +168,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>프록시는 익명성을 보장한다</strong> — 프록시가 원래 주소를 헤더로 알리지 않는다면 서버에는 프록시 주소가 보이지만, 프록시 운영자는 요청의 목적지를 볼 수 있고, 평문 HTTP라면 내용도 볼 수 있습니다(HTTPS는 터널 안의 내용을 읽지 못합니다). 완전한 익명이 되는 것은 아닙니다.</span>
@@ -190,8 +190,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>웹 서비스 앞단</strong> — nginx, HAProxy, Envoy 같은 소프트웨어를 리버스 프록시로 두고 TLS 종료, 라우팅, 분산을 맡깁니다.</span>
@@ -210,8 +210,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/load-balancer}">로드 밸런서</a> — 리버스 프록시가 맡는 요청 분산의 방식을 봅니다.</span>
@@ -232,8 +232,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>표준</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 HTTP Semantics</a>, <a href="https://www.rfc-editor.org/rfc/rfc7239" target="_blank" rel="noopener">RFC 7239 Forwarded HTTP Extension</a>, <a href="https://www.rfc-editor.org/rfc/rfc9111" target="_blank" rel="noopener">RFC 9111 HTTP Caching</a></span>
@@ -252,8 +252,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -267,9 +267,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

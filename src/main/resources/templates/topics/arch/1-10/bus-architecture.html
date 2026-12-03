@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">버스 구조</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         버스(Bus)는 CPU, 메모리, I/O 장치가 데이터를 주고받는
                         <strong>공유 통신 경로</strong>입니다.
                         하나의 버스를 여러 장치가 공유하기 때문에 누가, 언제 버스를 사용할지
                         조율하는 중재(Arbitration) 메커니즘이 핵심입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Address Bus</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>버스 대역폭 (Bandwidth)</strong> — 버스 폭(비트 수) × 클록 주파수 × 클럭당 전송 횟수로 결정됩니다. SDR(Single Data Rate)은 × 1, DDR(Double Data Rate)은 클럭 상승·하강 엣지 양쪽에서 전송해 × 2가 됩니다. 현대 메모리(DDR4/DDR5)는 모두 DDR 방식입니다. 병목이 되면 CPU가 빨라도 전체 성능이 제한될 수 있습니다.</span>
@@ -143,13 +143,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">버스가 공유 경로인 이유</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">버스가 공유 경로인 이유</h2>
+                    <p class="overview__lead">
                         장치마다 서로 전용선을 깔면 장치가 늘 때마다 배선이 급격히 늘어납니다. 그래서 하나의 경로를 여러 장치가 나눠 쓰는 버스가 쓰였고, 그 대신 한 번에 한 장치만 보낼 수 있어서 누가 쓸지 정하는 중재가 필요해졌습니다. CPU와 메모리 사이의 병목은 <a th:href="@{/arch/von-neumann}">폰 노이만 구조</a>에서 다룬 문제와 이어집니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>주소선 수와 주소 공간</strong> — 주소선이 n개면 2ⁿ개의 주소를 구분합니다. 20개면 1MiB(2²⁰ 바이트), 32개면 4GiB(2³² 바이트)입니다. 바이트 단위로 주소를 매기는 경우의 계산입니다.</span>
@@ -164,8 +164,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>64비트 CPU는 주소선이 64개다</strong> — 레지스터와 데이터 처리 폭이 64비트라는 뜻이지, 실제로 연결된 주소선이 64개라는 뜻이 아닙니다. 지원하는 물리 주소 비트 수는 CPU 구현마다 다릅니다.</span>
@@ -186,8 +186,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 PCI 장치 확인</strong> — <code>lspci -t</code>로 버스, 브리지, 장치가 이어진 트리 구조를 볼 수 있습니다. 리눅스 커널 문서에 PCI 서브시스템 설명이 있습니다.</span>
@@ -198,8 +198,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/io-methods}">I/O 방식</a> — 프로그램 I/O, 인터럽트, DMA가 버스를 어떻게 쓰는지 봅니다.</span>
@@ -220,8 +220,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 PCI 서브시스템</strong> — <a href="https://docs.kernel.org/PCI/index.html" target="_blank" rel="noopener">PCI Bus Subsystem — The Linux Kernel documentation</a></span>
@@ -240,7 +240,7 @@
 
             <!-- 탭 2: 작동 원리 (시각화) -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -257,8 +257,8 @@
                         8단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -272,9 +272,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

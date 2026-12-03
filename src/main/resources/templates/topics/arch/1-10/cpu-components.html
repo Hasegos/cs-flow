@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">CPU 구성 요소</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         CPU(Central Processing Unit)는 컴퓨터의 두뇌입니다.
                         크게 <strong>ALU(산술논리연산장치)</strong>, <strong>CU(제어장치)</strong>,
                         <strong>레지스터(Register)</strong> 세 가지로 구성되며,
                         이들이 협력해 명령어를 해석하고 연산을 수행합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 구성</p>
                             <h3 class="overview-card__title">ALU — 산술논리연산장치</h3>
@@ -109,7 +109,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PC (Program Counter)</strong> — 다음에 실행할 명령어의 메모리 주소를 저장합니다. 명령어 실행 후 자동으로 증가합니다.</span>
@@ -132,15 +132,15 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">교재의 CPU와 실제 CPU</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">교재의 CPU와 실제 CPU</h2>
+                    <p class="overview__lead">
                         이 페이지의 PC, IR, MAR, MDR, ACC는 CPU가 명령어를 처리하는 과정을 설명하기 위해 교재에서 쓰는 <strong>단순 모델</strong>입니다.
                         실제 CPU는 여기에 캐시, 분기 예측기, 메모리 관리 장치 같은 부품을 더 갖추고 있고 레지스터의 이름과 개수도 구조마다 다릅니다.
                         모델을 이해해 두면 실제 CPU의 문서를 읽을 때 어떤 부품이 이 모델의 어느 역할에 해당하는지 짚을 수 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>레지스터는 캐시의 다른 이름이다</strong> — 레지스터는 명령어가 이름으로 직접 지정하는 CPU의 저장 공간이라 프로그래머(컴파일러)가 보는 구조의 일부입니다. 캐시는 하드웨어가 자동으로 관리하며 프로그램에는 드러나지 않는 저장소입니다.</span>
@@ -165,8 +165,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>x86-64</strong> — Intel 64 소프트웨어 개발자 매뉴얼은 64비트 모드에서 RIP가 다음 명령어의 주소를 담고, 범용 레지스터가 16개이며, 상태 플래그가 RFLAGS에 있다고 정의합니다.</span>
@@ -177,8 +177,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>명령어 사이클</strong> — <a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — PC, MAR, MDR, IR이 인출·해독·실행 단계에서 어떻게 쓰이는지 봅니다.</span>
@@ -203,8 +203,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>x86-64 구조</strong> — <a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html" target="_blank" rel="noopener">Intel 64 and IA-32 Architectures Software Developer's Manual — Intel</a></span>
@@ -216,7 +216,7 @@
 
             <!-- 탭 2: 작동 원리 (시각화) -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -233,8 +233,8 @@
                         7단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -248,9 +248,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

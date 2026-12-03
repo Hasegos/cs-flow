@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">RISC vs CISC</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,20 +76,20 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         CPU가 이해하는 명령어의 종류와 모양을 정해 둔 약속을 <strong>명령어 집합 구조(ISA, Instruction Set Architecture)</strong>라고 합니다. 소프트웨어가 보는 CPU의 얼굴이라서, 같은 ISA를 따르는 CPU는 같은 프로그램을 실행할 수 있습니다.
                         ISA를 설계하는 철학은 크게 둘로 나뉩니다. <strong>RISC(Reduced Instruction Set Computer)</strong>는 단순한 명령어를 적은 종류로 제공하고 길이를 고정해 하드웨어를 단순하게 만들며,
                         <strong>CISC(Complex Instruction Set Computer)</strong>는 한 명령어가 메모리 접근과 연산을 함께 하는 것처럼 복잡한 일을 하도록 풍부한 명령어를 제공합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         대표적으로 ARM과 RISC-V는 RISC 계열, x86은 CISC 계열로 불립니다. 같은 일을 하더라도 RISC는 보통 단순한 명령어를 더 많이, CISC는 더 적게 씁니다.
                         다만 오늘날의 구분은 예전만큼 뚜렷하지 않습니다. 현대 x86 CPU는 복잡한 명령어를 안쪽에서 단순한 마이크로 연산으로 나눠 실행하기 때문에, 겉모습은 CISC여도 실행 방식은 RISC와 비슷해졌습니다.
                         이 토픽에서는 두 철학이 명령어 길이, 메모리 접근 방식, 성능 식에서 어떻게 다른지 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ISA와 구현의 구분</h3>
@@ -122,7 +122,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>명령어 수만으로 빠르고 느림을 말할 수 없습니다</strong> — 명령어가 적어도 한 개에 오래 걸리면 느릴 수 있습니다. 성능은 명령어 수, CPI, 사이클 시간을 함께 봐야 합니다.</span>
@@ -145,14 +145,14 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">RISC와 CISC의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">RISC와 CISC의 배경</h2>
+                    <p class="overview__lead">
                         RISC라는 이름은 1980년 데이비드 패터슨(David Patterson)과 데이비드 디츨(David Ditzel)의 논문 "The Case for the Reduced Instruction Set Computer"에서 널리 알려졌습니다. 이 논문은 VLSI 시대의 CPU를 RISC로 구현하는 편이 더 알맞을 수 있다고 주장했습니다. CISC는 이에 대비해 기존의 복잡한 ISA 설계를 가리키는 말로 쓰이게 되었습니다.
                         이후 ARM, MIPS, RISC-V 같은 RISC 계열 ISA와 x86 계열 ISA가 각자 발전해 왔습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>같은 일, 명령어 개수</strong> — 메모리 값에 레지스터를 더해 다시 저장하는 일을 x86에서는 명령어 1개(add [x], eax)로 쓸 수 있고, RISC-V에서는 주소가 레지스터에 있다고 할 때 lw, add, sw 3개로 씁니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RISC는 명령어가 적어서 항상 느리다 / CISC는 명령어가 적어서 항상 빠르다</strong> — 성능은 명령어 수, CPI, 사이클 시간의 곱입니다. 한 요소만으로 결론을 낼 수 없습니다.</span>
@@ -189,8 +189,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>인텔 문서</strong> — 인텔 최적화 매뉴얼은 x86 명령어가 마이크로 연산(μop)으로 해독되어 실행된다고 설명하고, 소프트웨어 개발자 매뉴얼(SDM)은 x86 명령어 길이를 최대 15바이트로 정의합니다.</span>
@@ -209,8 +209,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — 명령어가 인출 · 해독 · 실행되는 기본 단계를 봅니다.</span>
@@ -235,8 +235,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RISC-V</strong> — <a href="https://riscv.org/specifications/" target="_blank" rel="noopener">RISC-V Specifications — RISC-V International</a></span>
@@ -263,7 +263,7 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -280,8 +280,8 @@
                         5단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -295,9 +295,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

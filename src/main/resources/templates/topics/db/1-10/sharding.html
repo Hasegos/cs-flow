@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">샤딩</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,15 +76,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         데이터가 한 서버의 용량과 처리량을 넘어서면, 인덱스를 잘 걸어도 한계가 올 수 있습니다.
                         <strong>샤딩(Sharding)</strong>은 같은 스키마의 데이터를 여러 서버(<strong>샤드</strong>)에 나눠 저장해서
                         하나의 큰 테이블을 여러 개의 작은 테이블로 수평 분할하는 방법입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">수평 분할 (Horizontal Partitioning)</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>해시 vs 레인지, 결국 트레이드오프</strong> — 해시 샤딩은 데이터를 고르게 퍼뜨리는 대신 "최근 가입자 조회" 같은 범위 조회가 여러 샤드를 다 뒤져야 해서 비쌉니다. 레인지 샤딩은 그 반대입니다.</span>
@@ -137,8 +137,8 @@
                     </div>
 
 
-                    <h2 class="overview-heading">샤딩과 비슷한 말 구분하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">샤딩과 비슷한 말 구분하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파티셔닝(Partitioning)</strong> — 큰 테이블을 기준에 따라 여러 조각으로 나누는 일입니다. PostgreSQL의 선언적 파티셔닝처럼 한 DB 서버 안에서 나눌 수도 있습니다.</span>
@@ -153,13 +153,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">샤드 수를 바꾸면 얼마나 옮겨야 할까</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">샤드 수를 바꾸면 얼마나 옮겨야 할까</h2>
+                    <p class="overview__lead">
                         해시값을 샤드 수로 나눈 나머지(<code>hash(key) % N</code>)로 샤드를 정하면 N이 바뀔 때 대부분의 키가 다른 샤드로 이동합니다. 예를 들어 샤드가 3개에서 4개가 되면, 정수 키 기준으로 나머지가 그대로인 키는 12개 중 3개뿐이어서 약 75%의 키가 옮겨 가야 합니다. 이 문제를 줄이는 방법이 <strong>일관된 해싱(consistent hashing)</strong>으로, 샤드를 해시 공간의 원 위에 배치해 샤드를 추가해도 일부 키만 옮기게 합니다. Amazon의 Dynamo 논문이 이 방식을 사용한 설계로 알려져 있고, Cassandra 공식 문서도 노드를 해시 링 위의 토큰에 대응시키는 방식을 설명합니다.
                     </p>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>샤딩은 읽기와 쓰기를 모두 늘려 주는 만능 해법이다</strong> — 데이터를 나누는 순간 여러 샤드에 걸친 조회, JOIN, 트랜잭션이 어려워지고 운영도 복잡해집니다.</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>MongoDB</strong> — 샤드 클러스터에서 앱이 mongos라는 라우터에 요청하면 라우터가 알맞은 샤드로 보냅니다. 샤드 키는 해시 방식과 범위 방식 중에서 고를 수 있고, 값이 계속 커지는 키를 범위 방식에 쓰면 쓰기가 한 곳에 몰리므로 해시 샤딩을 쓰라고 안내합니다.</span>
@@ -196,8 +196,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/replication}">복제</a> — 같은 데이터를 여러 서버에 두는 방법과 샤딩의 차이를 봅니다.</span>
@@ -218,8 +218,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>MongoDB 샤딩</strong> — <a href="https://www.mongodb.com/docs/manual/sharding/" target="_blank" rel="noopener">Sharding — MongoDB Docs</a></span>
@@ -254,8 +254,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -269,9 +269,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

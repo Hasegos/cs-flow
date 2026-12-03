@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">전문 검색(역색인)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         전문 검색(full-text search)은 자연어로 쓴 문서 가운데 질의에 맞는 문서를 찾고, 필요하면 관련도 순으로 정렬하는 기능입니다. 글자를 그대로 비교하는 대신 문서를 단어 단위로 나누고 정규화한 뒤, 단어에서 그 단어가 든 문서를 바로 찾을 수 있게 색인을 만들어 둡니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 색인이 역색인(inverted index)입니다. 문서에서 단어를 찾는 방향을 뒤집어 단어를 키로 하고 그 단어가 나오는 문서의 목록을 값으로 저장합니다. LIKE '%단어%'는 pg_trgm 같은 별도 인덱스가 없으면 문서를 하나씩 검사해야 하지만 역색인은 목록을 바로 얻습니다. 이 토픽에서는 역색인이 만들어지는 과정, LIKE와의 차이, 텍스트가 tsvector로 바뀌는 과정을 시각화로 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">역색인</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>색인은 쓸 때 만들고 읽을 때 활용합니다</strong> — 문서를 한 번 훑어 단어마다 문서 목록을 만들어 두면, 검색은 문서 전체를 읽지 않고 색인에서 단어를 찾는 일이 됩니다.</span>
@@ -141,16 +141,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">전문 검색의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">전문 검색의 배경</h2>
+                    <p class="overview__lead">
                         문서에서 단어로 문서를 찾는 문제는 정보 검색(information retrieval) 분야의 오래된 주제이고, 역색인은 그 기본 자료구조로 교재에서 가장 먼저 다루는 구조 가운데 하나입니다. 교재에서는 단어 사전(dictionary)과 단어마다 문서 번호를 모은 포스팅 목록(postings list)으로 색인을 설명하고, 목록의 항목 하나(단어가 문서에 나타났다는 기록)를 포스팅(posting)이라 부릅니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         관계형 데이터베이스의 일반 인덱스(B-Tree 등)는 값 비교와 범위 검색에 맞춰져 있어서, 글 속의 단어는 LIKE나 정규식으로 찾는 경우가 많았습니다. PostgreSQL 문서는 이 방법이 언어 지식이 없고, 결과를 순위로 정렬하지 못하며, 인덱스 지원이 없어 느릴 수 있다고 설명합니다. 이런 한계 때문에 PostgreSQL을 비롯한 여러 데이터베이스는 전문 검색 기능을 직접 제공하고, 그렇지 않은 환경에서는 별도의 검색 엔진을 함께 두기도 합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>문서 8개, 단어 9개</strong> — 8개 문서에서 서로 다른 단어는 ate, big, cat, dog, fast, fat, ran, rat, sat의 9개이고, 각 단어마다 문서 목록이 하나씩 만들어집니다.</span>
@@ -169,8 +169,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>전문 검색은 LIKE를 빠르게 만든 것이다</strong> — 둘은 찾는 단위가 다릅니다. LIKE는 글자의 부분 일치이고 전문 검색은 정규화한 단어 단위의 일치라, 단어의 중간 부분(부분 문자열) 검색을 그대로 대신하지는 못합니다.</span>
@@ -195,8 +195,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>게시글과 상품 검색</strong> — 블로그, 게시판, 쇼핑몰의 제목과 본문에서 단어로 글을 찾는 기능에 씁니다.</span>
@@ -211,8 +211,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/index}">인덱스</a> — B-Tree가 앞부분 기준 정렬이라 LIKE '%단어%'에 쓰이지 못하는 이유를 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/textsearch-intro.html" target="_blank" rel="noopener">PostgreSQL: Full Text Search Introduction</a></span>
@@ -261,8 +261,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -276,9 +276,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

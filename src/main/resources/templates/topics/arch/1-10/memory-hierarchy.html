@@ -31,7 +31,7 @@
                 <span class="topic-hero__slug">arch · 06</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">메모리 계층 구조</h1>
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -67,13 +67,13 @@
 
         <div class="topic-content">
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
-                    <p class="overview-lead">
+                <div class="overview">
+                    <p class="overview__lead">
                         메모리 계층 구조(Memory Hierarchy)는 <strong>빠를수록 용량이 작고 비싼 경향</strong>이 있는 저장 장치들을
                         계층으로 배치한 구조입니다. CPU에 가까울수록 대체로 빠르고 비싸며 용량이 작고,
                         멀어질수록 대체로 느리지만 저렴하고 용량이 큽니다.
                     </p>
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">계층 1</p>
                             <h3 class="overview-card__title">레지스터 (Register)</h3>
@@ -105,7 +105,7 @@
                             <p class="overview-card__desc">상위 계층에 데이터가 없으면(Miss) 하위 계층에서 블록 단위로 가져옵니다. 히트율이 높을수록 전체 성능이 향상됩니다.</p>
                         </div>
                     </div>
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>속도 vs 용량 트레이드오프</strong> — 레지스터는 RAM보다 접근 시간이 수십~수백 배 짧지만 용량은 1억 배 안팎으로 작습니다(범용 레지스터 기준). 계층 구조는 이 간극을 효율적으로 메웁니다.</span>
@@ -128,16 +128,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">계층이 생긴 이유</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">계층이 생긴 이유</h2>
+                    <p class="overview__lead">
                         CPU 속도는 DRAM 접근 속도보다 훨씬 빠르게 좋아져 왔습니다. 1995년 Wulf와 McKee는 이 격차가 계속 벌어지면 성능을 정하는 것이 CPU가 아니라 <strong>메모리 접근 속도</strong>가 될 것이라며 '메모리 벽(memory wall)'이라는 말을 쓴 글을 발표했습니다. 빠른 저장 장치는 작고 비싸고 느린 장치는 크고 싸기 때문에 한 종류만으로는 속도, 용량, 가격을 함께 만족할 수 없습니다. 그래서 작고 빠른 저장소를 CPU 가까이에 두고, 프로그램이 같은 데이터나 가까운 데이터를 다시 쓴다는 <strong>지역성</strong>을 이용해 대부분의 접근을 위쪽 계층에서 끝내는 구조가 표준이 되었습니다.
                     </p>
 
-                    <h2 class="overview-heading">평균 접근 시간을 숫자로 보면</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">평균 접근 시간을 숫자로 보면</h2>
+                    <p class="overview__lead">
                         위 공식에 설명용 값을 넣어 보겠습니다. 캐시 접근 시간을 1ns, 메모리 접근 시간을 100ns라고 가정합니다.
                     </p>
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>히트율 99%</strong> — 0.99 × 1 + 0.01 × 100 = 1.99ns</span>
@@ -156,8 +156,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>L1 캐시를 크게 만들수록 좋다</strong> — 캐시가 클수록 원하는 데이터를 찾는 데 시간이 더 걸리고 차지하는 면적과 전력도 늘어납니다. 그래서 L1은 코어마다 수십 KB로 작게 유지해 빠르게 만들고, 조금 느려도 되는 L2와 L3를 더 크게 둡니다.</span>
@@ -178,8 +178,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>lscpu</strong> — L1d(데이터), L1i(명령어), L2, L3 캐시 크기를 보여줍니다. 기본 출력은 전체 코어를 합산한 값이고, 캐시 하나의 크기는 <code>lscpu -C</code>의 ONE-SIZE 열에서 볼 수 있습니다.</span>
@@ -198,8 +198,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 캐시 라인, 매핑 방식, 교체 정책이 어떻게 동작하는지 봅니다.</span>
@@ -224,8 +224,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>메모리 벽</strong> — Wulf, McKee, "Hitting the Memory Wall: Implications of the Obvious", ACM SIGARCH Computer Architecture News 23(1), 1995</span>
@@ -247,7 +247,7 @@
             </div>
 
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -264,8 +264,8 @@
                         6단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -277,9 +277,9 @@
 
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

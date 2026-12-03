@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">해시 테이블</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         해시 테이블(Hash Table)은 <strong>키(Key)를 해시 함수로 변환해 배열 인덱스에 직접 매핑하는 자료구조</strong>입니다.
                         평균 O(1)의 삽입·탐색·삭제를 제공하며, 대부분의 언어에서 딕셔너리·맵의 내부 구현으로 사용됩니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">해시 함수</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시간복잡도</strong> — 평균 O(1) 삽입·탐색·삭제. 최악(모든 키가 같은 버킷)은 O(n). 좋은 해시 함수와 적절한 부하율 유지로 최악 케이스를 실질적으로 방지합니다. Java HashMap은 트리 전환으로 최악을 O(log n)으로 줄이려 합니다(키가 Comparable일 때 더 효과적입니다).</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">해시 테이블이 만들어진 이유</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">해시 테이블이 만들어진 이유</h2>
+                    <p class="overview__lead">
                         해시 테이블은 키를 해시 함수로 정수로 바꿔 배열 위치를 곧바로 계산하는 자료구조입니다. 정렬된 배열이나 트리가 키를 비교하며 찾는 것과 달리, 위치를 계산해 바로 접근해서 평균적으로 상수 시간에 넣고 찾을 수 있습니다. 대신 서로 다른 키가 같은 위치로 갈 수 있다는 충돌을 다뤄야 합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java HashMap의 리사이즈 시점</strong> — 기본 용량 16, 부하율 0.75이면 임계값은 16 × 0.75 = 12입니다. 항목이 13번째로 들어갈 때 용량이 32로 늘어나고 모든 항목이 다시 배치됩니다.</span>
@@ -162,8 +162,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>해시 테이블은 항상 O(1)이다</strong> — 평균적인 경우입니다. 모든 키가 한 버킷에 몰리면 O(n)이 됩니다. 해시 함수와 부하율 관리가 평균을 지켜 줍니다.</span>
@@ -184,8 +184,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java HashMap</strong> — 문서는 기본 부하율 0.75가 시간과 공간 비용의 균형이라고 설명하고, 항목 수가 용량과 부하율의 곱을 넘으면 버킷 수를 대략 두 배로 늘려 다시 해시한다고 설명합니다. 한 버킷이 너무 커지면 트리 노드 구조로 바꾸는 최적화가 들어 있습니다(구현 노트, JEP 180).</span>
@@ -200,8 +200,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/array-linkedlist}">배열 vs 연결 리스트</a> — 버킷과 체인을 이루는 두 구조를 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java HashMap</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noopener">HashMap — Java SE 21 API</a></span>
@@ -262,8 +262,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -277,9 +277,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

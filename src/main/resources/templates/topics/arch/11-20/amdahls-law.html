@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">암달의 법칙</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,15 +76,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         대부분의 프로그램에는 코어를 아무리 늘려도 나눠 처리할 수 없는 부분이 남습니다.
                         <strong>암달의 법칙(Amdahl's Law)</strong>은 프로그램의 일부만 빠르게 만들었을 때 전체 성능이
                         얼마나 좋아지는지를 계산하는 법칙이며, 병렬 처리로 얻을 수 있는 속도 향상에는 한계가 있음을 보여줍니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">속도 향상(Speedup)</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>병목은 직렬 부분입니다</strong> — 병렬 부분을 아무리 빠르게 만들어도 직렬 부분의 시간은 그대로여서, 전체 향상 폭의 천장은 직렬 비율이 결정합니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">암달의 법칙이 나온 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">암달의 법칙이 나온 배경</h2>
+                    <p class="overview__lead">
                         진 암달(Gene Amdahl)은 1967년 학회 발표에서 단일 프로세서로 큰 계산을 빠르게 하려는 접근이 어디까지 유효한지 논했고, 이 논의가 오늘날 '암달의 법칙'으로 정리되었습니다. 컴퓨터 구조 교재에서는 이 법칙을 병렬 처리에만 쓰지 않고, <strong>일부를 빠르게 만들었을 때 전체가 얼마나 빨라지는가</strong>를 계산하는 일반식으로 소개합니다. <code>전체 속도 향상 = 1 / ((1 − f) + f / s)</code>에서 f는 개선된 부분이 전체 실행 시간에서 차지하는 비율, s는 그 부분이 빨라진 배수입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>일반식 예</strong> — 실행 시간의 40%를 차지하는 부분을 10배 빠르게 만들면 1 / (0.6 + 0.04) ≈ 1.56배입니다. 60%인 나머지가 그대로이므로 10배가 되지 않습니다.</span>
@@ -158,8 +158,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>코어를 2배로 늘리면 속도도 2배가 된다</strong> — 직렬 부분이 남아 있는 한 그렇게 되지 않습니다. p = 0.9에서 코어 2개는 1 / (0.1 + 0.45) ≈ 1.82배이고, 코어 8개는 약 4.71배입니다.</span>
@@ -180,8 +180,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>임계 구역</strong> — 여러 스레드가 락 하나를 두고 경쟁하면 그 구간은 사실상 직렬로 실행됩니다. 락 범위를 줄이거나 락을 쓰지 않는 자료구조로 바꾸면 직렬 비율을 줄일 수 있는 경우가 있습니다.</span>
@@ -196,8 +196,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — 명령어 처리를 겹쳐 처리량을 높이는 방법과 그 한계를 봅니다.</span>
@@ -218,8 +218,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>암달의 법칙 원 발표</strong> — Amdahl, "Validity of the single processor approach to achieving large scale computing capabilities", AFIPS Conference Proceedings (Spring Joint Computer Conference), 1967</span>
@@ -238,7 +238,7 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -255,8 +255,8 @@
                         6단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -270,9 +270,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -168,6 +168,10 @@
   gap: 1rem;
 }
 
+.topic-grid[hidden] {
+  display: none;
+}
+
 /* === 토픽 카드 === */
 .topic-card {
   display: flex;

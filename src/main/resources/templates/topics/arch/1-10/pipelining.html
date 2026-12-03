@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">파이프라이닝</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         파이프라이닝(Pipelining)은 명령어 실행을 여러 단계로 나눠
                         각 단계를 <strong>동시에 겹쳐서 처리</strong>하는 기법입니다.
                         공장 조립 라인처럼, 한 명령어가 다음 단계로 넘어가는 동시에
                         다음 명령어가 그 자리를 채웁니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">1단계</p>
                             <h3 class="overview-card__title">IF — Instruction Fetch</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>성능 향상</strong> — 파이프라이닝 없이 5단계 명령어 4개를 처리하면 20클럭이 필요하지만, 파이프라이닝 적용 시 이상적으로 8클럭으로 단축됩니다.</span>
@@ -143,13 +143,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">속도 향상은 어떻게 계산되나요</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">속도 향상은 어떻게 계산되나요</h2>
+                    <p class="overview__lead">
                         단계가 k개인 파이프라인에서 명령어 N개를 처리하면 첫 명령어가 끝나는 데 k사이클이 걸리고 이후에는 매 사이클 하나씩 끝나므로, 총 <strong>N + k − 1 사이클</strong>이 듭니다. 파이프라인이 없으면 N × k 사이클입니다. 5단계에서 명령어 100개를 처리하면 104사이클과 500사이클이라 약 4.8배 빨라지고, N이 커질수록 단계 수 5에 가까워집니다. 이 값은 모든 단계의 시간이 같고 해저드가 없을 때의 이상적인 값입니다. 실제 클럭 주기는 가장 느린 단계의 시간에 단계 사이 레지스터의 지연을 더한 값으로 정해집니다.
                     </p>
 
-                    <h2 class="overview-heading">해저드 세 가지를 조금 더 자세히</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">해저드 세 가지를 조금 더 자세히</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>구조적 해저드</strong> — 두 명령어가 같은 하드웨어를 같은 사이클에 쓰려 할 때 생깁니다. 메모리가 하나이면 IF 단계의 명령어 읽기와 MEM 단계의 데이터 접근이 겹치므로, 명령어 캐시와 데이터 캐시를 나누는 식으로 해결합니다.</span>
@@ -164,8 +164,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>단계가 많을수록 무조건 빠르다</strong> — 단계를 잘게 나누면 클럭을 높일 수 있지만, 분기 예측이 틀렸을 때 버려지는 명령어와 단계 사이 레지스터의 오버헤드도 늘어납니다. 인텔 펜티엄 4(NetBurst)는 20단계까지 늘렸지만, 이후 Core 마이크로아키텍처는 단계 수를 줄였습니다.</span>
@@ -186,8 +186,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>교재 속 5단계 모델</strong> — IF, ID, EX, MEM, WB 5단계 파이프라인은 MIPS 같은 초기 RISC 프로세서를 바탕으로 한 컴퓨터 구조 교재의 표준 설명 모델입니다. 오늘날의 CPU는 이보다 훨씬 복잡합니다.</span>
@@ -198,8 +198,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — 파이프라인으로 쪼개기 전의 한 명령어 실행 과정을 봅니다.</span>
@@ -224,8 +224,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>교재</strong> — Patterson, Hennessy, "Computer Organization and Design: MIPS Edition" 5판 4장 "The Processor"의 "An Overview of Pipelining"과 "Data Hazards: Forwarding versus Stalling" 절</span>
@@ -240,7 +240,7 @@
 
             <!-- 탭 2: 작동 원리 (시각화) -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="viz-tags">
+                <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                              stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
@@ -257,8 +257,8 @@
                         7단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -272,9 +272,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

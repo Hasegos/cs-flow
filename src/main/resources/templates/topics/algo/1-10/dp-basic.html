@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">DP 기초</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
-                        ds-10(동적 프로그래밍 기초)에서는 피보나치 하나로 완전탐색·메모이제이션·타뷸레이션을 비교했다면, 여기서는
+                    <p class="overview__lead">
+                        자료구조의 동적 프로그래밍 기초 토픽에서는 피보나치 하나로 완전탐색·메모이제이션·타뷸레이션을 비교했다면, 여기서는
                         <strong>0/1 배낭 문제(Knapsack)</strong>로 DP를 한 단계 확장합니다. 피보나치는 1차원 표였지만, 배낭 문제는
                         <strong>"아이템 개수"와 "배낭 용량"이라는 두 축을 가진 2차원 표</strong>를 채워야 합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">0/1 배낭 문제란</h3>
@@ -118,14 +118,14 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>피보나치와 무엇이 다른가</strong> — 피보나치는 dp[i] 하나의 축만 있는 1차원 DP였지만, 배낭 문제는 dp[i][w]처럼 두 개의 축(아이템, 용량)이 필요한 2차원 DP입니다. 축이 늘어도 "포함 vs 제외 중 더 나은 것을 고른다"는 핵심 원리는 같습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>왜 "0/1"인가</strong> — 같은 아이템을 여러 번 넣을 수 있다면 "분할 가능 배낭 문제"가 되어 그리디(algo-07)로도 풀 수 있지만, 0/1 배낭 문제는 각 아이템을 최대 한 번만 쓸 수 있어 그리디로는 최적해를 보장할 수 없어서 DP 같은 방법이 필요합니다.</span>
+                            <span><strong>왜 "0/1"인가</strong> — 같은 아이템을 여러 번 넣을 수 있다면 "분할 가능 배낭 문제"가 되어 그리디로도 풀 수 있지만, 0/1 배낭 문제는 각 아이템을 최대 한 번만 쓸 수 있어 그리디로는 최적해를 보장할 수 없어서 DP 같은 방법이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -138,13 +138,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">동적 계획법과 배낭 문제</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">동적 계획법과 배낭 문제</h2>
+                    <p class="overview__lead">
                         동적 계획법(Dynamic Programming)은 큰 문제를 겹치는 작은 문제로 나누고, 작은 문제의 답을 저장해 다시 계산하지 않는 방법입니다. 1950년대에 리처드 벨만(Richard Bellman)이 정립하고 이름을 붙인 것으로 알려져 있고, 대표 저서는 『Dynamic Programming』(Princeton University Press, 1957)입니다. 0/1 배낭 문제는 이 방법을 표로 보여 주는 대표적인 예입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>이 시각화의 입력</strong> — 아이템은 (무게, 가치) = (2, 3), (3, 4), (4, 5)이고 용량은 5입니다. 1번과 2번을 담으면 무게 5, 가치 7이 최적이고, 이 표는 3 × 5 = 15칸을 계산해 같은 답 7을 얻습니다.</span>
@@ -159,8 +159,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>O(nW)는 다항 시간이라 효율적이다</strong> — 입력의 길이는 W의 자릿수(약 log W)인데 시간은 W 값 자체에 비례하기 때문입니다. 그래서 O(nW)를 의사 다항 시간(pseudo-polynomial)이라고 부르고, 용량이 매우 큰 값이면 느려집니다.</span>
@@ -181,8 +181,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Python의 <code>functools</code></strong> — <code>functools.cache</code>는 같은 인자로 다시 호출하면 저장된 결과를 돌려줍니다(인자는 해시 가능해야 합니다). <code>lru_cache</code>는 기본 maxsize가 128이라 오래 쓰지 않은 결과는 버려져 다시 계산될 수 있습니다. 메모이제이션을 직접 구현하지 않고 쓸 수 있습니다.</span>
@@ -193,8 +193,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/dp}">동적 프로그래밍 기초</a> — 1차원 DP로 메모이제이션과 표 채우기를 먼저 봅니다.</span>
@@ -219,8 +219,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Python functools</strong> — <a href="https://docs.python.org/3/library/functools.html" target="_blank" rel="noopener">functools — Higher-order functions and operations on callable objects — Python documentation</a></span>
@@ -239,8 +239,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -254,9 +254,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

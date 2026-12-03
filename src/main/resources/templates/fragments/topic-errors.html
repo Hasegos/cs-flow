@@ -1,6 +1,6 @@
 <th:block th:fragment="errors">
     <section class="topic-errors" th:if="${not #lists.isEmpty(topicErrors)}">
-        <h2 class="overview-heading">이 개념에서 만나는 에러</h2>
+        <h2 class="overview__heading">이 개념에서 만나는 에러</h2>
         <p class="topic-errors__lead">코드를 실행하다 이 개념 때문에 만나는 에러입니다. 직접 재현해 확인한 항목만 싣습니다.</p>
         <div class="topic-errors__grid">
             <a th:each="err : ${topicErrors}"
