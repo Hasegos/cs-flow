@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">블룸 필터</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         "이 값이 집합에 들어 있는가?"는 해시 테이블이나 데이터베이스가 늘 답하는 질문이지만, 원소가 수억 개이면 원소를 그대로 저장하는 것만으로 메모리와 디스크 읽기가 부담입니다. <strong>블룸 필터(Bloom filter)</strong>는 원소를 저장하지 않고 비트 몇 개만 켜 두는 방식으로 "확실히 없다"와 "있을 수도 있다" 두 가지 답만 알려 주는 확률적 자료구조입니다. 대답이 가끔 틀리는 대신 메모리를 아주 적게 씁니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         비트 배열 하나와 해시 함수 k개로 만듭니다. 원소를 추가하면 해시 함수 k개가 가리키는 칸을 모두 1로 켜고, 조회할 때는 같은 k개 칸이 모두 1인지 봅니다. 하나라도 0이면 추가한 적이 없다고 확신할 수 있고, 모두 1이어도 다른 원소들이 켠 칸일 수 있어 확실하지 않습니다. 이 토픽에서는 추가, 조회에서 생기는 거짓 양성, 삭제가 안 되는 이유를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">비트 배열</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>추가와 조회가 O(k)입니다</strong> — 해시 함수 k개를 계산하고 칸 k개를 읽거나 쓰는 일이라 키 길이를 일정하다고 보면 원소 수와 상관없이 일정합니다. k는 오류율 1%에서 7, 0.1%에서 10 정도처럼 작은 수이며 최적값은 (m / n) ln 2입니다.</span>
@@ -141,13 +141,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">블룸 필터의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">블룸 필터의 배경</h2>
+                    <p class="overview__lead">
                         블룸 필터는 버튼 블룸(Burton H. Bloom)이 1970년 논문 "Space/Time Trade-offs in Hash Coding with Allowable Errors"에서 제안했습니다. 오류를 조금 허용하는 대신 해시 코딩의 공간을 크게 줄이는 방법으로, 대용량 데이터의 해시 영역이 주기억장치에 들어가지 않는 상황을 다뤘고, 논문의 예시는 하이픈 분리용 단어 사전이었습니다. 지금은 대규모 저장소가 디스크 읽기를 줄이는 용도로 널리 씁니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>작은 예시</strong> — 비트 16칸, 해시 3개에 apple, banana, cherry를 추가하면 켜지는 칸이 9개가 아니라 7개입니다. apple(7, 6, 5)과 banana(6, 7, 8)가 칸 6과 7을 공유하기 때문입니다.</span>
@@ -166,8 +166,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>"있다"고 답하면 확실히 있다</strong> — "있을 수도 있다"일 뿐입니다. 확실히 있는지는 원래 저장소에서 다시 확인해야 합니다.</span>
@@ -188,8 +188,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Bigtable과 LSM 계열 저장소</strong> — 구글 Bigtable 논문은 클라이언트가 지정한 locality group의 SSTable에 블룸 필터를 만들어, 특정 행과 열 쌍의 데이터가 있는지 먼저 확인하고 디스크 읽기를 줄인다고 설명합니다. Cassandra, HBase, RocksDB도 같은 용도로 블룸 필터를 쓰며, HBase는 Get 요청에 적용됩니다.</span>
@@ -204,8 +204,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/hash-table}">해시 테이블</a> — 블룸 필터가 바탕으로 삼는 해시 함수와 충돌을 봅니다.</span>
@@ -226,8 +226,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Bloom, B. H., "Space/Time Trade-offs in Hash Coding with Allowable Errors", Communications of the ACM 13(7), 1970</span>
@@ -250,8 +250,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -265,9 +265,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

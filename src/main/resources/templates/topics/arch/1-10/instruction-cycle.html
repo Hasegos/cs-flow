@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">명령어 사이클</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         명령어 사이클은 CPU가 하나의 명령어를 처리하기 위해 반복하는 일련의 단계입니다.
                         <strong>인출(Fetch) → 해독(Decode) → 실행(Execute)</strong>의 흐름이 끊임없이 반복되며,
                         컴퓨터가 프로그램을 실행하는 근본 동작 원리입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">1단계</p>
                             <h3 class="overview-card__title">인출 (Fetch)</h3>
@@ -108,7 +108,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PC 자동 증가</strong> — Fetch 단계에서 명령어를 읽는 즉시 PC가 다음 명령어를 가리키도록 증가합니다(이 시각화는 명령어 1개를 주소 1칸으로 보는 단순 모델이라 +1). 점프(JMP) 명령어는 이 값을 강제로 덮어씁니다.</span>
@@ -127,15 +127,15 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">명령어 하나에 걸리는 시간</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">명령어 하나에 걸리는 시간</h2>
+                    <p class="overview__lead">
                         프로그램의 실행 시간은 <strong>실행한 명령어 수 × 명령어당 평균 클럭 수(CPI) × 클럭 한 주기의 길이</strong>로 나뉘어 설명됩니다.
                         명령어 사이클은 이 중 CPI를 이해하는 출발점입니다. 레지스터끼리 더하는 명령어와 메모리에서 값을 읽어 오는 명령어는 같은 세 단계를 거쳐도 걸리는 클럭 수가 다르고,
                         이 차이를 줄이려는 노력이 파이프라이닝, 캐시, 분기 예측, 비순차 실행으로 이어집니다.
                     </p>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PC는 항상 1씩 증가한다</strong> — 이 시각화는 명령어 하나가 주소 한 칸을 차지하는 단순 모델이라 +1로 그립니다. 실제로 PC는 방금 가져온 명령어의 길이만큼 증가하며, x86처럼 명령어 길이가 제각각인 구조에서는 명령어마다 증가량이 다릅니다.</span>
@@ -156,8 +156,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>고전적인 5단계 파이프라인</strong> — RISC 교재의 표준 예는 IF, ID, EX, MEM, WB 다섯 단계로 명령어 사이클을 나눕니다. 이 사이트의 파이프라이닝 토픽이 같은 구성을 사용합니다.</span>
@@ -172,8 +172,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>CPU 구성 요소</strong> — <a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 명령어 사이클에 등장하는 레지스터와 ALU, CU의 역할을 봅니다.</span>
@@ -198,8 +198,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>정밀 인터럽트</strong> — <a href="https://dl.acm.org/doi/10.1109/12.4607" target="_blank" rel="noopener">Implementing Precise Interrupts in Pipelined Processors — IEEE Transactions on Computers, 1988</a></span>
@@ -232,8 +232,8 @@
                         7단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -246,9 +246,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

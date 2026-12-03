@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">비순차 실행</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,9 +76,9 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         CPU가 명령어를 적힌 순서대로만 실행하면, 앞 명령어 하나가 오래 걸릴 때 뒤의 명령어가 모두 함께 멈춥니다.
                         대표적인 경우가 <strong>캐시 미스</strong>입니다. 메모리에서 데이터를 가져오는 동안 수십에서 수백 사이클이 흐르는데,
                         그 사이 뒤쪽에 그 데이터와 상관없는 계산이 있어도 순차 실행 CPU는 기다릴 수밖에 없습니다.
@@ -86,7 +86,7 @@
                         피연산자가 준비된 명령어부터 먼저 실행합니다. 실행 순서는 뒤섞이지만 결과는 <strong>리오더 버퍼(ROB)</strong>를 거쳐
                         원래 프로그램 순서대로 확정되므로, 프로그램 입장에서는 순서대로 실행한 것과 똑같이 보입니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         스마트폰부터 서버까지 오늘날 대부분의 고성능 CPU 코어가 이 방식을 씁니다. 1964년 CDC 6600의 스코어보드가 동적 스케줄링을 처음 선보였고,
                         1967년 IBM System/360 Model 91의 부동소수점 장치에 쓰인 <strong>토마술로 알고리즘</strong>이 하드웨어 레지스터 리네이밍을 더해
                         오늘날 비순차 실행의 뿌리가 됐습니다. 결과를 순서대로 확정하는 리오더 버퍼는 1985년 정밀 예외를 위해 제안됐고,
@@ -95,7 +95,7 @@
                         실제로 어떤 데이터가 늦게 도착하는지 보고 순서를 정하는 <strong>동적 스케줄링</strong>입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">명령어 수준 병렬성(ILP)</h3>
@@ -128,7 +128,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>가장 큰 이득은 메모리 지연을 숨기는 것입니다</strong> — 캐시 미스 한 번이 수백 사이클에 이를 수 있는데, 그동안 뒤쪽의 독립 명령어와 다른 로드 명령어를 미리 처리합니다. 여러 캐시 미스를 동시에 기다리게 만드는 효과(메모리 수준 병렬성)도 큽니다.</span>
@@ -152,13 +152,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">비순차 실행의 역사</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">비순차 실행의 역사</h2>
+                    <p class="overview__lead">
                         비순차 실행의 핵심 아이디어는 1967년 IBM System/360 Model 91의 부동소수점 장치에서 로버트 토마술로(Robert Tomasulo)가 쓴 알고리즘에서 나온 것으로 알려져 있습니다. 순서대로 확정하는 구조(리오더 버퍼)는 스미스(Smith)와 플레스쿤(Pleszkun)이 정밀 예외(논문 용어로 precise interrupt)를 위한 여러 해법 중 하나로 다룬 연구(1985년 ISCA)로 소개됩니다. 이후 일반 프로세서의 표준 기법이 되었습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>이 시각화의 5개 명령어</strong> — 순차 실행은 12사이클, 비순차 실행은 7사이클에 끝납니다. I1(LOAD)이 6사이클 걸리는 동안 I3(MUL, 3사이클)과 I5(ADD)가 먼저 실행되고, 발행 순서는 I1 → I3 → I5 → I4 → I2입니다.</span>
@@ -173,8 +173,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>비순차 실행이면 프로그램 결과가 달라질 수 있다</strong> — 한 스레드가 보기에는 프로그램 순서대로 실행한 것과 같은 결과를 내도록 확정이 순서대로 이뤄집니다. 달라지는 것은 내부 실행 순서입니다.</span>
@@ -195,8 +195,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>메모리 모델</strong> — 인텔 64 및 IA-32 개발자 매뉴얼(Vol.3A)의 Memory Ordering 절은 메모리 접근 순서에 대한 규칙(메모리 순서 모델)을 따로 정의하고, 로드와 저장이 어떤 경우에 다른 프로세서에서 다른 순서로 관찰될 수 있는지 설명합니다. 자바 언어 명세는 이를 언어 수준의 happens-before 규칙으로 감쌉니다.</span>
@@ -211,8 +211,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — 비순차 실행의 바탕이 되는 파이프라인과 해저드를 봅니다.</span>
@@ -237,8 +237,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Linux Spectre</strong> — <a href="https://docs.kernel.org/admin-guide/hw-vuln/spectre.html" target="_blank" rel="noopener">Spectre Side Channels — The Linux Kernel documentation</a>, <a href="https://docs.kernel.org/arch/x86/pti.html" target="_blank" rel="noopener">Page Table Isolation (PTI) — The Linux Kernel documentation</a></span>
@@ -282,8 +282,8 @@
                         6단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -297,9 +297,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

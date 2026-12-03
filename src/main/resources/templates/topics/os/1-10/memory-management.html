@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">메모리 관리</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,14 +76,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         메모리 관리는 <strong>프로세스에 메모리를 효율적으로 할당하고 해제하는 OS의 핵심 기능</strong>입니다.
                         연속 할당은 구현이 단순하지만 단편화 문제가 생기고, 페이징은 이를 해결해 현대 OS의 기반이 됩니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">연속 할당 (Contiguous Allocation)</h3>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>First Fit / Best Fit / Worst Fit</strong> — 연속 할당에서 빈 공간 선택 전략. First Fit은 첫 번째 맞는 공간, Best Fit은 가장 작게 남는 공간, Worst Fit은 가장 크게 남는 공간을 선택합니다. First Fit은 탐색이 짧아 빠릅니다. 전략마다 장단이 있고 요청 순서에 따라 결과가 달라집니다(아래 숫자로 확인하기 참고).</span>
@@ -136,13 +136,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">메모리 관리가 풀어야 하는 문제</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">메모리 관리가 풀어야 하는 문제</h2>
+                    <p class="overview__lead">
                         여러 프로세스가 한정된 물리 메모리를 나눠 쓰면서 서로의 영역을 침범하지 않게 하고, 프로그램이 메모리의 어디에 놓이든 같은 주소로 동작하게 해야 합니다. 이를 위해 하드웨어의 MMU가 논리 주소를 물리 주소로 바꿔 주고 운영체제가 그 매핑을 관리합니다. 현대 시스템은 대부분 페이징을 기본으로 씁니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>주소 변환 계산</strong> — 페이지 크기가 4KB(4,096바이트)일 때 논리 주소 20,000은 20,000 ÷ 4,096 = 4 나머지 3,616이라서 페이지 번호 4, 오프셋 3,616입니다. 페이지 테이블에서 페이지 4가 프레임 7이라면 물리 주소는 7 × 4,096 + 3,616 = 32,288입니다.</span>
@@ -169,8 +169,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>페이징은 단편화가 전혀 없다</strong> — 외부 단편화는 없애지만 마지막 페이지가 남아 내부 단편화는 생깁니다.</span>
@@ -191,8 +191,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>페이지 크기 확인</strong> — <code>sysconf(_SC_PAGESIZE)</code>로 시스템의 페이지 크기를 확인할 수 있고, x86에서는 보통 4KB입니다. 커널 hugetlbpage 문서는 2MB 같은 큰 페이지도 지원한다고 설명합니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a> — 메모리보다 큰 주소 공간을 쓰는 방법을 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>x86-64 메모리 배치</strong> — <a href="https://docs.kernel.org/arch/x86/x86_64/mm.html" target="_blank" rel="noopener">Complete virtual memory map with 4-level page tables — The Linux Kernel documentation</a></span>
@@ -257,8 +257,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -272,9 +272,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">저장 프로시저 / 트리거</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         저장 프로시저(Stored Procedure)는 여러 SQL 문과 제어 흐름을 데이터베이스 서버에 저장해 두고 이름으로 호출해 실행하는 기능입니다. 앱이 문장을 하나씩 보내는 대신 호출 한 번으로 묶음을 실행하므로 네트워크 왕복을 줄이고 업무 로직을 DB에 모아 둘 수 있습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         트리거(Trigger)는 테이블에서 INSERT, UPDATE, DELETE 같은 이벤트가 일어나면 자동으로 실행되는 코드입니다. PostgreSQL에서는 트리거 함수를 CREATE TRIGGER로 이벤트에 연결합니다. 호출하지 않아도 실행되어 변경 이력 기록이나 값 검증에 쓰이지만, 코드에 보이지 않는 동작이라 남용하면 문제가 됩니다. 이 토픽에서는 프로시저의 왕복 감소, 트리거의 자동 실행, 트리거가 쌓일 때의 부작용을 시각화로 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">저장 프로시저</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>프로시저는 왕복을 줄입니다</strong> — 서버와 주고받는 횟수가 줄고, 업무 규칙을 한곳에 모아 여러 앱이 같은 규칙을 쓰게 할 수 있습니다.</span>
@@ -141,16 +141,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">프로시저와 트리거의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">프로시저와 트리거의 배경</h2>
+                    <p class="overview__lead">
                         저장 프로시저는 DB마다 고유한 언어를 씁니다. Oracle의 PL/SQL, SQL Server의 T-SQL, PostgreSQL의 PL/pgSQL이 그 예이고, PL/pgSQL은 SQL에 제어 구조를 더한 언어입니다. 어떤 DB에서는 프로시저와 함수를 구분하며, PostgreSQL에서는 11 버전부터 CREATE PROCEDURE와 CALL을 지원합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         트리거는 SQL 표준에도 포함된 기능이고 PostgreSQL, Oracle, SQL Server, SQLite 같은 주요 데이터베이스가 지원합니다. 변경 이력 기록, 값 검증, 파생 값 갱신 같은 규칙을 데이터베이스 안에서 강제하는 용도로 쓰입니다. 구체적인 문법과 실행 시점의 종류는 DB마다 다릅니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>왕복 3번 대 1번</strong> — 이체를 SELECT 1번과 UPDATE 2번으로 하나씩 보내면 왕복이 3번이고, 프로시저를 호출하면 1번입니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>프로시저는 항상 더 빠르다</strong> — 왕복이 줄어 이점이 있을 수 있지만, 쿼리 자체가 하는 일은 같고 줄어드는 것은 왕복 비용입니다. 문장이 하나뿐이거나 왕복 비용이 작으면 차이가 거의 없습니다.</span>
@@ -191,8 +191,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>변경 이력과 감사 기록</strong> — 트리거로 누가 무엇을 바꿨는지 자동으로 감사 테이블에 남깁니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/transaction}">트랜잭션</a> — 프로시저 안의 여러 문장이 하나의 단위로 실행되는 방식을 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/sql-createprocedure.html" target="_blank" rel="noopener">PostgreSQL: CREATE PROCEDURE</a></span>
@@ -261,8 +261,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -276,9 +276,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

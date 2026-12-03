@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">CAP 이론</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         CAP 이론은 분산 데이터 저장소가 일관성(Consistency), 가용성(Availability), 분할 내성(Partition tolerance)을 모두 동시에 보장할 수는 없다는 이론입니다. 네트워크 분할이 일어나는 동안에는 일관성과 가용성 가운데 하나를 골라야 한다는 뜻으로 많이 설명합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         에릭 브루어(Eric Brewer)가 2000년 PODC 기조 강연에서 발표한 추측을 세스 길버트(Seth Gilbert)와 낸시 린치(Nancy Lynch)가 2002년에 증명했습니다. 이 토픽에서는 두 노드 사이의 네트워크가 끊겼을 때 무슨 일이 일어나는지, CP와 AP가 각각 무엇을 포기하는지를 시각화로 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">일관성 (C)</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>분할이 없으면 둘 다 가능합니다</strong> — 네트워크가 정상일 때는 일관성과 가용성을 함께 지킬 수 있습니다. CAP이 말하는 선택은 분할이 일어난 동안의 이야기입니다.</span>
@@ -141,16 +141,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">CAP 이론의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">CAP 이론의 배경</h2>
+                    <p class="overview__lead">
                         브루어는 2000년 분산 컴퓨팅 학회(PODC)의 기조 강연에서 웹 서비스처럼 확장되는 분산 시스템이 일관성, 가용성, 분할 내성 가운데 두 가지만 가질 수 있다는 추측을 내놓았습니다. 브루어 본인의 설명으로는 이 생각이 1998년 가을에 처음 나왔습니다. 길버트와 린치는 2002년 논문에서 이 추측을 비동기 네트워크 모델에서 형식적으로 증명해 이론이 되었습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이후 NoSQL 데이터베이스를 설명하는 틀로 널리 쓰였지만 정의가 엄밀하지 않게 쓰이는 일이 많았습니다. 브루어 본인도 2012년 글에서 규칙이 어떻게 달라졌는지 다시 설명하며, 분할 중에도 일관성과 가용성을 상황에 따라 세밀하게 조절할 수 있다고 말했습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>분할 중 상태</strong> — A에 x = 2를 쓰고 연결을 끊은 뒤 x = 3을 쓰면 A는 3, B는 2로 값이 다릅니다. B의 2가 오래된 값입니다.</span>
@@ -169,8 +169,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>세 가지 중 두 가지를 고르면 된다</strong> — 여러 노드를 네트워크로 연결한 분산 저장소, 특히 광역망에서는 분할을 피할 수 없어 P를 포기한 설계는 현실적이지 않습니다. 정확한 선택은 분할이 났을 때 C와 A 가운데 무엇을 우선하느냐입니다.</span>
@@ -195,8 +195,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>저장소 선택</strong> — 서비스가 분할 중에 일부 실패를 감수할지, 오래된 값을 감수할지 정해 데이터베이스와 복제 설정을 고릅니다.</span>
@@ -211,8 +211,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/replication}">복제</a> — 데이터를 여러 노드에 복사하는 방식과 동기, 비동기 복제를 봅니다.</span>
@@ -233,8 +233,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Gilbert, S., Lynch, N., "Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services", ACM SIGACT News 33(2), 2002</span>
@@ -269,8 +269,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -284,9 +284,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">힙</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         힙(Heap)은 <strong>완전 이진 트리 기반의 자료구조로, 부모 노드가 항상 자식 노드보다 크거나(Max-Heap) 작은(Min-Heap) 조건을 만족</strong>합니다.
                         최댓값 또는 최솟값을 O(1)에 조회하고 O(log n)에 삽입·삭제할 수 있어 우선순위 큐의 핵심 구현체로 사용됩니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">힙 조건 (Heap Property)</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시간복잡도</strong> — peek(최댓값 조회) O(1), offer(삽입) O(log n), poll(삭제) O(log n). Build-Heap(n개 원소로 힙 구성)은 O(n). 힙 정렬 전체는 O(n log n).</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">힙이 필요한 이유</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">힙이 필요한 이유</h2>
+                    <p class="overview__lead">
                         힙은 '가장 큰 값(또는 가장 작은 값)을 빠르게 꺼내는' 데 특화된 자료구조입니다. 전체를 정렬해 두는 것보다 약한 규칙(부모가 자식보다 크거나 같다)만 지켜서 삽입과 삭제를 O(log n)에 끝내고, 최댓값 확인은 O(1)로 합니다. 우선순위 큐의 표준 구현이 힙인 이유입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>배열 인덱스 계산</strong> — 인덱스 3인 노드의 왼쪽 자식은 2×3 + 1 = 7, 오른쪽 자식은 8, 부모는 (3 − 1) / 2 = 1입니다(루트인 인덱스 0은 부모가 없습니다).</span>
@@ -162,8 +162,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>힙은 정렬된 배열이다</strong> — 루트가 최댓값(최솟값)이라는 것만 보장합니다. 배열을 순서대로 읽으면 정렬되어 있지 않습니다.</span>
@@ -184,8 +184,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java</strong> — <code>PriorityQueue</code> 문서는 우선순위 힙 기반의 큐이고 기본은 자연 순서(또는 지정한 Comparator)에서 가장 작은 원소를 꺼내며, offer와 poll은 O(log n), peek는 상수 시간이라고 설명합니다. remove(Object)와 contains는 선형 시간이고 스레드에 안전하지 않습니다.</span>
@@ -200,8 +200,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/ds/tree}">트리</a> — 완전 이진 트리의 구조를 먼저 봅니다.</span>
@@ -226,8 +226,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Java PriorityQueue</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html" target="_blank" rel="noopener">PriorityQueue — Java SE 21 API</a></span>
@@ -250,8 +250,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -265,9 +265,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

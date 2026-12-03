@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">cgroups / namespace</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,18 +77,18 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         컨테이너는 가상 머신처럼 운영체제를 따로 띄우지 않고도 프로세스를 독립된 환경처럼 보이게 만듭니다. 이 마법의 바탕에는 리눅스 커널의 두 가지 기능이 있습니다. <strong>namespace</strong>는 프로세스가 볼 수 있는 시스템 자원의 범위를 나누고, <strong>cgroups(control groups)</strong>는 프로세스 그룹이 쓸 수 있는 자원의 양을 제한하고 측정합니다.
                         한마디로 namespace는 "무엇이 보이는가", cgroups는 "얼마나 쓸 수 있는가"를 다룹니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         namespace 덕분에 컨테이너 안의 프로세스는 자기만의 프로세스 목록, 네트워크, 파일 시스템을 가진 것처럼 보입니다. cgroups 덕분에 한 컨테이너가 호스트의 CPU나 메모리를 독점하지 못합니다. 이 둘은 컨테이너 전용 기능이 아니라 리눅스 커널의 일반 기능이고, Docker 같은 도구가 이를 조합해 컨테이너를 만듭니다.
                         이 토픽에서는 PID namespace가 보이는 범위를 나누는 방식, cgroups가 메모리와 CPU를 제한하는 방식, 둘이 합쳐져 컨테이너가 되는 과정을 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">namespace</h3>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>namespace는 시야를, cgroups는 사용량을 나눕니다</strong> — 서로 다른 문제를 푸는 기능이며, 컨테이너는 둘을 함께 씁니다.</span>
@@ -144,13 +144,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">namespace와 cgroups의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">namespace와 cgroups의 배경</h2>
+                    <p class="overview__lead">
                         namespace는 마운트 namespace를 시작으로 UTS, IPC, PID, 네트워크, 사용자 namespace 등이 리눅스 커널에 차례로 더해졌습니다. cgroups는 구글의 엔지니어(Paul Menage 등)가 시작해 리눅스 2.6.24에 처음 포함되었습니다. 이후 이 기능들을 조합해 쉽게 쓰게 해 주는 도구(LXC, Docker 등)가 나오면서 컨테이너가 널리 쓰이게 되었습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PID 번호</strong> — 호스트 PID가 3001, 3002인 컨테이너 A의 프로세스는 컨테이너 안에서 PID 1, 2로 보입니다. 호스트 PID 3101, 3102인 컨테이너 B의 프로세스도 B 안에서 PID 1, 2입니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>namespace가 자원을 제한한다</strong> — namespace는 보이는 범위를 나눌 뿐 사용량을 제한하지 않습니다. 사용량 제한은 cgroups의 일입니다.</span>
@@ -187,8 +187,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Docker 옵션</strong> — docker run의 --memory와 --cpus 옵션은 컨테이너의 cgroup에 메모리와 CPU 상한을 설정합니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — namespace가 나누는 대상인 프로세스가 무엇인지 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 man 페이지</strong> — <a href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener">namespaces(7)</a>, <a href="https://man7.org/linux/man-pages/man7/pid_namespaces.7.html" target="_blank" rel="noopener">pid_namespaces(7)</a>, <a href="https://man7.org/linux/man-pages/man7/cgroups.7.html" target="_blank" rel="noopener">cgroups(7)</a>, <a href="https://man7.org/linux/man-pages/man1/unshare.1.html" target="_blank" rel="noopener">unshare(1)</a></span>
@@ -249,8 +249,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -264,9 +264,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

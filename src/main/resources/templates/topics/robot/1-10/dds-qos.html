@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">DDS QoS(신뢰성·내구성)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         ROS 2 노드를 분명히 만들고 토픽 이름도 타입도 맞췄는데, 구독 노드에 데이터가 하나도 오지 않는 일이 있습니다. 코드에 오류도 없고 발행 노드는 잘 돌고 있습니다. 이럴 때 원인이 될 수 있는 것이 <strong>QoS(Quality of Service)</strong> 설정입니다. QoS는 발행자와 구독자가 데이터를 얼마나 믿을 수 있게, 얼마나 오래 보관하며 주고받을지를 정하는 규칙이고, 두 쪽의 규칙이 서로 맞지 않으면 둘은 연결되지 않습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 토픽에서는 발행자가 제공하고 구독자가 요청하는 QoS가 맞아 연결되는 과정, 센서용 발행자와 기본 구독자처럼 맞지 않아 데이터가 조용히 끊기는 경우, 그리고 내구성(durability) 설정이 늦게 시작한 구독자의 지난 메시지 수신을 가르는 모습을 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">QoS 프로파일</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>QoS는 연결의 조건이기도 합니다</strong> — 토픽 이름과 타입이 같아도 QoS가 호환되지 않으면 발행자와 구독자는 연결되지 않고 데이터가 오가지 않습니다.</span>
@@ -141,13 +141,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
                         ROS 1은 주로 TCP 기반의 자체 전송 방식(TCPROS)으로 통신했고, 무선 환경에서 유실되는 데이터를 다루거나 통신 품질을 세밀하게 조절하기 어려웠습니다. ROS 2는 미션 크리티컬 시스템에서 쓰여 온 DDS(Data Distribution Service) 표준 위에 만들어, DDS가 정의한 풍부한 QoS 정책을 그대로 활용합니다. 그래서 ROS 2의 QoS 정책 이름은 DDS 용어를 따르고, QoS를 코드에 고정하지 않고 파라미터로 열어 두면 같은 프로그램을 안정적인 유선 네트워크와 불안정한 무선 네트워크에서 설정만 바꿔 쓸 수 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>기본 QoS</strong> — 정수 depth만 주고 발행자와 구독자를 만들면 나머지는 기본 프로필이 적용되어 RELIABLE, VOLATILE, KEEP_LAST가 됩니다. 문서의 기본 프로필 depth는 10입니다.</span>
@@ -166,8 +166,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>RELIABLE이면 메시지가 절대 안 사라진다</strong> — RELIABLE은 전송 중 유실을 재전송으로 막을 뿐입니다. KEEP_LAST 이력(depth)이 가득 차서 버려지는 메시지까지 막아 주지는 않습니다.</span>
@@ -188,8 +188,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>센서 드라이버</strong> — 드라이버마다 다릅니다. Ouster 드라이버처럼 센서용 QoS(BEST_EFFORT)로 발행하는 드라이버도 있고 기본 RELIABLE로 발행하는 드라이버도 있습니다. 센서 토픽을 구독하는 코드는 센서용 프로파일(rclpy의 qos_profile_sensor_data, rclcpp의 SensorDataQoS)을 쓰라는 것이 REP 2003의 권장입니다.</span>
@@ -208,8 +208,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a> — QoS가 적용되는 발행-구독 통신의 기본 구조를 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>ROS 2 공식 문서</strong> — <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html" target="_blank" rel="noopener">Quality of Service settings</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Different-Middleware-Vendors.html" target="_blank" rel="noopener">Different ROS 2 middleware vendors</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html" target="_blank" rel="noopener">ROS_DOMAIN_ID</a>, <a href="https://ros.org/reps/rep-2003.html" target="_blank" rel="noopener">REP 2003 (센서 · 지도 QoS)</a></span>
@@ -246,8 +246,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -261,9 +261,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

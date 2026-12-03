@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">I/O 방식</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         I/O 방식은 CPU가 입출력 장치와 데이터를 주고받는 방법입니다.
                         <strong>Programmed I/O → Interrupt-Driven → DMA</strong> 순으로 발전하며
                         CPU 효율이 점진적으로 개선됩니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Programmed I/O</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>방식별 CPU 점유율</strong> — Programmed I/O: 전송 내내 100% / Interrupt-Driven: 명령+ISR 처리만 / DMA: 설정+ISR 처리만 (~0%)</span>
@@ -142,13 +142,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">세 방식이 나뉘는 이유</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">세 방식이 나뉘는 이유</h2>
+                    <p class="overview__lead">
                         입출력 장치는 CPU보다 훨씬 느리고, 언제 끝날지도 장치마다 다릅니다. 완료를 CPU가 직접 기다리면(프로그램 I/O) 그 시간이 낭비되고, 장치가 알려 주게 하면(인터럽트 구동 I/O) 낭비는 줄지만 데이터를 옮기는 일은 여전히 CPU가 합니다. 데이터 이동까지 컨트롤러에 맡긴 것이 DMA입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>4KB 블록 하나를 옮길 때(설명용 계산)</strong> — 4바이트마다 인터럽트가 걸리는 장치라면 4,096 ÷ 4 = 1,024번의 인터럽트가 필요합니다. DMA는 CPU가 전송을 설정하고 끝났을 때 인터럽트를 한 번 받으므로, 인터럽트 횟수가 블록당 1번으로 줄어듭니다.</span>
@@ -159,8 +159,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>DMA를 쓰면 CPU가 전혀 관여하지 않는다</strong> — CPU가 DMA 컨트롤러에 출발지, 목적지, 전송 크기를 설정해야 하고, 끝나면 인터럽트로 알려 줍니다. 빠지는 것은 데이터를 한 단위씩 옮기는 일입니다.</span>
@@ -181,8 +181,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스의 I/O 영역 확인</strong> — <code>cat /proc/iomem</code>은 I/O 메모리 맵(물리 주소 영역)을, <code>cat /proc/ioports</code>는 등록된 I/O 포트 영역을 보여 줍니다.</span>
@@ -197,8 +197,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/interrupt}">인터럽트</a> — I/O 완료를 알리는 인터럽트의 처리 과정을 봅니다.</span>
@@ -219,8 +219,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>DMA API</strong> — <a href="https://docs.kernel.org/core-api/dma-api.html" target="_blank" rel="noopener">Dynamic DMA mapping Guide — The Linux Kernel documentation</a></span>
@@ -256,8 +256,8 @@
                         5단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -271,9 +271,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

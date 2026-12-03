@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">N+1 문제</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         목록을 가져오는 쿼리 1번 뒤에, 목록의 각 항목에 딸린 데이터를 가져오는 쿼리가 항목 수 N번 따로 실행되는 현상이 <strong>N+1 문제</strong>입니다. 데이터가 적을 때는 티가 나지 않다가 데이터가 늘면 거의 같은 모양의 SELECT 문이 수십, 수백 번 반복되며 느려집니다. JPA 같은 ORM을 쓰면 코드에는 반복문 하나만 보이기 때문에 쿼리가 몇 번 나가는지 눈치채기 어렵습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         이 토픽에서는 팀 목록과 팀별 멤버 목록을 예로, N+1이 왜 생기는지, 조인 페치로 쿼리를 1번으로 줄이는 방법과 그 한계(페이징), 지연 로딩을 유지한 채 IN으로 묶어 가져오는 <strong>배치 페치</strong>를 쿼리 횟수를 세며 비교합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">N+1 문제</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>문제는 쿼리 한 번의 느림이 아니라 횟수입니다</strong> — 쿼리 하나하나는 빠르지만 DB와 네트워크를 N번 왕복하면 합쳐서 느려집니다. 데이터가 적은 개발 환경에서는 드러나지 않습니다.</span>
@@ -141,13 +141,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
                         객체지향 언어의 객체 그래프와 관계형 데이터베이스의 테이블 사이에는 구조 차이가 있습니다. 객체에서는 team.getMembers()처럼 참조를 따라가면 되지만, 데이터베이스에서는 그 순간마다 조회 쿼리가 필요합니다. ORM은 이 차이를 숨겨 편리함을 주는 대신, 객체 탐색 한 번이 쿼리 한 번으로 바뀌는 비용을 코드에서 보이지 않게 만듭니다. Jakarta Persistence(JPA) 명세는 연관의 기본 로딩 방식과 fetch 전략을 정하고, Hibernate 같은 구현체가 그에 맞춰 SQL을 만듭니다. N+1은 Hibernate, Rails, MyBatis 같은 여러 ORM과 매퍼의 문서에서 같은 이름으로 다루는 고전적인 성능 문제입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>쿼리 수</strong> — 팀 N개의 멤버를 지연 로딩으로 읽으면 쿼리는 1 + N번입니다. 팀 5개는 6번, 100개는 101번, 1,000개는 1,001번입니다.</span>
@@ -166,8 +166,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>즉시 로딩(EAGER)으로 바꾸면 해결된다</strong> — JPQL로 목록을 조회하면 연관 엔티티를 가져오는 쿼리가 항목마다(서로 다른 연관 엔티티 수만큼) 따로 나가는 모양은 그대로입니다. 오히려 필요 없는 곳에서도 연관 데이터를 읽게 되어 문제가 넓어집니다.</span>
@@ -188,8 +188,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Spring Data JPA</strong> — 쿼리 메서드에 @EntityGraph(attributePaths = ...)를 붙이거나 @Query에 join fetch를 써서 연관을 함께 로딩합니다. 프로젝트 전역으로는 spring.jpa.properties.hibernate.default_batch_fetch_size를 설정해 둡니다.</span>
@@ -208,8 +208,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/sql-join}">SQL JOIN</a> — join fetch가 쿼리에 싣는 조인이 어떤 결과 행을 만드는지 봅니다.</span>
@@ -230,8 +230,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Hibernate</strong> — <a href="https://docs.hibernate.org/orm/current/userguide/html_single/#fetching" target="_blank" rel="noopener">Hibernate ORM User Guide: Fetching</a></span>
@@ -250,8 +250,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -265,9 +265,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">우선순위 역전</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,18 +77,18 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         우선순위 스케줄링에서는 우선순위가 높은 작업이 낮은 작업보다 먼저 CPU를 받습니다. 그런데 두 작업이 락(자물쇠)으로 보호된 같은 자원을 함께 쓰면 이 질서가 뒤집힐 수 있습니다. 낮은 우선순위 작업이 락을 쥔 채 실행되고 있을 때 높은 우선순위 작업이 같은 락을 기다리게 되면, 높은 작업은 낮은 작업이 락을 풀 때까지 진행하지 못합니다.
                         여기에 락과 상관없는 <strong>중간 우선순위 작업</strong>이 끼어들어 낮은 작업을 계속 밀어내면, 낮은 작업은 락을 풀지 못하고 높은 작업은 중간 작업이 끝날 때까지 기다리게 됩니다. 우선순위가 가장 높은 작업이 가장 늦게 진행하는 이 현상을 <strong>우선순위 역전(priority inversion)</strong>이라고 부릅니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         우선순위 역전은 제때 끝나야 하는 실시간 시스템에서 특히 위험합니다. 대표적인 해결책은 <strong>우선순위 상속(priority inheritance)</strong>으로, 락을 쥔 낮은 작업이 그 락을 기다리는 높은 작업의 우선순위를 임시로 물려받아 중간 작업에 밀리지 않고 빨리 락을 풀게 합니다.
                         이 토픽에서는 역전이 생기는 과정, 상속이 이를 막는 과정, 두 경우 높은 작업의 응답 시간 차이를 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">우선순위 스케줄링</h3>
@@ -121,7 +121,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>셋이 모여야 생깁니다</strong> — 낮은 작업이 쥔 락, 그 락을 기다리는 높은 작업, 락과 무관하게 실행 가능한 중간 작업이 함께 있어야 합니다.</span>
@@ -144,13 +144,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">우선순위 역전의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">우선순위 역전의 배경</h2>
+                    <p class="overview__lead">
                         우선순위 역전은 락을 쓰는 우선순위 기반 스케줄링에서 오래전부터 알려진 문제입니다. 1990년 Sha, Rajkumar, Lehoczky가 IEEE Transactions on Computers 논문에서 우선순위 상속 프로토콜과 우선순위 상한 프로토콜을 분석·정리했고, 1997년 화성 탐사선 패스파인더에서 이 문제로 시스템이 반복해서 재설정된 사례가 널리 알려지면서 실시간 시스템 설계의 대표 교훈이 되었습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시간 단위 예시</strong> — 낮은 작업 L이 t=0에 시작해 t=1에 락을 잡고, 높은 작업 H가 t=2에 도착해 t=3에 같은 락을 기다리고, 중간 작업 M이 t=3에 도착합니다(시간 단위는 예시이고, 칸 번호 t에서 실행한 작업은 t+1 시점에 끝납니다).</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>락만 있으면 우선순위 역전이 생긴다</strong> — 락을 기다리는 동안 낮은 작업 때문에 느려지는 것은 길이가 정해진 대기(제한된 역전)라 피할 수 없고, 중간 작업이 끼어 지연이 제한 없이 늘어날 때 심각한 문제가 됩니다.</span>
@@ -187,8 +187,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>POSIX 스레드</strong> — pthread_mutexattr_setprotocol로 뮤텍스의 프로토콜을 PTHREAD_PRIO_INHERIT(우선순위 상속)나 PTHREAD_PRIO_PROTECT(우선순위 상한)로 정할 수 있습니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — 우선순위 스케줄링과 선점의 기본을 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>논문</strong> — Sha, Rajkumar, Lehoczky, "Priority Inheritance Protocols: An Approach to Real-Time Synchronization", IEEE Transactions on Computers 39(9), 1990</span>
@@ -253,8 +253,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -268,9 +268,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

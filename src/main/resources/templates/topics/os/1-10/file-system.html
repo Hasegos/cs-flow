@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">파일 시스템</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,14 +76,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         파일 시스템은 <strong>데이터를 파일 단위로 저장하고 디렉토리로 계층 구조를 만들어 관리하는 OS의 핵심 기능</strong>입니다.
                         inode 기반(Linux ext4)과 FAT 기반(Windows FAT32/exFAT)이 대표적인 두 가지 방식입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">inode (Index Node)</h3>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>블록 포인터 구조</strong> — 전통적 Unix inode(ext2·ext3)는 직접 포인터(12개), 1단계 간접 포인터, 2단계 간접 포인터, 3단계 간접 포인터로 구성됩니다. 블록 크기 4KB 기준으로 이론상 수 TB 크기의 파일까지 가리킬 수 있습니다(숫자로 확인하기의 계산 참고). ext4는 이 방식 대신 연속된 블록 범위를 묶어 표현하는 extent를 쓸 수 있어 대용량 파일에서 더 효율적입니다.</span>
@@ -136,13 +136,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">파일 시스템이 하는 일</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">파일 시스템이 하는 일</h2>
+                    <p class="overview__lead">
                         디스크는 번호가 매겨진 블록의 모음일 뿐이라서, 이름이 있는 파일과 디렉토리 계층으로 보이게 하려면 어떤 블록이 어떤 파일의 것인지 기록하는 구조가 필요합니다. 파일 시스템은 이 기록과 빈 공간 관리, 접근 권한, 충돌 뒤 복구를 맡습니다. 리눅스는 여러 종류의 파일 시스템을 VFS라는 공통 계층 아래에서 같은 인터페이스로 다룹니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>inode 블록 포인터가 가리키는 크기(계산)</strong> — 블록이 4KB이고 포인터가 4바이트이면 한 블록에 포인터가 1,024개 들어갑니다. 직접 포인터 12개는 48KB, 1단계 간접은 1,024 × 4KB = 4MB, 2단계 간접은 1,024² × 4KB = 4GB, 3단계 간접은 1,024³ × 4KB = 4TB를 가리킬 수 있습니다.</span>
@@ -161,8 +161,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파일 이름은 inode에 저장된다</strong> — 이름은 디렉토리 항목에 있고 inode에는 크기, 권한, 시각, 블록 위치 같은 메타데이터가 있습니다. 그래서 같은 inode에 이름이 여러 개일 수 있습니다.</span>
@@ -183,8 +183,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>확인 명령</strong> — <code>ls -i</code>로 inode 번호를, <code>stat</code>으로 inode의 메타데이터를, <code>df -i</code>로 inode 사용량을 볼 수 있습니다. ext2·ext3·ext4처럼 inode 수가 만들 때 정해지는 파일 시스템에서는 파일이 적어도 inode가 바닥나면 새 파일을 만들 수 없습니다.</span>
@@ -203,8 +203,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/system-call}">시스템 콜</a> — open, read, write가 파일 시스템으로 가는 길을 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>inode(7)</strong> — <a href="https://man7.org/linux/man-pages/man7/inode.7.html" target="_blank" rel="noopener">inode(7) — Linux manual page</a></span>
@@ -269,8 +269,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -284,9 +284,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

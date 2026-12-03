@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">TCP/IP</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,15 +77,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         TCP(Transmission Control Protocol)는 <strong>연결 지향적이고 신뢰성 있는 데이터 전송</strong>을 보장하는 프로토콜입니다.
                         연결 수립 시 3-way handshake, 연결 종료 시 4-way termination을 사용하며
                         흐름 제어·혼잡 제어·순서 보장을 통해 정확한 데이터 전달을 실현합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">3-way Handshake</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>TIME_WAIT (2MSL)</strong> — 연결을 먼저 닫은 쪽(이 그림에서는 클라이언트)이 마지막 ACK를 보낸 뒤 2×MSL(Maximum Segment Lifetime) 동안 TIME_WAIT 상태를 유지합니다. RFC 9293은 MSL을 2분으로 가정하지만 구현마다 다릅니다. 마지막 ACK가 손실되면 서버가 FIN을 재전송하며, 이때 재응답할 수 있도록 소켓을 열어둡니다.</span>
@@ -138,13 +138,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">TCP가 해결하려는 문제</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">TCP가 해결하려는 문제</h2>
+                    <p class="overview__lead">
                         인터넷의 기반인 IP는 패킷을 최선을 다해 전달할 뿐, 도착과 순서를 보장하지 않습니다. TCP는 그 위에서 번호 매기기, 확인 응답, 재전송, 흐름 제어, 혼잡 제어로 '순서대로 빠짐없이 도착하는 바이트 스트림'처럼 보이게 만드는 프로토콜입니다. 현재 사양은 2022년 RFC 9293에 정리되어 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시퀀스 번호가 한 바퀴 도는 시간</strong> — 시퀀스 번호는 32비트라서 2³² = 4,294,967,296바이트마다 한 바퀴를 돕니다. 초당 125MB(1Gbps)로 보내면 약 34초, 10Gbps면 약 3.4초입니다. 그래서 고속 환경에서는 오래된 패킷을 가려내는 별도 장치가 필요합니다.</span>
@@ -163,8 +163,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>TCP는 메시지 경계를 지켜 준다</strong> — TCP는 바이트 스트림입니다. 한 번 send한 데이터가 한 번에 recv되리라는 보장이 없어서 응용 계층에서 길이나 구분자로 메시지 경계를 정해야 합니다.</span>
@@ -185,8 +185,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Linux 소켓 설정</strong> — <code>tcp(7)</code> 매뉴얼은 <code>tcp_keepalive_time</code>의 기본값이 7200초(2시간)라고 설명합니다. <code>ss</code> 명령으로 소켓 상태(TIME_WAIT 등)를 볼 수 있습니다.</span>
@@ -201,8 +201,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/osi-model}">OSI 7계층</a> — TCP가 속한 전송 계층의 위치를 봅니다.</span>
@@ -227,8 +227,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>TCP 사양</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9293" target="_blank" rel="noopener">RFC 9293 — Transmission Control Protocol (TCP)</a></span>
@@ -255,8 +255,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -270,9 +270,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">SQL JOIN</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         SQL JOIN은 <strong>두 개 이상의 테이블을 하나의 결과로 합치는</strong> 방법입니다.
                         USERS와 ORDERS처럼 외래키로 연결된 테이블이 있을 때, 어느 쪽 데이터를 기준으로 얼마나 남길지에 따라
                         <strong>INNER / LEFT / RIGHT / FULL</strong> 네 가지 방식으로 나뉩니다. 벤 다이어그램으로 생각하면
                         이해하기 쉽습니다(다만 비유일 뿐입니다) — 두 원 중 어느 부분을 결과로 남기느냐의 차이일 뿐입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">INNER JOIN</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>주문이 없는 사용자</strong> — 이 시각화의 USERS에는 주문이 하나도 없는 사용자(지우)가 있습니다. 이 사용자가 INNER JOIN과 LEFT JOIN에서 어떻게 다르게 처리되는지가 핵심입니다.</span>
@@ -138,13 +138,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">JOIN이 하는 일</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">JOIN이 하는 일</h2>
+                    <p class="overview__lead">
                         개념적으로 JOIN은 두 테이블의 모든 행 조합(곱집합)을 만든 뒤 JOIN 조건에 맞는 조합만 남기는 연산입니다. 그 위에서 OUTER JOIN은 조건에 맞는 짝이 없는 행도 NULL로 채워 남깁니다. 실제로 DB가 곱집합을 다 만들지는 않고 해시나 인덱스 같은 방법으로 같은 결과를 더 빠르게 계산합니다. <code>JOIN ... ON</code> 형태의 명시적 구문은 SQL-92에서 도입되었다고 알려져 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>곱집합의 크기</strong> — USERS가 100행, ORDERS가 1,000행이면 모든 조합은 100 × 1,000 = 100,000행입니다. 조건에 맞는 행만 남기므로 INNER JOIN 결과는 보통 이보다 훨씬 작습니다.</span>
@@ -159,8 +159,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>JOIN은 벤 다이어그램의 집합 연산이다</strong> — 벤 다이어그램은 어느 쪽 행이 남는지 이해하는 비유일 뿐입니다. JOIN은 행을 조건으로 짝짓는 연산이라, 한 행이 여러 행과 짝지어지면 결과 행이 늘어납니다.</span>
@@ -181,8 +181,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>PostgreSQL의 실행 계획</strong> — EXPLAIN 결과에 Nested Loop, Hash Join, Merge Join 같은 노드 이름으로 어떤 방식이 선택되었는지 나옵니다.</span>
@@ -197,8 +197,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/rdbms-basic}">RDBMS 기초</a> — JOIN의 바탕이 되는 기본키와 외래키를 봅니다.</span>
@@ -223,8 +223,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>조인 튜토리얼</strong> — <a href="https://www.postgresql.org/docs/current/tutorial-join.html" target="_blank" rel="noopener">Joins Between Tables — PostgreSQL Documentation</a></span>
@@ -243,8 +243,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -258,9 +258,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

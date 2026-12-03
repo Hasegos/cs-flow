@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">테이블 파티셔닝</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         테이블 파티셔닝은 논리적으로 하나인 큰 테이블을 파티션 키 기준으로 더 작은 물리 조각(파티션)으로 나누어 저장하는 방법입니다. 응용 프로그램은 여전히 테이블 하나를 조회하지만, 데이터베이스는 행을 키 값에 맞는 파티션에 넣고, WHERE에 파티션 키 조건이 있으면 조회할 때 필요한 파티션만 읽습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         PostgreSQL 문서는 파티셔닝의 이점으로 자주 쓰는 행이 한두 파티션에 모여 있을 때의 조회 성능, 파티션을 붙이고 떼는 방식으로 하는 대량 적재와 삭제, 잘 쓰지 않는 데이터의 저렴한 저장소 이동을 듭니다. 이 토픽에서는 Range, List, Hash 세 분할 방식, 파티션 프루닝, 파티셔닝과 샤딩의 차이를 시각화로 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">파티션과 파티션 키</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>조회가 필요한 파티션만 읽습니다</strong> — WHERE에 파티션 키 조건이 있으면 나머지 파티션은 계획에서 빠져 읽을 데이터가 줄어듭니다.</span>
@@ -141,16 +141,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">파티셔닝의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">파티셔닝의 배경</h2>
+                    <p class="overview__lead">
                         테이블이 서버 메모리보다 클 정도로 매우 커지면 인덱스가 커지고 정리 작업이 오래 걸리며, 보관 기간이 지난 데이터를 지우는 일 자체가 부담이 됩니다. 한 테이블을 나눠서 다루면 이런 작업을 조각 단위로 할 수 있습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         PostgreSQL은 10 버전부터 PARTITION BY로 Range와 List를 선언하는 선언적 파티셔닝을 제공하고, 11 버전에서 Hash 파티셔닝이 추가되었습니다. MySQL도 RANGE, LIST, HASH, KEY 같은 파티셔닝을 지원합니다. 구체적인 문법과 제약은 데이터베이스마다 다르고, MySQL도 모든 유니크 키가 파티셔닝에 쓰는 열을 포함해야 합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Range 4개</strong> — 주문 24행을 month로 나누면 1월부터 4월까지 6, 5, 7, 6행입니다. 파티션 크기가 달라도 합은 항상 24행입니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>파티션을 나누면 모든 조회가 빨라진다</strong> — WHERE에 파티션 키 조건이 있어 프루닝이 될 때 이점이 큽니다. 키 조건이 없으면 모든 파티션을 읽고, 파티션 수가 많으면 계획 수립 비용이 늘 수 있습니다.</span>
@@ -195,8 +195,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>로그와 이벤트 테이블</strong> — 시간 순으로 쌓이는 데이터를 월별이나 일별 Range 파티션으로 나누고, 보관 기간이 지난 파티션을 삭제합니다.</span>
@@ -211,8 +211,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/sharding}">샤딩</a> — 데이터를 여러 서버에 나누는 방식과 파티셔닝의 차이를 봅니다.</span>
@@ -233,8 +233,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/ddl-partitioning.html" target="_blank" rel="noopener">PostgreSQL: Table Partitioning</a></span>
@@ -257,8 +257,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -272,9 +272,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

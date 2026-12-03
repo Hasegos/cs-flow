@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">동적 프로그래밍 기초</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,14 +77,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         동적 프로그래밍(Dynamic Programming, DP)은 <strong>큰 문제를 작은 부분 문제로 나누고, 그 결과를 저장해 재사용</strong>함으로써
                         중복 계산을 없애는 알고리즘 설계 기법입니다. 여기서는 피보나치 수열을 예제로 완전 탐색 → 메모이제이션 → 타뷸레이션 순서로 비교합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">최적 부분 구조</h3>
@@ -117,7 +117,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>DP를 적용할 수 있는 조건</strong> — 문제가 최적 부분 구조와 중복 부분 문제라는 두 성질을 모두 만족해야 DP로 효율을 얻을 수 있습니다. 부분 문제가 겹치지 않는다면(예: 단순 분할 정복인 병합 정렬) 캐시가 의미 없습니다.</span>
@@ -137,13 +137,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">피보나치로 보는 동적 프로그래밍</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">피보나치로 보는 동적 프로그래밍</h2>
+                    <p class="overview__lead">
                         동적 프로그래밍은 같은 부분 문제를 여러 번 계산하는 낭비를 저장으로 없애는 방법입니다. 이 토픽은 가장 작은 예인 피보나치로 '저장하지 않을 때'와 '저장할 때'의 차이를 숫자로 보여 줍니다. 배낭 문제 같은 2차원 DP는 <a th:href="@{/algo/dp-basic}">DP 기초</a> 토픽에서 이어집니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>fib(40)의 호출 횟수</strong> — 저장 없이 재귀로 fib(40)을 구하면 함수가 331,160,281번 호출됩니다(호출 수 = 2 × fib(41) − 1). 서로 다른 부분 문제는 fib(0)부터 fib(40)까지 41개뿐입니다.</span>
@@ -162,8 +162,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>DP는 재귀에 캐시를 붙이는 기법일 뿐이다</strong> — 반은 맞습니다. 메모이제이션이 그렇습니다. 하지만 표를 채우는 bottom-up 방식은 재귀 없이 부분 문제를 순서대로 풀어 올라갑니다.</span>
@@ -184,8 +184,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Python</strong> — <code>functools.cache</code>는 같은 인자로 다시 호출하면 저장된 결과를 돌려줍니다(인자는 해시 가능해야 합니다). <code>lru_cache</code>는 기본 maxsize가 128이라 오래 쓰지 않은 결과가 버려질 수 있습니다.</span>
@@ -200,8 +200,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/algo/dp-basic}">DP 기초</a> — 2차원 DP인 배낭 문제로 이어서 봅니다.</span>
@@ -226,8 +226,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Python functools</strong> — <a href="https://docs.python.org/3/library/functools.html" target="_blank" rel="noopener">functools — Higher-order functions and operations on callable objects — Python documentation</a></span>
@@ -246,8 +246,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -261,9 +261,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

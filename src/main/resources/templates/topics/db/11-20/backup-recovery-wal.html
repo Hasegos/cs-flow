@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">백업 / 복구(WAL)</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,16 +76,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         WAL(Write-Ahead Logging)은 데이터 파일의 변경을 디스크에 쓰기 전에 그 변경 내용을 로그에 먼저 기록하는 방식입니다. 기본 설정에서 커밋은 로그가 디스크에 닿으면 완료되고, 장애가 나도 로그를 재생해 커밋된 변경을 복구할 수 있습니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         백업과 복구는 이 로그를 한 단계 더 활용합니다. 정기적으로 받은 베이스 백업에 보관해 둔 WAL을 이어서 재생하면 원하는 시점의 상태로 되돌릴 수 있고, 이를 PITR(Point-In-Time Recovery)이라 합니다. 이 토픽에서는 WAL의 쓰기 순서, 장애 뒤 재생 과정, PITR을 시각화로 확인합니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">WAL 원칙</h3>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>기본 설정에서 커밋은 로그가 디스크에 닿으면 끝납니다</strong> — 데이터 페이지를 여기저기 쓰지 않고 로그를 순서대로 기록하면 되므로, 변경이 많아도 커밋 비용을 줄일 수 있습니다.</span>
@@ -141,16 +141,16 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">WAL과 백업의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">WAL과 백업의 배경</h2>
+                    <p class="overview__lead">
                         변경을 로그에 먼저 기록해 장애에서 복구한다는 발상은 데이터베이스 복구 이론의 기본입니다. 모한(C. Mohan) 등이 1992년에 발표한 ARIES 알고리즘이 WAL을 바탕으로 한 복구 방식을 체계적으로 정리했고, IBM DB2 등 여러 시스템에 구현되었습니다. ARIES는 로그 재생(redo)과 미완료 트랜잭션 되돌리기(undo)를 결합하고, PostgreSQL은 undo 단계 없이 MVCC 규칙으로 커밋되지 않은 변경을 보이지 않게 둡니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         PostgreSQL은 WAL을 크래시 복구뿐 아니라 복제와 PITR에도 사용합니다. 백업에는 SQL 문으로 데이터를 내보내는 논리 백업(pg_dump)과 파일을 복사하는 물리 백업(pg_basebackup)이 있고, PITR은 물리 백업과 WAL 아카이브를 이용합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>장애 직전</strong> — T1이 x를 2로 바꿔 커밋했고 T2는 y를 9로 바꿨지만 커밋하지 못했습니다. 데이터 파일은 아직 x = 1, y = 5입니다.</span>
@@ -165,8 +165,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>커밋하면 데이터 파일에 바로 쓰인다</strong> — 커밋은 로그가 디스크에 닿으면 끝나고, 데이터 파일은 나중에 체크포인트(와 백그라운드 라이터)가 반영합니다.</span>
@@ -191,8 +191,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">활용 분야</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">활용 분야</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>장애 복구</strong> — 서버 비정상 종료 뒤 재시작만으로 커밋된 데이터가 복원됩니다.</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/db/transaction}">트랜잭션</a> — 커밋과 내구성(ACID의 D)을 봅니다.</span>
@@ -229,8 +229,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/wal-intro.html" target="_blank" rel="noopener">PostgreSQL: Write-Ahead Logging (WAL)</a></span>
@@ -265,8 +265,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -280,9 +280,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

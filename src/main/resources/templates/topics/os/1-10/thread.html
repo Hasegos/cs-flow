@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">스레드</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -78,15 +78,15 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         스레드(Thread)는 <strong>프로세스 내부의 실행 단위</strong>입니다.
                         하나의 프로세스는 여러 스레드를 가질 수 있으며, 스레드들은 Code·Data·Heap 영역을 공유하고 Stack과 레지스터만 독립적으로 유지합니다.
                         이 구조 덕분에 프로세스보다 훨씬 가볍게 생성·전환할 수 있습니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스레드 구성 요소</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>TCB (Thread Control Block)</strong> — 프로세스의 PCB에 대응하는 스레드 단위 자료구조. TID, 스택 포인터, PC, 레지스터 스냅샷, 상태(Running/Ready/Blocked), 우선순위 등을 저장합니다.</span>
@@ -143,13 +143,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">스레드는 왜 필요한가</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">스레드는 왜 필요한가</h2>
+                    <p class="overview__lead">
                         프로세스마다 주소 공간이 따로라서 프로세스 사이에서 데이터를 나누려면 IPC가 필요합니다. 스레드는 같은 프로세스 안에서 주소 공간을 공유하는 실행 흐름이라, 같은 메모리를 직접 읽고 쓰며 협력할 수 있습니다. 대신 공유하는 만큼 동기화 문제가 따라옵니다. 리눅스의 POSIX 스레드 사용법은 pthreads(7) 매뉴얼에 정리되어 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>스택 메모리 예약</strong> — 스레드 스택 크기를 1MB로 잡고 스레드를 1,000개 만들면 약 1,000MB, 곧 약 1GB의 가상 메모리를 스택용으로 예약합니다. 물리 메모리 사용량은 실제로 쓴 스택 크기에 따라 달라집니다.</span>
@@ -168,8 +168,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>스레드가 많을수록 빨라진다</strong> — 코어 수를 넘으면 컨텍스트 스위칭과 메모리 비용이 늘고, 병렬화하지 못하는 부분이 한계를 정합니다. I/O 대기가 많은 작업만 스레드를 늘리면 이득이 있습니다.</span>
@@ -190,8 +190,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>스레드 확인</strong> — 리눅스에서 <code>ps -eLf</code>는 스레드를 한 줄씩 보여 주고, <code>top -H</code>는 스레드 단위로 CPU 사용을 보여 줍니다. NPTL 구현은 pthreads(7) 매뉴얼이 설명합니다.</span>
@@ -206,8 +206,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/os/process}">프로세스</a> — 스레드의 바탕이 되는 프로세스와 PCB를 봅니다.</span>
@@ -236,8 +236,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>pthreads</strong> — <a href="https://man7.org/linux/man-pages/man7/pthreads.7.html" target="_blank" rel="noopener">pthreads(7) — Linux manual page</a></span>
@@ -268,8 +268,8 @@
 
             <!-- 탭 2: 작동 원리 (시각화) -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -283,9 +283,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

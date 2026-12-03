@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">캐시 메모리</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         캐시 메모리(Cache Memory)는 CPU와 주기억장치(RAM) 사이에 위치한
                         <strong>초고속 임시 저장 공간</strong>입니다.
                         CPU가 자주 쓰는 데이터를 미리 담아두어 메모리 접근 속도 차이를 극복하고
                         전체 성능을 끌어올립니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">캐시 히트 (Cache Hit)</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>히트율 (Hit Rate)</strong> — 전체 메모리 접근 중 캐시 히트 비율입니다. 히트율이 높을수록 성능이 좋습니다. 실제 값은 프로그램의 접근 패턴과 캐시 구성에 따라 크게 달라집니다.</span>
@@ -143,18 +143,18 @@
                     </div>
 
 
-                    <h2 class="overview-heading">캐시가 나온 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">캐시가 나온 배경</h2>
+                    <p class="overview__lead">
                         1965년 모리스 윌크스(Maurice Wilkes)가 '슬레이브 메모리(slave memory)'라는 이름으로 큰 주기억장치 앞에 작고 빠른 메모리를 두는 개념을 제안했고, 상용 컴퓨터에 캐시를 넣은 초기 사례로는 1960년대 후반의 IBM System/360 모델 85가 알려져 있습니다. 오늘날 CPU와 메모리의 속도 차이가 커서, 캐시가 없으면 메모리 접근 대기가 성능을 크게 좌우합니다. 캐시는 <strong>SRAM</strong>으로 만들고 주기억장치는 보통 <strong>DRAM</strong>으로 만듭니다.
                     </p>
 
-                    <h2 class="overview-heading">캐시는 주소를 이렇게 나눠 봅니다</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">캐시는 주소를 이렇게 나눠 봅니다</h2>
+                    <p class="overview__lead">
                         캐시는 메모리 주소를 <strong>태그(tag) · 인덱스(index) · 오프셋(offset)</strong> 세 부분으로 나눠 해석합니다. 오프셋은 캐시 라인 안의 위치, 인덱스는 어느 세트에 있는지, 태그는 그 자리에 있는 라인이 찾는 주소의 것이 맞는지 확인하는 값입니다. 예를 들어 32KB, 8-way, 라인 64바이트 캐시(예: Intel Skylake, AMD Zen 4의 L1 데이터 캐시 구성)는 세트가 32768 ÷ (64 × 8) = 64개이므로 오프셋 6비트, 인덱스 6비트를 쓰고 나머지 상위 비트가 태그입니다.
                     </p>
 
-                    <h2 class="overview-heading">캐시 미스의 세 가지 종류</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">캐시 미스의 세 가지 종류</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>강제 미스(Compulsory)</strong> — 그 블록을 처음 접근해서 캐시에 없는 경우입니다. 캐시가 아무리 커도 피할 수 없습니다.</span>
@@ -169,8 +169,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>캐시는 읽기만 빠르게 해 준다</strong> — 쓰기도 캐시를 거칩니다. Write-Back 방식은 캐시 라인에 더티(dirty) 비트를 두고, 그 라인이 쫓겨날 때에만 메모리에 써서 메모리 쓰기 횟수를 줄입니다.</span>
@@ -191,8 +191,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>lscpu</strong> — CPU의 L1d, L1i, L2, L3 캐시 크기를 보여줍니다(man 문서에 따르면 전체 CPU를 요약한 값입니다).</span>
@@ -207,8 +207,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a> — 캐시가 계층 안에서 차지하는 위치와 평균 접근 시간 계산을 봅니다.</span>
@@ -233,8 +233,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>lscpu</strong> — <a href="https://man7.org/linux/man-pages/man1/lscpu.1.html" target="_blank" rel="noopener">lscpu(1) — Linux manual page</a></span>
@@ -274,8 +274,8 @@
                         7단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -289,9 +289,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

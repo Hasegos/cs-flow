@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">인터럽트</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         인터럽트(Interrupt)는 CPU가 현재 작업을 수행하는 도중
                         <strong>긴급한 이벤트가 발생했음을 알리는 신호</strong>입니다.
                         CPU는 하던 일을 잠시 중단하고 해당 이벤트를 처리한 뒤, 원래 작업으로 돌아옵니다.
                         운영체제와 하드웨어 간 효율적인 소통의 핵심 메커니즘입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">하드웨어 인터럽트</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>컨텍스트 저장</strong> — 인터럽트 발생 시 CPU는 복귀에 필요한 최소한의 상태(32비트 x86은 EIP, CS, EFLAGS 등)를 스택에 저장하고, 나머지 레지스터는 ISR이 필요하면 직접 저장합니다. ISR 종료 후 이를 복원해 원래 작업을 재개합니다.</span>
@@ -143,13 +143,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">인터럽트의 종류와 번호</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">인터럽트의 종류와 번호</h2>
+                    <p class="overview__lead">
                         x86에서 인터럽트와 예외는 0~255번 벡터 번호로 구분됩니다. 인텔 설명서에서 0~31번은 아키텍처가 정의한 예외와 인터럽트용으로 예약되어 있고, 32~255번은 운영체제와 장치가 쓸 수 있는 번호입니다. 예를 들어 0번은 0으로 나누기 오류(#DE), 14번은 페이지 폴트(#PF)입니다. 마스크로 막을 수 없는 NMI(Non-Maskable Interrupt)도 따로 있습니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>IVT 크기</strong> — x86 실제 모드의 인터럽트 벡터 테이블은 256개 항목에 항목당 4바이트(오프셋과 세그먼트 각 2바이트)여서 1KB입니다.</span>
@@ -164,8 +164,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>인터럽트와 예외는 같은 것이다</strong> — 하드웨어 인터럽트는 CPU 바깥 장치가 비동기로 일으키고, 예외는 실행 중인 명령어 때문에 CPU 안에서 동기로 일어납니다. 둘 다 같은 벡터 테이블을 거쳐 처리되어서 비슷해 보일 뿐입니다.</span>
@@ -186,8 +186,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스 인터럽트 통계</strong> — <code>cat /proc/interrupts</code>를 실행하면 인터럽트 번호별로 CPU마다 처리한 횟수를 볼 수 있습니다. 키보드를 누르거나 네트워크로 패킷을 받을 때 해당 줄의 숫자가 늘어나는 것을 확인할 수 있습니다.</span>
@@ -202,8 +202,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/arch/io-methods}">I/O 방식</a> — 인터럽트 구동 I/O와 DMA를 비교합니다.</span>
@@ -224,8 +224,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>/proc/interrupts</strong> — <a href="https://man7.org/linux/man-pages/man5/proc_interrupts.5.html" target="_blank" rel="noopener">proc_interrupts(5) — Linux manual page</a></span>
@@ -261,8 +261,8 @@
                         6단계
                     </span>
                 </div>
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -276,9 +276,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

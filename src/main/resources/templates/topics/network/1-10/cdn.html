@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">CDN</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,14 +76,14 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         CDN(Content Delivery Network)은 <strong>전 세계 여러 위치에 분산된 엣지 서버를 통해 사용자에게 가장 가까운 서버에서 콘텐츠를 전달하는 네트워크</strong>입니다.
                         정적 파일, 이미지, 동영상을 캐싱해 응답 속도를 높이고 오리진 서버의 부하를 줄입니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">엣지 서버와 PoP</h3>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Anycast 라우팅</strong> — CDN은 동일한 IP 주소를 여러 PoP가 공유합니다. 사용자 요청은 BGP 경로 기준으로 가까운 PoP로 전달됩니다. 여기서 가깝다는 것은 네트워크 경로 기준이라 지리적으로 가장 가까운 곳과 다를 수 있습니다.</span>
@@ -132,13 +132,13 @@
                     </div>
 
 
-                    <h2 class="overview-heading">거리는 줄일 수 없지만 콘텐츠는 옮길 수 있다</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">거리는 줄일 수 없지만 콘텐츠는 옮길 수 있다</h2>
+                    <p class="overview__lead">
                         신호가 먼 거리를 오가는 데는 물리적 시간이 듭니다. 사용자와 오리진 서버 사이를 줄일 수 없다면, 콘텐츠의 사본을 사용자 가까이에 두면 됩니다. CDN은 이렇게 여러 지역에 엣지 서버를 두고 응답을 캐시해서 지연을 줄이고 오리진의 부하를 덜어 주는 서비스입니다. 캐시가 언제까지 유효하고 어떻게 재검증하는지는 HTTP 캐시 표준인 RFC 9111이 정합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>거리가 만드는 지연(가정)</strong> — 광섬유 안에서 빛이 진공의 약 3분의 2 속도, 곧 초당 약 20만km로 간다고 보면, 서울에서 약 9,000km 떨어진 서버까지 편도 약 45ms, 왕복 약 90ms가 이론상 하한입니다. 실제 경로는 직선이 아니고 장비를 거치므로 더 큽니다.</span>
@@ -157,8 +157,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>CDN은 정적 파일만 빠르게 한다</strong> — 캐시할 수 없는 동적 응답도 엣지에서 TLS를 끝내고 오리진과 연결을 유지해 주면 연결 설정 지연을 줄일 수 있습니다.</span>
@@ -179,8 +179,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>캐시 상태 확인</strong> — Cloudflare 문서는 응답 헤더 <code>CF-Cache-Status</code>로 HIT, MISS 같은 캐시 상태를 알려 준다고 설명합니다. <code>curl -I 주소</code>로 확인할 수 있습니다.</span>
@@ -195,8 +195,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/dns}">DNS</a> — DNS로 가까운 엣지를 고르는 방식을 봅니다.</span>
@@ -221,8 +221,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>HTTP 캐시</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9111" target="_blank" rel="noopener">RFC 9111 — HTTP Caching</a></span>
@@ -249,8 +249,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -264,9 +264,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

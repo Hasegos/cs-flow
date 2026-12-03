@@ -37,7 +37,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">유니 / 멀티 / 브로드캐스트</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -77,16 +77,16 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         네트워크에서 데이터를 보낼 때 가장 먼저 정해야 할 것은 "누구에게 보내는가"입니다. 한 명에게만 보낼 수도 있고, 같은 네트워크의 모두에게 보낼 수도 있고, 관심 있는 그룹에게만 보낼 수도 있습니다. 이 세 가지가 <strong>유니캐스트(unicast)</strong>, <strong>브로드캐스트(broadcast)</strong>, <strong>멀티캐스트(multicast)</strong>입니다. 각각 목적지 주소의 종류와 전달 범위가 다르고, 같은 데이터를 여럿에게 보낼 때 드는 비용도 크게 다릅니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         유니캐스트는 송신자와 수신자가 1:1로 통신하는 방식으로, 웹 접속처럼 대부분의 인터넷 통신이 여기에 속합니다. 브로드캐스트는 같은 브로드캐스트 도메인의 모든 호스트에게 보내는 방식이고, ARP 요청이나 DHCP Discover가 대표 예입니다. 멀티캐스트는 특정 그룹에 가입한 호스트에게만 한 번의 전송으로 데이터를 전달하는 방식으로, 실시간 영상 배포나 서비스 탐색에 쓰입니다. 이 토픽에서는 세 방식이 누구에게 전달되는지, 주소가 어떻게 다른지, 멀티캐스트 그룹 가입이 어떻게 이루어지는지를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">유니캐스트</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>수신자가 많을수록 차이가 벌어집니다</strong> — 같은 데이터를 N명에게 보낼 때 유니캐스트는 송신이 N번이지만, 브로드캐스트와 멀티캐스트는 1번입니다.</span>
@@ -142,13 +142,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">전송 방식의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">전송 방식의 배경</h2>
+                    <p class="overview__lead">
                         ARP와 DHCP 같은 기본 프로토콜은 브로드캐스트를 이용합니다. 1989년 RFC 1112는 IP 멀티캐스트를 위한 호스트 확장과 IGMP를 정의했고, 이후 IGMPv2(RFC 2236)에서 탈퇴 메시지(Leave)가 추가되었습니다. IPv6에는 브로드캐스트가 없고, 같은 용도를 멀티캐스트가 대신합니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>송신 횟수</strong> — 호스트 5대 가운데 3대(H1, H3, H5)가 데이터를 원할 때 유니캐스트는 3번, 브로드캐스트와 멀티캐스트는 1번 보냅니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>브로드캐스트는 인터넷 전체에 퍼진다</strong> — 라우터가 브로드캐스트를 다른 네트워크로 넘기지 않으므로 같은 브로드캐스트 도메인 안에서만 전달됩니다.</span>
@@ -189,8 +189,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>ARP와 DHCP</strong> — ARP 요청과 DHCP Discover는 브로드캐스트로 보냅니다. 상대의 주소를 모를 때 같은 네트워크 전체에 묻는 방식입니다.</span>
@@ -209,8 +209,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/arp}">ARP</a> — 브로드캐스트로 MAC 주소를 묻는 과정을 봅니다.</span>
@@ -231,8 +231,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>표준</strong> — <a href="https://www.rfc-editor.org/rfc/rfc1112" target="_blank" rel="noopener">RFC 1112 Host Extensions for IP Multicasting</a>, <a href="https://www.rfc-editor.org/rfc/rfc2236" target="_blank" rel="noopener">RFC 2236 IGMPv2</a>, <a href="https://www.rfc-editor.org/rfc/rfc9776" target="_blank" rel="noopener">RFC 9776 IGMPv3 (RFC 3376 대체)</a></span>
@@ -251,8 +251,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -266,9 +266,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">

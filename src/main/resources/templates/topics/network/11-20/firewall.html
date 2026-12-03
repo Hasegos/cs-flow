@@ -36,7 +36,7 @@
                 <h1 class="topic-hero__title" th:text="${topic.title}">방화벽 패킷 필터링</h1>
 
                 <div class="topic-tags">
-                    <span th:each="tag : ${topic.tags}" class="topic-tag" th:text="${tag.tag}">태그</span>
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
@@ -76,17 +76,17 @@
 
             <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
-                <div class="overview-section">
+                <div class="overview">
 
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         서버를 인터넷에 연결하면 누구나 그 서버에 패킷을 보낼 수 있습니다. 그 가운데는 정상적인 사용자의 요청도 있지만, 열려 있는 모든 포트를 두드려 보는 스캔이나 공격 시도도 섞여 있습니다. <strong>방화벽(firewall)</strong>은 네트워크의 경계나 서버 앞에서 들어오고 나가는 트래픽을 규칙에 따라 허용하거나 차단하는 장치(또는 소프트웨어)입니다. 건물의 출입문에서 출입증을 확인하는 경비와 비슷합니다.
                         가장 기본적인 방식인 <strong>패킷 필터링</strong>은 패킷 헤더의 출발지와 목적지 IP 주소, 포트 번호, 프로토콜 같은 값을 규칙과 비교해 통과 여부를 정합니다.
                     </p>
-                    <p class="overview-lead">
+                    <p class="overview__lead">
                         iptables나 네트워크 ACL처럼 규칙에 순서가 있는 방화벽은 위에서부터 차례로 비교해 처음 일치한 규칙을 적용하기 때문에 순서가 중요하고, 어느 규칙에도 일치하지 않는 패킷은 기본 정책이 정합니다. 또한 응답 패킷을 어떻게 통과시킬지에 따라 상태를 보지 않는 방식과 연결 상태를 추적하는 <strong>상태 기반(stateful)</strong> 방식으로 나뉩니다. 이 토픽에서는 규칙이 매칭되는 과정, 상태 추적이 응답을 처리하는 방식, 기본 거부와 기본 허용의 차이를 단계별로 봅니다.
                     </p>
 
-                    <div class="overview-grid">
+                    <div class="overview__grid">
                         <div class="overview-card">
                             <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">패킷 필터링</h3>
@@ -119,7 +119,7 @@
                         </div>
                     </div>
 
-                    <div class="overview-points">
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>헤더만 봐도 많이 막습니다</strong> — 어느 IP에서 어느 포트로 오는지만 따져도, 열어 둘 필요 없는 포트로 오는 접근을 걸러 낼 수 있습니다.</span>
@@ -142,13 +142,13 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">방화벽의 배경</h2>
-                    <p class="overview-lead">
+                    <h2 class="overview__heading">방화벽의 배경</h2>
+                    <p class="overview__lead">
                         방화벽은 라우터 같은 장비에서 패킷을 걸러 내는 패킷 필터링으로 시작되었고, 이후 연결 상태를 추적하는 상태 기반 방식, 연결을 둘로 나눠 중계하며 내용을 검사하는 프록시 방식, 응용 계층까지 보는 방식이 등장했습니다. 개념과 설계 원칙은 NIST의 방화벽 가이드(SP 800-41)에 정리되어 있습니다. 오늘날에는 전용 장비뿐 아니라 운영체제 커널의 필터링 기능(리눅스의 netfilter 등), 클라우드의 보안 그룹처럼 소프트웨어로도 흔히 쓰입니다.
                     </p>
 
-                    <h2 class="overview-heading">숫자로 확인하기</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>시각화의 규칙</strong> — 허용 2개(출발지 10.0.0.0/8의 포트 22, 모든 출발지의 포트 443), 차단 1개(포트 23), 마지막에 기본 거부 1개로 규칙이 4개입니다.</span>
@@ -167,8 +167,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">자주 하는 오해</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>방화벽이 있으면 안전하다</strong> — 허용한 포트로 들어오는 공격(예: 웹 서버의 취약점 공격)은 헤더만 보는 방화벽이 막지 못합니다. 방화벽은 여러 방어 수단 가운데 하나입니다.</span>
@@ -189,8 +189,8 @@
 
                     <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
 
-                    <h2 class="overview-heading">실제 시스템에서는</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>리눅스</strong> — 커널의 netfilter가 패킷을 걸러 내고, iptables나 nftables로 규칙을 설정합니다. ufw나 firewalld는 이를 쉽게 다루는 도구입니다.</span>
@@ -209,8 +209,8 @@
                         </div>
                     </div>
 
-                    <h2 class="overview-heading">함께 보면 좋은 토픽</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><a th:href="@{/network/nat}">NAT</a> — 연결 추적과 변환 표를 함께 쓰는 방식을 봅니다.</span>
@@ -231,8 +231,8 @@
 
                     <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
 
-                    <h2 class="overview-heading">참고 자료</h2>
-                    <div class="overview-points">
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>가이드</strong> — <a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final" target="_blank" rel="noopener">NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy</a></span>
@@ -251,8 +251,8 @@
 
             <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
-                <div class="visualizer-wrap">
-                    <div class="visualizer-canvas-area" id="visualizer-container"></div>
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
             </div>
 
@@ -266,9 +266,9 @@
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
         <!-- 연관 개념 -->
-        <section class="related-section" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related-section__label">Related Concepts</p>
-            <div class="related-grid">
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">Related Concepts</p>
+            <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
                    class="related-card">
