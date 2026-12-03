@@ -1,9 +1,5 @@
 /* 내 학습 페이지 (카드·탭 기본 모양은 subject.css 재사용) */
 
-[hidden] {
-  display: none !important;
-}
-
 /* === .study-note — 저장 위치 안내 === */
 .study-note {
   margin-top: 0.75rem;
@@ -122,6 +118,11 @@
   display: flex;
   justify-content: flex-end;
   margin-top: 2rem;
+}
+
+.study-tabs[hidden],
+.study-actions[hidden] {
+  display: none;
 }
 
 .study-reset {

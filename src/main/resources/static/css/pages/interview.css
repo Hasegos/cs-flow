@@ -1,9 +1,5 @@
 /* 면접 대비 계획 페이지 (히어로·카드 기본 모양은 subject.css 재사용) */
 
-[hidden] {
-  display: none !important;
-}
-
 /* === 페이지 색 변수 === */
 :root {
   --color-warn: #f5a623;
