@@ -209,6 +209,10 @@
   margin: 0 0.1rem 0.7rem;
 }
 
+.side-nav__progress[hidden] {
+  display: none;
+}
+
 .side-nav__progress-track {
   flex: 1 1 auto;
   height: 4px;
