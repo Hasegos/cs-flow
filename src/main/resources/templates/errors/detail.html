@@ -51,12 +51,12 @@
         <div class="topic-content">
             <div class="overview-section">
 
-                <p class="errdict-notice" th:unless="${entry.verified}">
+                <p class="errdict__notice" th:unless="${entry.verified}">
                     이 항목은 아직 직접 재현해 확인하지 않았습니다. 공식 문서와 이슈 트래커의 내용을 정리한 초안이며, 환경에 따라 다를 수 있습니다.
                 </p>
 
-                <h2 class="overview-heading errdict-heading--first">에러 메시지 원문</h2>
-<pre class="errdict-message" th:text="${entry.errorMessage}">에러 메시지</pre>
+                <h2 class="overview-heading errdict__heading">에러 메시지 원문</h2>
+<pre class="errdict__message" th:text="${entry.errorMessage}">에러 메시지</pre>
 
                 <th:block th:if="${entry.envOs != null or entry.envDistro != null or entry.envVersion != null}">
                     <h2 class="overview-heading">발생 환경</h2>
@@ -78,17 +78,17 @@
 
                 <th:block th:if="${entry.cause}">
                     <h2 class="overview-heading">원인</h2>
-                    <p class="errdict-text" th:text="${entry.cause}">원인</p>
+                    <p class="errdict__text" th:text="${entry.cause}">원인</p>
                 </th:block>
 
                 <th:block th:if="${entry.solution}">
                     <h2 class="overview-heading">해결 방법</h2>
-                    <p class="errdict-text" th:text="${entry.solution}">해결 방법</p>
+                    <p class="errdict__text" th:text="${entry.solution}">해결 방법</p>
                 </th:block>
 
                 <th:block th:if="${entry.reproduction}">
                     <h2 class="overview-heading">재현 방법</h2>
-                    <p class="errdict-text" th:text="${entry.reproduction}">재현 방법</p>
+                    <p class="errdict__text" th:text="${entry.reproduction}">재현 방법</p>
                 </th:block>
 
                 <h2 class="overview-heading">근거 링크</h2>
@@ -101,7 +101,7 @@
                         </span>
                     </div>
                 </div>
-                <p class="errdict-text" th:if="${#lists.isEmpty(entry.sources)}">등록된 근거 링크가 없습니다.</p>
+                <p class="errdict__text" th:if="${#lists.isEmpty(entry.sources)}">등록된 근거 링크가 없습니다.</p>
 
                 <h2 class="overview-heading">기록</h2>
                 <dl class="errdict-env">
