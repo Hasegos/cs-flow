@@ -63,6 +63,15 @@
             window.dispatchEvent(new CustomEvent('csflow-theme-change'));
         };
 
+        /**
+         * 테마를 바꾼 직후 진행 중인 CSS transition 을 끝으로 보낸다. 뷰 전환이 새 화면을 찍을 때 색이 중간 값으로 남지 않게 한다.
+         */
+        const finishTransitions = function () {
+            document.getAnimations().forEach(function (a) {
+                if (a instanceof CSSTransition) a.finish();
+            });
+        };
+
         themeBtn.addEventListener('click', function () {
             const reduce = window.matchMedia
                 && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -76,9 +85,10 @@
             const big = Math.hypot(window.innerWidth, window.innerHeight)
                 / Math.min(window.innerWidth, window.innerHeight) * 2.2;
 
-            root.classList.add('theme-swap');
-
-            const vt = document.startViewTransition(applyTheme);
+            const vt = document.startViewTransition(function () {
+                applyTheme();
+                finishTransitions();
+            });
             vt.ready.then(function () {
                 root.animate(
                     [
@@ -92,9 +102,6 @@
                         pseudoElement: '::view-transition-old(root)'
                     }
                 );
-            });
-            vt.finished.finally(function () {
-                root.classList.remove('theme-swap');
             });
         });
 
