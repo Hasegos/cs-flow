@@ -42,13 +42,13 @@
 }
 
 /* === 머리 배지 === */
-.viz-tags {
+.viz__tags {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.viz__panel .viz-tags {
+.viz__panel .viz__tags {
   margin-bottom: 2px;
 }
 
@@ -173,7 +173,7 @@
   margin-bottom: 8px;
 }
 
-.viz-chip {
+.viz__chip {
   position: relative;
   background: var(--v-surf2);
   border: 1px solid var(--v-line);
@@ -184,7 +184,7 @@
   color: var(--v-sub);
 }
 
-.viz-chip::before {
+.viz__chip::before {
   content: "";
   position: absolute;
   left: 9px;
@@ -196,19 +196,19 @@
   background: var(--v-sub);
 }
 
-.viz-chip[data-level="good"]::before {
+.viz__chip[data-level="good"]::before {
   background: var(--s-ok);
 }
 
-.viz-chip[data-level="warn"]::before {
+.viz__chip[data-level="warn"]::before {
   background: var(--s-warn);
 }
 
-.viz-chip[data-level="bad"]::before {
+.viz__chip[data-level="bad"]::before {
   background: var(--s-bad);
 }
 
-.viz-chip b {
+.viz__chip b {
   display: block;
   color: var(--v-ink);
   font-size: 13px;
@@ -217,11 +217,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.viz-chip[data-level="warn"] b {
+.viz__chip[data-level="warn"] b {
   color: var(--s-warn);
 }
 
-.viz-chip[data-level="bad"] b {
+.viz__chip[data-level="bad"] b {
   color: var(--s-bad);
 }
 
@@ -367,7 +367,7 @@
   letter-spacing: 0.06em;
 }
 
-.viz-kind {
+.viz__kind {
   font-family: var(--font-mono);
   font-size: 0.66rem;
   padding: 3px 10px;
@@ -377,22 +377,22 @@
   white-space: nowrap;
 }
 
-.viz-kind[data-kind="문제"] {
+.viz__kind[data-kind="문제"] {
   background: var(--t-bad);
   border-color: var(--s-bad);
 }
 
-.viz-kind[data-kind="원리"] {
+.viz__kind[data-kind="원리"] {
   background: var(--t-calm);
   border-color: var(--s-calm);
 }
 
-.viz-kind[data-kind="트레이드오프"] {
+.viz__kind[data-kind="트레이드오프"] {
   background: var(--t-warn);
   border-color: var(--s-warn);
 }
 
-.viz-kind[data-kind="정리"] {
+.viz__kind[data-kind="정리"] {
   background: var(--t-accent);
   border-color: var(--s-accent);
 }
@@ -566,7 +566,7 @@
   color: var(--v-ink);
 }
 
-.viz-check {
+.viz__check {
   flex: none;
   width: 15px;
   height: 15px;
@@ -577,16 +577,16 @@
   place-items: center;
 }
 
-.viz__goals li.is-on .viz-check {
+.viz__goals li.is-on .viz__check {
   background: var(--s-ok);
   border-color: var(--s-ok);
 }
 
-.viz-check svg {
+.viz__check svg {
   opacity: 0;
 }
 
-.viz__goals li.is-on .viz-check svg {
+.viz__goals li.is-on .viz__check svg {
   opacity: 1;
 }
 
@@ -951,7 +951,7 @@
     gap: 6px;
   }
 
-  .viz-tags {
+  .viz__tags {
     gap: 6px;
   }
 }
@@ -966,7 +966,7 @@
 
 /* === 모션 (모션 줄이기를 켠 사용자에게는 적용하지 않는다) === */
 @media (prefers-reduced-motion: no-preference) {
-  .viz-chip::before {
+  .viz__chip::before {
     transition: background 0.25s;
   }
 
@@ -978,11 +978,11 @@
     transition: color 0.3s;
   }
 
-  .viz-check {
+  .viz__check {
     transition: all 0.3s;
   }
 
-  .viz-check svg {
+  .viz__check svg {
     transition: opacity 0.25s;
   }
 
@@ -1053,7 +1053,7 @@
     animation-delay: calc(.1s + var(--i, 0) * .05s);
   }
 
-  .viz-chip.is-fresh b {
+  .viz__chip.is-fresh b {
     animation: viz-value-in .3s ease-out backwards;
   }
 }
