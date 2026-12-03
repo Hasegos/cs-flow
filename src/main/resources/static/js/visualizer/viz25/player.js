@@ -117,7 +117,7 @@
             }
             hud.textContent = '';
             (s.hud || []).forEach(function (c) {
-                var chip = h('div', 'viz-chip'), value = h('b');
+                var chip = h('div', 'viz__chip'), value = h('b');
                 if (c[2]) chip.setAttribute('data-level', c[2]);
                 rich(chip, c[0]);
                 rich(value, c[1]);
