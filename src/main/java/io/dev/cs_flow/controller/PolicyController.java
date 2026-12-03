@@ -22,7 +22,7 @@ public class PolicyController {
         model.addAttribute("pageTitle", "소개 | CS Flow");
         model.addAttribute("pageDescription",
                 "CS Flow 를 만든 이유와 만드는 방식. 글로만 읽으면 그려지지 않는 CS 개념을 "
-                        + "Canvas 시각화로 직접 돌려 보게 만든다. 본문은 공식 문서 · 논문 · 교재로 확인한 사실만 쓴다.");
+                        + "2.5D 시각화로 직접 돌려 보게 만든다. 본문은 공식 문서 · 논문 · 교재로 확인한 사실만 쓴다.");
         return "about/about";
     }
 
