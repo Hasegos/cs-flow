@@ -6,7 +6,6 @@ import io.dev.cs_flow.dto.ContentQuiz;
 import io.dev.cs_flow.dto.ContentSubject;
 import io.dev.cs_flow.dto.ContentTopic;
 import io.dev.cs_flow.dto.ErrorEntryView;
-import io.dev.cs_flow.dto.InterviewDetail;
 import io.dev.cs_flow.dto.InterviewQuestionData;
 import io.dev.cs_flow.dto.InterviewQuestionView;
 import io.dev.cs_flow.dto.QuizQuestionView;
@@ -49,7 +48,6 @@ public class ContentStore {
     private final Map<String, List<QuizQuestionView>> quizzesByTopic = new HashMap<>();
     private final Map<String, String> correctByQuizId = new HashMap<>();
     private final Map<String, List<InterviewQuestionView>> interviewsByTopic = new HashMap<>();
-    private final Map<String, InterviewDetail> interviewById = new HashMap<>();
     private final List<InterviewQuestionData> interviewData = new ArrayList<>();
     private final List<ErrorEntryView> errorEntries;
     private final Map<String, ErrorEntryView> errorBySlug = new HashMap<>();
@@ -133,7 +131,6 @@ public class ContentStore {
                 List<String> followUps = q.followUps() == null ? List.of() : List.copyOf(q.followUps());
                 int level = q.level() == null ? DEFAULT_LEVEL : q.level();
                 boolean core = Boolean.TRUE.equals(q.core());
-                interviewById.put(q.id(), new InterviewDetail(q.id(), t.subject(), t.slug(), q.question(), q.answer(), keywords));
                 interviewData.add(new InterviewQuestionData(q.id(), t.subject(), t.slug(), q.question(),
                         q.answer(), keywords, followUps, level, core));
             }
@@ -218,16 +215,6 @@ public class ContentStore {
      */
     public List<InterviewQuestionData> interviewData() {
         return Collections.unmodifiableList(interviewData);
-    }
-
-    /**
-     * 질문 ID로 면접 질문의 내용을 찾는다. 없으면 비어 있다.
-     *
-     * @param questionId 면접 질문 ID
-     * @return 질문 내용, 없으면 비어 있다
-     */
-    public Optional<InterviewDetail> interviewDetail(String questionId) {
-        return Optional.ofNullable(interviewById.get(questionId));
     }
 
     /**

@@ -29,7 +29,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ErrorEntryController {
 
-    private static final int PAGE_SIZE = 10;
     private static final String BASE_URL = "https://csflow.kr/errors";
 
     private final ErrorEntryService errorEntryService;

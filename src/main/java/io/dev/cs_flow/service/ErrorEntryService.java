@@ -10,10 +10,6 @@ import io.dev.cs_flow.dto.ErrorEntryView;
 import io.dev.cs_flow.dto.TopicSearchCondition;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
@@ -50,27 +46,9 @@ public class ErrorEntryService {
      * @throws NotFoundException 해당 slug의 항목이 없을 경우
      */
     public ErrorEntryView getEntry(String slug) {
-        log.info("에러 항목 단건 조회 - slug: {}", slug);
+        log.debug("에러 항목 단건 조회 - slug: {}", slug);
         return contentStore.errorEntry(slug)
                 .orElseThrow(() -> new NotFoundException("존재하지 않는 에러 항목입니다. slug: " + slug));
-    }
-
-    /**
-     * 분류와 검색어에 맞는 항목 목록을 페이지 단위로 조회한다. 조건이 없으면 전체를 최신 등록 순으로 돌려준다.
-     *
-     * @param category  분류 slug, 전체면 null
-     * @param condition 검색 조건 (검색어만 사용, 소문자·공백 제거 부분 일치)
-     * @param page      페이지 번호 (0-based)
-     * @param size      페이지 크기
-     * @return 항목 Page 객체
-     */
-    public Page<ErrorEntryView> search(String category, TopicSearchCondition condition, int page, int size) {
-        log.info("에러 항목 목록 조회 - category: {}, condition: {}, page: {}, size: {}", category, condition, page, size);
-        List<ErrorEntryView> matched = searchAll(category, condition);
-        Pageable pageable = PageRequest.of(page, size);
-        int from = (int) Math.min(pageable.getOffset(), matched.size());
-        int to = Math.min(from + size, matched.size());
-        return new PageImpl<>(matched.subList(from, to), pageable, matched.size());
     }
 
     /**
