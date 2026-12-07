@@ -1,5 +1,5 @@
 <th:block th:fragment="tabbar">
-    <!-- 모바일 하단 탭. 1140px 이상에서는 CSS로 숨긴다 -->
+    <!-- 모바일 하단 탭. 1140px 보다 넓으면 CSS로 숨긴다 -->
     <nav class="tabbar" aria-label="주요 메뉴">
         <a th:href="@{/}" class="tabbar__item"
            th:classappend="${currentSubject == null and currentSection == null and currentPage == null} ? ' tabbar__item--active'">
