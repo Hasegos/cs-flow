@@ -2,6 +2,7 @@ package io.dev.cs_flow.common.config;
 
 import io.dev.cs_flow.common.interceptor.AccessLogInterceptor;
 import io.dev.cs_flow.common.interceptor.HostValidationInterceptor;
+import io.dev.cs_flow.common.interceptor.TrailingSlashInterceptor;
 import io.dev.cs_flow.common.interceptor.VisitorCookieInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
@@ -20,6 +21,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     private final AccessLogInterceptor accessLogInterceptor;
     private final HostValidationInterceptor hostValidationInterceptor;
+    private final TrailingSlashInterceptor trailingSlashInterceptor;
     private final VisitorCookieInterceptor visitorCookieInterceptor;
 
     /**
@@ -38,6 +40,10 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .order(1);
 
+        registry.addInterceptor(trailingSlashInterceptor)
+                .addPathPatterns("/**")
+                .order(2);
+
         registry.addInterceptor(accessLogInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns(
@@ -47,7 +53,7 @@ public class WebConfig implements WebMvcConfigurer {
                         "/img/**",
                         "/favicon.ico"
                 )
-                .order(2);
+                .order(3);
 
         registry.addInterceptor(visitorCookieInterceptor)
                 .addPathPatterns("/**")
@@ -58,6 +64,6 @@ public class WebConfig implements WebMvcConfigurer {
                         "/img/**",
                         "/favicon.ico"
                 )
-                .order(3);
+                .order(4);
     }
 }
