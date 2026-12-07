@@ -118,5 +118,4 @@ public class SubjectController {
         model.addAttribute("canonicalUrl", SiteUrls.BASE + "/search");
         return "search/search";
     }
-
 }

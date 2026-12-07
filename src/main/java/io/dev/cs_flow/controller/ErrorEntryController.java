@@ -144,5 +144,4 @@ public class ErrorEntryController {
         model.addAttribute("canonicalUrl", canonicalUrl);
         return "errors/detail";
     }
-
 }
