@@ -274,20 +274,7 @@
                 });
                 return cursor;
             },
-
-            /**
-             * 평면 상자를 그린다.
-             *
-             * @param g 그릴 부모 요소
-             * @param o 옵션 { x, y(왼쪽 위), w, h, r, tone, state, size(화면 px) }
-             */
-            cell: function (g, o) {
-                var c = {};
-                for (var k2 in o) c[k2] = o[k2];
-                if (o.size) c.size = textU(o.size);
-                cell(g, c);
-            },
-            fx: fx, fxCross: fxCross, mark: mark,
+            cell: cell, fx: fx, fxCross: fxCross, mark: mark,
             link: link,
 
             /**
