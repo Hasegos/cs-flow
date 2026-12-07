@@ -15,7 +15,7 @@ import java.util.List;
  * @param published       발행 여부
  * @param updatedOn       콘텐츠를 마지막으로 고친 날 (sitemap.xml 의 lastmod)
  * @param order           과목 안 순서 (1부터, 이전 · 다음 토픽과 과목 목록 기본 정렬 기준)
- * @param seq             전체 순서 (1부터, 검색 기본 정렬과 조회수 · 추천수 동점 정렬 기준, 기존 topic_id 순서)
+ * @param seq             전체 순서 (1부터, 검색 기본 정렬과 조회수 · 추천수 동점 정렬 기준)
  * @param tags            태그 목록
  * @param roles           관련 직무 목록 (면접 대비 코스용, 지금은 비어 있어도 된다)
  * @param exams           관련 시험 목록 (지금은 비어 있어도 된다)

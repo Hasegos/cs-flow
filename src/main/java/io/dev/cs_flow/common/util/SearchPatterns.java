@@ -22,7 +22,7 @@ public final class SearchPatterns {
     /**
      * 메모리 검색용으로 검색어를 소문자 · 공백 제거 형태로 정규화한다.
      *
-     * @param query 정규화된 검색어
+     * @param query 사용자가 입력한 검색어, 없으면 null
      * @return 소문자이고 공백이 없는 검색어, null이면 null(조건 없음)
      */
     public static String normalizeQuery(String query) {

@@ -38,7 +38,7 @@ public class TopicController {
 
     /**
      * 토픽 학습 페이지를 렌더링한다.
-     * 토픽 정보와 연관 토픽 목록을 함께 전달한다.
+     * 토픽 정보, 이전 · 다음 · 연관 토픽, 관련 에러, 퀴즈, 면접 질문, 추천 상태를 함께 전달하고 조회를 기록한다.
      * 뷰 이름은 {@link VisualizerService#resolveTopicView}가 시각화 키의 묶음 폴더와 templateName으로 결정한다.
      *
      * @param subjectSlug 과목 영문 식별자
