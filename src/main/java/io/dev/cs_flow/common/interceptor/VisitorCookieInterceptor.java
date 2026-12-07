@@ -7,13 +7,14 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 /**
  * 익명 방문자 식별용 쿠키를 발급/전달하는 인터셉터.
  * <p>
  * 로그인 없이 추천(좋아요) 토글과 조회수 중복 방지에 공통으로 사용할
  * {@code visitor_id} 쿠키가 없으면 새로 발급하고, 컨트롤러에서 바로 쓸 수 있도록
- * 요청 속성({@value #REQUEST_ATTR})에 담아 전달한다.
+ * 요청 속성({@value #REQUEST_ATTR})에 담아 전달한다. 쿠키값이 발급한 UUID 모양이 아니면 버리고 새로 발급한다.
  * </p>
  */
 @Component
@@ -23,9 +24,10 @@ public class VisitorCookieInterceptor implements HandlerInterceptor {
     public static final String REQUEST_ATTR = "visitorId";
 
     private static final int MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
+    private static final Pattern VISITOR_ID = Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$");
 
     /**
-     * 방문자 쿠키를 읽고, 없으면 새로 발급해서 요청 속성에 담는다.
+     * 방문자 쿠키를 읽고, 없거나 형식이 틀리면 새로 발급해서 요청 속성에 담는다.
      *
      * @param request  현재 HTTP 요청
      * @param response 현재 HTTP 응답
@@ -49,7 +51,7 @@ public class VisitorCookieInterceptor implements HandlerInterceptor {
      * 요청 쿠키에서 방문자 ID를 읽는다.
      *
      * @param request 현재 HTTP 요청
-     * @return 방문자 ID, 쿠키가 없으면 null
+     * @return 방문자 ID, 쿠키가 없거나 UUID 모양이 아니면 null
      */
     private String readVisitorCookie(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
@@ -58,7 +60,8 @@ public class VisitorCookieInterceptor implements HandlerInterceptor {
         }
         for (Cookie cookie : cookies) {
             if (COOKIE_NAME.equals(cookie.getName())) {
-                return cookie.getValue();
+                String value = cookie.getValue();
+                return value != null && VISITOR_ID.matcher(value).matches() ? value : null;
             }
         }
         return null;

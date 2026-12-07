@@ -40,10 +40,6 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .order(1);
 
-        registry.addInterceptor(trailingSlashInterceptor)
-                .addPathPatterns("/**")
-                .order(2);
-
         registry.addInterceptor(accessLogInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns(
@@ -53,6 +49,10 @@ public class WebConfig implements WebMvcConfigurer {
                         "/img/**",
                         "/favicon.ico"
                 )
+                .order(2);
+
+        registry.addInterceptor(trailingSlashInterceptor)
+                .addPathPatterns("/**")
                 .order(3);
 
         registry.addInterceptor(visitorCookieInterceptor)
