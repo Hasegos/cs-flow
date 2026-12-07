@@ -63,11 +63,11 @@
                 <div class="topic-filter__meta" th:if="${filtered or not #lists.isEmpty(tags)}"
                      th:style="'--subject-accent: ' + ${subject.colorAccent}">
                     <div class="topic-filter__tags" th:if="${not #lists.isEmpty(tags)}">
-                        <a th:href="@{/{slug}(slug=${subject.slug}, sort=${currentSort})} + ${qQs}"
+                        <a th:href="@{/{slug}(slug=${subject.slug}, sort=${currentSort})} + ${condition.queryParam()}"
                            th:classappend="${tag == null} ? ' is-active' : ''"
                            class="topic-filter__tag" rel="nofollow">전체</a>
                         <a th:each="t : ${tags}"
-                           th:href="${t.tag == tag} ? (@{/{slug}(slug=${subject.slug}, sort=${currentSort})} + ${qQs}) : (@{/{slug}(slug=${subject.slug}, sort=${currentSort}, tag=${t.tag})} + ${qQs})"
+                           th:href="${t.tag == tag} ? (@{/{slug}(slug=${subject.slug}, sort=${currentSort})} + ${condition.queryParam()}) : (@{/{slug}(slug=${subject.slug}, sort=${currentSort}, tag=${t.tag})} + ${condition.queryParam()})"
                            th:classappend="${t.tag == tag} ? ' is-active' : ''"
                            class="topic-filter__tag" rel="nofollow">
                             <span th:text="${t.tag}">태그</span>
@@ -85,13 +85,13 @@
 
                 <!-- 정렬 -->
                 <div class="topic-list__sort" th:if="${not #lists.isEmpty(topics)}">
-                    <a th:href="@{/{slug}(slug=${subject.slug}, sort='default')} + ${filterQs}"
+                    <a th:href="@{/{slug}(slug=${subject.slug}, sort='default')} + ${condition.filterParams()}"
                        th:classappend="${currentSort == 'default'} ? ' is-active' : ''"
                        class="topic-list__sort-btn" rel="nofollow">기본순</a>
-                    <a th:href="@{/{slug}(slug=${subject.slug}, sort='view')} + ${filterQs}"
+                    <a th:href="@{/{slug}(slug=${subject.slug}, sort='view')} + ${condition.filterParams()}"
                        th:classappend="${currentSort == 'view'} ? ' is-active' : ''"
                        class="topic-list__sort-btn" rel="nofollow">조회순</a>
-                    <a th:href="@{/{slug}(slug=${subject.slug}, sort='like')} + ${filterQs}"
+                    <a th:href="@{/{slug}(slug=${subject.slug}, sort='like')} + ${condition.filterParams()}"
                        th:classappend="${currentSort == 'like'} ? ' is-active' : ''"
                        class="topic-list__sort-btn" rel="nofollow">인기순</a>
                 </div>

@@ -29,12 +29,12 @@ public class TopicLikeService {
      * 토픽에 대한 방문자의 추천 여부를 조회한다.
      *
      * @param topicSlug 기준 토픽 영문 식별자
-     * @param visitorId 익명 방문자 식별자
-     * @return 추천했으면 {@code true}
+     * @param visitorId 익명 방문자 식별자, 없으면 null
+     * @return 추천했으면 {@code true}, 방문자를 모르면 {@code false}
      */
     @Transactional(readOnly = true)
     public boolean isLiked(String topicSlug, String visitorId){
-        return topicLikeRepository.existsByTopicSlugAndVisitorId(topicSlug, visitorId);
+        return visitorId != null && topicLikeRepository.existsByTopicSlugAndVisitorId(topicSlug, visitorId);
     }
 
     /**

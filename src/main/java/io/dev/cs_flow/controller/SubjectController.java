@@ -1,10 +1,8 @@
 package io.dev.cs_flow.controller;
 
-import io.dev.cs_flow.common.util.BreadcrumbLd;
-import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.PageRangeUtil;
-import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.common.util.SubjectSlugs;
+import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.dto.SubjectView;
 import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicSearchCondition;
@@ -61,11 +59,7 @@ public class SubjectController {
 
         SubjectView subject = subjectService.getPublishedSubject(subjectSlug);
         model.addAttribute("subject", subject);
-        model.addAttribute("ogImage", OgImages.url(subjectSlug, "_index"));
-        model.addAttribute("breadcrumbLd", BreadcrumbLd.build(List.of(
-                new BreadcrumbLd.Crumb(subject.name(), SiteUrls.BASE + "/" + subjectSlug))));
-        model.addAttribute("pageTitle", subject.name() + " CS 지식 정리 | CS Flow");
-        model.addAttribute("pageDescription", subject.name() + " 핵심 개념을 인터랙티브 시각화와 퀴즈로 정리합니다. 개발자 면접 대비 " + subject.name() + " CS 지식 총정리.");
+        model.addAttribute("meta", subjectService.pageMeta(subject, condition));
         model.addAttribute("topics", topics);
         model.addAttribute("totalElements", topics.size());
         model.addAttribute("currentSubject", subjectSlug);
@@ -77,11 +71,8 @@ public class SubjectController {
         model.addAttribute("tags", topicService.getPublishedTags(subjectSlug));
         model.addAttribute("q", condition.query());
         model.addAttribute("tag", condition.tag());
+        model.addAttribute("condition", condition);
         model.addAttribute("filtered", condition.isFiltered());
-        model.addAttribute("qQs", SiteUrls.queryParam("q", condition.query()));
-        model.addAttribute("filterQs", SiteUrls.queryParam("q", condition.query()) + SiteUrls.queryParam("tag", condition.tag()));
-        model.addAttribute("noindex", condition.isFiltered());
-        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/" + subjectSlug);
         return "subject/subject";
     }
 
@@ -112,10 +103,9 @@ public class SubjectController {
             model.addAttribute("pageRange", PageRangeUtil.build(topicPage.getNumber(), topicPage.getTotalPages()));
         }
         model.addAttribute("q", condition.query());
-        model.addAttribute("qQs", SiteUrls.queryParam("q", condition.query()));
-        model.addAttribute("noindex", true);
+        model.addAttribute("condition", condition);
         model.addAttribute("currentPage", "search");
-        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/search");
+        model.addAttribute("meta", PageMeta.of("/search", null, null, true));
         return "search/search";
     }
 }

@@ -1,9 +1,6 @@
 package io.dev.cs_flow.controller;
 
 import io.dev.cs_flow.common.interceptor.VisitorCookieInterceptor;
-import io.dev.cs_flow.common.util.BreadcrumbLd;
-import io.dev.cs_flow.common.util.OgImages;
-import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.common.util.SubjectSlugs;
 import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicViewPath;
@@ -21,10 +18,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestHeader;
-
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
 
 /**
  * 토픽 학습 페이지 요청을 처리하는 컨트롤러.
@@ -66,9 +59,6 @@ public class TopicController {
         TopicInfo topic = topicService.getPublishedTopic(subjectSlug, topicSlug);
         TopicViewPath viewPath = visualizerService.resolveTopicView(topic, subjectSlug);
 
-        String encodedTopic = URLEncoder.encode(topicSlug, StandardCharsets.UTF_8);
-        String canonicalUrl = SiteUrls.BASE + "/" + subjectSlug + "/" + encodedTopic;
-
         topicService.recordView(topicSlug, visitorId, userAgent);
 
         model.addAttribute("topic", topic);
@@ -77,20 +67,15 @@ public class TopicController {
         model.addAttribute("sideNavAccent", topic.subject().colorAccent());
         model.addAttribute("sideNavFilterLabel", "토픽 거르기");
         model.addAttribute("sideNavItems", topicService.getSideNav(subjectSlug, topicSlug));
-        model.addAttribute("ldJson", topicService.buildLdJson(topic, canonicalUrl));
-        model.addAttribute("breadcrumbLd", BreadcrumbLd.build(List.of(
-                new BreadcrumbLd.Crumb(topic.subject().name(), SiteUrls.BASE + "/" + subjectSlug),
-                new BreadcrumbLd.Crumb(topic.title(), canonicalUrl))));
-        model.addAttribute("ogImage", OgImages.url(subjectSlug, topicSlug));
+        model.addAttribute("meta", topicService.pageMeta(topic));
         model.addAttribute("prevTopic", topicService.getPrevTopic(topic));
         model.addAttribute("nextTopic", topicService.getNextTopic(topic));
         model.addAttribute("relatedTopics", topicService.getRelatedTopics(topic));
         model.addAttribute("topicErrors", errorEntryService.getVerifiedByTopic(subjectSlug, topicSlug));
         model.addAttribute("quizQuestions", quizService.getQuestions(topicSlug));
         model.addAttribute("interviewQuestions", topicService.getInterviewQuestions(topicSlug));
-        model.addAttribute("liked", visitorId != null && topicLikeService.isLiked(topicSlug, visitorId));
+        model.addAttribute("liked", topicLikeService.isLiked(topicSlug, visitorId));
         model.addAttribute("likeCount", topicLikeService.countLikes(topicSlug));
-        model.addAttribute("canonicalUrl", canonicalUrl);
         model.addAttribute("kakaoJsKey", kakaoJsKey);
 
         return viewPath.viewName();

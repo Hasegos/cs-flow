@@ -1,6 +1,6 @@
 package io.dev.cs_flow.controller;
 
-import io.dev.cs_flow.common.util.SiteUrls;
+import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.service.SubjectService;
 import io.dev.cs_flow.service.TopicService;
 import lombok.RequiredArgsConstructor;
@@ -35,8 +35,7 @@ public class StudyController {
         model.addAttribute("subjects", subjectService.getPublishedSubjects());
         model.addAttribute("topicIndexJson", topicService.getTopicIndexJson());
         model.addAttribute("currentPage", "study");
-        model.addAttribute("noindex", true);
-        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/study");
+        model.addAttribute("meta", PageMeta.of("/study", null, null, true));
         return "study/study";
     }
 }
