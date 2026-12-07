@@ -4,12 +4,12 @@ import io.dev.cs_flow.common.exception.NotFoundException;
 import io.dev.cs_flow.common.interceptor.VisitorCookieInterceptor;
 import io.dev.cs_flow.dto.LikeResult;
 import io.dev.cs_flow.service.TopicLikeService;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
@@ -29,18 +29,17 @@ public class TopicLikeController {
      * 방문자 식별은 {@link VisitorCookieInterceptor}가 설정한 쿠키 기반 요청 속성을 사용한다.
      *
      * @param topicSlug 토픽 영문 식별자
-     * @param request   방문자 ID를 읽기 위한 현재 요청
+     * @param visitorId 방문자 ID, 없으면 null
      * @return 토글 후 추천 여부와 추천 수를 담은 JSON 응답
      */
     @PostMapping("/api/topic/{topicSlug}/like")
     public ResponseEntity<Map<String, Object>> toggleLike(@PathVariable String topicSlug,
-                                                            HttpServletRequest request){
+                                                            @RequestAttribute(name = VisitorCookieInterceptor.REQUEST_ATTR, required = false) String visitorId){
         if (!topicSlug.matches("^[a-z0-9\\-]+$")) {
             log.warn("비정상 topicSlug 감지 - topicSlug: {}", topicSlug);
             return ResponseEntity.badRequest().build();
         }
 
-        String visitorId = (String) request.getAttribute(VisitorCookieInterceptor.REQUEST_ATTR);
         if (visitorId == null) {
             return ResponseEntity.badRequest().build();
         }

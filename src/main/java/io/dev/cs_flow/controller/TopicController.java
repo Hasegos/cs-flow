@@ -11,7 +11,6 @@ import io.dev.cs_flow.service.QuizService;
 import io.dev.cs_flow.service.TopicLikeService;
 import io.dev.cs_flow.service.TopicService;
 import io.dev.cs_flow.service.VisualizerService;
-import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,6 +18,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -48,14 +49,16 @@ public class TopicController {
      *
      * @param subjectSlug 과목 영문 식별자
      * @param topicSlug   토픽 영문 식별자
-     * @param request     방문자 ID와 User-Agent를 읽기 위한 현재 요청
+     * @param visitorId   {@link VisitorCookieInterceptor}가 담은 방문자 ID, 없으면 null
+     * @param userAgent   조회수에서 봇을 거르기 위한 User-Agent, 없으면 null
      * @param model       뷰에 전달할 데이터 모델
      * @return 토픽 학습 페이지 뷰 이름 (topics/{subjectSlug}/{assetGroup}/{templateName})
      */
     @GetMapping("/{subjectSlug:" + SubjectSlugs.PATTERN + "}/{topicSlug:[a-z0-9\\-]+}")
     public String topicDetail(@PathVariable String subjectSlug,
                               @PathVariable String topicSlug,
-                              HttpServletRequest request,
+                              @RequestAttribute(name = VisitorCookieInterceptor.REQUEST_ATTR, required = false) String visitorId,
+                              @RequestHeader(name = "User-Agent", required = false) String userAgent,
                               Model model){
         log.info("토픽 상세 페이지 요청 - subjectSlug: {}, topicSlug: {}", subjectSlug, topicSlug);
 
@@ -65,8 +68,7 @@ public class TopicController {
         String encodedTopic = URLEncoder.encode(topicSlug, StandardCharsets.UTF_8);
         String canonicalUrl = "https://csflow.kr/" + subjectSlug + "/" + encodedTopic;
 
-        String visitorId = (String) request.getAttribute(VisitorCookieInterceptor.REQUEST_ATTR);
-        topicService.recordView(topicSlug, visitorId, request.getHeader("User-Agent"));
+        topicService.recordView(topicSlug, visitorId, userAgent);
 
         model.addAttribute("topic", topic);
         model.addAttribute("currentSubject", subjectSlug);
