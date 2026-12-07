@@ -243,7 +243,7 @@
     /**
      * 보관된 조건으로 일정을 계산해 화면에 그린다. 질문 목록은 한 번만 받아 두고 다시 쓴다.
      *
-     * @param show true면 응답 뒤 계획 화면으로 전환하고, false면 지금 보이는 화면을 그대로 둔다
+     * @param show true면 계산 뒤 계획 화면으로 전환하고, false면 지금 보이는 화면을 그대로 둔다
      * @returns 끝나면 풀리는 Promise
      */
     function loadPlan(show) {
@@ -271,7 +271,7 @@
     }
 
     /**
-     * 폼 입력값을 API 요청 본문으로 읽는다.
+     * 폼 입력값을 계획 조건으로 읽는다.
      *
      * @returns 직무, 면접일, 쉬는 요일, 하루 학습 시간
      */
@@ -333,8 +333,8 @@
      * 오늘 질문 하나의 답변을 기록하고 계획을 다시 불러온다.
      *
      * @param task    기록할 질문
-     * @param body    keywordMask 또는 selfRating
-     * @param buttons 요청 중 비활성화할 버튼들
+     * @param body    { hitCount, totalCount } 또는 { selfRating }
+     * @param buttons 기록 뒤 다시 누르지 못하게 끌 버튼들
      */
     function recordAnswer(task, body, buttons) {
         buttons.forEach(function (btn) {
@@ -492,11 +492,10 @@
             save.type = 'button';
             buttons.push(save);
             save.addEventListener('click', function () {
-                let mask = 0;
-                inputs.forEach(function (input, index) {
-                    if (input.checked) mask += Math.pow(2, index);
-                });
-                recordAnswer(task, { keywordMask: mask }, buttons);
+                const hit = inputs.filter(function (input) {
+                    return input.checked;
+                }).length;
+                recordAnswer(task, { hitCount: hit, totalCount: inputs.length }, buttons);
             });
             const actions = el('div', 'interview-actions');
             actions.appendChild(save);
