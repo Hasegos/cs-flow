@@ -62,7 +62,7 @@ public class TopicService {
      * @throws NotFoundException 해당 slug의 공개된 토픽이 없을 경우
      */
     public TopicInfo getPublishedTopic(String subjectSlug, String topicSlug){
-        log.info("토픽 단건 조회 - subjectSlug: {}, topicSlug: {}", subjectSlug, topicSlug);
+        log.debug("토픽 단건 조회 - subjectSlug: {}, topicSlug: {}", subjectSlug, topicSlug);
         return contentStore.topic(subjectSlug, topicSlug)
                 .orElseThrow(() -> new NotFoundException(
                         "존재하지않는 토픽입니다. subjectSlug: " + subjectSlug + ", topicSlug: " + topicSlug
@@ -138,7 +138,7 @@ public class TopicService {
     @Transactional(readOnly = true)
     public Page<TopicInfo> getPublishedTopicsPageable(String subjectSlug, TopicSearchCondition condition,
                                                       int page, int size, String sort){
-        log.info("토픽 목록 조회 - subjectSlug: {}, condition: {}, page: {}, size: {}, sort: {}",
+        log.debug("토픽 목록 조회 - subjectSlug: {}, condition: {}, page: {}, size: {}, sort: {}",
                 subjectSlug, condition, page, size, sort);
         Map<String, TopicStat> stats = new HashMap<>();
         topicStatRepository.findAll().forEach(s -> stats.put(s.getSlug(), s));
@@ -267,7 +267,7 @@ public class TopicService {
      */
     @Cacheable("topicIndex")
     public String getTopicIndexJson(){
-        log.info("공개 토픽 목록(JSON) 조회");
+        log.debug("공개 토픽 목록(JSON) 조회");
         List<TopicIndexItem> items = contentStore.topics().stream()
                 .map(t -> new TopicIndexItem(t.slug(), t.title(), t.subject().slug()))
                 .toList();

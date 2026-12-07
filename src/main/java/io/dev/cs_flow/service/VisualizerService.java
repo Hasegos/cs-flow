@@ -37,7 +37,7 @@ public class VisualizerService {
      * @throws NotFoundException 시각화 정보가 없거나 키 · templateName 형식이 올바르지 않을 경우
      */
     public TopicViewPath resolveTopicView(TopicInfo topic, String subjectSlug){
-        log.info("시각화 경로 조회 - topicSlug: {}", topic.slug());
+        log.debug("시각화 경로 조회 - topicSlug: {}", topic.slug());
         if (topic.visual() == null || topic.visual().key() == null) {
             throw new NotFoundException("시각화 정보가 존재하지 않습니다. topicSlug: " + topic.slug());
         }

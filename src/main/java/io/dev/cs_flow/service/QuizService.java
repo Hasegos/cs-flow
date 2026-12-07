@@ -28,7 +28,7 @@ public class QuizService {
      * @return 출제 순서로 정렬된 문항 목록, 없으면 빈 리스트 반환
      */
     public List<QuizQuestionView> getQuestions(String topicSlug){
-        log.info("퀴즈 문항 목록 조회 - topicSlug: {}", topicSlug);
+        log.debug("퀴즈 문항 목록 조회 - topicSlug: {}", topicSlug);
         return contentStore.quizzes(topicSlug);
     }
 
