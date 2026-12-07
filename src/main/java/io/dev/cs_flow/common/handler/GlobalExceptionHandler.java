@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.ui.Model;
@@ -128,6 +129,24 @@ public class GlobalExceptionHandler {
             return "error/error";
         }
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
+    }
+
+    /**
+     * 지원하지 않는 Content-Type 요청을 처리한다. (415)
+     * <p>
+     * JSON API 에 폼이나 텍스트 본문을 보낸 경우다. 서버 오류가 아니므로 {@code warn} 으로만 남긴다.
+     * </p>
+     *
+     * @param e       발생한 HttpMediaTypeNotSupportedException
+     * @param request 현재 HTTP 요청
+     * @return 415 ResponseEntity
+     */
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<Void> handleMediaTypeNotSupported(HttpMediaTypeNotSupportedException e,
+                                                            HttpServletRequest request){
+        log.warn("[415] 지원하지 않는 Content-Type - {} {}, {}", request.getMethod(), request.getRequestURI(),
+                e.getContentType());
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).build();
     }
 
     /**

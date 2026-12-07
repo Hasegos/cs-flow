@@ -1,6 +1,7 @@
 package io.dev.cs_flow.common.util;
 
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  * 검색어를 LIKE 패턴으로 바꾸는 유틸.
@@ -9,6 +10,8 @@ import java.util.Locale;
  * </p>
  */
 public final class SearchPatterns {
+
+    private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
     /**
      * 인스턴스 생성을 막는다.
@@ -23,18 +26,18 @@ public final class SearchPatterns {
      * @return 소문자이고 공백이 없는 검색어, null이면 null(조건 없음)
      */
     public static String normalizeQuery(String query) {
-        return query == null ? null : query.toLowerCase(Locale.ROOT).replaceAll("\s+", "");
+        return query == null ? null : WHITESPACE.matcher(query.toLowerCase(Locale.ROOT)).replaceAll("");
     }
 
     /**
-     * 텍스트를 소문자로 바꾸고 공백(스페이스)을 뺀 값에 정규화된 검색어가 들어 있는지 본다. DB의 LIKE 검색과 같은 규칙이다.
+     * 텍스트를 소문자로 바꾸고 공백(스페이스 · 탭 · 줄바꿈)을 뺀 값에 정규화된 검색어가 들어 있는지 본다.
      *
      * @param text            검색 대상 텍스트
      * @param normalizedQuery {@link #normalizeQuery}로 만든 검색어
      * @return 부분 일치하면 true
      */
     public static boolean contains(String text, String normalizedQuery) {
-        return text != null && text.toLowerCase(Locale.ROOT).replace(" ", "").contains(normalizedQuery);
+        return text != null && WHITESPACE.matcher(text.toLowerCase(Locale.ROOT)).replaceAll("").contains(normalizedQuery);
     }
 
     /**
