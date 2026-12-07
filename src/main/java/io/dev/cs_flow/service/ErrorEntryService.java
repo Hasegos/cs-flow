@@ -30,8 +30,8 @@ import java.util.TreeMap;
 /**
  * 에러 사전 관련 비즈니스 로직을 처리하는 서비스.
  * <p>
- * 콘텐츠 JSON({@link ContentStore})에서 항목 단건 조회, 에러 문자열 검색, 검색 결과 요약 문구,
- * TechArticle JSON-LD 생성 기능을 제공한다. 검증되지 않은 항목은 JSON-LD를 만들지 않는다.
+ * 콘텐츠 JSON({@link ContentStore})에서 항목 단건 조회, 에러 문자열 검색, 분류 집계와 왼쪽 목차,
+ * 목록 · 항목 페이지의 head 메타와 TechArticle JSON-LD 생성 기능을 제공한다. 검증되지 않은 항목은 JSON-LD를 만들지 않는다.
  * </p>
  */
 @Slf4j
@@ -94,7 +94,7 @@ public class ErrorEntryService {
     }
 
     /**
-     * 분류별 항목 수를 항목이 많은 분류부터 조회한다. 목록 화면의 분류 칩과 sitemap에 쓴다.
+     * 분류별 항목 수를 항목이 많은 분류부터 조회한다. 왼쪽 분류 목차, 분류 조회, sitemap에 쓴다.
      *
      * @return 분류별 항목 수 목록, 항목이 없으면 빈 리스트 반환
      */

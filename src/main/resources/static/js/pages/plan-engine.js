@@ -1,7 +1,7 @@
 /**
  * 면접 대비 계획 일정 계산
  *
- * 서버, 시계, 난수를 쓰지 않는다. 같은 입력(조건, variant, 오늘 날짜, 질문, 답변 기록)이면
+ * 일정 계산(compute)은 서버, 시계, 난수를 쓰지 않는다. 같은 입력(조건, variant, 오늘 날짜, 질문, 답변 기록)이면
  * 항상 같은 일정을 돌려준다. 날짜는 'YYYY-MM-DD' 문자열로만 다루고, 더하고 빼는 계산은
  * UTC 정오 기준으로 한다.
  */
@@ -722,34 +722,6 @@
     global.CsFlow = global.CsFlow || {};
     global.CsFlow.PlanEngine = {
         compute: compute,
-
-        /**
-         * 학습 시간에 맞는 하루 질문 수.
-         *
-         * @param minutes 하루 학습 분(30 · 45 · 60)
-         * @returns 하루 질문 수. 지원하지 않는 시간이면 예외
-         */
-        dailyCount: function (minutes) {
-            var n = DAILY_COUNT[minutes];
-            if (!n) {
-                throw new Error('지원하지 않는 학습 시간: ' + minutes);
-            }
-            return n;
-        },
-
-        /**
-         * 직무별 과목 가중치.
-         *
-         * @param role 직무(BACKEND · FRONTEND · EMBEDDED · COMMON)
-         * @returns 과목 → 가중치. 없는 직무면 undefined
-         */
-        weights: function (role) {
-            return ROLE_WEIGHTS[role];
-        },
-        todayKst: todayKst,
-        plusDays: plusDays,
-        isoDayOfWeek: isoDayOfWeek,
-        apportion: apportion,
-        mix: mix
+        todayKst: todayKst
     };
 }(typeof globalThis !== 'undefined' ? globalThis : this));

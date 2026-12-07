@@ -97,7 +97,7 @@ public class SubjectController {
             Page<TopicInfo> topicPage = topicService.getPublishedTopicsPageable(
                     null, condition, Math.max(0, page), PAGE_SIZE, "default");
             model.addAttribute("topics", topicPage.getContent());
-            model.addAttribute("currentPage", topicPage.getNumber());
+            model.addAttribute("pageNumber", topicPage.getNumber());
             model.addAttribute("totalPages", topicPage.getTotalPages());
             model.addAttribute("totalElements", topicPage.getTotalElements());
             model.addAttribute("pageRange", PageRangeUtil.build(topicPage.getNumber(), topicPage.getTotalPages()));

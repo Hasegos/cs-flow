@@ -49,7 +49,8 @@
                 <section class="interview-setup" id="interview-setup" hidden aria-labelledby="interview-setup-title">
                     <h2 class="interview-title" id="interview-setup-title">계획 만들기</h2>
 
-                    <form class="interview-form" id="interview-form" novalidate>
+                    <form class="interview-form" id="interview-form" novalidate
+                          th:attr="data-version=${interviewDataVersion}">
                         <div class="interview-field">
                             <label class="interview-field__label" for="interview-role">직무</label>
                             <select class="interview-select" id="interview-role" name="role">

@@ -201,7 +201,7 @@
     };
     var CHECK = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none"'
         + ' stroke="var(--v-surf)" stroke-width="3.4" stroke-linecap="round" '
-            + 'stroke-linejoin="round" aria-hidden="true">'
+        + 'stroke-linejoin="round" aria-hidden="true">'
         + '<path d="M5 13l4 4L19 7"/></svg>';
 
     var parts = window.CsFlow.viz25Parts = window.CsFlow.viz25Parts || {};

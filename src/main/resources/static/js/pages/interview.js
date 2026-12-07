@@ -12,9 +12,10 @@
 
     const showToast = window.CsFlow.showToast;
 
-    const DATA_URL = '/data/interview.json';
+    const DATA_URL = '/data/interview.json?v=' + encodeURIComponent(formEl.dataset.version || '');
     const store = window.CsFlow.PlanStore;
     const SLUG_PATTERN = /^[a-z0-9-]+$/;
+    const MAX_PERIOD_DAYS = 180;
     const engine = window.CsFlow.PlanEngine;
     const SHARE_CONFIRM = '이 브라우저에 저장된 계획이 있어요.\n공유받은 계획으로 바꿀까요?\n답변 기록은 이 기기에만 남아 따라오지 않아요.';
     const DAY_TYPE_TEXT = { LEARN: '학습', REVIEW: '약점 보충', MOCK: '모의 면접', REST: '휴식' };
@@ -223,8 +224,8 @@
         const tomorrow = new Date();
         tomorrow.setDate(tomorrow.getDate() + 1);
         targetEl.min = toIso(tomorrow);
-        const limit = new Date();
-        limit.setDate(limit.getDate() + 210);
+        const limit = isEdit && spec ? parseDate(spec.startDate) : new Date();
+        limit.setDate(limit.getDate() + MAX_PERIOD_DAYS);
         targetEl.max = toIso(limit);
 
         if (isEdit && plan) {
@@ -369,12 +370,11 @@
      * D-day와 직무 · 기간 · 진행 상황을 그린다.
      */
     function renderSummary() {
-        document.getElementById('interview-dday').textContent = plan.daysLeft === 0 ? 'D-DAY' : 'D-'
-            + plan.daysLeft;
-        document.getElementById('interview-meta').textContent =
-            ROLE_TEXT[plan.role] + ' · 하루 ' + plan.dailyMinutes + '분 · ' + monthDay(plan.startDate)
-                + ' ~ ' +
-            monthDay(plan.targetDate) + ' 면접';
+        document.getElementById('interview-dday').textContent =
+            plan.daysLeft === 0 ? 'D-DAY' : 'D-' + plan.daysLeft;
+        document.getElementById('interview-meta').textContent = ROLE_TEXT[plan.role] + ' · 하루 '
+            + plan.dailyMinutes + '분 · ' + monthDay(plan.startDate) + ' ~ '
+            + monthDay(plan.targetDate) + ' 면접';
 
         let total = 0;
         let done = 0;

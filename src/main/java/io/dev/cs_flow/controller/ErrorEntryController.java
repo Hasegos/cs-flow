@@ -70,7 +70,6 @@ public class ErrorEntryController {
         List<ErrorEntryView> entries = errorEntryService.searchAll(category, condition);
 
         model.addAttribute("meta", errorEntryService.listMeta(current, condition));
-        model.addAttribute("categories", errorEntryService.getCategories());
         model.addAttribute("category", category);
         model.addAttribute("current", current);
         model.addAttribute("basePath", errorEntryService.listPath(category));

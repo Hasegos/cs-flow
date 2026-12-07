@@ -33,9 +33,8 @@
     var topicIndex   = learning.loadTopicIndex();
     var subjectNames = Object.create(null);
     for (var r = 0; r < rows.length; r++) {
-        subjectNames[rows[r].getAttribute('data-subject-slug')] = rows[
-            r
-        ].getAttribute('data-subject-name');
+        var row = rows[r];
+        subjectNames[row.getAttribute('data-subject-slug')] = row.getAttribute('data-subject-name');
     }
 
     /**
@@ -123,9 +122,8 @@
         num.appendChild(el('span', null, t.subjectSlug));
 
         var body = el('div', 'topic-card__body');
-        body.appendChild(el('p', 'topic-card__subject', subjectNames[
-            t.subjectSlug
-        ] || t.subjectSlug));
+        var subject = subjectNames[t.subjectSlug] || t.subjectSlug;
+        body.appendChild(el('p', 'topic-card__subject', subject));
         body.appendChild(el('h3', 'topic-card__title', t.title));
         var stats = el('div', 'topic-card__stats');
         stats.appendChild(el('span', 'topic-card__stat', STATUS_TEXT[rec.st]));

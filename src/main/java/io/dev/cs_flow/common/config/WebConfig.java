@@ -41,7 +41,6 @@ public class WebConfig implements WebMvcConfigurer {
      */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-
         registry.addInterceptor(hostValidationInterceptor)
                 .addPathPatterns("/**")
                 .order(1);

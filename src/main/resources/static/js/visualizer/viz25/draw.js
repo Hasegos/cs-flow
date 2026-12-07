@@ -1,7 +1,8 @@
 /**
  * 2.5D 시각화 공통 — 그리기 도구.
  *
- * 상자, 연결선, 글자, 효과처럼 한 프레임에 장면을 채우는 함수들. 상태를 갖지 않는다.
+ * 상자, 연결선, 글자, 효과처럼 한 프레임에 장면을 채우는 함수들. 단계 상태는 갖지 않고,
+ * 모서리 모양 캐시와 이번 프레임에 그린 글자 목록(drawnText)만 둔다.
  * base.js 다음에 읽는다.
  */
 (function () {
@@ -118,7 +119,7 @@
      * 상자 위에 올리는 작은 그림.
      *
      * @param g 그릴 부모 요소
-     * @param o 옵션 { kind(bolt · chip · stack · disk · file), x, y, size(화면 px), op }
+     * @param o 옵션 { kind(bolt · chip · stack · disk · file), x, y, size(좌표 단위), op }
      */
     function icon(g, o) {
         var ic = ICONS[o.kind] || ICONS.chip;
@@ -336,7 +337,7 @@
      * 평면 상자. 등각이 안 맞는 토픽이 쓴다.
      *
      * @param g 그릴 부모 요소
-     * @param o 옵션 { x, y(왼쪽 위), w, h, r, tone, state, size(화면 px) }
+     * @param o 옵션 { x, y(왼쪽 위), w, h, r, tone, state }
      */
     function cell(g, o) {
         var tone = o.tone || 'accent', state = o.state || 'idle';
@@ -356,8 +357,7 @@
      * SVG 글자 하나. 그린 글자의 자리를 drawnText 에 적어 가장자리 처리에 쓴다.
      *
      * @param g 그릴 부모 요소
-     * @param o 옵션 { x, y, text, size(화면 px), anchor, bold, tone, dim, op, wrap(좌표 폭),
-     *   plate, minStage(px) }
+     * @param o 옵션 { x, y, text, size(좌표 단위), anchor, bold, tone, dim, op }
      * @returns 만든 글자 요소
      */
     function text(g, o) {

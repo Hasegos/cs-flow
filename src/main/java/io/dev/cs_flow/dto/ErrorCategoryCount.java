@@ -3,7 +3,7 @@ package io.dev.cs_flow.dto;
 import io.dev.cs_flow.common.util.ErrorCategories;
 
 /**
- * 에러 사전 분류와 해당 분류의 항목 수 (목록 분류 칩, 분류 페이지 색인 판단).
+ * 에러 사전 분류와 해당 분류의 항목 수 (왼쪽 분류 목차, 분류 페이지 색인 판단).
  *
  * @param category 분류 slug
  * @param total    전체 항목 수
