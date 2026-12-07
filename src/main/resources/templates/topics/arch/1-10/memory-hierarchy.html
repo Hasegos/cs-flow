@@ -11,6 +11,7 @@
     <th:block th:replace="~{fragments/header :: header}"></th:block>
 
     <main>
+        <!-- hero -->
         <section class="topic-hero">
             <div class="topic-hero__bg-grid"></div>
             <div class="topic-hero__glow"></div>
@@ -57,6 +58,7 @@
             </div>
         </section>
 
+        <!-- 탭 네비게이션 -->
         <nav class="topic-tabs">
             <div class="topic-tabs__inner">
                 <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
@@ -65,7 +67,10 @@
             </div>
         </nav>
 
+        <!-- 탭 콘텐츠 -->
         <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
                 <div class="overview">
                     <p class="overview__lead">
@@ -246,6 +251,7 @@
                 </div>
             </div>
 
+            <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
                 <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
@@ -277,6 +283,7 @@
 
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
+        <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
             <p class="related__label">Related Concepts</p>
             <div class="related__grid">
