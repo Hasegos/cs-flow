@@ -2,10 +2,13 @@ package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.exception.NotFoundException;
 import io.dev.cs_flow.common.util.BotDetector;
+import io.dev.cs_flow.common.util.BreadcrumbLd;
+import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.SearchPatterns;
 import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.InterviewQuestionView;
 import io.dev.cs_flow.dto.TagCount;
+import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.dto.SideNavItem;
 import io.dev.cs_flow.dto.TopicIndexItem;
 import io.dev.cs_flow.dto.TopicInfo;
@@ -25,6 +28,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -276,13 +281,29 @@ public class TopicService {
     }
 
     /**
+     * 토픽 학습 페이지의 head 메타를 만든다. 제목과 설명은 head 조각이 토픽에서 바로 읽는다.
+     *
+     * @param topic 대상 토픽
+     * @return 정식 주소 · 미리보기 이미지 · 빵부스러기 · 본문 JSON-LD 를 담은 페이지 메타
+     */
+    public PageMeta pageMeta(TopicInfo topic){
+        String subjectUrl = SiteUrls.BASE + "/" + topic.subject().slug();
+        String canonicalUrl = subjectUrl + "/" + URLEncoder.encode(topic.slug(), StandardCharsets.UTF_8);
+        String breadcrumbLd = BreadcrumbLd.build(List.of(
+                new BreadcrumbLd.Crumb(topic.subject().name(), subjectUrl),
+                new BreadcrumbLd.Crumb(topic.title(), canonicalUrl)));
+        return new PageMeta(null, null, canonicalUrl, OgImages.url(topic.subject().slug(), topic.slug()),
+                breadcrumbLd, buildLdJson(topic, canonicalUrl), false);
+    }
+
+    /**
      * 토픽 학습 페이지용 JSON-LD(LearningResource)를 생성한다.
      *
      * @param topic        대상 토픽
      * @param canonicalUrl 토픽 페이지 canonical URL
      * @return JSON-LD 문자열, 직렬화 실패 시 null
      */
-    public String buildLdJson(TopicInfo topic, String canonicalUrl){
+    private String buildLdJson(TopicInfo topic, String canonicalUrl){
         Map<String, Object> ld = new LinkedHashMap<>();
         ld.put("@context", "https://schema.org");
         ld.put("@type", "LearningResource");

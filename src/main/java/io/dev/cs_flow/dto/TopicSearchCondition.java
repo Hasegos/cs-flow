@@ -1,5 +1,8 @@
 package io.dev.cs_flow.dto;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 /**
  * 토픽 목록 검색 조건.
  * <p>
@@ -29,6 +32,35 @@ public record TopicSearchCondition(String query, String tag) {
      */
     public boolean isFiltered() {
         return query != null || tag != null;
+    }
+
+    /**
+     * 링크 뒤에 붙일 검색어 쿼리 문자열.
+     *
+     * @return {@code &q=검색어}, 검색어가 없으면 빈 문자열
+     */
+    public String queryParam() {
+        return param("q", query);
+    }
+
+    /**
+     * 링크 뒤에 붙일 검색어 · 태그 쿼리 문자열.
+     *
+     * @return {@code &q=검색어&tag=태그} 중 값이 있는 것만, 없으면 빈 문자열
+     */
+    public String filterParams() {
+        return param("q", query) + param("tag", tag);
+    }
+
+    /**
+     * {@code &name=value} 문자열을 만든다. 값은 UTF-8 로 URL 인코딩한다.
+     *
+     * @param name  쿼리 파라미터 이름
+     * @param value 값, null 이면 붙이지 않는다
+     * @return {@code &name=value}, 값이 null 이면 빈 문자열
+     */
+    private static String param(String name, String value) {
+        return value == null ? "" : "&" + name + "=" + URLEncoder.encode(value, StandardCharsets.UTF_8);
     }
 
     /**

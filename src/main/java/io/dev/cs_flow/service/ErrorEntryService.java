@@ -1,10 +1,13 @@
 package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.exception.NotFoundException;
+import io.dev.cs_flow.common.util.BreadcrumbLd;
+import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.SearchPatterns;
 import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ContentError;
 import io.dev.cs_flow.dto.ErrorCategoryCount;
+import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.dto.SideNavItem;
 import io.dev.cs_flow.dto.ErrorEntrySummary;
 import io.dev.cs_flow.dto.ErrorEntryView;
@@ -14,6 +17,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -35,6 +40,7 @@ import java.util.TreeMap;
 public class ErrorEntryService {
 
     private static final int DESCRIPTION_MESSAGE_MAX = 90;
+    private static final String ERRORS_URL = SiteUrls.BASE + "/errors";
 
     private final ContentStore contentStore;
     private final ObjectMapper objectMapper;
@@ -144,15 +150,70 @@ public class ErrorEntryService {
     /**
      * 분류 하나의 항목 수와 이름을 돌려준다.
      *
-     * @param category 분류 슬러그
-     * @return 분류별 집계
+     * @param category 분류 슬러그, 전체 목록이면 null
+     * @return 분류별 집계, 분류가 null 이면 null
      * @throws NotFoundException 없는 분류일 때
      */
     public ErrorCategoryCount getCategory(String category) {
+        if (category == null) {
+            return null;
+        }
         return getCategories().stream()
                 .filter(c -> c.category().equals(category))
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("존재하지 않는 에러 분류입니다. category: " + category));
+    }
+
+    /**
+     * 목록 페이지의 사이트 안 경로를 만든다.
+     *
+     * @param category 분류 slug, 전체 목록이면 null
+     * @return {@code /errors} 또는 {@code /errors/category/{분류}}
+     */
+    public String listPath(String category) {
+        return category == null ? "/errors" : "/errors/category/" + category;
+    }
+
+    /**
+     * 목록 페이지의 head 메타를 만든다. 검색어로 거른 목록과 색인하지 않는 분류는 색인에서 뺀다.
+     *
+     * @param current   현재 분류, 전체 목록이면 null
+     * @param condition 검색 조건
+     * @return 페이지 메타
+     */
+    public PageMeta listMeta(ErrorCategoryCount current, TopicSearchCondition condition) {
+        String canonicalUrl = SiteUrls.BASE + listPath(current == null ? null : current.category());
+        List<BreadcrumbLd.Crumb> crumbs = new ArrayList<>(List.of(new BreadcrumbLd.Crumb("에러 사전", ERRORS_URL)));
+        String title;
+        String description;
+        if (current == null) {
+            title = "에러 메시지 사전 | CS Flow";
+            description = "에러 메시지 원문으로 찾는 원인과 해결 방법. 발생 환경과 근거 링크를 함께 정리하고, "
+                    + "직접 재현해 검증한 항목만 표시합니다.";
+        } else {
+            crumbs.add(new BreadcrumbLd.Crumb(current.label(), canonicalUrl));
+            title = current.label() + " 에러 메시지 모음 | CS Flow 에러 사전";
+            description = current.label() + " 에러 메시지 " + current.total()
+                    + "개의 원인과 해결 방법. 발생 환경과 근거 링크를 함께 정리하고, 직접 재현해 검증한 항목은 검증됨으로 표시합니다.";
+        }
+        String ogImage = OgImages.url("errors", current == null ? "_index" : "_category-" + current.category());
+        boolean noindex = condition.isFiltered() || (current != null && !current.indexable());
+        return new PageMeta(title, description, canonicalUrl, ogImage, BreadcrumbLd.build(crumbs), null, noindex);
+    }
+
+    /**
+     * 항목 페이지의 head 메타를 만든다. 검증되지 않은 항목은 색인에서 빼고 본문 JSON-LD 를 만들지 않는다.
+     *
+     * @param entry 대상 항목
+     * @return 페이지 메타
+     */
+    public PageMeta detailMeta(ErrorEntryView entry) {
+        String canonicalUrl = ERRORS_URL + "/" + URLEncoder.encode(entry.slug(), StandardCharsets.UTF_8);
+        String breadcrumbLd = BreadcrumbLd.build(List.of(
+                new BreadcrumbLd.Crumb("에러 사전", ERRORS_URL),
+                new BreadcrumbLd.Crumb(entry.title(), canonicalUrl)));
+        return new PageMeta(entry.shortTitle() + " 해결 | CS Flow", describe(entry), canonicalUrl,
+                OgImages.url("errors", entry.slug()), breadcrumbLd, buildLdJson(entry, canonicalUrl), !entry.verified());
     }
 
     /**
@@ -161,7 +222,7 @@ public class ErrorEntryService {
      * @param entry 대상 항목
      * @return 검색 결과에 보일 한 문장
      */
-    public String describe(ErrorEntryView entry) {
+    private String describe(ErrorEntryView entry) {
         String firstLine = entry.errorMessage().strip().lines().findFirst().orElse("").strip();
         if (firstLine.length() > DESCRIPTION_MESSAGE_MAX) {
             firstLine = firstLine.substring(0, DESCRIPTION_MESSAGE_MAX) + "…";
@@ -176,7 +237,7 @@ public class ErrorEntryService {
      * @param canonicalUrl 항목 페이지 canonical URL
      * @return JSON-LD 문자열, 검증되지 않았거나 직렬화에 실패하면 null
      */
-    public String buildLdJson(ErrorEntryView entry, String canonicalUrl) {
+    private String buildLdJson(ErrorEntryView entry, String canonicalUrl) {
         if (!entry.verified()) {
             return null;
         }

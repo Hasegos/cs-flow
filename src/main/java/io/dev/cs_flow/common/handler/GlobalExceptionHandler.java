@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -147,6 +148,25 @@ public class GlobalExceptionHandler {
         log.warn("[415] 지원하지 않는 Content-Type - {} {}, {}", request.getMethod(), request.getRequestURI(),
                 e.getContentType());
         return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).build();
+    }
+
+    /**
+     * 응답 형식을 맞출 수 없는 요청을 처리한다. (406)
+     * <p>
+     * {@code /sitemap.xml} 처럼 형식이 정해진 주소를 {@code Accept: text/html} 만으로 요청한 경우다.
+     * 서버 오류가 아니므로 {@code warn} 으로만 남긴다.
+     * </p>
+     *
+     * @param e       발생한 HttpMediaTypeNotAcceptableException
+     * @param request 현재 HTTP 요청
+     * @return 406 ResponseEntity
+     */
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity<Void> handleMediaTypeNotAcceptable(HttpMediaTypeNotAcceptableException e,
+                                                             HttpServletRequest request){
+        log.warn("[406] 응답 형식을 맞출 수 없음 - {} {}, Accept: {}", request.getMethod(), request.getRequestURI(),
+                request.getHeader("Accept"));
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).build();
     }
 
     /**
