@@ -21,7 +21,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SitemapService {
 
-
     private static final String CHANGE_FREQ_WEEKLY  = "weekly";
     private static final String CHANGE_FREQ_MONTHLY = "monthly";
     private static final String CHANGE_FREQ_YEARLY  = "yearly";

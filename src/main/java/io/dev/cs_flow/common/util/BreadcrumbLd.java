@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 화면의 이동 경로(홈 / 과목 / 토픽)를 schema.org BreadcrumbList JSON-LD로 바꾸는 유틸.
+ * 화면의 이동 경로(홈 / 과목 / 토픽, 홈 / 에러 사전 / 분류 · 항목)를 schema.org BreadcrumbList JSON-LD로 바꾸는 유틸.
  */
 @Slf4j
 public final class BreadcrumbLd {

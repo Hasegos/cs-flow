@@ -65,7 +65,7 @@
     <script th:if="${topic}" src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
     <meta th:if="${topic}" name="kakao-js-key" th:content="${kakaoJsKey}">
 
-    <!-- 학습 진행도 / 북마크. 과목 홈은 왼쪽 목차에 표시하려고 같이 읽는다. -->
+    <!-- 학습 진행도 / 북마크. 왼쪽 목차가 있는 화면(과목 홈 · 에러 사전)은 목차에 표시하려고 같이 읽는다. -->
     <script th:if="${topic != null or sideNavItems != null}" th:src="@{/js/common/learning.js}" defer></script>
 
     <!-- JSON-LD. SearchAction 은 검색 결과 안에 사이트 검색창을 띄우는 후보가 된다 -->

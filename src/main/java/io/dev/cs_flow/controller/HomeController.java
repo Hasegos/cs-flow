@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 @RequiredArgsConstructor
 public class HomeController {
-    
+
     private final SubjectService subjectService;
     private final TopicService topicService;
 

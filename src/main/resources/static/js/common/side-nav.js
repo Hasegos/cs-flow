@@ -1,14 +1,14 @@
 /**
- * 과목 토픽 목차
+ * 왼쪽 목차
  *
- * 왼쪽 목차의 열기 · 접기 · 너비 조절 · 필터.
+ * 과목 토픽 목차와 에러 사전 분류 목차의 열기 · 접기 · 너비 조절 · 필터.
  */
 (function () {
     'use strict';
 
     const storage = window.CsFlow.storage;
 
-    /* ===================== 과목 토픽 목차 ===================== */
+    /* ===================== 왼쪽 목차 ===================== */
     const navEl = document.querySelector('.side-nav');
 
     if (navEl) {
