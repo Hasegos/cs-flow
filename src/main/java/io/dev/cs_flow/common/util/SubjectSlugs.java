@@ -16,4 +16,4 @@ public final class SubjectSlugs {
      */
     private SubjectSlugs() {
     }
-}
+}
