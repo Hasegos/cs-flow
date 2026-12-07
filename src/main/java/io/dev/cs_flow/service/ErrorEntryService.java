@@ -115,13 +115,6 @@ public class ErrorEntryService {
     }
 
     /**
-     * 분류 slug에 해당하는 분류의 항목 수를 조회한다.
-     *
-     * @param category 분류 slug
-     * @return 해당 분류의 항목 수
-     * @throws NotFoundException 항목이 하나도 없는 분류일 경우
-     */
-    /**
      * 왼쪽 목차에 쓸 분류 목록을 만든다. 맨 앞에 전체가 오고 그 뒤로 항목이 많은 분류 순이다.
      * <p>
      * 검증된 항목이 {@link ErrorCategoryCount#MIN_INDEXABLE}개 미만인 분류는 페이지가 색인에서 빠지므로
@@ -150,7 +143,7 @@ public class ErrorEntryService {
     /**
      * 분류 하나의 항목 수와 이름을 돌려준다.
      *
-     * @param category 분류 슬러그, 전체 목록이면 null
+     * @param category 분류 slug, 전체 목록이면 null
      * @return 분류별 집계, 분류가 null 이면 null
      * @throws NotFoundException 없는 분류일 때
      */

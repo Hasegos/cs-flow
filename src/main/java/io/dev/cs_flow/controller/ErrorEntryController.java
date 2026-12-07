@@ -28,7 +28,6 @@ public class ErrorEntryController {
      * 에러 사전 목록 페이지를 렌더링한다.
      * 검색어(q)가 있으면 에러 메시지·제목·분류에 걸리는 항목만 보여주고, 검색엔진 색인에서 제외(noindex)한다.
      *
-     * @param page  페이지 번호 (0-based, 기본값 0)
      * @param q     에러 문자열 검색어 (선택)
      * @param model 뷰에 전달할 데이터 모델
      * @return 목록 페이지 뷰 이름
@@ -43,7 +42,6 @@ public class ErrorEntryController {
      * 검증된 항목이 {@link ErrorCategoryCount#MIN_INDEXABLE}개 미만인 분류와 검색 결과는 색인에서 제외(noindex)한다.
      *
      * @param category 분류 slug
-     * @param page     페이지 번호 (0-based, 기본값 0)
      * @param q        에러 문자열 검색어 (선택)
      * @param model    뷰에 전달할 데이터 모델
      * @return 목록 페이지 뷰 이름

@@ -138,7 +138,7 @@ public class TopicService {
      * @param condition   검색 조건 (검색어는 대소문자·띄어쓰기 무시 부분 일치, 태그는 정확히 일치)
      * @param page        페이지 번호 (0-based)
      * @param size        페이지 크기
-     * @param sort        정렬 기준 ("view"면 조회수 내림차순, "like"면 추천수 내림차순, 그 외는 발행 오름차순)
+     * @param sort        정렬 기준 ("view"면 조회수 내림차순, "like"면 추천수 내림차순, 그 외는 전체 순서(seq) 오름차순)
      * @return 공개된 토픽 Page 객체
      */
     @Transactional(readOnly = true)
@@ -193,7 +193,7 @@ public class TopicService {
     }
 
     /**
-     * 과목에 속한 공개 토픽 전체를 발행 순서대로 왼쪽 목차 형태로 조회한다.
+     * 과목에 속한 공개 토픽 전체를 전체 순서(seq)대로 왼쪽 목차 형태로 조회한다.
      * <p>
      * 과목 홈과 토픽 상세가 같은 목록을 쓴다. 조회수 · 추천수를 쓰지 않으므로 DB를 조회하지 않는다.
      * </p>
@@ -223,7 +223,7 @@ public class TopicService {
     /**
      * 조건에 맞는 공개된 토픽 전체를 한 번에 조회한다. 조회수 · 추천수는 DB 값을 slug로 합친다.
      * <p>
-     * 과목 홈은 토픽이 20~23개라 페이지로 나누지 않고 전부 보여 준다.
+     * 과목 홈은 토픽이 많아야 23개라 페이지로 나누지 않고 전부 보여 준다.
      * 페이지 단위가 필요한 검색 화면은 {@link #getPublishedTopicsPageable} 쪽을 쓴다.
      * </p>
      *

@@ -34,7 +34,7 @@ public class SitemapService {
     /**
      * sitemap.xml 본문을 만든다.
      * <p>
-     * 홈, 정적 정책 페이지(개인정보처리방침·이용약관), 공개된 과목 홈 페이지, 공개된 토픽 개별 페이지 URL을 담는다.
+     * 홈, 정적 안내 페이지(소개 · 이용 가이드 · 개인정보처리방침 · 이용약관), 공개된 과목 홈 페이지, 공개된 토픽 개별 페이지 URL을 담는다.
      * 에러 사전은 검증된 항목이 있을 때만 목록 페이지, 색인 가능한 분류 페이지, 검증된 항목 URL을 담는다.
      * </p>
      *
@@ -143,7 +143,7 @@ public class SitemapService {
      * 한 분류에 속한 에러 항목 중 가장 늦게 고친 날을 돌려준다.
      *
      * @param entries  검증된 에러 항목 전체
-     * @param category 분류 이름
+     * @param category 분류 slug
      * @return 가장 늦은 수정일, 항목이 없으면 null
      */
     private LocalDate categoryUpdatedOn(List<ErrorEntryView> entries, String category) {

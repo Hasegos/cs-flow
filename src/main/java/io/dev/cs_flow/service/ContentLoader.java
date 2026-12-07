@@ -109,6 +109,7 @@ public class ContentLoader {
     /**
      * 파일 하나를 지정한 타입으로 읽는다. 실패하면 오류 목록에 쌓고 null을 돌려준다.
      *
+     * @param <T>      읽을 값의 타입
      * @param resolver 리소스 탐색기
      * @param mapper   JSON 매퍼
      * @param path     읽을 파일 경로
@@ -182,6 +183,7 @@ public class ContentLoader {
     /**
      * 리소스를 JSON으로 파싱한다. 문법 오류나 모르는 필드는 파일 이름과 함께 오류 목록에 쌓는다.
      *
+     * @param <T>      읽을 값의 타입
      * @param resource 읽을 파일
      * @param mapper   JSON 매퍼
      * @param type     변환할 타입
