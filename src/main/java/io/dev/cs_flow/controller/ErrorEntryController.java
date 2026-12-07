@@ -2,14 +2,13 @@ package io.dev.cs_flow.controller;
 
 import io.dev.cs_flow.common.util.BreadcrumbLd;
 import io.dev.cs_flow.common.util.OgImages;
-import io.dev.cs_flow.common.util.PageRangeUtil;
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ErrorCategoryCount;
 import io.dev.cs_flow.dto.ErrorEntryView;
 import io.dev.cs_flow.dto.TopicSearchCondition;
 import io.dev.cs_flow.service.ErrorEntryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,7 +28,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ErrorEntryController {
 
-    private static final String BASE_URL = "https://csflow.kr/errors";
+    private static final String BASE_URL = SiteUrls.BASE + "/errors";
 
     private final ErrorEntryService errorEntryService;
 
@@ -92,7 +91,7 @@ public class ErrorEntryController {
         model.addAttribute("sideNavFilterLabel", "분류 거르기");
         model.addAttribute("sideNavItems", errorEntryService.getSideNav(category));
         model.addAttribute("q", condition.query());
-        model.addAttribute("qQs", queryString("q", condition.query()));
+        model.addAttribute("qQs", SiteUrls.queryParam("q", condition.query()));
         model.addAttribute("filtered", condition.isFiltered());
         model.addAttribute("noindex", condition.isFiltered() || (current != null && !current.indexable()));
         model.addAttribute("currentSection", "errors");
@@ -104,7 +103,7 @@ public class ErrorEntryController {
             model.addAttribute("pageDescription", current.label() + " 에러 메시지 " + current.total()
                     + "개의 원인과 해결 방법. 발생 환경과 근거 링크를 함께 정리하고, 직접 재현해 검증한 항목은 검증됨으로 표시합니다.");
         }
-        String canonicalBase = "https://csflow.kr" + basePath;
+        String canonicalBase = SiteUrls.BASE + basePath;
         List<BreadcrumbLd.Crumb> crumbs = new ArrayList<>(List.of(new BreadcrumbLd.Crumb("에러 사전", BASE_URL)));
         if (current != null) {
             crumbs.add(new BreadcrumbLd.Crumb(current.label(), canonicalBase));
@@ -146,17 +145,4 @@ public class ErrorEntryController {
         return "errors/detail";
     }
 
-    /**
-     * 링크 뒤에 붙일 "&name=value" 문자열을 만든다. 값이 null이면 빈 문자열을 반환한다.
-     *
-     * @param name  쿼리 파라미터 이름
-     * @param value 쿼리 파라미터 값, null이면 붙이지 않는다
-     * @return {@code &name=value} 문자열(값은 UTF-8로 URL 인코딩), 값이 null이면 빈 문자열
-     */
-    private static String queryString(String name, String value) {
-        if (value == null) {
-            return "";
-        }
-        return "&" + name + "=" + URLEncoder.encode(value, StandardCharsets.UTF_8);
-    }
 }

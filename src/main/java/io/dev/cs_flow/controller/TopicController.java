@@ -3,6 +3,7 @@ package io.dev.cs_flow.controller;
 import io.dev.cs_flow.common.interceptor.VisitorCookieInterceptor;
 import io.dev.cs_flow.common.util.BreadcrumbLd;
 import io.dev.cs_flow.common.util.OgImages;
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.common.util.SubjectSlugs;
 import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicViewPath;
@@ -66,7 +67,7 @@ public class TopicController {
         TopicViewPath viewPath = visualizerService.resolveTopicView(topic, subjectSlug);
 
         String encodedTopic = URLEncoder.encode(topicSlug, StandardCharsets.UTF_8);
-        String canonicalUrl = "https://csflow.kr/" + subjectSlug + "/" + encodedTopic;
+        String canonicalUrl = SiteUrls.BASE + "/" + subjectSlug + "/" + encodedTopic;
 
         topicService.recordView(topicSlug, visitorId, userAgent);
 
@@ -78,7 +79,7 @@ public class TopicController {
         model.addAttribute("sideNavItems", topicService.getSideNav(subjectSlug, topicSlug));
         model.addAttribute("ldJson", topicService.buildLdJson(topic, canonicalUrl));
         model.addAttribute("breadcrumbLd", BreadcrumbLd.build(List.of(
-                new BreadcrumbLd.Crumb(topic.subject().name(), "https://csflow.kr/" + subjectSlug),
+                new BreadcrumbLd.Crumb(topic.subject().name(), SiteUrls.BASE + "/" + subjectSlug),
                 new BreadcrumbLd.Crumb(topic.title(), canonicalUrl))));
         model.addAttribute("ogImage", OgImages.url(subjectSlug, topicSlug));
         model.addAttribute("prevTopic", topicService.getPrevTopic(topic));

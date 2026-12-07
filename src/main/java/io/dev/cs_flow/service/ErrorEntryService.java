@@ -2,6 +2,7 @@ package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.exception.NotFoundException;
 import io.dev.cs_flow.common.util.SearchPatterns;
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ContentError;
 import io.dev.cs_flow.dto.ErrorCategoryCount;
 import io.dev.cs_flow.dto.SideNavItem;
@@ -179,11 +180,7 @@ public class ErrorEntryService {
         if (!entry.verified()) {
             return null;
         }
-        Map<String, Object> publisher = Map.of(
-                "@type", "Organization",
-                "name", "CS Flow",
-                "url", "https://csflow.kr"
-        );
+        Map<String, Object> publisher = SiteUrls.organization();
         LocalDate modified = entry.verifiedOn() != null ? entry.verifiedOn() : entry.createdOn();
         Map<String, Object> ld = new LinkedHashMap<>();
         ld.put("@context", "https://schema.org");

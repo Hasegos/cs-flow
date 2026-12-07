@@ -3,6 +3,7 @@ package io.dev.cs_flow.controller;
 import io.dev.cs_flow.common.util.BreadcrumbLd;
 import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.PageRangeUtil;
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.common.util.SubjectSlugs;
 import io.dev.cs_flow.dto.SubjectView;
 import io.dev.cs_flow.dto.TopicInfo;
@@ -18,8 +19,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 /**
@@ -64,7 +63,7 @@ public class SubjectController {
         model.addAttribute("subject", subject);
         model.addAttribute("ogImage", OgImages.url(subjectSlug, "_index"));
         model.addAttribute("breadcrumbLd", BreadcrumbLd.build(List.of(
-                new BreadcrumbLd.Crumb(subject.name(), "https://csflow.kr/" + subjectSlug))));
+                new BreadcrumbLd.Crumb(subject.name(), SiteUrls.BASE + "/" + subjectSlug))));
         model.addAttribute("pageTitle", subject.name() + " CS 지식 정리 | CS Flow");
         model.addAttribute("pageDescription", subject.name() + " 핵심 개념을 인터랙티브 시각화와 퀴즈로 정리합니다. 개발자 면접 대비 " + subject.name() + " CS 지식 총정리.");
         model.addAttribute("topics", topics);
@@ -79,10 +78,10 @@ public class SubjectController {
         model.addAttribute("q", condition.query());
         model.addAttribute("tag", condition.tag());
         model.addAttribute("filtered", condition.isFiltered());
-        model.addAttribute("qQs", queryString("q", condition.query()));
-        model.addAttribute("filterQs", queryString("q", condition.query()) + queryString("tag", condition.tag()));
+        model.addAttribute("qQs", SiteUrls.queryParam("q", condition.query()));
+        model.addAttribute("filterQs", SiteUrls.queryParam("q", condition.query()) + SiteUrls.queryParam("tag", condition.tag()));
         model.addAttribute("noindex", condition.isFiltered());
-        model.addAttribute("canonicalUrl", "https://csflow.kr/" + subjectSlug);
+        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/" + subjectSlug);
         return "subject/subject";
     }
 
@@ -113,24 +112,11 @@ public class SubjectController {
             model.addAttribute("pageRange", PageRangeUtil.build(topicPage.getNumber(), topicPage.getTotalPages()));
         }
         model.addAttribute("q", condition.query());
-        model.addAttribute("qQs", queryString("q", condition.query()));
+        model.addAttribute("qQs", SiteUrls.queryParam("q", condition.query()));
         model.addAttribute("noindex", true);
         model.addAttribute("currentPage", "search");
-        model.addAttribute("canonicalUrl", "https://csflow.kr/search");
+        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/search");
         return "search/search";
     }
 
-    /**
-     * 링크 뒤에 붙일 "&name=value" 문자열을 만든다. 값이 null이면 빈 문자열을 반환한다.
-     *
-     * @param name  쿼리 파라미터 이름
-     * @param value 쿼리 파라미터 값, null이면 붙이지 않는다
-     * @return {@code &name=value} 문자열(값은 UTF-8로 URL 인코딩), 값이 null이면 빈 문자열
-     */
-    private static String queryString(String name, String value){
-        if (value == null) {
-            return "";
-        }
-        return "&" + name + "=" + URLEncoder.encode(value, StandardCharsets.UTF_8);
-    }
 }

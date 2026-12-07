@@ -1,5 +1,6 @@
 package io.dev.cs_flow.service;
 
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ErrorEntryView;
 import io.dev.cs_flow.dto.TopicInfo;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SitemapService {
 
-    private static final String BASE_URL = "https://csflow.kr";
 
     private static final String CHANGE_FREQ_WEEKLY  = "weekly";
     private static final String CHANGE_FREQ_MONTHLY = "monthly";
@@ -47,25 +47,25 @@ public class SitemapService {
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
 
-        sb.append(url(BASE_URL + "/", newestOf(topics), CHANGE_FREQ_WEEKLY, "1.0"));
+        sb.append(url(SiteUrls.BASE + "/", newestOf(topics), CHANGE_FREQ_WEEKLY, "1.0"));
 
-        sb.append(url(BASE_URL + "/about",   null, CHANGE_FREQ_YEARLY, "0.5"));
-        sb.append(url(BASE_URL + "/guide",   null, CHANGE_FREQ_YEARLY, "0.5"));
-        sb.append(url(BASE_URL + "/privacy", null, CHANGE_FREQ_YEARLY, "0.3"));
-        sb.append(url(BASE_URL + "/terms",   null, CHANGE_FREQ_YEARLY, "0.3"));
+        sb.append(url(SiteUrls.BASE + "/about",   null, CHANGE_FREQ_YEARLY, "0.5"));
+        sb.append(url(SiteUrls.BASE + "/guide",   null, CHANGE_FREQ_YEARLY, "0.5"));
+        sb.append(url(SiteUrls.BASE + "/privacy", null, CHANGE_FREQ_YEARLY, "0.3"));
+        sb.append(url(SiteUrls.BASE + "/terms",   null, CHANGE_FREQ_YEARLY, "0.3"));
 
         topics.stream()
                 .map(t -> t.subject().slug())
                 .distinct()
                 .filter(slug -> slug.matches(SLUG_PATTERN))
-                .forEach(slug -> sb.append(url(BASE_URL + "/" + slug, subjectUpdatedOn(topics, slug),
+                .forEach(slug -> sb.append(url(SiteUrls.BASE + "/" + slug, subjectUpdatedOn(topics, slug),
                         CHANGE_FREQ_WEEKLY, "0.8")));
 
         topics.stream()
                 .filter(t -> t.subject().slug().matches(SLUG_PATTERN)
                         && t.slug().matches(SLUG_PATTERN))
                 .forEach(t -> sb.append(url(
-                        BASE_URL + "/" + t.subject().slug() + "/" + t.slug(),
+                        SiteUrls.BASE + "/" + t.subject().slug() + "/" + t.slug(),
                         t.updatedOn(), CHANGE_FREQ_MONTHLY, "0.7")));
 
         appendErrorEntries(sb);
@@ -87,14 +87,14 @@ public class SitemapService {
             return;
         }
 
-        sb.append(url(BASE_URL + "/errors", newestErrorOf(entries), CHANGE_FREQ_WEEKLY, "0.6"));
+        sb.append(url(SiteUrls.BASE + "/errors", newestErrorOf(entries), CHANGE_FREQ_WEEKLY, "0.6"));
 
         errorEntryService.getCategories().stream()
                 .filter(c -> c.indexable() && c.category().matches(SLUG_PATTERN))
-                .forEach(c -> sb.append(url(BASE_URL + "/errors/category/" + c.category(),
+                .forEach(c -> sb.append(url(SiteUrls.BASE + "/errors/category/" + c.category(),
                         categoryUpdatedOn(entries, c.category()), CHANGE_FREQ_WEEKLY, "0.6")));
 
-        entries.forEach(e -> sb.append(url(BASE_URL + "/errors/" + e.slug(),
+        entries.forEach(e -> sb.append(url(SiteUrls.BASE + "/errors/" + e.slug(),
                 errorUpdatedOn(e), CHANGE_FREQ_MONTHLY, "0.6")));
     }
 

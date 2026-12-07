@@ -1,5 +1,6 @@
 package io.dev.cs_flow.controller;
 
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.service.SubjectService;
 import io.dev.cs_flow.service.TopicService;
 import lombok.RequiredArgsConstructor;
@@ -31,7 +32,7 @@ public class HomeController {
         log.info("홈 페이지 요청");
         model.addAttribute("subjects", subjectService.getPublishedSubjects());
         model.addAttribute("topicIndexJson", topicService.getTopicIndexJson());
-        model.addAttribute("canonicalUrl", "https://csflow.kr/");
+        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/");
         return "home";
     }
 }

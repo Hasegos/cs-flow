@@ -1,5 +1,6 @@
 package io.dev.cs_flow.controller;
 
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.InterviewQuestionData;
 import io.dev.cs_flow.service.InterviewDataService;
 import io.dev.cs_flow.service.SubjectService;
@@ -44,7 +45,7 @@ public class InterviewController {
         model.addAttribute("noindex", true);
         model.addAttribute("pageTitle", "면접 대비 계획 | CS Flow");
         model.addAttribute("pageDescription", "면접일까지 매일 풀 CS 면접 질문을 직무와 학습 시간에 맞춰 짜 주는 계획입니다.");
-        model.addAttribute("canonicalUrl", "https://csflow.kr/interview");
+        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/interview");
         model.addAttribute("interviewDataVersion", interviewDataService.version());
         return "interview/interview";
     }
