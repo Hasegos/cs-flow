@@ -32,15 +32,6 @@ public class SitemapService {
     private final ErrorEntryService errorEntryService;
 
     /**
-     * 공개된 모든 토픽 목록을 전체 순서대로 조회한다.
-     *
-     * @return 공개된 토픽 목록, 없으면 빈 리스트 반환
-     */
-    public List<TopicInfo> getPublishedTopics() {
-        return contentStore.topics();
-    }
-
-    /**
      * sitemap.xml 본문을 만든다.
      * <p>
      * 홈, 정적 정책 페이지(개인정보처리방침·이용약관), 공개된 과목 홈 페이지, 공개된 토픽 개별 페이지 URL을 담는다.
@@ -50,7 +41,7 @@ public class SitemapService {
      * @return XML 형식의 사이트맵 문자열
      */
     public String buildXml() {
-        List<TopicInfo> topics = getPublishedTopics();
+        List<TopicInfo> topics = contentStore.topics();
 
         StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");

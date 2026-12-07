@@ -30,7 +30,7 @@ public class SubjectService {
      * @throws NotFoundException 강조 색상 형식이 올바르지 않은 과목이 있을 경우
      */
     public List<SubjectView> getPublishedSubjects(){
-        log.info("공개된 과목 목록 조회");
+        log.debug("공개된 과목 목록 조회");
         List<SubjectView> subjects = contentStore.subjects();
         subjects.forEach(s -> {
             if(!s.colorAccent().matches(COLOR_ACCENT_PATTERN)){
@@ -50,7 +50,7 @@ public class SubjectService {
      * @throws NotFoundException 해당 slug의 공개된 과목이 없거나 강조 색상 형식이 올바르지 않을 경우
      */
     public SubjectView getPublishedSubject(String slug){
-        log.info("과목 단건 조회 - slug: {}", slug);
+        log.debug("과목 단건 조회 - slug: {}", slug);
         SubjectView subject = contentStore.subject(slug)
                 .orElseThrow(() -> new NotFoundException("존재하지 않는 과목입니다. slug: " + slug));
 
