@@ -44,6 +44,9 @@ public class ContentLoader {
 
     private static final Pattern SLUG = Pattern.compile("^[a-z0-9]+(-[a-z0-9]+)*$");
     private static final Pattern OPTION = Pattern.compile("^[A-D]$");
+    private static final Pattern COLOR_ACCENT = Pattern.compile("^#[0-9a-fA-F]{3,6}$|^[a-zA-Z]+$");
+    private static final Pattern TEMPLATE_NAME = Pattern.compile("^[a-z0-9\\-]+$");
+    private static final Pattern VISUAL_KEY = Pattern.compile("^([a-z]+)/(\\d+-\\d+)/([a-z0-9\\-]+)$");
     private static final int MAX_REPORTED_ERRORS = 30;
     private static final int OPTION_COUNT = 4;
 
@@ -213,6 +216,9 @@ public class ContentLoader {
             checkSlug(where, "slug", s.slug(), 100);
             checkText(where, "name", s.name(), 100);
             checkText(where, "colorAccent", s.colorAccent(), 20);
+            if (s.colorAccent() != null && !COLOR_ACCENT.matcher(s.colorAccent()).matches()) {
+                errors.add(where + ": colorAccent는 #RGB · #RRGGBB 또는 색 이름이어야 합니다 - " + s.colorAccent());
+            }
             require(where, "published", s.published());
             if (s.order() == null || s.order() < 1) {
                 errors.add(where + ": order는 1 이상이어야 합니다");
@@ -237,6 +243,9 @@ public class ContentLoader {
         checkSlug(where, "slug", t.slug(), 100);
         checkText(where, "title", t.title(), 200);
         checkText(where, "templateName", t.templateName(), 200);
+        if (t.templateName() != null && !TEMPLATE_NAME.matcher(t.templateName()).matches()) {
+            errors.add(where + ": templateName은 소문자 · 숫자 · 하이픈만 쓸 수 있습니다 - " + t.templateName());
+        }
         require(where, "published", t.published());
         require(where, "updatedOn", t.updatedOn());
         if (t.metaDescription() != null && t.metaDescription().length() > 300) {
@@ -271,6 +280,7 @@ public class ContentLoader {
 
     /**
      * 시각화 정보를 검증한다. 발행된 토픽은 visual이 필수이고 visual이 있으면 키가 필수다.
+     * 키는 {과목}/{묶음}/{이름} 형식이고 과목이 토픽 과목과 같아야 한다 (뷰 이름을 이 키로 만든다).
      *
      * @param where 오류 메시지에 쓸 위치(파일 이름)
      * @param t     토픽
@@ -283,6 +293,12 @@ public class ContentLoader {
             return;
         }
         checkText(where, "visual.key", t.visual().key(), 200);
+        if (t.visual().key() != null) {
+            Matcher key = VISUAL_KEY.matcher(t.visual().key());
+            if (!key.matches() || !key.group(1).equals(t.subject())) {
+                errors.add(where + ": visual.key는 {과목}/{묶음}/{이름} 형식이고 과목이 같아야 합니다 - " + t.visual().key());
+            }
+        }
     }
 
     /**

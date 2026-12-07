@@ -16,7 +16,7 @@ import java.util.Map;
 public final class BreadcrumbLd {
 
     private static final ObjectMapper MAPPER = JsonMapper.builder().build();
-    private static final String HOME_URL = "https://csflow.kr/";
+    private static final String HOME_URL = SiteUrls.BASE + "/";
 
     /**
      * 인스턴스 생성을 막는다.

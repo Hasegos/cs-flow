@@ -3,6 +3,7 @@ package io.dev.cs_flow.service;
 import io.dev.cs_flow.common.exception.NotFoundException;
 import io.dev.cs_flow.common.util.BotDetector;
 import io.dev.cs_flow.common.util.SearchPatterns;
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.InterviewQuestionView;
 import io.dev.cs_flow.dto.TagCount;
 import io.dev.cs_flow.dto.SideNavItem;
@@ -288,11 +289,7 @@ public class TopicService {
         ld.put("name", topic.title());
         ld.put("description", topic.metaDescription());
         ld.put("url", canonicalUrl);
-        ld.put("provider", Map.of(
-                "@type", "Organization",
-                "name", "CS Flow",
-                "url", "https://csflow.kr"
-        ));
+        ld.put("provider", SiteUrls.organization());
         try {
             return objectMapper.writeValueAsString(ld).replace("<", "\\u003c");
         } catch (Exception e) {

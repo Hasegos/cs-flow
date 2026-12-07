@@ -2,12 +2,19 @@ package io.dev.cs_flow.common.util;
 
 import org.springframework.core.io.ClassPathResource;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 /**
  * 링크 미리보기(OG) 카드 이미지의 URL을 구하는 유틸. 이미지는 {@code scripts/gen_og_images.py}가 만든다.
+ * <p>
+ * 이미지는 jar 안에 있어 실행 중에 바뀌지 않으므로, 경로마다 파일이 있는지 한 번만 찾고 기억한다.
+ * 경로는 컨트롤러가 실제 토픽 · 과목 · 에러 항목을 찾은 뒤에만 만들어지므로 개수가 콘텐츠 수를 넘지 않는다.
+ * </p>
  */
 public final class OgImages {
 
-    private static final String SITE_URL = "https://csflow.kr";
+    private static final Map<String, Boolean> EXISTS = new ConcurrentHashMap<>();
 
     /**
      * 인스턴스 생성을 막는다.
@@ -24,6 +31,7 @@ public final class OgImages {
      */
     public static String url(String group, String slug) {
         String path = "/img/og/" + group + "/" + slug + ".png";
-        return new ClassPathResource("static" + path).exists() ? SITE_URL + path : null;
+        boolean exists = EXISTS.computeIfAbsent(path, p -> new ClassPathResource("static" + p).exists());
+        return exists ? SiteUrls.BASE + path : null;
     }
 }

@@ -1,5 +1,6 @@
 package io.dev.cs_flow.controller;
 
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.service.SubjectService;
 import io.dev.cs_flow.service.TopicService;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +36,7 @@ public class StudyController {
         model.addAttribute("topicIndexJson", topicService.getTopicIndexJson());
         model.addAttribute("currentPage", "study");
         model.addAttribute("noindex", true);
-        model.addAttribute("canonicalUrl", "https://csflow.kr/study");
+        model.addAttribute("canonicalUrl", SiteUrls.BASE + "/study");
         return "study/study";
     }
 }
