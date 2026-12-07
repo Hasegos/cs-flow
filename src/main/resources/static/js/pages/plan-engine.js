@@ -71,7 +71,7 @@
     }
 
     /**
-     * ISO 요일. 월요일 1 ~ 일요일 7. Java DayOfWeek 와 같은 번호다.
+     * ISO 요일. 월요일 1 ~ 일요일 7.
      *
      * @param date 'YYYY-MM-DD' 날짜
      * @returns 1~7
