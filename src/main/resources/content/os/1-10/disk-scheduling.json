@@ -3,9 +3,9 @@
   "slug": "disk-scheduling",
   "title": "디스크 스케줄링",
   "templateName": "disk-scheduling",
-  "metaDescription": "디스크 스케줄링 CS 지식 정리 — FCFS, SSTF, SCAN, C-SCAN 헤드 이동 애니메이션으로 학습하세요. 개발자 면접 운영체제 핵심 개념.",
+  "metaDescription": "디스크 스케줄링은 여러 I/O 요청의 처리 순서를 정해 디스크 헤드의 총 이동 거리를 줄이는 OS 기법입니다. FCFS · SSTF · SCAN · C-SCAN의 헤드 이동을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 9,
   "seq": 19,
   "tags": [

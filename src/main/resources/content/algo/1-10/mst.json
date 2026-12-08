@@ -3,9 +3,9 @@
   "slug": "mst",
   "title": "최소 신장 트리",
   "templateName": "mst",
-  "metaDescription": "최소 신장 트리 CS 지식 정리 — Kruskal(Union-Find), Prim 알고리즘 간선 선택 과정을 인터랙티브 시각화로 학습하세요. 개발자 면접 알고리즘 핵심 개념.",
+  "metaDescription": "최소 신장 트리(Minimum Spanning Tree, MST)는 그래프의 모든 노드를 사이클 없이 연결하면서, 사용한 간선의 가중치 합을 최소로 만드는 부분 그래프입니다. Kruskal(Union-Find), Prim 알고리즘 간선 선택 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 9,
   "seq": 49,
   "tags": [

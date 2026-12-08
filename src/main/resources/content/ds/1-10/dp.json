@@ -3,9 +3,9 @@
   "slug": "dp",
   "title": "동적 프로그래밍 기초",
   "templateName": "dp",
-  "metaDescription": "동적 프로그래밍 CS 지식 정리 — 메모이제이션 vs 타뷸레이션, 최적 부분 구조와 중복 부분 문제를 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "동적 프로그래밍(Dynamic Programming, DP)은 큰 문제를 작은 부분 문제로 나누고, 그 결과를 저장해 재사용함으로써 중복 계산을 없애는 알고리즘 설계 기법입니다. 메모이제이션 vs 타뷸레이션, 최적 부분 구조와 중복 부분 문제를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 10,
   "seq": 40,
   "tags": [

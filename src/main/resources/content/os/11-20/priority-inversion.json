@@ -3,9 +3,9 @@
   "slug": "priority-inversion",
   "title": "우선순위 역전",
   "templateName": "priority-inversion",
-  "metaDescription": "우선순위 역전 CS 지식 정리 — 락을 잡은 낮은 우선순위 작업이 높은 우선순위 작업을 막는 현상과 우선순위 상속 해결법을 인터랙티브 시각화로 학습하세요. 개발자 면접 운영체제 핵심 개념.",
+  "metaDescription": "우선순위 역전은 락을 잡은 낮은 우선순위 작업 때문에 높은 우선순위 작업이 오래 기다리는 현상입니다. 중간 우선순위 작업이 끼어드는 과정과 우선순위 상속 해결법을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 18,
   "seq": 78,
   "tags": [

@@ -3,7 +3,7 @@
   "slug": "process-sync",
   "title": "프로세스 동기화",
   "templateName": "process-sync",
-  "metaDescription": "프로세스 동기화 CS 지식 정리 — Race Condition, Critical Section, Mutex, Semaphore 동작 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 운영체제 핵심 개념.",
+  "metaDescription": "프로세스 동기화는 여러 프로세스 · 스레드가 공유 자원에 동시에 접근할 때 임계 구역을 보호해 항상 올바른 결과를 보장하는 기법입니다. Race Condition, Mutex, Semaphore 동작을 시각화로 정리했습니다.",
   "published": true,
   "updatedOn": "2026-12-08",
   "order": 4,

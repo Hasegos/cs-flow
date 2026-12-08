@@ -3,9 +3,9 @@
   "slug": "io-methods",
   "title": "입출력 방식",
   "templateName": "io-methods",
-  "metaDescription": "I/O 방식 CS 지식 정리 — Programmed I/O(폴링), Interrupt-Driven I/O, DMA, 사이클 스틸링 동작 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터구조 핵심 개념.",
+  "metaDescription": "I/O 방식은 CPU가 입출력 장치와 데이터를 주고받는 방법입니다. Programmed I/O(폴링), Interrupt-Driven I/O, DMA, 사이클 스틸링 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 10,
   "seq": 10,
   "tags": [

@@ -3,9 +3,9 @@
   "slug": "skip-list",
   "title": "스킵 리스트",
   "templateName": "skip-list",
-  "metaDescription": "스킵 리스트 CS 지식 정리 — 다중 레벨 연결 리스트로 평균 O(log n) 탐색을 확률적으로 달성하는 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "스킵 리스트는 정렬된 연결 리스트 위에 여러 단계의 빠른 길을 확률적으로 쌓아, 평균 O(log n)에 탐색 · 삽입 · 삭제하는 자료구조입니다. 다중 레벨 탐색 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 15,
   "seq": 95,
   "tags": [

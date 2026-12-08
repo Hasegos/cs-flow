@@ -3,9 +3,9 @@
   "slug": "lock",
   "title": "락 / 동시성",
   "templateName": "lock",
-  "metaDescription": "락·동시성 CS 지식 정리 — 공유락·배타락, MVCC, 데드락 탐지와 회피 방법을 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
+  "metaDescription": "락(Lock)은 여러 트랜잭션이 같은 데이터를 동시에 바꿔 값이 꼬이지 않도록 접근 순서를 제어하는 장치입니다. 공유락 · 배타락, MVCC, 데드락 탐지와 회피 방법을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 5,
   "seq": 55,
   "tags": [

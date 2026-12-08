@@ -3,9 +3,9 @@
   "slug": "branch-prediction",
   "title": "분기 예측",
   "templateName": "branch-prediction",
-  "metaDescription": "분기 예측 CS 지식 정리 — 파이프라인 분기 해저드, 정적·동적 예측, 2비트 예측기와 예측 실패 비용을 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
+  "metaDescription": "분기 예측은 파이프라인 CPU가 분기 결과가 나오기 전에 갈 방향을 미리 추측해 다음 명령어를 가져오는 기법입니다. 분기 해저드, 정적 · 동적 예측, 2비트 예측기와 예측 실패 비용을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 12,
   "seq": 62,
   "tags": [

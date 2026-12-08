@@ -3,9 +3,9 @@
   "slug": "process",
   "title": "프로세스",
   "templateName": "process",
-  "metaDescription": "프로세스 CS 지식 정리 — 프로세스 상태 전이(New→Ready→Running→Waiting→Terminated), PCB 구조, 컨텍스트 스위칭 동작 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 운영체제 핵심 개념.",
+  "metaDescription": "프로세스(Process)는 실행 중인 프로그램입니다. 프로세스 상태 전이(New→Ready→Running→Waiting→Terminated), PCB 구조, 컨텍스트 스위칭 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 1,
   "seq": 11,
   "tags": [

@@ -3,9 +3,9 @@
   "slug": "proxy-forward-reverse",
   "title": "포워드 / 리버스 프록시",
   "templateName": "proxy-forward-reverse",
-  "metaDescription": "포워드·리버스 프록시 CS 지식 정리 — 클라이언트 측 프록시와 서버 측 프록시의 역할 차이를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "포워드 프록시는 클라이언트 쪽에서 요청을 대신 보내고, 리버스 프록시는 서버 앞에서 요청을 받아 뒤의 서버로 넘기는 중계 서버입니다. 두 프록시의 역할 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 17,
   "seq": 87,
   "tags": [

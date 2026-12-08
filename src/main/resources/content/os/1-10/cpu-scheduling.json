@@ -3,9 +3,9 @@
   "slug": "cpu-scheduling",
   "title": "CPU 스케줄링",
   "templateName": "cpu-scheduling",
-  "metaDescription": "CPU 스케줄링 CS 지식 정리 — FCFS, SJF, Round Robin 알고리즘 간트 차트 애니메이션으로 학습하세요. 개발자 면접 운영체제 핵심 개념.",
+  "metaDescription": "CPU 스케줄링은 Ready Queue의 프로세스 중 어느 것을 CPU에 올릴지 정하는 OS 기능입니다. FCFS · SJF · Round Robin 알고리즘을 간트 차트로 비교해 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 3,
   "seq": 13,
   "tags": [

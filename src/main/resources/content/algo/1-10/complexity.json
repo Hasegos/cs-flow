@@ -3,9 +3,9 @@
   "slug": "complexity",
   "title": "시간/공간 복잡도",
   "templateName": "complexity",
-  "metaDescription": "시간·공간 복잡도 CS 지식 정리 — Big-O 표기법, O(1)·O(log n)·O(n)·O(n²) 그래프 비교를 인터랙티브 시각화로 학습하세요. 개발자 면접 알고리즘 핵심 개념.",
+  "metaDescription": "시간/공간 복잡도(Big-O 표기법)는 입력 크기 n이 커질수록 실행 시간이나 메모리 사용량이 얼마나 빠르게 늘어나는지를 나타내는 표기법입니다. Big-O 표기법, O(1)·O(log n)·O(n)·O(n²) 그래프 비교를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 1,
   "seq": 41,
   "tags": [

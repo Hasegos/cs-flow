@@ -3,9 +3,9 @@
   "slug": "websocket",
   "title": "WebSocket",
   "templateName": "websocket",
-  "metaDescription": "WebSocket CS 지식 정리 — HTTP Upgrade 핸드셰이크, 양방향 통신 프레임 구조를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "WebSocket은 하나의 TCP 연결 위에서 클라이언트와 서버가 양방향으로 실시간 통신할 수 있는 프로토콜입니다. HTTP Upgrade 핸드셰이크, 양방향 통신 프레임 구조를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 9,
   "seq": 29,
   "tags": [

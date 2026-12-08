@@ -3,9 +3,9 @@
   "slug": "graph-coloring",
   "title": "그래프 색칠 문제",
   "templateName": "graph-coloring",
-  "metaDescription": "그래프 색칠 CS 지식 정리 — 인접한 정점이 서로 다른 색을 갖도록 칠하는 문제와 그리디·백트래킹 접근을 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "그래프 색칠은 간선으로 이어진 두 정점이 서로 다른 색을 갖도록 정점마다 색을 배정하는 문제입니다. 그리디와 백트래킹 접근을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 20,
   "seq": 100,
   "tags": [

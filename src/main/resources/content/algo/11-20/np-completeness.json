@@ -3,9 +3,9 @@
   "slug": "np-completeness",
   "title": "P vs NP / NP-완전",
   "templateName": "np-completeness",
-  "metaDescription": "P와 NP, NP-완전 CS 지식 정리 — 다항 시간 검증과 환원의 개념, 대표적인 NP-완전 문제를 인터랙티브 시각화로 학습하세요. 개발자 면접 알고리즘 핵심 개념.",
+  "metaDescription": "P와 NP는 결정 문제(예/아니오로 답하는 문제)를 풀거나 검증하는 데 드는 시간으로 문제를 나눈 복잡도 클래스입니다. 다항 시간 검증과 환원의 개념, 대표적인 NP-완전 문제를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 20,
   "seq": 110,
   "tags": [

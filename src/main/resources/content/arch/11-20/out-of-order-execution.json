@@ -3,7 +3,7 @@
   "slug": "out-of-order-execution",
   "title": "비순차 실행",
   "templateName": "out-of-order-execution",
-  "metaDescription": "비순차 실행 CS 지식 정리 — 명령어 의존성, 리오더 버퍼, 프로그램 순서대로 완료(commit)되는 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
+  "metaDescription": "비순차 실행은 CPU가 명령어 사이의 데이터 의존성을 추적해 피연산자가 준비된 명령어부터 먼저 실행하는 기법입니다. 리오더 버퍼(ROB)로 원래 순서대로 결과를 확정하는 원리를 시각화로 정리했습니다.",
   "published": true,
   "updatedOn": "2026-12-08",
   "order": 13,

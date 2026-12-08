@@ -3,9 +3,9 @@
   "slug": "n-plus-one",
   "title": "N+1 문제",
   "templateName": "n-plus-one",
-  "metaDescription": "N+1 문제 CS 지식 정리 — 지연 로딩이 만드는 1 + N번 쿼리, 조인 페치와 IN 일괄 조회(배치 페치)로 줄이는 과정을 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
+  "metaDescription": "N+1 문제는 목록을 가져오는 쿼리 1번 뒤에 각 항목의 연관 데이터를 가져오는 쿼리가 N번 따로 실행되는 현상입니다. 지연 로딩이 만드는 원인과 조인 페치 · 배치 페치로 줄이는 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 21,
   "seq": 124,
   "tags": [

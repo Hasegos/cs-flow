@@ -3,9 +3,9 @@
   "slug": "lru-cache-impl",
   "title": "LRU 캐시 구현",
   "templateName": "lru-cache-impl",
-  "metaDescription": "LRU 캐시 구현 CS 지식 정리 — 해시맵과 이중 연결 리스트로 O(1) 조회·삽입·제거를 만드는 방법을 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "LRU 캐시는 가득 찼을 때 가장 오래 쓰지 않은 항목을 버리는 캐시입니다. 해시맵과 이중 연결 리스트로 조회 · 삽입 · 제거를 O(1)에 만드는 방법을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 16,
   "seq": 96,
   "tags": [

@@ -3,9 +3,9 @@
   "slug": "isolation-levels",
   "title": "트랜잭션 격리 수준",
   "templateName": "isolation-levels",
-  "metaDescription": "트랜잭션 격리 수준 CS 지식 정리 — Read Uncommitted부터 Serializable까지 Dirty Read, Non-repeatable Read, Phantom Read 차이를 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
+  "metaDescription": "트랜잭션 격리 수준은 동시에 실행되는 트랜잭션이 서로의 변경을 얼마나 볼 수 있는지 정하는 설정입니다. Read Uncommitted부터 Serializable까지 Dirty · Non-repeatable · Phantom Read 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 11,
   "seq": 111,
   "tags": [

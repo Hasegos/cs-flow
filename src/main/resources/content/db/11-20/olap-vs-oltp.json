@@ -3,9 +3,9 @@
   "slug": "olap-vs-oltp",
   "title": "OLAP vs OLTP",
   "templateName": "olap-vs-oltp",
-  "metaDescription": "OLAP vs OLTP CS 지식 정리 — 짧은 트랜잭션 중심 OLTP와 대량 분석 중심 OLAP의 설계 차이를 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
+  "metaDescription": "OLTP는 주문 · 결제처럼 짧고 잦은 트랜잭션을 처리하는 업무, OLAP는 대량 데이터를 모아 분석하는 업무입니다. 두 업무에 맞는 데이터베이스 설계 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 19,
   "seq": 119,
   "tags": [

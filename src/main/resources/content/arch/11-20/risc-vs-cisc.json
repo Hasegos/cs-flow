@@ -3,9 +3,9 @@
   "slug": "risc-vs-cisc",
   "title": "RISC vs CISC",
   "templateName": "risc-vs-cisc",
-  "metaDescription": "RISC vs CISC CS 지식 정리 — 명령어 집합 설계 철학 차이와 x86·ARM 특징을 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
+  "metaDescription": "RISC는 단순하고 길이가 일정한 명령어를 빠르게 실행하는 설계, CISC는 길이가 가변적인 복잡한 명령어 하나로 많은 일을 하는 설계입니다. 명령어 집합(ISA) 설계 철학과 x86 · ARM 특징을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 18,
   "seq": 68,
   "tags": [
