@@ -251,7 +251,7 @@
 
             /**
              * 설명 글을 위에서 아래로 쌓는다. 줄 높이를 글자 크기에서 재서 놓으므로 줄이 접혀도
-             * 겹치지 않는다. 쌓은 글은 카메라가 같이 잡는다.
+             * 겹치지 않는다.
              *
              * @param g 그릴 부모 요소
              * @param o 옵션 { x, y(맨 윗줄 위), anchor, wrap(좌표 폭),
@@ -264,12 +264,11 @@
                     if (item.minStage && st.stageW < item.minStage) return;
                     var size = textU(item.size);
                     var count = wrapLines(String(item.text), item.size, o.wrap).length;
-                    var made = kit.text(g, {
+                    kit.text(g, {
                         x: o.x, y: cursor + size * 0.625 * count, text: item.text,
                         size: item.size, bold: item.bold, tone: item.tone, dim: item.dim,
                         plate: item.plate, anchor: o.anchor, wrap: o.wrap
                     });
-                    mark(made, 'label');
                     cursor += size * 1.25 * count + size * 0.35;
                 });
                 return cursor;

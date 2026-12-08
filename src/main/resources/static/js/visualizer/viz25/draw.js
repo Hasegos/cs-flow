@@ -212,10 +212,6 @@
         var a = on ? 1 : (done ? 0.82 : 0.44);
         var r = o.round === undefined ? Math.min(hw, hh) * 0.34 : o.round;
         var box = el('g', { transform: 'translate(0 ' + (-rise) + ')' });
-        box.setAttribute('data-box', '1');
-        box.setAttribute('data-at', Math.round(cx) + ',' + Math.round(cy));
-        box.setAttribute('data-state', state);
-        if (on) box.setAttribute('data-now', '1');
 
         var shadow = {
             cx: cx, cy: cy + hh + body + 10 + rise,
@@ -322,10 +318,10 @@
     }
 
     /**
-     * 멈추지 않는 효과를 걸거나, 카메라가 꼭 같이 잡아야 할 글자를 표시한다.
+     * 요소에 CSS 효과(data-fx)를 건다.
      *
      * @param node 효과를 달 요소
-     * @param kind wait(기다림) · held(잠김) · label(카메라가 이 글자를 같이 잡는다)
+     * @param kind wait(기다림) · held(잠김)
      * @returns 받은 요소
      */
     function mark(node, kind) {
