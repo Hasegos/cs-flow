@@ -40,8 +40,7 @@
                 ['보는 것', '행과 열', ''],
                 ['대상', 'USERS', ''],
                 ['규칙', '행 = 사용자 한 명', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'cell', name: '셀', kind: '원리', goal: 0,
@@ -54,8 +53,7 @@
                 ['보는 것', '셀', ''],
                 ['대상', 'USERS', ''],
                 ['규칙', 'id=1 의 name = 민준', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'pkcol', name: '기본키', kind: '원리', goal: 1,
@@ -68,8 +66,7 @@
                 ['보는 것', '기본키 id', ''],
                 ['대상', 'USERS', ''],
                 ['규칙', '중복 · NULL 불가', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'attempt', name: '중복 거부', kind: '원리', goal: 1,
@@ -80,8 +77,7 @@
                 ['보는 것', 'INSERT id=2', ''],
                 ['대상', 'USERS', ''],
                 ['규칙', '중복 → 거부', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'fkcol', name: '외래키', kind: '원리', goal: 2,
@@ -94,8 +90,7 @@
                 ['보는 것', '외래키 user_id', ''],
                 ['대상', 'ORDERS', ''],
                 ['규칙', '주문 101 → 민준', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '참조 무결성', kind: '원리', goal: 2,
@@ -111,8 +106,7 @@
                 ['보는 것', '참조 무결성', ''],
                 ['대상', 'ORDERS', ''],
                 ['규칙', 'user_id=99 → 거부', 'bad']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -183,13 +177,10 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
-                var before = prev && (prev.records[i] || node[3]);
-                var changed = prev && JSON.stringify(rows) !== JSON.stringify(before);
                 rows.forEach(function (str, row) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 86 + row * 28, text: str, size: 12, plate: true
                     });
-                    if (hot || changed) k.mark(label, 'label');
                 });
             });
         }

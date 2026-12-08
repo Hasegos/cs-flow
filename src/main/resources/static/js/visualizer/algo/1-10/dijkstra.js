@@ -57,8 +57,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '매번 확정 안 된 노드 중 거리가 가장 작은 노드를 골라 확정합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'fin0', name: '노드 0 확정', kind: '원리', goal: 0,
@@ -181,16 +180,9 @@
                 kind: 'warn',
                 title: '조건',
                 body: '음수 가중치 간선이 있으면 다익스트라는 틀린 답을 낼 수 있습니다.'
-            },
-            wide: true
+            }
         }
     ];
-
-    var FOCUS = '-300 -185 600 440';
-
-    STEPS.forEach(function (st) {
-        st.focus = FOCUS;
-    });
 
     /**
      * 거리를 글자로 바꾼다. INF 는 ∞.
@@ -291,12 +283,11 @@
                 if (lit) label = '확정 ' + label;
                 else if (hit2) label = show(hit2[1]) + ' → ' + show(hit2[2]);
                 var ly = y <= 0 ? y - 54 - rise : y + 58;
-                var node = k.text(svg, {
+                k.text(svg, {
                     x: x, y: ly, text: label, size: 10.5, bold: lit || !!hit2, plate: true,
                     tone: lit ? 'accent' : (hit2 ? 'warn' : (fin ? 'ok' : undefined)), dim: !seen,
                     op: hit2 ? k.ez(k.seg(t, 0.4, 0.8)) : 1
                 });
-                if (hit2) k.mark(node, 'label');
                 if (hit2 && t >= 0.5) k.fx(svg, { cx: x, cy: y, r: 30, kind: 'pop', tone: 'warn' });
             }
             if (step.cap) {

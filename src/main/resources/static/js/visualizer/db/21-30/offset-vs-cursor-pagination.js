@@ -11,7 +11,6 @@
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var HH = 22;
-    var FOCUS = '-270 -85 540 260';
     var BODY = 30;
 
     var NODES = [
@@ -36,8 +35,7 @@
                 ['조회', 'LIMIT 10', ''],
                 ['대상', '요청', ''],
                 ['거치는 행', '10 행', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'offset', name: '뒤 페이지', kind: '원리', goal: 0,
@@ -50,8 +48,7 @@
                 ['조회', 'OFFSET 999990', ''],
                 ['대상', '인덱스 순서', ''],
                 ['거치는 행', '1000000 행', 'bad']
-            ],
-            focus: FOCUS
+            ]
         },
         {
             key: 'result', name: '같은 열 행', kind: '원리', goal: 1,
@@ -64,8 +61,7 @@
                 ['조회', 'OFFSET 999990', ''],
                 ['대상', '반환', ''],
                 ['거치는 행', '반환 10 · 거침 약 100만', 'bad']
-            ],
-            focus: FOCUS
+            ]
         },
         {
             key: 'cursor', name: '마지막 키 전달', kind: '원리', goal: 1,
@@ -82,8 +78,7 @@
                 ['조회', 'id > 999990', ''],
                 ['대상', '요청', ''],
                 ['거치는 행', '—', '']
-            ],
-            focus: FOCUS
+            ]
         },
         {
             key: 'seek', name: '인덱스 탐색', kind: '원리', goal: 2,
@@ -100,8 +95,7 @@
                 ['조회', 'id > 999990', ''],
                 ['대상', '인덱스 순서', ''],
                 ['거치는 행', '10 행', 'good']
-            ],
-            focus: FOCUS
+            ]
         },
         {
             key: 'done', name: '안정적인 정렬', kind: '원리', goal: 2,
@@ -118,8 +112,7 @@
                 ['조회', '(created_at, id) 커서', ''],
                 ['대상', '반환', ''],
                 ['거치는 행', '10 행', 'good']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -184,7 +177,6 @@
                 var hot = step.hot === i;
                 var rise = hot ? 10 * k.back(k.seg(t, 0.15, 0.85)) : 0;
                 var rows = step.records[i] || node.rows;
-                var before = prev ? (prev.records[i] || node.rows) : null;
                 k.box(svg, {
                     cx: node.x, cy: node.y, hw: node.hw, hh: HH, body: BODY, rise: rise,
                     tone: hot ? 'accent' : 'calm',
@@ -194,12 +186,11 @@
                     x: node.x, y: node.y + 3 - rise, text: node.name, size: 11, bold: true
                 });
                 rows.forEach(function (row, r) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: node.x, y: node.y + HH + BODY + k.u(32) + r * k.u(22), text: row,
                         size: 10,
                         plate: true
                     });
-                    if (hot || (before && before[r] !== row)) k.mark(label, 'label');
                 });
             });
         }

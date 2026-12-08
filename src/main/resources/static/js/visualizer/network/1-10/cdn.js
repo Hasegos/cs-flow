@@ -47,8 +47,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '거리는 줄일 수 없으니, 콘텐츠를 사용자 가까이로 옮깁니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'user_to_edge', name: '사용자 요청', kind: '원리', goal: 0,
@@ -260,10 +259,9 @@
                 k.icon(svg, {
                     x: n.cx, y: n.cy - rise - 17, kind: n.icon, size: 13, op: lit ? 0.85 : 0.3
                 });
-                var nameText = k.text(svg, {
+                k.text(svg, {
                     x: n.cx, y: n.cy - rise + 16, text: n.name, size: 10, bold: true, dim: !lit
                 });
-                if (state === 'now') k.mark(nameText, 'label');
                 notes.push({ x: n.cx, y: n.cy + HH + 22, text: n.note, dim: !lit });
             });
 
@@ -276,10 +274,9 @@
             k.text(svg, {
                 x: SLOT.cx, y: SLOT.cy + 1, text: '비어 있음', size: 9.5, op: 0.42 * (1 - fill)
             });
-            var slotText = k.text(svg, {
+            k.text(svg, {
                 x: SLOT.cx, y: SLOT.cy + 1, text: 'image.png', size: 9.5, bold: true, op: fill
             });
-            if (slotState === 'now') k.mark(slotText, 'label');
             notes.push({
                 x: SLOT.cx, y: SLOT.cy + SLOT.hh + 22, text: '엣지 캐시 칸', dim: slotState === 'idle'
             });

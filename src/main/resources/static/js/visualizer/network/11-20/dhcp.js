@@ -53,8 +53,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '자기 주소도 서버 위치도 모르니 첫 메시지는 브로드캐스트로 보낼 수밖에 없습니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'discover', name: 'Discover', kind: '원리', goal: 1,
@@ -261,10 +260,9 @@
             x: x0 - gap * 0.5, y: y0 - lh * 0.65, w: colW * 2 + gap * 2, h: lh * 4.3, r: 6,
             tone: 'ok', state: step.spot ? 'now' : 'done'
         });
-        var head = k.text(svg, {
+        k.text(svg, {
             x: x0, y: y0, anchor: 'start', text: '클라이언트가 받은 설정', size: 8.5, bold: true
         });
-        if (step.spot) k.mark(head, 'label');
         for (var i = 0; i < step.cfg; i++) {
             k.text(svg, {
                 x: x0 + (i % 2) * (colW + gap), y: y0 + lh * (1.2 + Math.floor(i / 2) * 1.05),
@@ -384,11 +382,10 @@
                 });
                 var b = step.badge[key];
                 if (b) {
-                    var badge = k.text(svg, {
+                    k.text(svg, {
                         x: n.cx, y: CY - HH - em * 1.4 - rise, text: b, size: 8.5, bold: true,
                         tone: n.tone, plate: true
                     });
-                    if (!prev || !prev.badge || prev.badge[key] !== b) k.mark(badge, 'label');
                 }
             });
             k.text(svg, {
@@ -418,10 +415,10 @@
                 });
             });
 
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: capY, text: step.cap, size: 9.5, bold: true,
                 tone: live ? step.flow[0].tone : 'calm'
-            }), 'label');
+            });
             if (step.frame) k.text(svg, {
                 x: 0, y: frameY, text: step.frame, size: 8.5, dim: true, wrap: FRAME_WRAP
             });

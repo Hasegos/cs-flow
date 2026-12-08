@@ -62,8 +62,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '브라우저는 한 번만 묻습니다. 여러 서버를 돌아다니는 일은 리졸버가 합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'client_to_local', name: '리졸버에 질의', kind: '원리', goal: 0,
@@ -310,10 +309,10 @@
                     x: lo.cx - cw / 2, y: cy + i * (ch + 5) - ch / 2, w: cw, h: ch, r: 4,
                     tone: i < res ? 'ok' : 'calm', state: state
                 });
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: lo.cx, y: cy + i * (ch + 5), text: label, size: 10,
                     bold: state === 'now', dim: i >= res
-                }), 'label');
+                });
             });
             if (step.cache) {
                 var ca = prev && prev.cache ? 1 : k.ez(k.seg(t, 0.3, 0.9));
@@ -353,11 +352,10 @@
             });
 
             notes.forEach(function (nt) {
-                var noteText = k.text(svg, {
+                k.text(svg, {
                     x: nt.x, y: nt.y, text: nt.text, size: nt.size || 9.5, bold: nt.bold,
                     tone: nt.tone, dim: nt.dim, plate: true
                 });
-                if (nt.bold) k.mark(noteText, 'label');
             });
         }
     });

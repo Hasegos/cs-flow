@@ -33,8 +33,7 @@
                 ['라우팅', 'key % 3', ''],
                 ['대상', '라우터', ''],
                 ['샤드별 키', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'hash', name: '키 301', kind: '원리', goal: 0,
@@ -45,8 +44,7 @@
                 ['라우팅', '301 % 3 = 1', ''],
                 ['대상', 'Shard 1', ''],
                 ['샤드별 키', 'S1: 301', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'hash', name: '키 302', kind: '원리', goal: 1,
@@ -58,8 +56,7 @@
                 ['라우팅', '302 % 3 = 2', ''],
                 ['대상', 'Shard 2', ''],
                 ['샤드별 키', 'S1: 301 · S2: 302', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'hash', name: '키 303', kind: '원리', goal: 1,
@@ -72,8 +69,7 @@
                 ['라우팅', '303 % 3 = 0', ''],
                 ['대상', 'Shard 0', ''],
                 ['샤드별 키', 'S0: 303 · S1: 301 · S2: 302', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'range', name: '범위 핫스팟', kind: '원리', goal: 2,
@@ -89,8 +85,7 @@
                 ['라우팅', '범위 1~100 · 101~200 · 201~', ''],
                 ['대상', 'Shard 2', ''],
                 ['샤드별 키', '301~400 이 Shard 2 에 몰림', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '조회와 분산', kind: '원리', goal: 2,
@@ -106,8 +101,7 @@
                 ['라우팅', '해시 vs 범위', ''],
                 ['대상', '라우터', ''],
                 ['샤드별 키', '범위 조회는 여러 샤드를 확인', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -197,17 +191,17 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
-                var before = JSON.stringify(prev ? prev.records[i] || node[3] : rows);
                 rows.forEach(function (row, r) {
-                    var label = i === 0
-                        ? k.text(svg, {
+                    if (i === 0) {
+                        k.text(svg, {
                             x: x + hw + 10, y: y + 8 + r * LABEL_GAP, anchor: 'start', text: row,
                             size: 10, plate: true
-                        })
-                        : k.text(svg, {
+                        });
+                    } else {
+                        k.text(svg, {
                             x: x, y: y + LABEL_Y + r * LABEL_GAP, text: row, size: 10, plate: true
                         });
-                    if (hot || JSON.stringify(rows) !== before) k.mark(label, 'label');
+                    }
                 });
             });
         }

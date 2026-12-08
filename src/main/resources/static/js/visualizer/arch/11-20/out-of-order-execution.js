@@ -146,12 +146,6 @@
         }
     ];
 
-    var FOCUS = '-440 -250 760 480';
-
-    STEPS.forEach(function (s) {
-        s.focus = FOCUS;
-    });
-
     /**
      * 사이클 c 의 왼쪽 끝 x.
      *
@@ -200,12 +194,11 @@
                     x: cx(c) + CW / 2, y: TOP - 38, text: String(c), size: 8.5, dim: true
                 });
             }
-            var modeText = k.text(svg, {
+            k.text(svg, {
                 x: cx(1), y: TOP - 74, anchor: 'start',
                 text: step.sched === 'io' ? '순차 실행 — 적힌 순서 그대로' : '비순차 실행 — 준비된 것부터',
                 size: 10.5, bold: true, tone: step.sched === 'io' ? 'bad' : 'ok'
             });
-            if (prev && prev.sched !== step.sched) k.mark(modeText, 'label');
 
             INS.forEach(function (ins, i) {
                 var on = step.show.indexOf(i) >= 0;

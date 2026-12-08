@@ -29,8 +29,7 @@
                 ['큐 (앞 → 뒤)', 'A, B', ''],
                 ['결과', '—', ''],
                 ['남은 간선', '6 개', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: 'A 처리', kind: '원리', goal: 0,
@@ -46,8 +45,7 @@
             deltas: [
                 ['-', 'A → C 간선 제거'],
                 ['~', 'C 진입 차수: 2 → 1']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: 'B 처리', kind: '원리', goal: 0,
@@ -64,8 +62,7 @@
             deltas: [
                 ['-', 'B → C, B → D 간선 제거'],
                 ['+', 'C, D 를 큐에 넣음']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: 'C 처리', kind: '원리', goal: 1,
@@ -81,8 +78,7 @@
             deltas: [
                 ['-', 'C → E 간선 제거'],
                 ['~', 'E 진입 차수: 2 → 1']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'D 처리', kind: '원리', goal: 1,
@@ -100,8 +96,7 @@
             deltas: [
                 ['-', 'D → E, D → F 간선 제거'],
                 ['+', 'E, F 를 큐에 넣음']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: 'E 처리', kind: '원리', goal: 1,
@@ -117,8 +112,7 @@
             ],
             deltas: [
                 ['+', 'E 를 결과에 넣음']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-6', name: 'F 처리', kind: '원리', goal: 2,
@@ -134,8 +128,7 @@
             ],
             deltas: [
                 ['+', 'F 를 결과에 넣음']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '순서 완성', kind: '정리', goal: 2,
@@ -154,8 +147,7 @@
             deltas: [
                 ['+', '정점 6 개가 모두 결과에'],
                 ['~', '정점과 간선을 한 번씩: O(V + E)']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -253,13 +245,10 @@
             }
             for (i = 0; i < s.row1.length; i++) queue += String.fromCharCode(65 + s.row1[i]) + ' ';
             for (i = 0; i < s.row2.length; i++) order += String.fromCharCode(65 + s.row2[i]) + ' ';
-            k.mark(
-                k.text(svg, {
-                    x: 0, y: 230, text: '큐: ' + (queue || '비었음') + ' · 결과: ' + (order || '없음'),
-                    size: 11, plate: true, wrap: 540
-                }),
-                'label'
-            );
+            k.text(svg, {
+                x: 0, y: 230, text: '큐: ' + (queue || '비었음') + ' · 결과: ' + (order || '없음'),
+                size: 11, plate: true, wrap: 540
+            });
         }
     });
 })();

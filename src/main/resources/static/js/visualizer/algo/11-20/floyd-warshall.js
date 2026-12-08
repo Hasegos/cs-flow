@@ -60,8 +60,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '행은 출발, 열은 도착입니다. 칸 하나가 정점 쌍 하나의 지금까지 최단 거리입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'viaA', name: '경유지 A', kind: '원리', goal: 0,
@@ -157,14 +156,9 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '정점이 적고 모든 쌍의 거리가 필요할 때 좋습니다. 한 출발점만 필요하면 다익스트라나 벨만-포드가 낫습니다.'
-            },
-            wide: true
+            }
         }
     ];
-
-    STEPS.forEach(function (st) {
-        st.focus = '-185 -190 370 400';
-    });
 
     /**
      * 거리를 글자로 바꾼다. 이어지지 않은 칸은 ∞ 다.
@@ -330,14 +324,13 @@
                 }
             }
             if (step.cell) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: 0, y: below, text: 'd[A][C] + d[C][D]', size: 10, bold: true, tone: 'warn'
-                }), 'label');
-                k.mark(k.text(svg, {
+                });
+                k.text(svg, {
                     x: 0, y: below + em * 1.5, text: '= 5 + 1 = 6 < 7', size: 10, bold: true,
                     tone: 'ok'
-                }),
-                    'label');
+                });
             }
             if (step.final) {
                 k.text(svg, {

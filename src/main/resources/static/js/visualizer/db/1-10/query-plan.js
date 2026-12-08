@@ -35,8 +35,7 @@
                 ['조건', 'grade = VIP', ''],
                 ['대상', '조건', ''],
                 ['비용', '계산 전', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'full-cost', name: '순차 접근 비용', kind: '원리', goal: 0,
@@ -47,8 +46,7 @@
                 ['조건', 'grade = VIP', ''],
                 ['대상', '풀 스캔', ''],
                 ['비용', '풀 스캔 1000', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'index-cost', name: '희귀 조건', kind: '원리', goal: 1,
@@ -61,8 +59,7 @@
                 ['조건', 'grade = VIP (10 행)', ''],
                 ['대상', '인덱스', ''],
                 ['비용', '인덱스 20 + 10 × 4 = 60', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'decide', name: '인덱스 선택', kind: '원리', goal: 1,
@@ -75,8 +72,7 @@
                 ['조건', 'grade = VIP', ''],
                 ['대상', '인덱스', ''],
                 ['비용', '60 < 1000 → 인덱스', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'index-cost', name: '흔한 조건', kind: '원리', goal: 2,
@@ -89,8 +85,7 @@
                 ['조건', 'grade = NORMAL (800 행)', ''],
                 ['대상', '풀 스캔', ''],
                 ['비용', '3220 > 1000 → 풀 스캔', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: 'EXPLAIN으로 확인', kind: '원리', goal: 2,
@@ -103,8 +98,7 @@
                 ['조건', 'grade = NORMAL', ''],
                 ['대상', '풀 스캔', ''],
                 ['비용', 'EXPLAIN 으로 확인', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -112,10 +106,6 @@
         [0, 1],
         [0, 2]
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-300 -200 600 380';
-    });
 
     window.CsFlow.viz25.stage({
         mount: mount,
@@ -169,15 +159,11 @@
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: i === 0 ? y - 64 - row * 26 : y + 82 + row * 26, text: rows[row],
                         size: 10.5,
                         bold: hot, plate: true, wrap: 300
                     });
-                    var was = prev && (prev.records[i] || node[3]);
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
-                        k.mark(label, 'label');
-                    }
                 }
             }
         }

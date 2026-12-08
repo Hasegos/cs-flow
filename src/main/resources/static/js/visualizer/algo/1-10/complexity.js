@@ -39,8 +39,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '빅오는 정확한 시간이 아니라 n 이 커질 때의 증가 속도를 말합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'o1', name: 'O(1)', kind: '원리', goal: 0,
@@ -144,12 +143,9 @@
                 kind: 'tip',
                 title: '정리',
                 body: '데이터가 커질수록 상수 배가 아니라 증가 속도(복잡도)가 성능을 가릅니다.'
-            },
-            wide: true
+            }
         }
     ];
-
-    STEPS[5].focus = '-250 -205 520 394';
 
     /**
      * 복잡도 i 의 n 일 때 연산 횟수.
@@ -238,13 +234,12 @@
                 if (shown) {
                     var over = ops(i, step.n) * 0.9 + FLAT > CAP;
                     var lift = step.n > 100 && i % 2 === 1 ? k.textW('가', 9.5) * 1.7 : 0;
-                    var tag = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: curCy - HH - 18 - lift, text: fmt(i, step.n) + (over ? ' ▲' : ''),
                         size: 9.5, bold: true,
                         tone: TONES[i] === 'calm' ? undefined : TONES[i], plate: true,
                         op: lit ? k.ez(k.seg(t, 0.5, 0.9)) : 1
                     });
-                    if (lit && step.n === 12) k.mark(tag, 'label');
                     if (over && lit && t >= 0.7) {
                         k.fx(svg, {
                             cx: x, cy: curCy - HH - 18, r: 24, kind: 'burst', tone: TONES[i]
@@ -254,10 +249,10 @@
             }
             var em = k.textW('가', 10);
             step.cap.split(' — ').forEach(function (line, li) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: 0, y: BASE + 24 + em * (1.9 + 1.5 * li), text: line, size: 10, bold: true,
                     plate: true
-                }), 'label');
+                });
             });
         }
     });

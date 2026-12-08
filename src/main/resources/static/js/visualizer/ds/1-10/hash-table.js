@@ -30,8 +30,7 @@
                 ['버킷', '7 개', ''],
                 ['해시 함수', 'k % 7', ''],
                 ['저장된 키', '0 개', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'chain1', name: '충돌 없는 삽입', kind: '원리', goal: 0,
@@ -129,8 +128,7 @@
             deltas: [
                 ['+', '슬롯 4: 31'],
                 ['~', '시작 칸 3 은 점유, 한 칸 이동']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'open2', name: '클러스터링', kind: '함정', goal: 2,
@@ -337,11 +335,11 @@
                 }
                 if (step.tag) {
                     g = bucket(step.tag.row);
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: 36, y: g.cy + 2, text: step.tag.text, size: 10.5, bold: true,
                         tone: 'warn', plate: true,
                         anchor: 'start', wrap: 190, op: tagOp
-                    }), 'label');
+                    });
                 }
             } else {
                 k.text(svg,
@@ -367,11 +365,11 @@
                 }
                 if (step.tag) {
                     g = slot(step.tag.at);
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: Math.max(-95, Math.min(95, g.cx)), y: g.cy - g.hh - 46,
                         text: step.tag.text, size: 10.5,
                         bold: true, tone: 'warn', plate: true, op: tagOp
-                    }), 'label');
+                    });
                 }
             }
 

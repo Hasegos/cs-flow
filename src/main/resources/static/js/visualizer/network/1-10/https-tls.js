@@ -55,8 +55,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: 'TCP 가 길을 놓고, TLS 가 길 위의 내용을 암호로 감쌉니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'tcp', name: 'TCP 연결', kind: '원리', goal: 0,
@@ -387,11 +386,10 @@
             });
 
             notes.forEach(function (nt) {
-                var noteText = k.text(svg, {
+                k.text(svg, {
                     x: nt.x, y: nt.y, text: nt.text, size: nt.size || 8.5, bold: nt.bold,
                     tone: nt.tone, dim: nt.dim, plate: true, anchor: nt.anchor
                 });
-                if (nt.bold || nt.size === 8) k.mark(noteText, 'label');
             });
         }
     });

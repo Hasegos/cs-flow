@@ -27,8 +27,7 @@
                 ['연산', '—', ''],
                 ['리스트 (MRU → LRU)', '비어 있음', ''],
                 ['제거 후보', '없음', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: 'put 1', kind: '원리', goal: 0,
@@ -43,8 +42,7 @@
             ],
             deltas: [
                 ['+', '키 1 을 맨 앞에']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: 'put 2', kind: '원리', goal: 0,
@@ -60,8 +58,7 @@
             ],
             deltas: [
                 ['+', '키 2 를 맨 앞에']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: 'put 3', kind: '원리', goal: 0,
@@ -78,8 +75,7 @@
             deltas: [
                 ['+', '키 3 을 맨 앞에'],
                 ['~', '용량 3 이 가득 참']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'get 2', kind: '원리', goal: 1,
@@ -96,8 +92,7 @@
             deltas: [
                 ['~', '키 2 를 맨 앞으로 옮김'],
                 ['-', '키 1 이 제거 후보']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '사용 순서', kind: '정리', goal: 2,
@@ -113,8 +108,7 @@
             ],
             deltas: [
                 ['-', '다음 삽입에서 키 1 을 버림']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -204,20 +198,14 @@
             }
             label(0, -190, '해시맵 → 이중 연결 리스트');
             if (s.list.length) {
-                k.mark(
-                    k.text(svg, {
-                        x: -180, y: 105, text: s.list.length === 1 ? 'MRU = LRU' : 'MRU', size: 10,
-                        plate: true
-                    }),
-                    'label'
-                );
+                k.text(svg, {
+                    x: -180, y: 105, text: s.list.length === 1 ? 'MRU = LRU' : 'MRU', size: 10,
+                    plate: true
+                });
                 if (s.list.length > 1)
-                    k.mark(
-                        k.text(svg, {
-                            x: (s.list.length - 2) * 180, y: 105, text: 'LRU', size: 10, plate: true
-                        }),
-                        'label'
-                    );
+                    k.text(svg, {
+                        x: (s.list.length - 2) * 180, y: 105, text: 'LRU', size: 10, plate: true
+                    });
             }
         }
     });

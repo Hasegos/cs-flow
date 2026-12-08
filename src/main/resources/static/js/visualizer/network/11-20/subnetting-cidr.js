@@ -43,8 +43,7 @@
                 ['현재', 'IP', ''],
                 ['네트워크', '계산 전', ''],
                 ['호스트 범위', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '마스크', kind: '원리', goal: 0,
@@ -57,8 +56,7 @@
                 ['현재', 'MASK', ''],
                 ['네트워크', '/26 · 호스트 6 비트', ''],
                 ['호스트 범위', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: 'AND', kind: '원리', goal: 0,
@@ -71,8 +69,7 @@
                 ['현재', 'NETWORK', ''],
                 ['네트워크', '192.168.1.128', 'good'],
                 ['호스트 범위', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '범위', kind: '원리', goal: 1,
@@ -85,8 +82,7 @@
                 ['현재', 'NETWORK', ''],
                 ['네트워크', '192.168.1.128/26', ''],
                 ['호스트 범위', '.129 ~ .190 (62 개)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '분할', kind: '원리', goal: 1,
@@ -99,8 +95,7 @@
                 ['현재', 'SUBNET A', ''],
                 ['네트워크', '/24 → /26 × 4', ''],
                 ['호스트 범위', '각 62 개', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '요약', kind: '원리', goal: 2,
@@ -113,8 +108,7 @@
                 ['현재', 'SUBNET B', ''],
                 ['네트워크', '192.168.0.0/23', 'good'],
                 ['호스트 범위', '512 주소', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -127,8 +121,7 @@
                 ['현재', 'MASK', ''],
                 ['네트워크', '요약 조건', ''],
                 ['호스트 범위', '연속 · 경계 정렬', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -197,11 +190,10 @@
                 }
             }
             if (step.flow) {
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: 0, y: -170, text: step.flow, size: 11, bold: true, wrap: 520, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -215,11 +207,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 11, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 88, text: step.values[i], size: 10, bold: active, wrap: 200,
                     plate: true, tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

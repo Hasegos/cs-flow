@@ -50,8 +50,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '자원 → 프로세스 화살표는 할당, 프로세스 → 자원 화살표는 요청입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'p1-r1', name: 'P1: R1 획득', kind: '원리', goal: 0,
@@ -162,8 +161,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '락을 잡는 순서를 코드 전체에서 하나로 통일하는 것이 가장 흔한 예방법입니다.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -306,10 +304,9 @@
                     state: on ? (i === step.chips - 1 && !step.dead && !step.fixed ? 'now' : 'done')
                         : 'idle'
                 });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: cx + cw / 2, y: cy + 16, text: name, size: 10.5, bold: on, dim: !on
                 });
-                if (on && i === step.chips - 1 && !step.dead && !step.fixed) k.mark(label, 'label');
             });
         }
     });

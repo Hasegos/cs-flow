@@ -66,8 +66,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '어느 서버로 보낼지 정하는 규칙이 곧 로드 밸런싱 알고리즘입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'forward', name: '첫 요청', kind: '원리', goal: 0,
@@ -342,10 +341,10 @@
                         tone: busy ? 'bad' : 'ok', state: c < shown ? 'now' : 'idle'
                     });
                 }
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: n.cx + n.hw + 16 + SLOTS * 13 + 6, y: n.cy + 13, anchor: 'start',
                     text: shown + ' 연결', size: 9.5, bold: true, dim: shown === 0
-                }), 'label');
+                });
             });
 
             ALGOS.forEach(function (a) {

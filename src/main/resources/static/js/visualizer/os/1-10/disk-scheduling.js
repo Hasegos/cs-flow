@@ -50,7 +50,7 @@
                 title: '핵심',
                 body: '디스크 접근 시간의 대부분은 헤드를 옮기는 탐색 시간(seek)입니다.'
             },
-            value: 0, wide: true
+            value: 0
         },
         {
             key: 'fcfs', name: 'FCFS', kind: '원리', goal: 1,
@@ -151,7 +151,7 @@
                 title: '핵심',
                 body: '짧은 평균 이동과 공정성은 동시에 얻기 어려운 트레이드오프입니다.'
             },
-            value: 236, wide: true
+            value: 236
         }
     ];
 

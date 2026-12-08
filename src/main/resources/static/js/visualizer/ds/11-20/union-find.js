@@ -28,8 +28,7 @@
                 ['연산', '—', ''],
                 ['트리 높이', '0', ''],
                 ['find 이동 횟수', '0', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: '1을 2에', kind: '원리', goal: 0,
@@ -44,8 +43,7 @@
             ],
             deltas: [
                 ['~', 'parent[1]: 1 → 2']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '2를 3에', kind: '원리', goal: 0,
@@ -60,8 +58,7 @@
             ],
             deltas: [
                 ['~', 'parent[2]: 2 → 3']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '3을 4에', kind: '원리', goal: 1,
@@ -76,8 +73,7 @@
             ],
             deltas: [
                 ['~', 'parent[3]: 3 → 4']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '4를 5에', kind: '원리', goal: 1,
@@ -92,8 +88,7 @@
             ],
             deltas: [
                 ['~', 'parent[4]: 4 → 5']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '5를 6에', kind: '원리', goal: 1,
@@ -109,8 +104,7 @@
             deltas: [
                 ['~', 'parent[5]: 5 → 6'],
                 ['-', '높이 5 인 한 줄 사슬']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '루트 찾기', kind: '정리', goal: 2,
@@ -126,8 +120,7 @@
             ],
             deltas: [
                 ['-', 'find(1): 1 → 2 → 3 → 4 → 5 → 6']
-            ],
-            wide: true
+            ]
         }
     ];
 

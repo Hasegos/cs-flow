@@ -34,8 +34,7 @@
                 ['현재', '프레임 0', ''],
                 ['프레임', '7 · — · —', ''],
                 ['페이지 폴트', '1', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '참조 0·1', kind: '원리', goal: 0,
@@ -46,8 +45,7 @@
                 ['현재', '프레임 2', ''],
                 ['프레임', '7 · 0 · 1', ''],
                 ['페이지 폴트', '3', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '참조 2', kind: '원리', goal: 0,
@@ -58,8 +56,7 @@
                 ['현재', '프레임 0', ''],
                 ['프레임', '2 · 0 · 1', 'warn'],
                 ['페이지 폴트', '4', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '참조 0', kind: '원리', goal: 1,
@@ -70,8 +67,7 @@
                 ['현재', '프레임 1', ''],
                 ['프레임', '2 · 0 · 1 (HIT)', 'good'],
                 ['페이지 폴트', '4', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '참조 3', kind: '원리', goal: 1,
@@ -82,8 +78,7 @@
                 ['현재', '프레임 1', ''],
                 ['프레임', '2 · 3 · 1', 'warn'],
                 ['페이지 폴트', '5', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '정책 비교', kind: '원리', goal: 2,
@@ -96,8 +91,7 @@
                 ['현재', '정책 비교', ''],
                 ['프레임', '정책별 전체 참조열', ''],
                 ['페이지 폴트', 'FIFO 10 · LRU 9 · OPT 7', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -109,8 +103,7 @@
                 ['현재', '교체 기준', ''],
                 ['교체 기준', '적재 순서 · 최근 사용 · 미래', ''],
                 ['페이지 폴트', 'OPT 가 하한', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -178,11 +171,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = step.names ? 0 : b.x;
                 var flowY = b.y - 78;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 11, wrap: 170, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -199,11 +191,10 @@
                     x: n.x, y: n.y - rise, text: step.names ? step.names[i] : n.name, size: 12,
                     bold: true
                 });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 98, text: step.values[i], size: 11, wrap: 150, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

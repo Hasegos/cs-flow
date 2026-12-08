@@ -27,8 +27,7 @@
                 ['스택 깊이', '0', ''],
                 ['반복 i · result', '시작 전 · 1', ''],
                 ['돌려준 값', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: '프레임 push', kind: '원리', goal: 0,
@@ -47,8 +46,7 @@
             ],
             deltas: [
                 ['+', 'fact(5), fact(4) 프레임 push']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '재귀 하강', kind: '원리', goal: 0,
@@ -67,8 +65,7 @@
             ],
             deltas: [
                 ['+', 'fact(3) 프레임 push']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '기저 사례', kind: '원리', goal: 1,
@@ -92,8 +89,7 @@
             deltas: [
                 ['+', 'fact(2), fact(1) 프레임 push'],
                 ['~', 'fact(1) 은 기저 사례']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '반환 시작', kind: '원리', goal: 1,
@@ -116,8 +112,7 @@
             deltas: [
                 ['-', 'fact(1) 이 1 을 돌려줌'],
                 ['~', '반복 result = 1']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '곱셈 결과 전달', kind: '원리', goal: 1,
@@ -139,8 +134,7 @@
             deltas: [
                 ['-', 'fact(1) · fact(2) 프레임 pop'],
                 ['~', 'result: 1 → 6']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-6', name: '스택 pop', kind: '원리', goal: 2,
@@ -160,8 +154,7 @@
             deltas: [
                 ['-', 'fact(3) 프레임 pop'],
                 ['~', 'result: 6 → 24']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '공간 비교', kind: '정리', goal: 2,
@@ -179,8 +172,7 @@
             deltas: [
                 ['-', '남은 프레임 모두 pop'],
                 ['+', '두 방식 모두 120']
-            ],
-            wide: true
+            ]
         }
     ];
 

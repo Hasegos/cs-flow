@@ -172,8 +172,7 @@
             deltas: [
                 ['+', 'namespace: 자기만의 시야'],
                 ['+', 'cgroups: 자원 사용 상한']
-            ],
-            wide: true
+            ]
         }
     ];
 

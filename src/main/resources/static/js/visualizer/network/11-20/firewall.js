@@ -51,8 +51,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '먼저 일치한 규칙이 이기므로 규칙의 순서가 곧 정책입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'allow-ssh', name: '내부 SSH', kind: '원리', goal: 0,
@@ -271,10 +270,10 @@
                 }
             }
 
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: capY, text: step.cap, size: 10.5, bold: true,
                 tone: step.pkt ? (step.pkt.pass ? 'ok' : 'bad') : 'calm'
-            }), 'label');
+            });
             if (step.frame) k.text(svg, {
                 x: 0, y: frameY, text: step.frame, size: 10.5, dim: true
             });
@@ -287,11 +286,10 @@
                     x: rowX, y: y - rowH / 2, w: rowW, h: rowH, r: 4,
                     tone: hit ? r[2] : 'calm', state: hit ? 'now' : (scanned ? 'done' : 'idle')
                 });
-                var line = k.text(svg, {
+                k.text(svg, {
                     x: rowX + 12, y: y, anchor: 'start', text: (i + 1) + '  ' + r[0] + '  ' + r[1],
                     size: 11, bold: hit, dim: !scanned
                 });
-                if (hit) k.mark(line, 'label');
             });
 
             if (step.state) {
@@ -307,13 +305,12 @@
                     state: hitRow || step.state === 1 ? 'now' : 'idle'
                 });
                 CONN.forEach(function (part, i) {
-                    var row = k.text(svg, {
+                    k.text(svg, {
                         x: rowX + 12, y: boxTop + 8 + lineH * (i + 0.5), anchor: 'start',
                         text: part,
                         size: 11, bold: hitRow,
                         op: step.state === 1 ? k.ez(k.seg(t, 0.4, 0.9)) : 1
                     });
-                    if (step.state < 3) k.mark(row, 'label');
                 });
             }
         }

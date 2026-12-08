@@ -38,8 +38,7 @@
                 ['현재', 'T1', ''],
                 ['counter', '0', ''],
                 ['레지스터', 'T1 실행 · T2 READY', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: 'T1 읽기', kind: '원리', goal: 0,
@@ -50,8 +49,7 @@
                 ['현재', 'T1', ''],
                 ['counter', '0', ''],
                 ['레지스터', 'T1 R1=0', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '문맥 교환', kind: '원리', goal: 0,
@@ -62,8 +60,7 @@
                 ['현재', 'T2', ''],
                 ['counter', '0', ''],
                 ['레지스터', 'T1 저장 · T2 실행', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: 'T2 읽기', kind: '원리', goal: 1,
@@ -74,8 +71,7 @@
                 ['현재', 'T2', ''],
                 ['counter', '0', ''],
                 ['레지스터', 'T1 R1=0 · T2 R1=0', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '갱신 분실', kind: '원리', goal: 1,
@@ -86,8 +82,7 @@
                 ['현재', '공유 counter', ''],
                 ['counter', '1 (기대 2)', 'bad'],
                 ['레지스터', '둘 다 1 을 씀', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: 'Mutex', kind: '원리', goal: 2,
@@ -98,8 +93,7 @@
                 ['현재', '공유 counter', ''],
                 ['counter', '2', 'good'],
                 ['레지스터', 'Mutex 로 차례대로', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -110,8 +104,7 @@
                 ['현재', '공유 counter', ''],
                 ['counter', '2 · 보호됨', ''],
                 ['레지스터', '스택은 따로 · counter 는 공유', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -195,11 +188,10 @@
             if (step.flow) {
                 a = NODES[step.from];
                 b = step.to >= 0 ? NODES[step.to] : a;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: b.x, y: b.x === 0 ? -30 : b.y - 70, text: step.flow, size: 9, wrap: 270,
                     plate: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -212,11 +204,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 78, text: step.values[i], size: 10, wrap: 145, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

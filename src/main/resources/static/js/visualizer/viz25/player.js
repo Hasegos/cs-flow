@@ -27,7 +27,7 @@
         var draw = env.cam.draw;
 
         /**
-         * from 단계에서 to 단계로 카메라와 장면을 움직인다.
+         * from 단계에서 to 단계로 장면을 움직인다.
          *
          * @param from 직전 단계 번호
          * @param to 이번 단계 번호

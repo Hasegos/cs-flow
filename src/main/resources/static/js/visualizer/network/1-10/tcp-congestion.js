@@ -37,8 +37,7 @@
                 ['현재', '라우터', ''],
                 ['cwnd', '1 MSS', ''],
                 ['ssthresh', '16 MSS', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '지수 증가', kind: '원리', goal: 0,
@@ -51,8 +50,7 @@
                 ['현재', '수신자', ''],
                 ['cwnd', '16 MSS', 'good'],
                 ['ssthresh', '16 MSS', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '혼잡 회피', kind: '원리', goal: 0,
@@ -63,8 +61,7 @@
                 ['현재', '라우터', ''],
                 ['cwnd', '20 MSS', ''],
                 ['ssthresh', '16 MSS', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '중복 ACK', kind: '원리', goal: 1,
@@ -77,8 +74,7 @@
                 ['현재', '송신자', ''],
                 ['cwnd', '20 MSS (손실 감지)', 'warn'],
                 ['ssthresh', '16 MSS', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '빠른 회복', kind: '원리', goal: 1,
@@ -91,8 +87,7 @@
                 ['현재', '라우터', ''],
                 ['cwnd', '10 MSS', 'warn'],
                 ['ssthresh', '10 MSS', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '타임아웃', kind: '원리', goal: 2,
@@ -105,8 +100,7 @@
                 ['현재', '라우터', ''],
                 ['cwnd', '1 MSS', 'bad'],
                 ['ssthresh', '7 MSS', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -119,8 +113,7 @@
                 ['현재', '라우터', ''],
                 ['전송 상한', 'min(cwnd, rwnd)', ''],
                 ['ssthresh', '—', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -132,10 +125,6 @@
         BAR_H = 4.4,
         BAR_GAP = 32,
         BAR_W = 24;
-
-    STEPS.forEach(function (s) {
-        if (!s.wide) s.focus = '-1000 -1000 2000 2000';
-    });
 
     window.CsFlow.viz25.stage({
         mount: mount,
@@ -213,11 +202,10 @@
             }
             if (step.flow) {
                 b = NODES[step.to >= 0 ? step.to : step.from];
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: b.x, y: b.y - 76, text: step.flow, size: 10, wrap: 190, bold: true,
                     tone: 'accent', plate: true
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -230,11 +218,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 86, text: step.values[i], size: 10, wrap: 150, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
 
             var stageIndex = STEPS.indexOf(step);

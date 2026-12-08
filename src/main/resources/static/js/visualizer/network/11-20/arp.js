@@ -48,8 +48,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: 'ARP 는 같은 네트워크 안에서 IP 주소에 대응하는 MAC 주소를 알아내는 프로토콜입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'miss', name: '캐시 확인', kind: '원리', goal: 0,
@@ -123,7 +122,7 @@
             body: 'A 가 응답으로 알아낸 대응(<code>192.168.0.20 → 02:00:00:00:00:0b</code>)을 ARP 캐시에 저장합니다. '
                 + '같은 IP 로 다시 보낼 때는 캐시를 쓰므로 ARP 요청이 필요 없습니다. 항목은 일정 시간 뒤 만료됩니다.',
             now: ['A'], done: ['B'], badge: { A: '캐시 저장' }, spot: 'cache', cap: '캐시에 대응 저장',
-            frame: '', cache: [B_ROW], mark: true,
+            frame: '', cache: [B_ROW],
             hud: [
                 ['A 의 캐시', '1 항목', 'good'],
                 ['보낸 프레임', '2 개', ''],
@@ -252,11 +251,10 @@
                 });
                 var b = step.badge[key];
                 if (b) {
-                    var badge = k.text(svg, {
+                    k.text(svg, {
                         x: n.cx, y: CY - HH - 36 - rise, text: b, size: 9.5, bold: true,
                         tone: state === 'idle' ? 'calm' : n.tone, plate: true
                     });
-                    if (!prev || !prev.badge || prev.badge[key] !== b) k.mark(badge, 'label');
                 }
             });
 
@@ -286,14 +284,13 @@
                 k.text(svg, { x: n.cx, y: TAP + 34, text: n.ip, size: 9, dim: idle, plate: true });
             });
 
-            var cap = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: BAR_Y + 62, text: step.cap, size: 9.5, bold: true,
                 tone: step.flow ? step.flow.tone : 'calm'
             });
             if (step.frame) k.text(svg, {
                 x: 0, y: BAR_Y + 94, text: step.frame, size: 9.5, dim: true
             });
-            k.mark(cap, 'label');
 
             k.text(svg, {
                 x: CACHE_X, y: CACHE_Y, anchor: 'start', text: 'A 의 ARP 캐시 (IP → MAC)', size: 9.5,
@@ -306,11 +303,10 @@
                 });
             }
             step.cache.forEach(function (row, i) {
-                var node = k.text(svg, {
+                k.text(svg, {
                     x: CACHE_X, y: CACHE_Y + 30 + i * 30, anchor: 'start', text: row,
                     size: 9.5, bold: true, tone: 'ok', op: k.ez(k.seg(t, 0.3, 0.8))
                 });
-                if (step.mark) k.mark(node, 'label');
             });
             if (step.spot === 'cache') {
                 k.fx(svg, {

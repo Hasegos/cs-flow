@@ -350,10 +350,9 @@
                     x: regX(i) + 36, y: -134 - k.textW('가', 8.5) * 0.75, text: key, size: 8.5,
                     bold: true, dim: !hit
                 });
-                var registerText = k.text(svg, {
+                k.text(svg, {
                     x: regX(i) + 36, y: -134 + rh / 2, text: step.regs[key], size: 9, bold: hit
                 });
-                if (prev && prev.regs[key] !== step.regs[key]) k.mark(registerText, 'label');
             });
             k.text(svg, {
                 x: 0, y: -134 - k.textW('가', 8.5) * 2.2, text: 'CPU 안의 레지스터', size: 8.5, dim: true

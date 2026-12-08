@@ -43,8 +43,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '질문은 하나입니다. 한 연결에서 요청 세 개를 줄 세울 것인가, 한꺼번에 보낼 것인가.'
-            },
-            wide: true
+            }
         },
         {
             key: 'h1_html', name: '1.1 · HTML', kind: '원리', goal: 0,
@@ -255,11 +254,11 @@
             RES.forEach(function (r, i) {
                 var got = k.lerp(hasPrev[i], step.have[i], k.ez(k.seg(t, 0.55, 0.95)));
                 var label = got > 0.5 ? '✓ ' + r.name : r.name;
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: CLIENT_X + HW + 14, y: LANE_Y[i] - 26, anchor: 'start', text: label,
                     size: 8.5, bold: got > 0.5, tone: got > 0.5 ? r.tone : undefined,
                     dim: got <= 0.5
-                }), 'label');
+                });
                 if (step.streams) {
                     k.text(svg, {
                         x: SERVER_X - HW - 14, y: LANE_Y[i] - 26, anchor: 'end',
@@ -267,11 +266,11 @@
                     });
                 }
             });
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: LANE_Y[0] - 52,
                 text: step.proto + (step.streams ? ' · 멀티플렉싱' : ' · 순차 처리'),
                 size: 10.5, bold: true, tone: step.streams ? 'ok' : 'warn'
-            }), 'label');
+            });
 
             RES.forEach(function (r, i) {
                 var legs = step.legs.filter(function (l) {

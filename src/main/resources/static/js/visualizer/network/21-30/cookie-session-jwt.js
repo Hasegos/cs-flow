@@ -37,8 +37,7 @@
                 ['현재', 'APP', ''],
                 ['상태 저장', '없음', ''],
                 ['요청에 실림', 'POST /login', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '세션 저장', kind: '원리', goal: 0,
@@ -49,8 +48,7 @@
                 ['현재', 'STORE', ''],
                 ['상태 저장', '서버: sid → kim', ''],
                 ['요청에 실림', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '쿠키 저장', kind: '원리', goal: 0,
@@ -63,8 +61,7 @@
                 ['현재', 'BROWSER', ''],
                 ['상태 저장', '서버: sid → kim', ''],
                 ['요청에 실림', 'Set-Cookie: sid', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '세션 조회', kind: '원리', goal: 1,
@@ -77,8 +74,7 @@
                 ['현재', 'STORE', ''],
                 ['상태 저장', '서버 저장소 조회', 'good'],
                 ['요청에 실림', 'Cookie: sid', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'JWT 발급', kind: '원리', goal: 1,
@@ -90,8 +86,7 @@
                 ['현재', 'BROWSER', ''],
                 ['상태 저장', '서버 저장 없음 (서명 토큰)', ''],
                 ['요청에 실림', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: 'JWT 검증', kind: '원리', goal: 2,
@@ -104,8 +99,7 @@
                 ['현재', 'APP', ''],
                 ['상태 저장', '서버 저장 없음', ''],
                 ['요청에 실림', 'Authorization: Bearer', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -118,8 +112,7 @@
                 ['현재', 'APP', ''],
                 ['상태 저장', '쿠키 · 세션 · JWT', ''],
                 ['요청에 실림', '전달 · 상태 · 형식', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -190,11 +183,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = (a.x + b.x) / 2;
                 var flowY = -80;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 9, wrap: 240, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -208,11 +200,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 104, text: step.values[i], size: 10, wrap: 165, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

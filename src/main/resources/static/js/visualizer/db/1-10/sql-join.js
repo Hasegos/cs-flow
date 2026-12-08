@@ -43,8 +43,7 @@
                 ['연결 조건', 'USERS.id = ORDERS.user_id', ''],
                 ['대상', 'USERS · ORDERS', ''],
                 ['결과 행', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'match', name: '첫 사용자', kind: '원리', goal: 0,
@@ -109,8 +108,7 @@
                 ['조인', 'INNER 3 · LEFT 4 · CROSS 9', ''],
                 ['대상', '결과', ''],
                 ['1:N', '부모 행이 반복됨', 'warn']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -210,24 +208,22 @@
                 });
             });
 
-            var cap = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: RES_Y - 28, text: s.caption, size: 10, bold: true, tone: 'accent',
                 plate: true
             });
-            k.mark(cap, 'label');
 
             slot(svg, k, RES_X, RES_Y, RES_W, s.head, s.resultState === 'idle' ? 'idle' : 'done',
                 { head: true, tone: s.cross ? 'warn' : 'calm' });
             s.rows.forEach(function (row, i) {
                 var fresh = i >= s.rowsNew;
                 var isNull = row === NULL_ROW;
-                var made = slot(svg, k, RES_X, RES_Y + RH + 6 + i * PITCH, RES_W, row,
+                slot(svg, k, RES_X, RES_Y + RH + 6 + i * PITCH, RES_W, row,
                     fresh && s.resultState === 'now' ? 'now' : (isNull ? 'now' : 'done'),
                     {
                         tone: isNull ? 'warn' : (fresh ? 'accent' : 'calm'),
                         textTone: isNull ? 'warn' : undefined
                     });
-                if (fresh || isNull) k.mark(made, 'label');
             });
             if (s.note) {
                 k.text(svg, {
@@ -242,10 +238,10 @@
                         var x = -(3 * gw + 2 * gap) / 2 + o * (gw + gap);
                         var y = RES_Y + RH + 6 + u * PITCH;
                         k.cell(svg, { x: x, y: y, w: gw, h: RH, r: 5, tone: 'warn', state: 'now' });
-                        k.mark(k.text(svg, {
+                        k.text(svg, {
                             x: x + gw / 2, y: y + RH / 2, text: name + ' · ' + id, size: 9,
                             bold: true
-                        }), 'label');
+                        });
                     });
                 });
             }

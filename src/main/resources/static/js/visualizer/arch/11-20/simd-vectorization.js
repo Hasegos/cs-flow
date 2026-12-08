@@ -42,7 +42,7 @@
                 title: '핵심',
                 body: '하는 일이 전부 같고 서로 영향을 주지 않습니다. 이런 모양일 때만 한꺼번에 처리할 수 있습니다.'
             },
-            value: 0, wide: true
+            value: 0
         },
         {
             key: 'scalar1', name: '스칼라 1', kind: '원리', goal: 1,
@@ -133,7 +133,7 @@
                 ['-', '메모리 읽고 쓰는 시간은 그대로'],
                 ['-', '원소가 흩어져 있으면 모으는 비용이 든다']
             ],
-            value: VECS, wide: true
+            value: VECS
         }
     ];
 
@@ -219,11 +219,11 @@
                 cx: active ? ex : 0, cy: 10, hw: active ? ew : k.u(90), hh: 24, body: 30,
                 tone: step.vc > 0 ? 'ok' : 'accent', state: active ? 'now' : 'idle'
             });
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: active ? ex : 0, y: 10 + k.u(2),
                 text: step.vc > 0 ? '벡터 덧셈 — 레인 ' + LANES + ' 개' : (active ? '덧셈 — 한 쌍' : '덧셈 장치'),
                 size: 10, bold: true, dim: !active
-            }), 'label');
+            });
 
             if (active) {
                 for (var j = gi0; j <= gi1; j++) {
@@ -255,14 +255,14 @@
                 }
             }
 
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: ROW_C + k.u(44),
                 text: step.vc > 0 ? '벡터 덧셈 ' + step.vc + ' 번 · 원소 ' + done + ' 개 끝'
                     : (step.sc > 0 ? '덧셈 명령 ' + step.sc + ' 번 · 원소 ' + done + ' 개 끝'
                         : '아직 시작 전'),
                 size: 10.5, bold: true,
                 tone: step.vc > 0 ? 'ok' : (step.sc >= N ? 'warn' : undefined), plate: true
-            }), 'label');
+            });
 
             if (step.warn) {
                 k.text(svg, {

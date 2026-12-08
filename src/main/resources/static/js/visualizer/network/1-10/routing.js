@@ -50,8 +50,7 @@
                 ['현재', 'A', ''],
                 ['기준', '링크 비용 그래프', ''],
                 ['A → F', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: 'RIP 인접', kind: '원리', goal: 0,
@@ -64,8 +63,7 @@
                 ['현재', 'B', ''],
                 ['기준', 'RIP 홉 수', ''],
                 ['A → F', '∞', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: 'RIP 확장', kind: '원리', goal: 0,
@@ -76,8 +74,7 @@
                 ['현재', 'C', ''],
                 ['기준', 'RIP 홉 수', ''],
                 ['A → F', '∞', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: 'RIP 확정', kind: '원리', goal: 1,
@@ -88,8 +85,7 @@
                 ['현재', 'F', ''],
                 ['기준', 'RIP 홉 수', ''],
                 ['A → F', '3 홉 (A-B-C-F)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'OSPF 인접', kind: '원리', goal: 1,
@@ -100,8 +96,7 @@
                 ['현재', 'B', ''],
                 ['기준', 'OSPF 링크 비용', ''],
                 ['A → F', '∞', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: 'OSPF 확장', kind: '원리', goal: 2,
@@ -112,8 +107,7 @@
                 ['현재', 'F', ''],
                 ['기준', 'OSPF 링크 비용', ''],
                 ['A → F', '3 (C 경유)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -126,8 +120,7 @@
                 ['현재', 'F', ''],
                 ['기준', 'OSPF 링크 비용', ''],
                 ['A → F', '3 · A-B-C-F', 'good']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -211,11 +204,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = -178;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 9, wrap: 180, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -229,11 +221,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 78, text: step.values[i], size: 10, wrap: 145, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

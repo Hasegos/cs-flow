@@ -51,8 +51,7 @@
                 ['대리 대상', '클라이언트', ''],
                 ['프록시 위치', '클라이언트 편', ''],
                 ['클라이언트 설정', 'proxy:3128', 'good']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: '대리 요청', kind: '원리', goal: 0,
@@ -124,8 +123,7 @@
                 ['포워드', '클라이언트를 가림', ''],
                 ['리버스', '서버를 가림', ''],
                 ['공통', '중간에서 대신 처리', 'good']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -196,10 +194,10 @@
                 });
             }
             if (step.flow) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: 0, y: -182, text: step.flow, size: 10, bold: true, tone: 'accent',
                     plate: true
-                }), 'label');
+                });
             }
             step.names.forEach(function (name, i) {
                 var p = POS[i];
@@ -213,11 +211,10 @@
                 });
                 k.text(svg, { x: p[0], y: p[1] - rise, text: name, size: 10, bold: true });
                 if (step.values[i]) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: p[0], y: p[1] + LABEL_DY, text: step.values[i], size: 10, wrap: 150,
                         plate: true, tone: tone
                     });
-                    if (active || changed) k.mark(label, 'label');
                 }
             });
         }
