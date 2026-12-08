@@ -9,6 +9,7 @@ import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.InterviewQuestionView;
 import io.dev.cs_flow.dto.TagCount;
 import io.dev.cs_flow.dto.PageMeta;
+import io.dev.cs_flow.dto.QuizQuestionView;
 import io.dev.cs_flow.dto.SideNavItem;
 import io.dev.cs_flow.dto.TopicIndexItem;
 import io.dev.cs_flow.dto.TopicInfo;
@@ -307,31 +308,122 @@ public class TopicService {
         String breadcrumbLd = BreadcrumbLd.build(List.of(
                 new BreadcrumbLd.Crumb(topic.subject().name(), subjectUrl),
                 new BreadcrumbLd.Crumb(topic.title(), canonicalUrl)));
-        return new PageMeta(null, null, canonicalUrl, OgImages.url(topic.subject().slug(), topic.slug()),
-                breadcrumbLd, buildLdJson(topic, canonicalUrl), false);
+        String imageUrl = OgImages.url(topic.subject().slug(), topic.slug());
+        return new PageMeta(null, null, canonicalUrl, imageUrl,
+                breadcrumbLd, buildLdJson(topic, canonicalUrl, imageUrl), false);
     }
 
     /**
-     * 토픽 학습 페이지용 JSON-LD(LearningResource)를 생성한다.
+     * 토픽 학습 페이지용 JSON-LD 를 만든다. 학습 자료(LearningResource)와, 퀴즈가 있으면 퀴즈(Quiz)를 담는다.
      *
      * @param topic        대상 토픽
      * @param canonicalUrl 토픽 페이지 canonical URL
-     * @return JSON-LD 문자열, 직렬화 실패 시 null
+     * @param imageUrl     미리보기 이미지 절대 주소, 없으면 null
+     * @return {@code @graph} 형식의 JSON-LD 문자열, 직렬화 실패 시 null
      */
-    private String buildLdJson(TopicInfo topic, String canonicalUrl){
+    private String buildLdJson(TopicInfo topic, String canonicalUrl, String imageUrl){
+        Map<String, Object> resource = new LinkedHashMap<>();
+        resource.put("@type", "LearningResource");
+        resource.put("name", topic.title());
+        resource.put("description", topic.metaDescription());
+        resource.put("url", canonicalUrl);
+        resource.put("inLanguage", "ko");
+        if (topic.updatedOn() != null) {
+            resource.put("dateModified", topic.updatedOn().toString());
+        }
+        if (!topic.tags().isEmpty()) {
+            resource.put("keywords", topic.tags().stream()
+                    .map(TopicTagView::tag)
+                    .collect(Collectors.joining(", ")));
+        }
+        resource.put("about", thing(topic.subject().name()));
+        resource.put("learningResourceType", List.of("인터랙티브 시각화", "퀴즈"));
+        resource.put("isAccessibleForFree", true);
+        if (imageUrl != null) {
+            resource.put("image", imageUrl);
+        }
+        resource.put("provider", SiteUrls.organization());
+
+        List<Object> graph = new ArrayList<>(List.of(resource));
+        List<QuizQuestionView> quizzes = contentStore.quizzes(topic.slug());
+        if (!quizzes.isEmpty()) {
+            graph.add(quizLd(topic, quizzes));
+        }
+
         Map<String, Object> ld = new LinkedHashMap<>();
         ld.put("@context", "https://schema.org");
-        ld.put("@type", "LearningResource");
-        ld.put("name", topic.title());
-        ld.put("description", topic.metaDescription());
-        ld.put("url", canonicalUrl);
-        ld.put("provider", SiteUrls.organization());
+        ld.put("@graph", graph);
         try {
             return objectMapper.writeValueAsString(ld).replace("<", "\\u003c");
         } catch (Exception e) {
             log.warn("JSON-LD 직렬화 실패 - topicSlug: {}", topic.slug(), e);
             return null;
         }
+    }
+
+    /**
+     * 퀴즈 문항을 Google 교육 Q&A 형식의 Quiz JSON-LD 로 만든다. 정답 외 보기는 suggestedAnswer 로 담는다.
+     *
+     * @param topic   대상 토픽
+     * @param quizzes 퀴즈 문항 목록 (비어 있지 않다)
+     * @return Quiz 맵
+     */
+    private Map<String, Object> quizLd(TopicInfo topic, List<QuizQuestionView> quizzes){
+        List<Map<String, Object>> questions = new ArrayList<>();
+        for (QuizQuestionView q : quizzes) {
+            Map<String, String> options = new LinkedHashMap<>();
+            options.put("A", q.optionA());
+            options.put("B", q.optionB());
+            options.put("C", q.optionC());
+            options.put("D", q.optionD());
+
+            Map<String, Object> accepted = answer(options.get(q.answer()));
+            if (q.explanation() != null && !q.explanation().isBlank()) {
+                accepted.put("answerExplanation",
+                        Map.of("@type", "Comment", "text", q.explanation()));
+            }
+            Map<String, Object> question = new LinkedHashMap<>();
+            question.put("@type", "Question");
+            question.put("eduQuestionType", "Multiple choice");
+            question.put("text", q.prompt());
+            question.put("suggestedAnswer", options.entrySet().stream()
+                    .filter(e -> !e.getKey().equals(q.answer()) && e.getValue() != null)
+                    .map(e -> answer(e.getValue()))
+                    .toList());
+            question.put("acceptedAnswer", accepted);
+            questions.add(question);
+        }
+
+        Map<String, Object> quiz = new LinkedHashMap<>();
+        quiz.put("@type", "Quiz");
+        quiz.put("name", topic.title() + " 퀴즈");
+        quiz.put("about", thing(topic.title()));
+        quiz.put("inLanguage", "ko");
+        quiz.put("hasPart", questions);
+        return quiz;
+    }
+
+    /**
+     * JSON-LD 의 보기 하나(Answer)를 만든다.
+     *
+     * @param text 보기 글
+     * @return Answer 맵 (해설을 덧붙일 수 있게 바꿀 수 있는 맵)
+     */
+    private static Map<String, Object> answer(String text){
+        Map<String, Object> answer = new LinkedHashMap<>();
+        answer.put("@type", "Answer");
+        answer.put("text", text);
+        return answer;
+    }
+
+    /**
+     * JSON-LD 의 주제(Thing)를 만든다.
+     *
+     * @param name 주제 이름
+     * @return Thing 맵
+     */
+    private static Map<String, Object> thing(String name){
+        return Map.of("@type", "Thing", "name", name);
     }
 
     /**
