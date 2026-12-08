@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
