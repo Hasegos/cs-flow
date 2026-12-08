@@ -3,9 +3,9 @@
   "slug": "two-pointer",
   "title": "투 포인터 / 슬라이딩 윈도우",
   "templateName": "two-pointer",
-  "metaDescription": "투 포인터·슬라이딩 윈도우 CS 지식 정리 — 포인터 이동 과정과 O(n) 최적화 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 알고리즘 핵심 개념.",
+  "metaDescription": "투 포인터와 슬라이딩 윈도우는 둘 다 배열을 이중 반복문 없이 한 번만 훑어서(O(n)) 답을 찾는 기법입니다. 포인터 이동 과정과 O(n) 최적화 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 10,
   "seq": 50,
   "tags": [

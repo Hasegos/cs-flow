@@ -3,9 +3,9 @@
   "slug": "monotonic-stack",
   "title": "모노토닉 스택",
   "templateName": "monotonic-stack",
-  "metaDescription": "모노토닉 스택 CS 지식 정리 — 스택을 단조 증가·감소로 유지해 다음 큰 원소를 O(n)에 찾는 패턴을 인터랙티브 시각화로 학습하세요. 개발자 면접 알고리즘 핵심 개념.",
+  "metaDescription": "모노토닉 스택(monotonic stack)은 스택 안의 값이 항상 한 방향으로만 변하도록, 곧 단조 증가 또는 단조 감소 순서를 유지하며 쓰는 스택입니다. 스택을 단조 증가·감소로 유지해 다음 큰 원소를 O(n)에 찾는 패턴을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 17,
   "seq": 107,
   "tags": [
