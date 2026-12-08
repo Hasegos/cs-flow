@@ -2,6 +2,7 @@
   "subject": "arch",
   "slug": "von-neumann",
   "title": "폰 노이만 구조",
+  "seoTitle": "폰 노이만 구조 뜻과 폰 노이만 병목, 하버드 구조 차이",
   "templateName": "von-neumann",
   "metaDescription": "폰 노이만 구조는 데이터와 명령어를 같은 메모리에 저장하고 CPU가 순서대로 꺼내 실행하는 프로그램 내장 방식 컴퓨터 구조입니다. 폰 노이만 병목 현상과 하버드 구조와의 차이를 시각화로 정리했습니다.",
   "published": true,
