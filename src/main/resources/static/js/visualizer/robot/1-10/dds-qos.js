@@ -358,12 +358,15 @@
 
             if (step.slots) {
                 var slots = [
-                    { x: P.cx, label: '발행자가 보관', tone: 'warn', has: step.mem, text: 'map #1',
-                      fresh: step.mem && (!prev || !prev.mem), op: 1 },
-                    { x: S.cx, label: '구독자가 받은 것', tone: step.got ? 'ok'
-                        : 'bad', has: step.got, text: 'map #1',
-                      fresh: step.got && (!prev || !prev.got),
-                      op: step.xfer ? k.seg(t, 0.8, 1) : 1 }
+                    {
+                        x: P.cx, label: '발행자가 보관', tone: 'warn', has: step.mem, text: 'map #1',
+                        fresh: step.mem && (!prev || !prev.mem), op: 1
+                    },
+                    {
+                        x: S.cx, label: '구독자가 받은 것', tone: step.got ? 'ok' : 'bad', has: step.got,
+                        text: 'map #1', fresh: step.got && (!prev || !prev.got),
+                        op: step.xfer ? k.seg(t, 0.8, 1) : 1
+                    }
                 ];
                 slots.forEach(function (s) {
                     k.text(svg, { x: s.x, y: SLOT_Y - 32, text: s.label, size: 9.5, dim: true });
@@ -401,9 +404,9 @@
                 x: 0, y: vy, text: step.verdict[0], size: 10, bold: true, tone: step.verdict[1],
                 wrap: 600, plate: true
             });
-            if (prev && prev !== step && prev.verdict[0] !== step.verdict[
-                0
-            ]) k.mark(verdict, 'label');
+            if (prev && prev !== step && prev.verdict[0] !== step.verdict[0]) {
+                k.mark(verdict, 'label');
+            }
             if (step.warn) {
                 k.mark(k.text(svg, {
                     x: 0, y: vy + 54, text: step.warn, size: 9.5, tone: 'warn', plate: true
