@@ -55,6 +55,7 @@
 
     /**
      * 카카오톡 공유 단추를 건다. SDK 나 키가 없으면 아무것도 하지 않는다.
+     * SDK 는 head 에서 defer 로 읽으므로 DOMContentLoaded 뒤에 부른다.
      */
     function initKakaoButton() {
         var btn = document.querySelector('.topic-share__btn--kakao');
@@ -124,6 +125,6 @@
     }
 
     initCopyButton();
-    initKakaoButton();
+    document.addEventListener('DOMContentLoaded', initKakaoButton);
     initThreadsButton();
 })();
