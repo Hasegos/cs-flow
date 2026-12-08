@@ -58,6 +58,16 @@
                 <h2 class="overview__heading errdict__heading">에러 메시지 원문</h2>
 <pre class="errdict__message" th:text="${entry.errorMessage}">에러 메시지</pre>
 
+                <th:block th:if="${entry.cause}">
+                    <h2 class="overview__heading">원인</h2>
+                    <p class="errdict__text" th:text="${entry.cause}">원인</p>
+                </th:block>
+
+                <th:block th:if="${entry.solution}">
+                    <h2 class="overview__heading">해결 방법</h2>
+                    <p class="errdict__text" th:text="${entry.solution}">해결 방법</p>
+                </th:block>
+
                 <th:block th:if="${entry.envOs != null or entry.envDistro != null or entry.envVersion != null}">
                     <h2 class="overview__heading">발생 환경</h2>
                     <dl class="errdict-env">
@@ -74,16 +84,6 @@
                             <dd th:text="${entry.envVersion}">0.0.0</dd>
                         </div>
                     </dl>
-                </th:block>
-
-                <th:block th:if="${entry.cause}">
-                    <h2 class="overview__heading">원인</h2>
-                    <p class="errdict__text" th:text="${entry.cause}">원인</p>
-                </th:block>
-
-                <th:block th:if="${entry.solution}">
-                    <h2 class="overview__heading">해결 방법</h2>
-                    <p class="errdict__text" th:text="${entry.solution}">해결 방법</p>
                 </th:block>
 
                 <th:block th:if="${entry.reproduction}">
