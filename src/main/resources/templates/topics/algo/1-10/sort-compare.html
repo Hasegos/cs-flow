@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">정렬 비교 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">정렬 비교 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
