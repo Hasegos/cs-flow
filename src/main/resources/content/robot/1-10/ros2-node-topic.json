@@ -3,9 +3,9 @@
   "slug": "ros2-node-topic",
   "title": "ROS2 노드와 토픽(발행·구독)",
   "templateName": "ros2-node-topic",
-  "metaDescription": "ROS2 노드와 토픽 CS 지식 정리 — 발행·구독, 디스커버리, 여러 노드 연결과 타입 불일치, 큐 크기와 메시지 손실을 인터랙티브 시각화로 학습하세요. 로봇·임베디드 핵심 개념.",
+  "metaDescription": "ROS 2 노드는 로봇의 기능 하나를 맡는 프로그램이고, 토픽은 노드끼리 발행 · 구독으로 메시지를 주고받는 이름 붙은 통로입니다. 디스커버리, 타입 불일치, 큐 크기와 메시지 손실을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 1,
   "seq": 121,
   "tags": [
