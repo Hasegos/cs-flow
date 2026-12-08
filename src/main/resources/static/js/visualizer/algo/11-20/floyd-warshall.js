@@ -108,7 +108,7 @@
             ]
         },
         {
-            key: 'viaC', name: '경유지 C', kind: '원리', goal: 1,
+            key: 'viaC', name: '경유지 C', kind: '원리', goal: 2,
             title: '경유지 C — 돌아가던 길이 지름길로',
             body: 'A → D 가 7 에서 <code>6</code> 으로 줄어 A → B → C → D 경로가 되었습니다. B → D 도 15 에서 3 으로 '
                 + '크게 줄었습니다. 경유지를 앞에서부터 하나씩 늘리기 때문에 각 칸에는 "허용된 경유지만 거쳐서" 가장 짧은 값이 남습니다.',
@@ -304,10 +304,9 @@
                         if (x[0] === i && x[1] === j) u = x;
                     });
                     var viaK = step.k >= 0 && (i === step.k || j === step.k);
-                    var inCell = step.cell && ((i === step.cell[0] && j === step.cell[1])
-                        || (i === step.cell[2] && j === step.cell[3]) || (i === step.cell[
-                            4
-                        ] && j === step.cell[5]));
+                    var cl = step.cell;
+                    var inCell = cl && ((i === cl[0] && j === cl[1]) || (i === cl[2] && j === cl[3])
+                        || (i === cl[4] && j === cl[5]));
                     var tone = u ? 'ok' : (viaK ? 'warn' : 'accent');
                     var state = u || inCell ? 'now' : (i === j ? 'idle' : 'done');
                     var cx = X0 + j * PX, cy = Y0 + i * PY;

@@ -284,9 +284,9 @@
                     x: x, y: y + 1 - rise, text: String(i), size: 11, bold: true, dim: !fin && !seen
                 });
                 var hit2 = null;
-                for (var u = 0; u < step.upd.length; u++) if (step.upd[
-                    u
-                ][0] === i) hit2 = step.upd[u];
+                for (var u = 0; u < step.upd.length; u++) {
+                    if (step.upd[u][0] === i) hit2 = step.upd[u];
+                }
                 var label = show(step.dist[i]);
                 if (lit) label = '확정 ' + label;
                 else if (hit2) label = show(hit2[1]) + ' → ' + show(hit2[2]);
