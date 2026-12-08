@@ -79,10 +79,12 @@
                 <div class="overview">
 
                     <p class="overview__lead">
+                        <strong>쿼리 실행 계획</strong>은 DB의 <strong>쿼리 옵티마이저</strong>가 SQL을 어떤 방법(풀 스캔, 인덱스 스캔 등)과 순서로
+                        실행할지 정한 결과이고, <strong>EXPLAIN</strong>으로 확인합니다.
+                        인덱스가 있다고 항상 쓰이는 건 아닙니다 — 옵티마이저는 풀 스캔과 인덱스 스캔의
+                        예상 비용을 계산해서 <strong>더 싼 쪽</strong>을 고릅니다.
                         인덱스 토픽에서 인덱스가 <strong>어떻게</strong> 빠르게 찾는지를 봤다면, 이번엔
                         DB가 <strong>언제 인덱스를 실제로 쓰기로 결정하는지</strong>를 다룹니다.
-                        인덱스가 있다고 항상 쓰이는 건 아닙니다 — DB의 <strong>쿼리 옵티마이저</strong>는 풀 스캔과 인덱스 스캔의
-                        예상 비용을 계산해서 <strong>더 싼 쪽</strong>을 고릅니다. 그 선택 결과를 보여주는 것이 <strong>EXPLAIN</strong>입니다.
                     </p>
 
                     <div class="overview__grid">
