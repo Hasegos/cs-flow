@@ -262,15 +262,18 @@
             var chain = [[0, 1], [1, 2]];
             chain.forEach(function (c) {
                 var a = RAIL[c[0]], b = RAIL[c[1]];
-                k.line(svg, { x1: a.cx + RAIL_HW + 2, y1: a.cy + 8, x2: b.cx - RAIL_HW - 2, y2: b.cy
-                    + 8,
-                    tone: 'calm', w: 1.6, dash: '4 4', op: 0.6 });
+                k.line(svg, {
+                    x1: a.cx + RAIL_HW + 2, y1: a.cy + 8, x2: b.cx - RAIL_HW - 2, y2: b.cy + 8,
+                    tone: 'calm', w: 1.6, dash: '4 4', op: 0.6
+                });
             });
             var fork = RAIL[2].cy + RAIL_HH + RAIL_BODY + 6, forkTo = RAIL[3].cy - RAIL_HH - 4;
-            var branch = [[150, fork, 150, forkTo], [
-                150, (fork + forkTo) / 2, 0, (fork + forkTo) / 2
-            ],
-                [0, (fork + forkTo) / 2, 0, forkTo]];
+            var mid = (fork + forkTo) / 2;
+            var branch = [
+                [150, fork, 150, forkTo],
+                [150, mid, 0, mid],
+                [0, mid, 0, forkTo]
+            ];
             branch.forEach(function (b) {
                 k.line(svg, {
                     x1: b[0], y1: b[1], x2: b[2], y2: b[3], tone: 'calm', w: 1.6, dash: '4 4',

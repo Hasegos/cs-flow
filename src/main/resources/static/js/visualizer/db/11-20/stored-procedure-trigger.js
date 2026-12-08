@@ -16,7 +16,11 @@
         ['감사 로그', 220, 100, [], ['감사 로그', 'UPDATE A: -100', 'UPDATE B: +100', '롤백: 기록 없음']]
     ];
 
-    var GOALS = ['명시적 CALL의 실행 경로', 'UPDATE가 트리거를 실행하는 시점', '실패 시 함께 롤백되는 변경'];
+    var GOALS = [
+        '명시적 CALL의 실행 경로',
+        'UPDATE가 트리거를 실행하는 시점',
+        '실패 시 함께 롤백되는 변경'
+    ];
 
     var STEPS = [
         {
@@ -25,9 +29,9 @@
             body: '프로시저는 CALL로 명시적으로 실행합니다.',
             hot: 0, records: {}, edges: [[0, 1]], visited: [], flow: 'CALL',
             hud: [
-                ['단계', '1', ''],
+                ['잔액 A · B', '1000 · 500', ''],
                 ['대상', '애플리케이션', ''],
-                ['진행', '명시적 호출', '']
+                ['감사 로그', '없음', '']
             ],
             wide: true
         },
@@ -38,9 +42,9 @@
             hot: 1, records: { '1': ['A: 900', 'B: 500'] }, edges: [[0, 1]], visited: [0],
             flow: 'A -100',
             hud: [
-                ['단계', '2', ''],
+                ['잔액 A · B', '900 · 500', ''],
                 ['대상', '계좌', ''],
-                ['진행', '차감', '']
+                ['감사 로그', '없음', '']
             ],
             wide: false
         },
@@ -51,9 +55,9 @@
             hot: 1, records: { '1': ['A: 900', 'B: 600'] }, edges: [], visited: [0, 1],
             flow: 'B +100',
             hud: [
-                ['단계', '3', ''],
+                ['잔액 A · B', '900 · 600', ''],
                 ['대상', '계좌', ''],
-                ['진행', '입금', '']
+                ['감사 로그', '없음', '']
             ],
             wide: false
         },
@@ -65,9 +69,9 @@
             records: { '1': ['A: 900', 'B: 600'], '2': ['UPDATE A: -100', 'UPDATE B: +100'] },
             edges: [[1, 2]], visited: [0, 1], flow: 'AFTER UPDATE',
             hud: [
-                ['단계', '4', ''],
+                ['잔액 A · B', '900 · 600', ''],
                 ['대상', '감사 로그', ''],
-                ['진행', '변경 이벤트', '']
+                ['감사 로그', '2 건', 'good']
             ],
             wide: false
         },
@@ -79,9 +83,9 @@
             records: { '1': ['A: 1000', 'B: 500'], '2': ['롤백: 기록 없음'] },
             edges: [], visited: [0, 1, 2], flow: 'ROLLBACK',
             hud: [
-                ['단계', '5', ''],
+                ['잔액 A · B', '1000 · 500 (롤백)', 'warn'],
                 ['대상', '계좌', ''],
-                ['진행', '실패 경로', '']
+                ['감사 로그', '롤백되어 기록 없음', 'bad']
             ],
             wide: false
         },
@@ -93,9 +97,9 @@
             records: { '1': ['A: 900', 'B: 600'], '2': ['UPDATE A: -100', 'UPDATE B: +100'] },
             edges: [[0, 1], [1, 2]], visited: [0, 1, 2], flow: '실행 경로',
             hud: [
-                ['단계', '6', ''],
+                ['잔액 A · B', '900 · 600', ''],
                 ['대상', '애플리케이션', ''],
-                ['진행', '호출과 자동 실행', '']
+                ['감사 로그', '2 건', '']
             ],
             wide: true
         }
@@ -179,9 +183,10 @@
                     label = k.text(svg, {
                         x: x, y: y + 78 + row * rowGap, text: rows[row], size: 11, plate: true
                     });
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                        i
-                    ] || node[3]))) k.mark(label, 'label');
+                    var was = prev && (prev.records[i] || node[3]);
+                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
+                        k.mark(label, 'label');
+                    }
                 }
             }
         }

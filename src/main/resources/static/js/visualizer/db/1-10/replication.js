@@ -16,7 +16,11 @@
         ['REPLICA', 250, 0, ['#1 #2 #3']]
     ];
 
-    var GOALS = ['원본과 복제 로그의 차이', '커밋 응답과 복제 ACK 순서', '장애 시 데이터 손실 위험'];
+    var GOALS = [
+        '원본과 복제 로그의 차이',
+        '커밋 응답과 복제 ACK 순서',
+        '장애 시 데이터 손실 위험'
+    ];
 
     var STEPS = [
         {
@@ -25,9 +29,9 @@
             body: '두 서버가 로그 #3까지 같은 상태입니다.',
             hot: 1, records: {}, edges: [], visited: [], flow: '로그 #3',
             hud: [
-                ['단계', '1', ''],
+                ['PRIMARY 로그', '#1 ~ #3', ''],
                 ['대상', 'PRIMARY', ''],
-                ['진행', '동일한 로그', '']
+                ['REPLICA 로그', '#1 ~ #3', '']
             ],
             wide: true
         },
@@ -37,9 +41,9 @@
             body: '클라이언트가 PRIMARY에 #4를 보냅니다.',
             hot: 0, records: {}, edges: [[0, 1]], visited: [1], flow: 'INSERT #4',
             hud: [
-                ['단계', '2', ''],
+                ['PRIMARY 로그', '#1 ~ #3', ''],
                 ['대상', 'CLIENT', ''],
-                ['진행', '쓰기 요청', '']
+                ['REPLICA 로그', '#1 ~ #3', '']
             ],
             wide: false
         },
@@ -50,9 +54,9 @@
             hot: 1, records: { '1': ['#1 #2 #3 #4'] }, edges: [[0, 1]], visited: [1, 0],
             flow: '기록 #4',
             hud: [
-                ['단계', '3', ''],
+                ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'PRIMARY', ''],
-                ['진행', '원본 기록', '']
+                ['REPLICA 로그', '#1 ~ #3', 'warn']
             ],
             wide: false
         },
@@ -64,9 +68,9 @@
             records: { '0': ['commit OK'], '1': ['#1 #2 #3 #4'] },
             edges: [[1, 0]], visited: [1, 0], flow: 'commit OK',
             hud: [
-                ['단계', '4', ''],
+                ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'CLIENT', ''],
-                ['진행', '비동기 응답', '']
+                ['REPLICA 로그', '#1 ~ #3 (복제 전 응답)', 'warn']
             ],
             wide: false
         },
@@ -78,9 +82,9 @@
             records: { '0': ['commit OK'], '1': ['장애'], '2': ['승격: #1 #2 #3'] },
             edges: [], visited: [1, 0], flow: '장애',
             hud: [
-                ['단계', '5', ''],
+                ['PRIMARY 로그', '장애', 'bad'],
                 ['대상', 'REPLICA', ''],
-                ['진행', '복제 지연', '']
+                ['REPLICA 로그', '#1 ~ #3 으로 승격 · #4 유실', 'bad']
             ],
             wide: false
         },
@@ -92,9 +96,9 @@
             records: { '0': ['commit OK'], '1': ['#1 #2 #3 #4'], '2': ['#1 #2 #3 #4'] },
             edges: [[1, 2], [2, 1]], visited: [1, 0, 2], flow: 'log #4 / ACK',
             hud: [
-                ['단계', '6', ''],
+                ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'REPLICA', ''],
-                ['진행', '동기 복제', '']
+                ['REPLICA 로그', '#1 ~ #4 · ACK', 'good']
             ],
             wide: false
         },
@@ -106,9 +110,9 @@
             records: { '0': ['ACK 뒤 commit OK'], '1': ['#1 #2 #3 #4'], '2': ['#1 #2 #3 #4'] },
             edges: [[1, 0]], visited: [1, 0, 2], flow: 'commit OK',
             hud: [
-                ['단계', '7', ''],
+                ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'CLIENT', ''],
-                ['진행', '속도와 안전', '']
+                ['REPLICA 로그', '#1 ~ #4', 'good']
             ],
             wide: true
         }
@@ -192,9 +196,8 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 1 - rise, text: node[0], size: 11, bold: true });
-                var changed = prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                    i
-                ] || node[3]);
+                var changed = prev
+                    && JSON.stringify(rows) !== JSON.stringify(prev.records[i] || node[3]);
                 rows.forEach(function (str, row) {
                     var label = k.text(svg, {
                         x: x, y: y + 84 + row * 26, text: str, size: 10, plate: true
