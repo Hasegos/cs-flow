@@ -105,7 +105,7 @@
             body: 'CPU 는 인터럽트 번호로 테이블을 뒤집니다. x86 실제 모드는 IVT, 보호 모드는 IDT 를 씁니다. '
                 + 'IRQ1 항목에서 ISR 주소 <code>0x0204</code> 를 얻습니다.',
             on: ['CPU', 'IDT'], stack: 2,
-            flow: [['CPU', 'IDT', '1번 항목', 'calm', 0, 0.85]],
+            flow: [['CPU', 'IDT', 'IRQ1 항목', 'calm', 0, 0.85]],
             held: true,
             hud: [
                 ['실행 중', '멈춤 (인터럽트)', 'warn'],

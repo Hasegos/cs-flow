@@ -213,7 +213,7 @@
 
             var ex = step.vc > 0 ? (colX(gi0) + colX(gi1)) / 2 : (gi0 >= 0 ? colX(gi0) : 0);
             var ew = step.vc > 0 ? (colX(gi1) - colX(gi0)) / 2 + CELL / 2 + k.u(10)
-                : Math.max(CELL / 2 + k.u(10), k.textW('덧셈 — 한 쌍', 10) / 2 + k.u(8));
+                : Math.max(CELL / 2 + k.u(10), k.textW('덧셈 — 한 쌍', 10) / 2 + k.u(20));
             var active = gi0 >= 0;
             k.box(svg, {
                 cx: active ? ex : 0, cy: 10, hw: active ? ew : k.u(90), hh: 24, body: 30,
