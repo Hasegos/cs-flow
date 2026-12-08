@@ -13,6 +13,7 @@ import io.dev.cs_flow.dto.SideNavItem;
 import io.dev.cs_flow.dto.TopicIndexItem;
 import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicSearchCondition;
+import io.dev.cs_flow.dto.TopicSearchItem;
 import io.dev.cs_flow.dto.TopicTagView;
 import io.dev.cs_flow.model.TopicStat;
 import io.dev.cs_flow.repository.TopicStatRepository;
@@ -235,6 +236,20 @@ public class TopicService {
     @Transactional(readOnly = true)
     public List<TopicInfo> getPublishedTopics(String subjectSlug, TopicSearchCondition condition, String sort){
         return getPublishedTopicsPageable(subjectSlug, condition, 0, Integer.MAX_VALUE, sort).getContent();
+    }
+
+    /**
+     * 전체 검색의 정적 대체용 토픽 목록을 만든다. 서버가 꺼져 스냅샷이 응답할 때 브라우저가 이 목록을 걸러 결과를 그린다.
+     *
+     * @return 기본 순서의 공개 토픽 검색 항목 (조회수 · 추천수는 만든 시점 값)
+     */
+    @Transactional(readOnly = true)
+    public List<TopicSearchItem> getSearchItems(){
+        return getPublishedTopics(null, new TopicSearchCondition(null, null), "default").stream()
+                .map(t -> new TopicSearchItem(t.slug(), t.title(), t.subject().slug(), t.subject().name(),
+                        t.subject().colorAccent(), t.tags().stream().map(TopicTagView::tag).toList(),
+                        t.viewCount(), t.likeCount()))
+                .toList();
     }
 
     /**

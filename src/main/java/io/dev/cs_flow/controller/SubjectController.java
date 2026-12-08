@@ -6,21 +6,26 @@ import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.dto.SubjectView;
 import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicSearchCondition;
+import io.dev.cs_flow.dto.TopicSearchItem;
 import io.dev.cs_flow.service.SubjectService;
 import io.dev.cs_flow.service.TopicService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.Duration;
 import java.util.List;
 
 /**
- * 과목 홈 페이지(태그·검색어 필터 포함)와 전체 검색 페이지 요청을 처리하는 컨트롤러.
+ * 과목 홈 페이지(태그·검색어 필터 포함)와 전체 검색 페이지, 검색 대체용 토픽 목록 요청을 처리하는 컨트롤러.
  */
 @Slf4j
 @Controller
@@ -107,5 +112,22 @@ public class SubjectController {
         model.addAttribute("currentPage", "search");
         model.addAttribute("meta", PageMeta.of("/search", null, null, true));
         return "search/search";
+    }
+
+    /**
+     * 전체 검색의 정적 대체용 토픽 목록을 JSON으로 돌려준다.
+     * <p>
+     * 서버가 꺼져 Cloudflare 스냅샷이 응답하면 search.js가 이 목록을 걸러 결과를 그린다. 스냅샷을 구울 때 같이 굽는다.
+     * 조회수 · 추천수가 들어 있어 짧게 캐시하고, 검색 결과에 JSON이 뜰 이유는 없으므로 색인을 막는다.
+     * </p>
+     *
+     * @return 기본 순서의 공개 토픽 검색 항목 목록
+     */
+    @GetMapping(value = "/data/search.json", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<TopicSearchItem>> searchData(){
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(Duration.ofMinutes(10)).cachePublic())
+                .header("X-Robots-Tag", "noindex")
+                .body(topicService.getSearchItems());
     }
 }
