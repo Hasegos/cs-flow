@@ -22,6 +22,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -46,7 +47,6 @@ public class ContentStore {
     private final Map<String, TopicInfo> topicBySlug = new HashMap<>();
     private final Map<String, List<TopicInfo>> topicsBySubject = new HashMap<>();
     private final Map<String, List<QuizQuestionView>> quizzesByTopic = new HashMap<>();
-    private final Map<String, String> correctByQuizId = new HashMap<>();
     private final Map<String, List<InterviewQuestionView>> interviewsByTopic = new HashMap<>();
     private final List<InterviewQuestionData> interviewData = new ArrayList<>();
     private final List<ErrorEntryView> errorEntries;
@@ -103,7 +103,7 @@ public class ContentStore {
     }
 
     /**
-     * 토픽의 퀴즈를 화면용 문항과 정답 색인으로 나눠 담는다.
+     * 토픽의 퀴즈를 정답을 포함한 화면용 문항으로 담는다.
      *
      * @param t 토픽
      */
@@ -111,8 +111,8 @@ public class ContentStore {
         List<QuizQuestionView> views = new ArrayList<>();
         for (ContentQuiz q : t.quizzes()) {
             List<String> o = q.options();
-            views.add(new QuizQuestionView(q.id(), q.prompt(), o.get(0), o.get(1), o.get(2), o.get(3), q.hint(), q.explanation()));
-            correctByQuizId.put(q.id(), q.correctOption());
+            views.add(new QuizQuestionView(q.id(), q.prompt(), o.get(0), o.get(1), o.get(2), o.get(3), q.hint(), q.explanation(),
+                    q.correctOption().toUpperCase(Locale.ROOT)));
         }
         quizzesByTopic.put(t.slug(), List.copyOf(views));
     }
@@ -225,16 +225,6 @@ public class ContentStore {
      */
     public List<QuizQuestionView> quizzes(String topicSlug) {
         return quizzesByTopic.getOrDefault(topicSlug, List.of());
-    }
-
-    /**
-     * 문항 ID의 정답 보기(A~D)를 돌려준다. 없는 문항이면 비어 있다.
-     *
-     * @param questionId 퀴즈 문항 ID
-     * @return 정답 보기(A~D), 없으면 비어 있다
-     */
-    public Optional<String> correctOption(String questionId) {
-        return Optional.ofNullable(correctByQuizId.get(questionId));
     }
 
     /**
