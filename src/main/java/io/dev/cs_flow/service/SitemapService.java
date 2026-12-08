@@ -2,6 +2,7 @@ package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ErrorEntryView;
+import io.dev.cs_flow.dto.SubjectView;
 import io.dev.cs_flow.dto.TopicInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -9,11 +10,12 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
- * 사이트맵 생성에 필요한 비즈니스 로직을 처리하는 서비스.
+ * 사이트맵 · llms.txt 생성에 필요한 비즈니스 로직을 처리하는 서비스.
  * <p>
- * 콘텐츠 JSON({@link ContentStore})의 공개된 토픽과 검증된 에러 항목으로 sitemap.xml 본문을 만든다.
+ * 콘텐츠 JSON({@link ContentStore})의 공개된 토픽과 검증된 에러 항목으로 sitemap.xml 과 llms.txt 본문을 만든다.
  * 메모리에 이미 있으므로 따로 캐시하지 않는다.
  * </p>
  */
@@ -71,6 +73,60 @@ public class SitemapService {
 
         sb.append("</urlset>");
         return sb.toString();
+    }
+
+    /**
+     * llms.txt 본문을 만든다 (https://llmstxt.org 형식의 Markdown).
+     * <p>
+     * AI 검색 · 답변 엔진이 사이트 구조를 한 번에 읽도록, 사이트 소개 뒤에 공개된 과목마다 토픽 링크와 설명을
+     * 과목 안 순서대로 담고 끝에 부가 페이지를 담는다. 에러 사전은 검증된 항목이 있을 때만 담는다.
+     * </p>
+     *
+     * @return Markdown 형식의 llms.txt 문자열
+     */
+    public String buildLlmsTxt() {
+        List<SubjectView> subjects = contentStore.subjects().stream()
+                .filter(s -> s.slug().matches(SLUG_PATTERN))
+                .filter(s -> !contentStore.topicsOf(s.slug()).isEmpty())
+                .toList();
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("# CS Flow\n\n");
+        sb.append("> CS 전공 지식(")
+                .append(subjects.stream().map(SubjectView::name).collect(Collectors.joining(" · ")))
+                .append(")을 2.5D 시각화로 단계별로 돌려 보며 익히는 한국어 학습 사이트. ")
+                .append("토픽마다 큰 그림 · 작동 원리 · 퀴즈 세 탭으로 나뉜다.\n");
+
+        for (SubjectView subject : subjects) {
+            sb.append("\n## ").append(subject.name()).append("\n\n");
+            contentStore.topicsOf(subject.slug()).stream()
+                    .filter(t -> t.slug().matches(SLUG_PATTERN))
+                    .forEach(t -> sb.append(link(t.title(),
+                            SiteUrls.BASE + "/" + subject.slug() + "/" + t.slug(),
+                            t.metaDescription())));
+        }
+
+        sb.append("\n## Optional\n\n");
+        if (!errorEntryService.getVerifiedEntries().isEmpty()) {
+            sb.append(link("에러 사전", SiteUrls.BASE + "/errors", "자주 만나는 개발 에러의 원인과 해결 방법"));
+        }
+        sb.append(link("소개", SiteUrls.BASE + "/about", null));
+        sb.append(link("이용 가이드", SiteUrls.BASE + "/guide", null));
+        return sb.toString();
+    }
+
+    /**
+     * llms.txt 의 링크 한 줄을 만든다.
+     *
+     * @param title       링크 글자
+     * @param url         주소
+     * @param description 설명, 없으면 null (설명 없이 만든다)
+     * @return {@code - [제목](주소): 설명} 형식의 한 줄
+     */
+    private static String link(String title, String url, String description) {
+        String line = "- [" + title + "](" + url + ")";
+        boolean blank = description == null || description.isBlank();
+        return (blank ? line : line + ": " + description) + "\n";
     }
 
     /**
