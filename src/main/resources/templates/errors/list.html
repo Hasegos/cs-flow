@@ -62,7 +62,7 @@
                 </div>
 
                 <!-- 결과 (입력 중 실시간 검색 시 이 영역만 교체) -->
-                <div class="topic-results" id="topic-results">
+                <div class="topic-results" id="topic-results" th:attr="data-filtered=${filtered}">
                 <div class="topic-filter__meta" th:if="${filtered}">
                     <p class="topic-filter__summary">
                         "<span th:text="${q}">검색어</span>"
@@ -75,6 +75,7 @@
                 <div class="topic-grid" th:if="${not #lists.isEmpty(entries)}">
                     <a th:each="entry, stat : ${entries}"
                        th:href="@{/errors/{slug}(slug=${entry.slug})}"
+                       th:attr="data-category=${entry.category}"
                        class="topic-card">
 
                         <div class="topic-card__number">
