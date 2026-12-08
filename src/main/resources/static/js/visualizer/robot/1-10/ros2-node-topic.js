@@ -297,7 +297,6 @@
                 var rise = state === 'now' ? 9 * k.back(k.seg(t, 0.15, 0.85)) : 0;
                 var y = n.cy - rise;
                 var over = step.notes && step.notes[id];
-                var was = prev && prev !== step && prev.notes && prev.notes[id];
                 k.box(svg, {
                     cx: n.cx, cy: n.cy, hw: HW, hh: HH, body: BODY,
                     tone: n.tone, state: state, rise: rise
@@ -309,12 +308,10 @@
                 notes.push({
                     x: n.cx, y: n.cy + HH + BODY + 34, text: over ? over[0] : n.note, size: 9,
                     plate: true,
-                    tone: over ? over[1] : undefined, dim: !over && state === 'idle',
-                    pin: over ? (!was || was[0] !== over[0]) : !!was
+                    tone: over ? over[1] : undefined, dim: !over && state === 'idle'
                 });
             });
 
-            var pin = [];
             if (step.queue) {
                 var S1 = NODES.S1;
                 var q = queueAt(t);
@@ -340,14 +337,14 @@
                         x: dx, y: SLOT_Y, text: '#' + d, size: 9, bold: true, tone: 'bad'
                     });
                 });
-                pin.push(k.text(svg, {
+                k.text(svg, {
                     x: S1.cx, y: SLOT_Y - 40, text: '구독 큐 (depth ' + DEPTH + ')', size: 9, dim: true
-                }));
+                });
                 if (q.dropped.length) {
-                    pin.push(k.text(svg, {
+                    k.text(svg, {
                         x: dropX - (q.dropped.length - 1) * pitch / 2, y: SLOT_Y + 42, text: '폐기',
                         size: 9, bold: true, tone: 'bad'
-                    }));
+                    });
                 }
             }
 
@@ -356,8 +353,6 @@
                     x: n.x, y: n.y, text: n.text, size: n.size, bold: n.bold, tone: n.tone,
                     dim: n.dim, plate: n.plate
                 });
-            });
-            pin.forEach(function (node) {
             });
 
             if (step.subs === 3) {

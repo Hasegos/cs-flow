@@ -130,7 +130,6 @@
         }
     ];
 
-
     var SA = [5, 3, 1, 0, 4, 2];
     var WORD = 'banana';
     var LETTER_X = 70, LETTER_Y = -170;

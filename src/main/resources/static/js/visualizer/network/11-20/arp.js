@@ -122,7 +122,7 @@
             body: 'A 가 응답으로 알아낸 대응(<code>192.168.0.20 → 02:00:00:00:00:0b</code>)을 ARP 캐시에 저장합니다. '
                 + '같은 IP 로 다시 보낼 때는 캐시를 쓰므로 ARP 요청이 필요 없습니다. 항목은 일정 시간 뒤 만료됩니다.',
             now: ['A'], done: ['B'], badge: { A: '캐시 저장' }, spot: 'cache', cap: '캐시에 대응 저장',
-            frame: '', cache: [B_ROW], mark: true,
+            frame: '', cache: [B_ROW],
             hud: [
                 ['A 의 캐시', '1 항목', 'good'],
                 ['보낸 프레임', '2 개', ''],

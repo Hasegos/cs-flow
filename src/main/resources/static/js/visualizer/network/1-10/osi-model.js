@@ -343,7 +343,6 @@
             PIECES.forEach(function (p, i) {
                 var w = widths[i];
                 if (w <= 1) return;
-                hasOf(step, p.key) && !hasOf(prev || step, p.key);
                 k.cell(svg, {
                     x: ux, y: BAND_Y - chipH / 2, w: w, h: chipH, r: 4, tone: p.tone, state: 'now'
                 });

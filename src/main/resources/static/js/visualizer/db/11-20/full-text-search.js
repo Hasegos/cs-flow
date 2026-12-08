@@ -267,7 +267,6 @@
                 });
             }
 
-            var hlText = null;
             if (!step.idx) {
                 k.text(svg, { x: COL.idx, y: TOP + 40, text: '아직 색인이 없다', size: 8.5, dim: true });
             } else {
@@ -281,7 +280,7 @@
                         x: -idxW / 2 + wordW / 2, y: y + CH / 2, text: w, size: 8.5, bold: true,
                         dim: step.dim
                     });
-                    var p = k.text(svg, {
+                    k.text(svg, {
                         x: -idxW / 2 + wordW + 8, y: y + CH / 2, anchor: 'start', size: 8.5,
                         bold: hit,
                         tone: hit ? 'ok' : undefined,
@@ -289,22 +288,19 @@
                             return 'D' + n;
                         }).join(' '), dim: step.dim
                     });
-                    if (hit && !hlText) hlText = p;
                 });
             }
 
-            var firstRes = null;
             step.res.forEach(function (n, i) {
                 var y = TOP + i * PITCH;
                 k.cell(svg, {
                     x: COL.res - dw / 2, y: y, w: dw, h: CH, r: 4, tone: 'ok',
                     state: step.dim ? 'idle' : 'now'
                 });
-                var r = k.text(svg, {
+                k.text(svg, {
                     x: COL.res - dw / 2 + 12, y: y + CH / 2, text: 'D' + n + '  ' + DOCS[n - 1],
                     size: 8.5, bold: true, anchor: 'start', dim: step.dim
                 });
-                if (!firstRes) firstRes = r;
             });
             if (step.key === 'like') {
                 k.text(svg, {

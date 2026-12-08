@@ -327,7 +327,7 @@
                         state: !val ? 'idle' : (changed || fail ? 'now' : 'done')
                     });
                     chips.push({
-                        x: side[1].cx, y: yc, text: val || '—', dim: !val, changed: changed
+                        x: side[1].cx, y: yc, text: val || '—', dim: !val
                     });
                 });
             });
