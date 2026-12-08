@@ -135,7 +135,7 @@
      * @returns 반폭
      */
     function halfW(k, node) {
-        return Math.max(72, k.textW(node[0], 11) / 2 + 14);
+        return Math.max(72, k.textW(node[0], 11) / 2 + 24);
     }
 
     window.CsFlow.viz25.stage({
