@@ -12,11 +12,11 @@
     var ISO = window.CsFlow.viz25.project.iso;
 
     var STAGES = [
-        { id: 'IF',  ko: '명령어 읽기' },
-        { id: 'ID',  ko: '해석' },
-        { id: 'EX',  ko: '연산' },
+        { id: 'IF', ko: '명령어 읽기' },
+        { id: 'ID', ko: '해석' },
+        { id: 'EX', ko: '연산' },
         { id: 'MEM', ko: '메모리 접근' },
-        { id: 'WB',  ko: '레지스터 저장' }
+        { id: 'WB', ko: '레지스터 저장' }
     ];
 
     var OPS = ['LOAD R1', 'ADD R2', 'STORE R2', 'SUB R3'];

@@ -13,19 +13,19 @@
     var PLANE = window.CsFlow.viz25.project.plane;
 
     var NODES = {
-        cpu:  {
+        cpu: {
             x: -235, y: -120, minHw: 46, hh: 22, body: 30, name: 'CPU', tone: 'accent',
             icon: 'chip', sub: null
         },
-        tlb:  {
+        tlb: {
             x: -70, y: -120, minHw: 46, hh: 22, body: 30, name: 'TLB', tone: 'accent', icon: 'bolt',
             sub: '변환 캐시'
         },
-        ram:  {
+        ram: {
             x: 125, y: -120, minHw: 50, hh: 23, body: 31, name: '물리 메모리', tone: 'ok', icon: 'stack',
             sub: '프레임'
         },
-        pt:   {
+        pt: {
             x: -5, y: 44, minHw: 54, hh: 24, body: 32, name: '페이지 테이블', tone: 'calm', icon: 'file',
             sub: 'VPN → PFN'
         },
@@ -237,11 +237,13 @@
                 n.hw = Math.max(n.minHw, k.textW(n.name, 10.5) / 2 + 24);
             });
 
-            [['cpu', 'tlb', 1, 0, -1, 0, 'accent', null],
-             ['tlb', 'ram', 1, 0, -1, 0, 'accent', null],
-             ['tlb', 'pt', 1.5, 1, -1, -1, 'calm', '7 6'],
-             ['pt', 'disk', 1, 0, -1, 0, 'warn', '7 6'],
-             ['disk', 'ram', -1, -1, 1, 1, 'warn', '7 6']].forEach(function (e) {
+            [
+                ['cpu', 'tlb', 1, 0, -1, 0, 'accent', null],
+                ['tlb', 'ram', 1, 0, -1, 0, 'accent', null],
+                ['tlb', 'pt', 1.5, 1, -1, -1, 'calm', '7 6'],
+                ['pt', 'disk', 1, 0, -1, 0, 'warn', '7 6'],
+                ['disk', 'ram', -1, -1, 1, 1, 'warn', '7 6']
+            ].forEach(function (e) {
                 var a = port(e[0], e[2], e[3]), b = port(e[1], e[4], e[5]);
                 var used = path.indexOf(e[0]) >= 0 && path.indexOf(e[1]) >= 0;
                 k.link(svg, {

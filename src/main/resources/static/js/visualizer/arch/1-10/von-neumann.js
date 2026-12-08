@@ -10,30 +10,36 @@
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var PARTS = [
-        { key: 'cpu', name: 'CPU',       sub: 'ALU · CU · 레지스터',
-            tone: 'accent', icon: 'chip',  cx: -135, cy: 0,   hw: 78, hh: 34, body: 34 },
-        { key: 'mem', name: '메모리',     sub: '명령어 + 데이터',
-            tone: 'calm',   icon: 'stack', cx: 135,  cy: 0,   hw: 78, hh: 34, body: 34 },
-        { key: 'io',  name: '입출력 장치', sub: '키보드 · 화면 · 디스크',
-            tone: 'calm',   icon: 'file',  cx: -135, cy: 178, hw: 78, hh: 34, body: 34 }
+        {
+            key: 'cpu', name: 'CPU', sub: 'ALU · CU · 레지스터',
+            tone: 'accent', icon: 'chip', cx: -135, cy: 0, hw: 78, hh: 34, body: 34
+        },
+        {
+            key: 'mem', name: '메모리', sub: '명령어 + 데이터',
+            tone: 'calm', icon: 'stack', cx: 135, cy: 0, hw: 78, hh: 34, body: 34
+        },
+        {
+            key: 'io', name: '입출력 장치', sub: '키보드 · 화면 · 디스크',
+            tone: 'calm', icon: 'file', cx: -135, cy: 178, hw: 78, hh: 34, body: 34
+        }
     ];
 
     var LANES = [
         { key: 'addr', tone: 'accent', y: -12 },
-        { key: 'data', tone: 'ok',     y: 8 },
-        { key: 'ctrl', tone: 'warn',   y: 28 }
+        { key: 'data', tone: 'ok', y: 8 },
+        { key: 'ctrl', tone: 'warn', y: 28 }
     ];
 
     var BUS_L = -57, BUS_R = 57;
     var TABLE_X = 36, TABLE_Y = 152;
 
     var CELLS = [
-        { addr: '0x00', val: 'LOAD R1,[0x10]',  tone: 'warn' },
-        { addr: '0x02', val: 'ADD  R1,[0x11]',  tone: 'warn' },
+        { addr: '0x00', val: 'LOAD R1,[0x10]', tone: 'warn' },
+        { addr: '0x02', val: 'ADD  R1,[0x11]', tone: 'warn' },
         { addr: '0x04', val: 'STORE R1,[0x12]', tone: 'warn' },
-        { addr: '0x10', val: '7',               tone: 'ok' },
-        { addr: '0x11', val: '3',               tone: 'ok' },
-        { addr: '0x12', val: '?',               tone: 'ok' }
+        { addr: '0x10', val: '7', tone: 'ok' },
+        { addr: '0x11', val: '3', tone: 'ok' },
+        { addr: '0x12', val: '?', tone: 'ok' }
     ];
 
     var GOALS = [
