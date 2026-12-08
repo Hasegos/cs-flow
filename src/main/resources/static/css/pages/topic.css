@@ -120,6 +120,15 @@
   padding: 0.2rem 0.65rem;
 }
 
+/* === 최종 수정일 === */
+.topic-hero__updated {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
 /* === 추천(좋아요) 버튼 === */
 .topic-like {
   display: inline-flex;
