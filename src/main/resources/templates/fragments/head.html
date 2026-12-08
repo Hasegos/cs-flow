@@ -11,7 +11,7 @@
 
     <!-- SEO -->
     <meta name="description" th:if="${topic}" th:content="${topic.metaDescription}">
-    <meta name="description" th:unless="${topic}" th:content="${meta?.description} ?: 'CS 정리, 컴퓨터 구조·운영체제·네트워크·자료구조·알고리즘·데이터베이스를 인터랙티브 시각화로 학습하세요. 개발자 면접 CS 핵심 개념 총정리.'">
+    <meta name="description" th:unless="${topic}" th:content="${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.'">
 
     <!-- 검색·필터 결과 -->
     <meta name="robots" content="noindex, follow" th:if="${meta?.noindex}">
@@ -21,11 +21,12 @@
 
     <!-- OG -->
     <meta property="og:site_name" content="CS Flow">
+    <meta property="og:locale" content="ko_KR">
     <meta property="og:type" content="website">
     <meta property="og:title"
-          th:content="${topic != null} ? (${topic.title} + ' | CS 지식 정리 - CS Flow') : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
+          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
     <meta property="og:description"
-          th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: '컴퓨터 구조, 운영체제, 네트워크, 자료구조, 알고리즘, 데이터베이스 CS 지식을 인터랙티브 시각화로 학습하세요.')">
+          th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.')">
     <meta property="og:url"
           th:content="${meta?.canonicalUrl} ?: 'https://csflow.kr/'">
     <meta property="og:image" th:content="${meta?.ogImage} ?: 'https://csflow.kr/img/og_image.png'">
@@ -35,10 +36,10 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title"
-          th:content="${topic != null} ? (${topic.title} + ' | CS Flow') : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
+          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
     <meta name="twitter:image" th:content="${meta?.ogImage} ?: 'https://csflow.kr/img/og_image.png'">
     <meta name="twitter:description"
-          th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: '컴퓨터 구조, 운영체제, 네트워크, 자료구조, 알고리즘, 데이터베이스 CS 지식을 인터랙티브 시각화로 학습하세요.')">
+          th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.')">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" th:href="@{/img/favicon.svg}">
