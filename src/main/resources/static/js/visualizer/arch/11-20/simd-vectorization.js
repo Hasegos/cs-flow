@@ -180,8 +180,7 @@
             if (step.vc > 0) {
                 gi0 = (step.vc - 1) * LANES;
                 gi1 = gi0 + LANES - 1;
-            }
-            else if (step.sc > 0 && step.sc < N) {
+            } else if (step.sc > 0 && step.sc < N) {
                 gi0 = gi1 = step.sc - 1;
             }
 

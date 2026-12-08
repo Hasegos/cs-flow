@@ -70,7 +70,7 @@
             value: V0
         },
         {
-            key: 'write0', name: '코어0 쓰기', kind: '원리', goal: 2,
+            key: 'write0', name: '코어0 쓰기', kind: '원리', goal: 1,
             title: '단독 라인은 조용히 고칩니다',
             body: '코어 0 이 <code>' + V1 + '</code> 을 씁니다. 단독(E) 라인이라 다른 캐시에 알릴 필요가 없어 '
                 + '곧바로 <code>수정됨(M)</code> 이 됩니다. 이제 메모리의 ' + V0 + ' 은 낡은 값입니다.',
@@ -289,10 +289,10 @@
             });
 
             if (step.msg === '무효화 신호') {
-                k.fx(svg, { cx: CORE[1].cx, cy: CORE[1].cy + CORE[
-                    1
-                ].hh + CORE[1].body + k.u(31), r: 24,
-                    kind: 'burst', tone: 'bad' });
+                k.fx(svg, {
+                    cx: CORE[1].cx, cy: CORE[1].cy + CORE[1].hh + CORE[1].body + k.u(31), r: 24,
+                    kind: 'burst', tone: 'bad'
+                });
             }
         }
     });

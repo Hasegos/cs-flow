@@ -17,7 +17,7 @@
         '히트와 미스가 갈리는 자리',
         '방금 쓴 블록을 다시 쓸 때 캐시가 버는 시간',
         '슬롯이 꽉 찼을 때 무엇을 내보내는지',
-        '히트율 몇 %p 가 성능을 가르는 이유'
+        '내보낸 블록을 다시 찾으면 또 미스가 되는 이유'
     ];
 
     var STEPS = [
@@ -237,8 +237,12 @@
             var land = hover(tg);
             var pts = step.hit
                 ? [[0, start.x, start.y], [0.55, land.x, land.y]]
-                : [[0, start.x, start.y], [0.3, land.x, land.y],
-                   [0.62, hover(mem, 14).x, hover(mem, 14).y], [0.95, land.x, land.y]];
+                : [
+                    [0, start.x, start.y],
+                    [0.3, land.x, land.y],
+                    [0.62, hover(mem, 14).x, hover(mem, 14).y],
+                    [0.95, land.x, land.y]
+                ];
 
             k.link(svg, {
                 x1: CPU.cx, y1: CPU.cy + CPU.hh + CPU.body, x2: land.x, y2: land.y - 12,

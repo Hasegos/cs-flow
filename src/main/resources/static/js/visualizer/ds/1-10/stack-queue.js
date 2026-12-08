@@ -20,8 +20,8 @@
 
     var GOALS = [
         '스택은 맨 위에서만 넣고 빼는 LIFO 라는 것',
-        '큐는 rear 로 넣고 front 로 빼는 FIFO 라는 것',
         '넣기 · 빼기가 모두 O(1) 이라는 것',
+        '큐는 rear 로 넣고 front 로 빼는 FIFO 라는 것',
         '배열 끝에 닿은 큐를 원형으로 되살리는 방법'
     ];
 
@@ -79,7 +79,7 @@
             }
         },
         {
-            key: 'push2', name: 'Push 40', kind: '원리', goal: 2,
+            key: 'push2', name: 'Push 40', kind: '원리', goal: 1,
             title: 'Pop 한 자리에 다시 Push',
             body: '다시 <code>Push(40)</code> 하면 방금 비워 둔 칸 2 에 40 이 들어옵니다. 값은 지워 두지 않아도 '
                 + 'top 만 옮기면 되니 Push, Pop, Peek 모두 O(1) 입니다. 값을 찾는 Search 만 O(n) 입니다.',
@@ -96,7 +96,7 @@
             ]
         },
         {
-            key: 'enqueue', name: 'Enqueue 세 번', kind: '원리', goal: 1,
+            key: 'enqueue', name: 'Enqueue 세 번', kind: '원리', goal: 2,
             title: 'Enqueue 10, 20, 30',
             body: '<code>Enqueue</code> 는 rear 가 가리키는 칸에 값을 두고 rear 를 한 칸 옮깁니다. '
                 + '세 번 하면 <code>front = 0, rear = 3</code> 입니다. 값은 들어온 순서대로 줄을 섭니다.',
@@ -113,7 +113,7 @@
             ]
         },
         {
-            key: 'dequeue', name: 'Dequeue', kind: '원리', goal: 1,
+            key: 'dequeue', name: 'Dequeue', kind: '원리', goal: 2,
             title: 'Dequeue — 가장 먼저 온 값이 먼저',
             body: '<code>Dequeue</code> 는 front 의 값 10 을 꺼내 돌려주고 front 를 <code>1</code> 로 옮깁니다. '
                 + '먼저 넣은 값이 먼저 나옵니다. 이것이 FIFO(First In, First Out)입니다.',

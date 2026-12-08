@@ -21,7 +21,11 @@
         ['지역 집계', 180, 80, [], ['지역 집계', 'KR | 400', 'US | 200']]
     ];
 
-    var GOALS = ['행 단위 거래 처리', '여러 행을 읽는 집계', '원본 변경과 집계 결과 비교'];
+    var GOALS = [
+        '행 단위 거래 처리',
+        '여러 행을 읽는 집계',
+        '원본 변경과 집계 결과 비교'
+    ];
 
     var STEPS = [
         {
@@ -30,9 +34,9 @@
             body: '주문 원본에서 짧은 거래 처리와 대량 집계를 비교합니다.',
             hot: 0, records: {}, edges: [], visited: [], flow: '주문',
             hud: [
-                ['단계', '1', ''],
+                ['작업', '—', ''],
                 ['대상', '주문 행', ''],
-                ['진행', '같은 원본', '']
+                ['읽은 행', '—', '']
             ],
             wide: true
         },
@@ -44,9 +48,9 @@
             records: { '0': ['[1 | KR | 100]', '2 | US | 200', '3 | KR | 250'] },
             edges: [], visited: [0], flow: 'id=1',
             hud: [
-                ['단계', '2', ''],
+                ['작업', 'OLTP 단건 조회', ''],
                 ['대상', '주문 행', ''],
-                ['진행', 'OLTP 단건 조회', '']
+                ['읽은 행', '1 행', 'good']
             ],
             wide: false
         },
@@ -58,9 +62,9 @@
             records: { '0': ['1 | KR | 150', '2 | US | 200', '3 | KR | 250'] },
             edges: [], visited: [0], flow: 'UPDATE 150',
             hud: [
-                ['단계', '3', ''],
+                ['작업', 'OLTP 수정 (100 → 150)', ''],
                 ['대상', '주문 행', ''],
-                ['진행', 'OLTP 수정', '']
+                ['읽은 행', '1 행', 'good']
             ],
             wide: false
         },
@@ -72,9 +76,9 @@
             records: { '0': ['id | 지역 | 금액', '1 | KR | 150', '2 | US | 200', '3 | KR | 250'] },
             edges: [[0, 1]], visited: [0], flow: '전체 읽기',
             hud: [
-                ['단계', '4', ''],
+                ['작업', 'OLAP 지역별 합계', ''],
                 ['대상', '지역 집계', ''],
-                ['진행', 'OLAP 넓은 읽기', '']
+                ['읽은 행', '3 행 (전체)', 'warn']
             ],
             wide: false
         },
@@ -89,9 +93,9 @@
             },
             edges: [[0, 1]], visited: [0, 1], flow: 'SUM(amount)',
             hud: [
-                ['단계', '5', ''],
+                ['작업', 'KR 400 · US 200', ''],
                 ['대상', '지역 집계', ''],
-                ['진행', '집계 결과', '']
+                ['읽은 행', '3 행 (전체)', 'warn']
             ],
             wide: false
         },
@@ -106,9 +110,9 @@
             },
             edges: [[0, 1]], visited: [0, 1], flow: '거래 / 집계',
             hud: [
-                ['단계', '6', ''],
+                ['작업', 'OLTP 적은 행 · OLAP 많은 행', ''],
                 ['대상', '주문 행', ''],
-                ['진행', '작업 형태', '']
+                ['읽은 행', '—', '']
             ],
             wide: true
         }
@@ -188,9 +192,10 @@
                     label = k.text(svg, {
                         x: x, y: y + 82 + row * 22, text: rows[row], size: 10, plate: true
                     });
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                        i
-                    ] || node[3]))) k.mark(label, 'label');
+                    var was = prev && (prev.records[i] || node[3]);
+                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
+                        k.mark(label, 'label');
+                    }
                 }
             }
         }

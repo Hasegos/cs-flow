@@ -22,8 +22,8 @@
 
     var GOALS = [
         '프로세스가 가질 수 있는 다섯 가지 상태',
-        'READY 와 RUNNING 사이를 스케줄러가 오가게 하는 것',
         '입출력을 요청하면 WAITING 으로 가는 이유',
+        'READY 와 RUNNING 사이를 스케줄러가 오가게 하는 것',
         'PCB 가 상태 전이마다 갱신되는 정보'
     ];
 
@@ -66,7 +66,7 @@
             ]
         },
         {
-            key: 'ready-running', name: 'READY → RUNNING', kind: '원리', goal: 1,
+            key: 'ready-running', name: 'READY → RUNNING', kind: '원리', goal: 0,
             title: '스케줄러가 CPU 를 줍니다',
             body: 'CPU 스케줄러가 Ready Queue 에서 이 프로세스를 고르고, 디스패처가 컨텍스트 스위칭으로 CPU 를 넘깁니다. '
                 + '프로세스는 <code>Running</code> 상태가 되어 명령어를 실행합니다.',
@@ -88,7 +88,7 @@
             }
         },
         {
-            key: 'running-waiting', name: 'RUNNING → WAITING', kind: '트레이드오프', goal: 2,
+            key: 'running-waiting', name: 'RUNNING → WAITING', kind: '트레이드오프', goal: 1,
             title: 'I/O 를 기다리며 CPU 를 내놓습니다',
             body: '프로세스가 <code>read()</code> 시스템 콜로 디스크 I/O 를 요청합니다. 끝날 때까지 CPU 를 쓸 수 없으니 반납하고 '
                 + '<code>Waiting</code>(Blocked) 상태로 들어갑니다.',
@@ -105,7 +105,7 @@
             ]
         },
         {
-            key: 'waiting-ready', name: 'WAITING → READY', kind: '원리', goal: 2,
+            key: 'waiting-ready', name: 'WAITING → READY', kind: '원리', goal: 1,
             title: 'I/O 가 끝나면 다시 줄을 섭니다',
             body: '디스크 I/O 가 끝나 인터럽트가 발생하면 OS 가 이 프로세스를 대기 큐에서 Ready Queue 로 옮깁니다. '
                 + '곧바로 실행되는 것이 아니라 CPU 를 다시 기다립니다.',
@@ -127,7 +127,7 @@
             }
         },
         {
-            key: 'running-ready', name: 'RUNNING → READY', kind: '트레이드오프', goal: 1,
+            key: 'running-ready', name: 'RUNNING → READY', kind: '트레이드오프', goal: 2,
             title: '퀀텀이 끝나면 선점됩니다',
             body: '다시 CPU 를 받은 프로세스가 타임 퀀텀을 다 쓰면 타이머 인터럽트가 발생하고, OS 가 <code>선점(Preempt)</code> 해 '
                 + '현재 프로세스를 Ready Queue 로 되돌립니다.',
@@ -144,7 +144,7 @@
             ]
         },
         {
-            key: 'running-terminated', name: 'RUNNING → TERMINATED', kind: '원리', goal: 0,
+            key: 'running-terminated', name: 'RUNNING → TERMINATED', kind: '원리', goal: 3,
             title: 'exit() 으로 끝납니다',
             body: '프로세스가 <code>exit()</code> 를 부르거나 main() 에서 반환하면 OS 가 자원을 해제하고 부모에게 종료를 알립니다. '
                 + 'PCB 는 부모가 <code>wait()</code> 로 수거하기 전까지 남습니다.',

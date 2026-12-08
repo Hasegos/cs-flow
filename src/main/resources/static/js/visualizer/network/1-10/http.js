@@ -17,8 +17,8 @@
 
     var RES = [
         { name: '/index.html', tone: 'accent', id: 1 },
-        { name: '/style.css',  tone: 'ok',     id: 3 },
-        { name: '/script.js',  tone: 'warn',   id: 5 }
+        { name: '/style.css', tone: 'ok', id: 3 },
+        { name: '/script.js', tone: 'warn', id: 5 }
     ];
 
     var GOALS = [

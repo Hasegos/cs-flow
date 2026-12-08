@@ -129,6 +129,10 @@
                             <span class="overview-point__dot"></span>
                             <span><strong>Stale-While-Revalidate</strong> — 캐시가 만료되면 즉시 삭제하는 대신, 만료된 콘텐츠를 일시적으로 제공하면서 백그라운드에서 새 콘텐츠를 가져옵니다. 사용자는 캐시 미스 없이 응답을 받고, 잠시 후 최신 콘텐츠로 교체됩니다. 응답 속도를 우선하면서 최신성도 곧 따라오게 합니다(RFC 5861, 지원 여부는 CDN마다 다릅니다).</span>
                         </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 엣지가 오리진 앞에서 콘텐츠 사본을 들고 있다는 것<br>② 캐시 미스일 때 오리진까지 갔다 와 캐싱하는 순서<br>③ 캐시 히트가 오리진 요청 없이 끝나는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                        </div>
                     </div>
 
 

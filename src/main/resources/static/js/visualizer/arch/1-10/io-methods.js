@@ -12,18 +12,10 @@
     var BLOCKS = 4;
 
     var NODES = {
-        CPU:  {
-            name: 'CPU', note: '명령을 내리는 쪽', tone: 'accent', icon: 'chip', gx: -4.5, top: true
-        },
-        INTC: {
-            name: 'INTC', note: '인터럽트 제어기', tone: 'warn', icon: 'bolt', gx:  4.5, top: true
-        },
-        DEV:  {
-            name: 'DEV', note: '장치 컨트롤러', tone: 'ok', icon: 'disk', gx: -1, top: false
-        },
-        MEM:  {
-            name: '메모리', note: 'RAM', tone: 'calm', icon: 'stack', gx:  5.5, top: false
-        }
+        CPU: { name: 'CPU', note: '명령을 내리는 쪽', tone: 'accent', icon: 'chip', gx: -4.5, top: true },
+        INTC: { name: 'INTC', note: '인터럽트 제어기', tone: 'warn', icon: 'bolt', gx: 4.5, top: true },
+        DEV: { name: 'DEV', note: '장치 컨트롤러', tone: 'ok', icon: 'disk', gx: -1, top: false },
+        MEM: { name: '메모리', note: 'RAM', tone: 'calm', icon: 'stack', gx: 5.5, top: false }
     };
 
     var GOALS = [
@@ -53,17 +45,17 @@
             value: 0
         },
         {
-            key: 'pio', name: '프로그램 I/O', kind: '문제', goal: 0,
+            key: 'pio', name: '프로그램 I/O', kind: '함정', goal: 0,
             title: 'CPU 가 직접 기다립니다',
             body: 'CPU 가 장치의 상태 레지스터를 반복해서 읽습니다(폴링). 구현은 가장 단순하지만 전송이 끝날 때까지 '
                 + 'CPU 가 다른 일을 못 합니다. 장치가 1 ms 걸린다면 3 GHz CPU 는 그동안 약 300만 사이클을 상태 확인에 씁니다.',
             cpu: 1, held: 'CPU',
-            flow: [['CPU', 'DEV', '상태?', 'accent', 0, 0.25], [
-                'DEV', 'CPU', '아직', 'warn', 0.3, 0.55
+            flow: [
+                ['CPU', 'DEV', '상태?', 'accent', 0, 0.25],
+                ['DEV', 'CPU', '아직', 'warn', 0.3, 0.55],
+                ['CPU', 'DEV', '상태?', 'accent', 0.6, 0.8],
+                ['DEV', 'CPU', '아직', 'warn', 0.85, 1]
             ],
-                   ['CPU', 'DEV', '상태?', 'accent', 0.6, 0.8], [
-                       'DEV', 'CPU', '아직', 'warn', 0.85, 1
-                   ]],
             hud: [
                 ['방식', 'Programmed I/O'],
                 ['CPU 점유', '100%', 'bad'],
@@ -86,10 +78,11 @@
             body: 'CPU 는 I/O 명령만 내리고 바로 다른 일로 돌아갑니다. 장치가 끝나면 인터럽트 컨트롤러를 거쳐 CPU 에 '
                 + '알립니다. 폴링 낭비는 사라지지만, 데이터를 옮기는 일은 여전히 CPU 가 합니다.',
             cpu: 0.32,
-            flow: [['CPU', 'DEV', 'I/O 명령', 'accent', 0, 0.25], [
-                'DEV', 'INTC', 'IRQ', 'warn', 0.5, 0.75
+            flow: [
+                ['CPU', 'DEV', 'I/O 명령', 'accent', 0, 0.25],
+                ['DEV', 'INTC', 'IRQ', 'warn', 0.5, 0.75],
+                ['INTC', 'CPU', 'IRQ', 'warn', 0.78, 1]
             ],
-                   ['INTC', 'CPU', 'IRQ', 'warn', 0.78, 1]],
             hud: [
                 ['방식', 'Interrupt-Driven'],
                 ['CPU 점유', '명령 + ISR', 'warn'],
@@ -113,11 +106,13 @@
             body: 'CPU 는 DMA 컨트롤러에 출발지 · 목적지 · 전송 크기만 설정합니다. 그 뒤 DMA 가 버스를 직접 잡아 '
                 + '장치와 메모리 사이로 블록을 옮기고, CPU 는 그동안 다른 일을 합니다.',
             cpu: 0.12,
-            flow: [['CPU', 'DEV', 'DMA 설정', 'accent', 0, 0.2], [
-                'DEV', 'MEM', '블록', 'ok', 0.25, 0.4
+            flow: [
+                ['CPU', 'DEV', 'DMA 설정', 'accent', 0, 0.2],
+                ['DEV', 'MEM', '블록', 'ok', 0.25, 0.4],
+                ['DEV', 'MEM', '블록', 'ok', 0.4, 0.55],
+                ['DEV', 'MEM', '블록', 'ok', 0.55, 0.7],
+                ['DEV', 'MEM', '블록', 'ok', 0.7, 0.85]
             ],
-                   ['DEV', 'MEM', '블록', 'ok', 0.4, 0.55], ['DEV', 'MEM', '블록', 'ok', 0.55, 0.7],
-                   ['DEV', 'MEM', '블록', 'ok', 0.7, 0.85]],
             hud: [
                 ['방식', 'DMA'],
                 ['CPU 점유', '설정만', 'good'],

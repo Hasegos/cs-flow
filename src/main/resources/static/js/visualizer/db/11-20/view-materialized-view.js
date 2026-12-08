@@ -22,7 +22,11 @@
         ]
     ];
 
-    var GOALS = ['쿼리 정의와 결과 저장 구별', '원본 변경 후 저장본 지연', 'REFRESH의 비용과 조회 제약'];
+    var GOALS = [
+        '쿼리 정의와 결과 저장 구별',
+        '원본 변경 후 저장본 지연',
+        'REFRESH의 비용과 조회 제약'
+    ];
 
     var STEPS = [
         {
@@ -31,9 +35,9 @@
             body: '일반 뷰는 결과 데이터 대신 SELECT 정의를 저장합니다.',
             hot: 1, records: {}, edges: [[0, 1]], visited: [], flow: 'SELECT 정의',
             hud: [
-                ['단계', '1', ''],
+                ['원본 KR 합계', '350', ''],
                 ['대상', 'VIEW', ''],
-                ['진행', '일반 뷰', '']
+                ['저장본 KR', '—', '']
             ],
             wide: true
         },
@@ -44,9 +48,9 @@
             hot: 1, records: { '1': ['KR 350 | US 200'] }, edges: [[0, 1]], visited: [1],
             flow: 'SUM',
             hud: [
-                ['단계', '2', ''],
+                ['원본 KR 합계', '350', ''],
                 ['대상', 'VIEW', ''],
-                ['진행', '조회 시 계산', '']
+                ['저장본 KR', '— (조회 때 계산)', '']
             ],
             wide: false
         },
@@ -58,9 +62,9 @@
             records: { '1': ['KR 350 | US 200'], '2': ['KR 350 | US 200'] },
             edges: [[0, 2]], visited: [1], flow: 'CREATE',
             hud: [
-                ['단계', '3', ''],
+                ['원본 KR 합계', '350', ''],
                 ['대상', 'MATERIALIZED', ''],
-                ['진행', '구체화', '']
+                ['저장본 KR', '350', 'good']
             ],
             wide: false
         },
@@ -75,9 +79,9 @@
             },
             edges: [], visited: [1, 2], flow: 'INSERT KR150',
             hud: [
-                ['단계', '4', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'orders', ''],
-                ['진행', '원본 변경', '']
+                ['저장본 KR', '350 (오래됨)', 'bad']
             ],
             wide: false
         },
@@ -89,9 +93,9 @@
             records: { '0': ['KR 합계 500'], '1': ['KR 350 | US 200'], '2': ['KR 350 (오래됨)'] },
             edges: [], visited: [1, 2, 0], flow: 'SELECT 저장본',
             hud: [
-                ['단계', '5', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'MATERIALIZED', ''],
-                ['진행', '저장본 조회', '']
+                ['저장본 KR', '350 (오래됨)', 'bad']
             ],
             wide: false
         },
@@ -103,9 +107,9 @@
             records: { '0': ['KR 합계 500'], '1': ['KR 350 | US 200'], '2': ['KR 500 | US 200'] },
             edges: [[0, 2]], visited: [1, 2, 0], flow: 'REFRESH',
             hud: [
-                ['단계', '6', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'MATERIALIZED', ''],
-                ['진행', 'REFRESH', '']
+                ['저장본 KR', '500', 'good']
             ],
             wide: false
         },
@@ -117,9 +121,9 @@
             records: { '0': ['KR 합계 500'], '1': ['최신 원본 계산'], '2': ['빠른 저장본 조회'] },
             edges: [[0, 1], [0, 2]], visited: [1, 2, 0], flow: '조회 비교',
             hud: [
-                ['단계', '7', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'VIEW', ''],
-                ['진행', '조회와 신선도', '']
+                ['저장본 KR', '500 · 갱신은 REFRESH', '']
             ],
             wide: true
         }
@@ -203,9 +207,8 @@
                         plate: true,
                         wrap: 300
                     });
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                        i
-                    ] || node[3]))) {
+                    var was = prev && (prev.records[i] || node[3]);
+                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
                         k.mark(label, 'label');
                     }
                 }

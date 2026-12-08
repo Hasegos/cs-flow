@@ -14,23 +14,17 @@
 
     var LANES = {
         addr: { name: 'ADDRESS', note: '단방향', tone: 'accent', y: -56 },
-        data: { name: 'DATA',    note: '양방향', tone: 'ok',     y: 0 },
-        ctrl: { name: 'CONTROL', note: '양방향', tone: 'warn',   y: 56 }
+        data: { name: 'DATA', note: '양방향', tone: 'ok', y: 0 },
+        ctrl: { name: 'CONTROL', note: '양방향', tone: 'warn', y: 56 }
     };
 
     var LANE_KEYS = ['addr', 'data', 'ctrl'];
 
     var NODES = {
-        CPU: {
-            name: 'CPU', note: '버스 마스터', tone: 'accent', icon: 'chip', cx: -215, cy: -215
-        },
-        MEM: {
-            name: '메모리', note: '슬레이브', tone: 'calm', icon: 'stack', cx:  105, cy: -215
-        },
-        ARB: { name: '중재기',  note: '사용권을 정한다', tone: 'warn',   icon: 'file',  cx: -105, cy:  150 },
-        IO:  {
-            name: 'I/O', note: '장치 · DMA', tone: 'calm', icon: 'disk', cx:  215, cy:  150
-        }
+        CPU: { name: 'CPU', note: '버스 마스터', tone: 'accent', icon: 'chip', cx: -215, cy: -215 },
+        MEM: { name: '메모리', note: '슬레이브', tone: 'calm', icon: 'stack', cx: 105, cy: -215 },
+        ARB: { name: '중재기', note: '사용권을 정한다', tone: 'warn', icon: 'file', cx: -105, cy: 150 },
+        IO: { name: 'I/O', note: '장치 · DMA', tone: 'calm', icon: 'disk', cx: 215, cy: 150 }
     };
 
     var GOALS = [

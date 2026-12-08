@@ -17,21 +17,21 @@
     var CABLE_Y = TOP_Y + 6 * PITCH + HH + BODY + 34;
 
     var LAYERS = [
-        { n: 7, name: 'Application',  pdu: 'Message', proto: 'HTTP · DNS',       tone: 'accent' },
-        { n: 6, name: 'Presentation', pdu: 'Message', proto: 'TLS · JPEG',       tone: 'accent' },
-        { n: 5, name: 'Session',      pdu: 'Message', proto: 'RPC',              tone: 'accent' },
-        { n: 4, name: 'Transport',    pdu: 'Segment', proto: 'TCP · UDP',        tone: 'ok' },
-        { n: 3, name: 'Network',      pdu: 'Packet',  proto: 'IP · ICMP',        tone: 'warn' },
-        { n: 2, name: 'Data Link',    pdu: 'Frame',   proto: 'Ethernet · Wi-Fi', tone: 'calm' },
-        { n: 1, name: 'Physical',     pdu: 'Bit',     proto: 'Cable · Radio',    tone: 'bad' }
+        { n: 7, name: 'Application', pdu: 'Message', proto: 'HTTP · DNS', tone: 'accent' },
+        { n: 6, name: 'Presentation', pdu: 'Message', proto: 'TLS · JPEG', tone: 'accent' },
+        { n: 5, name: 'Session', pdu: 'Message', proto: 'RPC', tone: 'accent' },
+        { n: 4, name: 'Transport', pdu: 'Segment', proto: 'TCP · UDP', tone: 'ok' },
+        { n: 3, name: 'Network', pdu: 'Packet', proto: 'IP · ICMP', tone: 'warn' },
+        { n: 2, name: 'Data Link', pdu: 'Frame', proto: 'Ethernet · Wi-Fi', tone: 'calm' },
+        { n: 1, name: 'Physical', pdu: 'Bit', proto: 'Cable · Radio', tone: 'bad' }
     ];
 
     var PIECES = [
-        { key: 'ETH',  label: 'ETH',  tone: 'calm' },
-        { key: 'IP',   label: 'IP',   tone: 'warn' },
-        { key: 'TCP',  label: 'TCP',  tone: 'ok' },
+        { key: 'ETH', label: 'ETH', tone: 'calm' },
+        { key: 'IP', label: 'IP', tone: 'warn' },
+        { key: 'TCP', label: 'TCP', tone: 'ok' },
         { key: 'DATA', label: 'DATA', tone: 'accent' },
-        { key: 'FCS',  label: 'FCS',  tone: 'calm' },
+        { key: 'FCS', label: 'FCS', tone: 'calm' },
         { key: 'BITS', label: '1011 0110 1100 0101', tone: 'bad' }
     ];
 

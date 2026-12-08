@@ -12,17 +12,11 @@
     var HW = 66, HH = 32, BODY = 40;
 
     var NODES = {
-        PIC:   {
-            name: 'PIC', note: 'IRQ 컨트롤러', tone: 'warn', icon: 'bolt', cx: -190, cy: -90
-        },
-        CPU:   {
-            name: 'CPU', note: '메인 0x0106', tone: 'accent', icon: 'chip', cx:    0, cy: -90
-        },
-        IDT:   { name: 'IDT',  note: '벡터 테이블',   tone: 'calm',   icon: 'file',  cx:  190, cy: -90 },
-        ISR:   {
-            name: 'ISR', note: '키보드 0x0204', tone: 'ok', icon: 'bolt', cx:  190, cy: 150
-        },
-        STACK: { name: '스택', note: '컨텍스트 저장', tone: 'calm',   icon: 'stack', cx:    0, cy: 150 }
+        PIC: { name: 'PIC', note: 'IRQ 컨트롤러', tone: 'warn', icon: 'bolt', cx: -190, cy: -90 },
+        CPU: { name: 'CPU', note: '메인 0x0106', tone: 'accent', icon: 'chip', cx: 0, cy: -90 },
+        IDT: { name: 'IDT', note: '벡터 테이블', tone: 'calm', icon: 'file', cx: 190, cy: -90 },
+        ISR: { name: 'ISR', note: '키보드 0x0204', tone: 'ok', icon: 'bolt', cx: 190, cy: 150 },
+        STACK: { name: '스택', note: '컨텍스트 저장', tone: 'calm', icon: 'stack', cx: 0, cy: 150 }
     };
 
     var EDGES = [

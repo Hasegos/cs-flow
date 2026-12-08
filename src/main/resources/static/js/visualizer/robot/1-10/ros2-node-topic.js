@@ -16,16 +16,16 @@
     var DEPTH = 3, SENT = 5;
 
     var NODES = {
-        P:  { name: 'lidar_node', note: '발행', tone: 'warn', cx: -300, cy: 0 },
-        T:  { name: '/scan', note: 'LaserScan', tone: 'calm', cx: -20, cy: 0 },
+        P: { name: 'lidar_node', note: '발행', tone: 'warn', cx: -300, cy: 0 },
+        T: { name: '/scan', note: 'LaserScan', tone: 'calm', cx: -20, cy: 0 },
         S1: { name: 'slam_node', note: '구독', tone: 'accent', cx: 260, cy: 0 },
         S2: { name: 'obstacle_node', note: '구독', tone: 'accent', cx: 260, cy: 150 },
         S3: { name: 'log_node', note: '구독', tone: 'bad', cx: 260, cy: -150 }
     };
 
     var GOALS = [
-        '노드가 토픽에 발행하고 다른 노드가 구독하는 기본 흐름',
-        'DDS 디스커버리가 이름 · 타입 · QoS 로 둘을 잇는 방식',
+        '같은 이름 · 타입 · QoS 로 만든 발행자와 구독자를 DDS 디스커버리가 잇는 방식',
+        '발행한 메시지가 구독자 콜백으로 전달되는 흐름',
         '구독자가 느릴 때 큐가 손실을 정하는 방식',
         '한 토픽에 여러 노드가 붙어도 타입이 맞아야 연결된다는 것'
     ];
@@ -69,7 +69,7 @@
             ]
         },
         {
-            key: 'discover', name: '디스커버리', kind: '원리', goal: 1,
+            key: 'discover', name: '디스커버리', kind: '원리', goal: 0,
             title: 'DDS 가 둘을 찾아 잇습니다',
             body: '통신 계층인 DDS 가 디스커버리로 같은 토픽 이름과 같은 타입을 가진 발행자와 구독자를 서로 찾아 연결합니다. '
                 + '기본 디스커버리에는 ROS 1 의 ROS master 같은 중앙 마스터가 필요 없습니다. 두 쪽의 QoS 설정도 호환돼야 합니다.',
@@ -85,7 +85,7 @@
             ]
         },
         {
-            key: 'publish', name: '발행과 콜백', kind: '원리', goal: 0,
+            key: 'publish', name: '발행과 콜백', kind: '원리', goal: 1,
             title: 'publish 하면 콜백이 호출됩니다',
             body: 'lidar_node 가 측정값을 만들 때마다 <code>publish</code> 를 부릅니다. 메시지는 토픽을 거쳐 구독자에게 '
                 + '전달되고 slam_node 의 콜백이 호출됩니다. 발행자는 응답을 기다리지 않습니다. 토픽은 한 방향 데이터 흐름이라 '
@@ -110,9 +110,9 @@
         {
             key: 'queue', name: '느린 구독자', kind: '트레이드오프', goal: 2,
             title: '구독자가 느리면 오래된 메시지가 밀립니다',
-            body: '처리 속도가 발행 속도보다 느리면 메시지가 큐에 쌓입니다. 큐 크기(depth)가 3 이면 1, 2, 3 이 가득 찬 뒤 '
-                + '4 가 오면 가장 오래된 1 을, 5 가 오면 2 를 버립니다. 발행자는 막히지 않고 구독자 쪽에서 오래된 것이 '
-                + '밀려납니다.',
+            body: '처리 속도가 발행 속도보다 느리면 메시지가 큐에 쌓입니다. 기본 이력은 KEEP_LAST 라서 '
+                + '큐 크기(depth)가 3 이면 1, 2, 3 이 가득 찬 뒤 4 가 오면 가장 오래된 1 을, 5 가 오면 2 를 '
+                + '버립니다. RELIABLE 이어도 발행자는 막히지 않고 구독자 쪽에서 오래된 것이 밀려납니다.',
             on: ['S1'], subs: 1, wired: true, flow: SENT, queue: true,
             notes: { S1: ['콜백이 느림', 'accent'] },
             hud: [

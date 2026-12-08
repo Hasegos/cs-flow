@@ -190,8 +190,10 @@
             });
             if (prev && (prev.few ? 4 : ELEMS) !== elems) k.mark(taskText, 'label');
 
-            [[CPU, 'CPU', 'accent', CPU_CORES, 4, 26, step.cpu],
-             [GPU, 'GPU', 'ok', GPU_CORES, 8, 13, step.gpu]].forEach(function (one) {
+            [
+                [CPU, 'CPU', 'accent', CPU_CORES, 4, 26, step.cpu],
+                [GPU, 'GPU', 'ok', GPU_CORES, 8, 13, step.gpu]
+            ].forEach(function (one) {
                 var b = one[0], name = one[1], tone = one[2];
                 var cores = one[3], cols = one[4], size = one[5], on = one[6];
                 var busy = on ? Math.min(cores, elems) : 0;

@@ -125,6 +125,10 @@
                             <span class="overview-point__dot"></span>
                             <span><strong>MAR/MDR의 역할</strong> — CPU 내부 버스와 외부 메모리 버스를 연결하는 인터페이스 레지스터입니다. 모든 메모리 접근은 이 레지스터를 경유합니다. 속도 차이를 완충하는 역할은 캐시(Cache)가 담당합니다.</span>
                         </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 인출 → 해독 → 실행이 끝없이 반복된다는 것<br>② PC · MAR · MDR · IR 이 인출에서 하는 일<br>③ CU 가 명령어를 가르는 해독 단계<br>④ 실행이 끝난 뒤 다음 사이클로 넘어가는 지점<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                        </div>
                     </div>
 
                     <h2 class="overview__heading">명령어 하나에 걸리는 시간</h2>
@@ -176,23 +180,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>CPU 구성 요소</strong> — <a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 명령어 사이클에 등장하는 레지스터와 ALU, CU의 역할을 봅니다.</span>
+                            <span><a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 명령어 사이클에 등장하는 레지스터와 ALU, CU의 역할을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이프라이닝</strong> — <a th:href="@{/arch/pipelining}">파이프라이닝</a> — 사이클의 단계를 겹쳐 처리량을 높이는 방법과 해저드를 봅니다.</span>
+                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — 사이클의 단계를 겹쳐 처리량을 높이는 방법과 해저드를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>인터럽트</strong> — <a th:href="@{/arch/interrupt}">인터럽트</a> — Execute 뒤에 인터럽트를 확인하고 ISR로 넘어가는 과정을 봅니다.</span>
+                            <span><a th:href="@{/arch/interrupt}">인터럽트</a> — Execute 뒤에 인터럽트를 확인하고 ISR로 넘어가는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분기 예측</strong> — <a th:href="@{/arch/branch-prediction}">분기 예측</a> — 분기 명령어의 결과를 기다리지 않고 다음 Fetch를 이어 가는 방법입니다.</span>
+                            <span><a th:href="@{/arch/branch-prediction}">분기 예측</a> — 분기 명령어의 결과를 기다리지 않고 다음 Fetch를 이어 가는 방법입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비순차 실행</strong> — <a th:href="@{/arch/out-of-order-execution}">비순차 실행</a> — Execute 단계를 기다림 없이 채우는 방법입니다.</span>
+                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a> — Execute 단계를 기다림 없이 채우는 방법입니다.</span>
                         </div>
                     </div>
 

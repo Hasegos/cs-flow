@@ -13,13 +13,13 @@
     var HW = 70, HH = 39;
 
     var NODES = {
-        USER:   {
+        USER: {
             name: 'USER', note: '브라우저', tone: 'accent', icon: 'chip', cx: -250, cy: 0
         },
-        EDGE:   {
+        EDGE: {
             name: 'EDGE', note: 'CDN 엣지', tone: 'ok', icon: 'stack', cx: 0, cy: 0
         },
-        ORIGIN: { name: 'ORIGIN', note: '오리진 서버', tone: 'warn',   icon: 'disk',  cx: 250,  cy: 0 }
+        ORIGIN: { name: 'ORIGIN', note: '오리진 서버', tone: 'warn', icon: 'disk', cx: 250, cy: 0 }
     };
 
     var ORDER = ['USER', 'EDGE', 'ORIGIN'];
@@ -158,8 +158,10 @@
             body: '같은 파일을 요청하면 엣지가 캐시 칸의 사본으로 바로 답합니다. 오리진 요청은 늘지 않고 '
                 + '헤더는 <code>X-Cache: HIT</code> 가 됩니다. 히트율이 높을수록 CDN 효율이 좋습니다.',
             now: ['USER', 'EDGE'],
-            flow: [['USER', 'EDGE', 'GET /image.png', 'accent', 0, 0.4],
-                   ['EDGE', 'USER', '200 OK (X-Cache: HIT)', 'ok', 0.5, 0.9]],
+            flow: [
+                ['USER', 'EDGE', 'GET /image.png', 'accent', 0, 0.4],
+                ['EDGE', 'USER', '200 OK (X-Cache: HIT)', 'ok', 0.5, 0.9]
+            ],
             cache: 1, fx: 'hit',
             hud: [
                 ['엣지 캐시', 'image.png', 'good'],

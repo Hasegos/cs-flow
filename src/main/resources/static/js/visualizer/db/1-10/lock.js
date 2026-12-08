@@ -48,8 +48,8 @@
         {
             key: 'shared', name: '공유락', kind: '원리', goal: 0,
             title: 'A 가 공유락(S)으로 읽습니다',
-            body: '<code>SELECT</code> 는 공유락(Shared Lock, S) 을 겁니다. 읽기용 락이라 같은 행을 다른 트랜잭션이 '
-                + '함께 읽어도 됩니다.',
+            body: '<code>SELECT … FOR SHARE</code> 는 공유락(Shared Lock, S) 을 겁니다. 읽기용 락이라 같은 행을 '
+                + '다른 트랜잭션이 함께 읽어도 됩니다. 락 없는 일반 SELECT 는 MVCC 스냅샷을 읽습니다.',
             now: ['A'], h1: [['A', 'S']], h2: [], w: [], stat: { A: '읽는 중', B: '대기 전' },
             hud: [
                 ['락 보유', 'A: S', 'good'],
@@ -78,8 +78,9 @@
         {
             key: 'conflict', name: 'S 와 X 충돌', kind: '트레이드오프', goal: 1,
             title: '쓰기(X)는 누구와도 충돌합니다',
-            body: 'A 가 <code>UPDATE</code> 로 배타락(Exclusive Lock, X) 을 잡으면 B 는 읽기든 쓰기든 요청이 막혀 '
-                + '<code>대기</code> 합니다. S-X, X-S, X-X 는 모두 충돌입니다.',
+            body: 'B 가 읽기를 마쳐 S 락을 놓은 뒤 A 가 <code>UPDATE</code> 로 배타락(Exclusive Lock, X) 을 '
+                + '잡습니다. 이제 B 가 다시 요청하면 읽기든 쓰기든 막혀 <code>대기</code> 합니다. '
+                + 'S-X, X-S, X-X 는 모두 충돌입니다.',
             now: ['r1'], h1: [['A', 'X']], h2: [], w: [['B', 'r1']], stat: { A: '쓰는 중', B: '대기' },
             hud: [
                 ['락 보유', 'A: X', 'warn'],
@@ -87,8 +88,9 @@
                 ['충돌', '1 건', 'bad']
             ],
             deltas: [
+                ['-', 'B 의 S 락 해제 (읽기 끝)'],
                 ['~', '김민준 행: S → X (A)'],
-                ['+', 'B 가 락을 얻지 못하고 대기']
+                ['+', 'B 의 새 요청은 락을 얻지 못하고 대기']
             ],
             callout: {
                 kind: 'warn',

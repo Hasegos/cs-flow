@@ -290,9 +290,8 @@
             (s.notes || []).forEach(function (n) {
                 if (show.indexOf(n[0]) < 0) return;
                 var at = noteAt(where(n[0]), n[1]);
-                var tone = s.hit === n[0] || n[0] === s.fresh ? 'ok' : (n[
-                    0
-                ] === s.cur ? 'accent' : null);
+                var tone = s.hit === n[0] || n[0] === s.fresh ? 'ok'
+                    : (n[0] === s.cur ? 'accent' : null);
                 var made = k.text(svg, {
                     x: at.x, y: at.y, text: n[2], size: 10, anchor: at.anchor,
                     wrap: n[1] === 'b' ? 180 : 125,

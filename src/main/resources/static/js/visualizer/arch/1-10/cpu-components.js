@@ -248,9 +248,9 @@
      */
     function along(pts, p) {
         var total = 0, i, d, len;
-        for (i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[
-            i - 1
-        ][0], pts[i][1] - pts[i - 1][1]);
+        for (i = 1; i < pts.length; i++) {
+            total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        }
         d = p * total;
         for (i = 1; i < pts.length; i++) {
             len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
