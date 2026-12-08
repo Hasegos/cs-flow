@@ -212,8 +212,10 @@
             row(ROW_B, B, 'B', 'accent');
 
             var ex = step.vc > 0 ? (colX(gi0) + colX(gi1)) / 2 : (gi0 >= 0 ? colX(gi0) : 0);
-            var ew = step.vc > 0 ? (colX(gi1) - colX(gi0)) / 2 + CELL / 2 + k.u(10)
-                : Math.max(CELL / 2 + k.u(10), k.textW('덧셈 — 한 쌍', 10) / 2 + k.u(8));
+            var ew = step.vc > 0
+                ? Math.max((colX(gi1) - colX(gi0)) / 2 + CELL / 2 + k.u(10),
+                    k.textW('벡터 덧셈 — 레인 ' + LANES + ' 개', 10) / 2 + k.u(34))
+                : Math.max(CELL / 2 + k.u(10), k.textW('덧셈 — 한 쌍', 10) / 2 + k.u(34));
             var active = gi0 >= 0;
             k.box(svg, {
                 cx: active ? ex : 0, cy: 10, hw: active ? ew : k.u(90), hh: 24, body: 30,
