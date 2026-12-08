@@ -218,7 +218,7 @@ public class ContentStore {
     }
 
     /**
-     * 토픽 slug로 퀴즈 문항(정답 제외)을 출제 순서대로 돌려준다.
+     * 토픽 slug로 퀴즈 문항(정답 포함)을 출제 순서대로 돌려준다.
      *
      * @param topicSlug 토픽 영문 식별자
      * @return 퀴즈 문항 목록, 없으면 빈 리스트
