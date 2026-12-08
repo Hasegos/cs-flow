@@ -3,9 +3,9 @@
   "slug": "cdn",
   "title": "CDN",
   "templateName": "cdn",
-  "metaDescription": "CDN CS 지식 정리 — 엣지 서버 분산, 캐시 히트·미스, Origin 풀백 동작 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "CDN(Content Delivery Network)은 전 세계 여러 위치에 분산된 엣지 서버를 통해 사용자에게 가장 가까운 서버에서 콘텐츠를 전달하는 네트워크입니다. 엣지 서버 분산, 캐시 히트·미스, Origin 풀백 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 10,
   "seq": 30,
   "tags": [

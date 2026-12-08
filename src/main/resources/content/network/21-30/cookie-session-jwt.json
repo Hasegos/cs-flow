@@ -3,9 +3,9 @@
   "slug": "cookie-session-jwt",
   "title": "쿠키 · 세션 · JWT",
   "templateName": "cookie-session-jwt",
-  "metaDescription": "쿠키·세션·JWT CS 지식 정리 — 세션 ID 쿠키 방식과 서명한 토큰 방식의 로그인 유지 원리, 로그아웃·폐기 차이를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "세션 방식은 서버가 로그인 상태를 저장하고 쿠키의 세션 ID로 사용자를 알아보며, JWT 방식은 서버가 서명한 토큰을 클라이언트가 들고 다닙니다. 로그인 유지 원리와 로그아웃 · 폐기 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 21,
   "seq": 126,
   "tags": [

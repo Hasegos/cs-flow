@@ -3,9 +3,9 @@
   "slug": "nat",
   "title": "NAT",
   "templateName": "nat",
-  "metaDescription": "NAT CS 지식 정리 — 사설 IP와 공인 IP 변환, 포트 기반 주소 변환(PAT) 과정을 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "NAT(Network Address Translation)는 사설 IP 주소를 공인 IP 주소로 바꿔 여러 장치가 공인 주소 하나로 인터넷에 접속하게 하는 기술입니다. 포트 기반 주소 변환(PAT) 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 13,
   "seq": 83,
   "tags": [

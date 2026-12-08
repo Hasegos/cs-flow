@@ -3,9 +3,9 @@
   "slug": "subnetting-cidr",
   "title": "서브네팅 / CIDR",
   "templateName": "subnetting-cidr",
-  "metaDescription": "서브네팅과 CIDR CS 지식 정리 — 서브넷 마스크, 네트워크·호스트 주소 계산과 CIDR 표기법을 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "서브네팅은 IP 주소를 서브넷 마스크로 네트워크 부분과 호스트 부분으로 나누는 것이고, CIDR은 그 경계를 /24처럼 표기하는 방식입니다. 네트워크 · 호스트 주소 계산을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 14,
   "seq": 84,
   "tags": [
