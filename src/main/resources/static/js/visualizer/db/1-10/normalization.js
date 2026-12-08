@@ -80,8 +80,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '정규화는 반복되는 값을 없애 "하나만 고치면 되게" 만드는 과정입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'violate1', name: '1NF 위반', kind: '함정', goal: 0,
@@ -205,8 +204,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '읽기가 압도적으로 많은 화면은 일부러 정규화를 되돌리기도 합니다(반정규화).'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -347,12 +345,11 @@
                 });
                 var tag = step.tags[name];
                 if (tag) {
-                    var warning = k.text(svg, {
+                    k.text(svg, {
                         x: left, y: top - em * 1.6, text: tag[0], size: 9, bold: true,
                         anchor: 'start',
                         tone: tag[1], plate: true
                     });
-                    k.mark(warning, 'label');
                 }
             });
 

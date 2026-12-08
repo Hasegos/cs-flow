@@ -275,12 +275,11 @@
             });
             k.icon(svg, { x: MEM.cx, y: MEM.cy - k.u(15), kind: 'stack', size: 13, op: 0.85 });
             k.text(svg, { x: MEM.cx, y: MEM.cy + k.u(11), text: '메인 메모리', size: 10.5, bold: true });
-            var memText = k.text(svg, {
+            k.text(svg, {
                 x: MEM.cx, y: MEM.cy + MEM.hh + MEM.body + k.u(36),
                 text: memLabel(step),
                 size: 9.5, tone: stale ? 'bad' : undefined, plate: true
             });
-            if (prev && memLabel(prev) !== memLabel(step)) k.mark(memText, 'label');
 
             CORE.forEach(function (c, i) {
                 if (step.c[i][0] !== 'I' || step.key === 'init') return;

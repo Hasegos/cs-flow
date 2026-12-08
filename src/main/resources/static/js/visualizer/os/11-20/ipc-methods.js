@@ -42,8 +42,7 @@
                 ['현재', '커널 버퍼', ''],
                 ['방식', '파이프', ''],
                 ['버퍼 · 공유 값', '빈 버퍼', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '쓰기', kind: '원리', goal: 0,
@@ -56,8 +55,7 @@
                 ['현재', '커널 버퍼', ''],
                 ['방식', '파이프', ''],
                 ['버퍼 · 공유 값', 'A | B', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '읽기', kind: '원리', goal: 0,
@@ -68,8 +66,7 @@
                 ['현재', '소비자', ''],
                 ['방식', '파이프', ''],
                 ['버퍼 · 공유 값', 'B (A 를 읽음)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '역압', kind: '원리', goal: 1,
@@ -82,8 +79,7 @@
                 ['현재', '커널 버퍼', ''],
                 ['방식', '파이프', ''],
                 ['버퍼 · 공유 값', '가득 참 → write 대기', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '공유 영역', kind: '원리', goal: 1,
@@ -96,8 +92,7 @@
                 ['현재', '공유 메모리', ''],
                 ['방식', '공유 메모리', ''],
                 ['버퍼 · 공유 값', 'counter = 0', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '동기화', kind: '원리', goal: 2,
@@ -110,8 +105,7 @@
                 ['현재', '소비자', ''],
                 ['방식', '공유 메모리', ''],
                 ['버퍼 · 공유 값', 'counter = 2 (Mutex)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -124,8 +118,7 @@
                 ['현재', '공유 메모리', ''],
                 ['방식', '파이프 vs 공유 메모리', ''],
                 ['버퍼 · 공유 값', '복사 vs 락', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -194,11 +187,10 @@
                 a = NODES[step.from];
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var below = b === NODES[3];
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: below ? -185 : b.x, y: below ? b.y - 20 : b.y - 70, text: step.flow, size: 9,
                     wrap: below ? 150 : 230, plate: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -211,11 +203,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 84, text: step.values[i], size: 10, wrap: 190, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

@@ -320,11 +320,10 @@
                     x: TABLE_X + pad, y: cy + h / 2, text: C.addr, size: 8,
                     anchor: 'start', bold: true, dim: !hit
                 });
-                var memoryText = k.text(svg, {
+                k.text(svg, {
                     x: TABLE_X + cw - pad, y: cy + h / 2, text: val, size: 8, anchor: 'end',
                     bold: hit
                 });
-                if (hit) k.mark(memoryText, 'label');
             });
             k.line(svg, {
                 x1: TABLE_X, y1: cellY(k, 3) - 2, x2: TABLE_X + cw, y2: cellY(k, 3) - 2,

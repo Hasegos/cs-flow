@@ -43,8 +43,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '위 두 줄이 입력이고 아래 줄이 결과입니다. 결과 줄이 밝아지는 순간이 연산입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'and', name: 'AND', kind: '원리', goal: 0,
@@ -192,16 +191,10 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '정수 하나가 집합 하나입니다. 집합 연산이 모두 비트 연산 한 번으로 끝납니다.'
-            },
-            wide: true
+            }
         }
     ];
 
-    var FOCUS = '-215 -150 430 380';
-
-    STEPS.forEach(function (st) {
-        if (!st.wide) st.focus = FOCUS;
-    });
 
     /**
      * 정수를 8비트 이진 글자로 바꾼다.
@@ -309,11 +302,10 @@
                     }
                     return;
                 }
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: X0 - HW, y: y - LAB, text: r.lab + ' = ' + r.v, size: 10, bold: true,
                     anchor: 'start', tone: isRes ? 'ok' : undefined, plate: true
                 });
-                if (isRes) k.mark(label, 'label');
                 for (var i = 0; i < 8; i++) {
                     var bit = (r.v >> (7 - i)) & 1;
                     var flagged = r.flag.indexOf(7 - i) >= 0;

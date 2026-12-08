@@ -194,16 +194,10 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '실제 OS 는 이 규칙들을 섞은 다단계 피드백 큐를 씁니다.'
-            },
-            wide: true
+            }
         }
     ];
 
-    var FOCUS = '-335 -250 670 660';
-
-    STEPS.forEach(function (st) {
-        if (!st.wide) st.focus = FOCUS;
-    });
 
     /**
      * 한 줄에서 프로세스들의 평균 대기 시간을 구한다.
@@ -306,13 +300,12 @@
 
                 var avg = stats(l);
                 var endX = X0 + 15 * UNIT;
-                var res = k.text(svg, {
+                k.text(svg, {
                     x: endX, y: cy - HEAD, anchor: 'end', bold: true, size: 10,
                     text: '평균 대기 ' + (stat === 'idle' ? '?' : avg.toFixed(2)),
                     dim: stat === 'idle', tone: stat === 'idle' ? undefined : 'ok',
                     plate: stat !== 'idle'
                 });
-                if (stat === 'now') k.mark(res, 'label');
             });
 
             if (step.key === 'summary') {

@@ -33,8 +33,7 @@
                 ['현재', 'SERVER', ''],
                 ['클라이언트', 'SYN_SENT', ''],
                 ['서버', 'LISTEN', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: 'SYN ACK', kind: '원리', goal: 0,
@@ -45,8 +44,7 @@
                 ['현재', 'CLIENT', ''],
                 ['클라이언트', 'SYN_SENT', ''],
                 ['서버', 'SYN_RECEIVED', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: 'ACK', kind: '원리', goal: 0,
@@ -57,8 +55,7 @@
                 ['현재', 'SERVER', ''],
                 ['클라이언트', 'ESTABLISHED', 'good'],
                 ['서버', 'ESTABLISHED', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: 'FIN', kind: '원리', goal: 1,
@@ -69,8 +66,7 @@
                 ['현재', 'SERVER', ''],
                 ['클라이언트', 'FIN_WAIT_1', ''],
                 ['서버', 'ESTABLISHED', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'FIN 확인', kind: '원리', goal: 1,
@@ -81,8 +77,7 @@
                 ['현재', 'CLIENT', ''],
                 ['클라이언트', 'FIN_WAIT_2', ''],
                 ['서버', 'CLOSE_WAIT', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '서버 FIN', kind: '원리', goal: 2,
@@ -93,8 +88,7 @@
                 ['현재', 'CLIENT', ''],
                 ['클라이언트', 'FIN_WAIT_2', ''],
                 ['서버', 'LAST_ACK', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -105,8 +99,7 @@
                 ['현재', 'SERVER', ''],
                 ['클라이언트', 'TIME_WAIT → CLOSED', ''],
                 ['서버', 'CLOSED', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -188,11 +181,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = b.y - 70;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 10, wrap: 180, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -205,11 +197,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 11, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 88, text: step.values[i], size: 10, wrap: 200, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

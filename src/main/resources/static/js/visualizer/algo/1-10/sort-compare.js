@@ -26,8 +26,7 @@
                 ['병합하는 구간', '—', ''],
                 ['구간 길이', '1', ''],
                 ['비교 횟수', '0 회', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'place', name: '작은 쌍 병합', kind: '원리', goal: 0,
@@ -43,8 +42,7 @@
             deltas: [
                 ['~', '[3, 8] · [4, 5] 로 정렬'],
                 ['+', '비교 2 회']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'place', name: '길이 2 정렬', kind: '원리', goal: 0,
@@ -60,8 +58,7 @@
             deltas: [
                 ['~', '[6, 7] 로 정렬, [6~7] 에서 1 을 놓음'],
                 ['+', '비교 +2 회 (누적 4)']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'place', name: '왼쪽 병합', kind: '원리', goal: 1,
@@ -77,8 +74,7 @@
             deltas: [
                 ['~', '[0~3]: 3, 4, 5 를 놓음'],
                 ['+', '비교 +3 회 (누적 7)']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'place', name: '오른쪽 병합', kind: '원리', goal: 1,
@@ -94,8 +90,7 @@
             deltas: [
                 ['~', '[0~3] = [3, 4, 5, 8], [4~7]: 1, 2 를 놓음'],
                 ['+', '비교 +2 회 (누적 9)']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'place', name: '두 절반 비교', kind: '원리', goal: 1,
@@ -111,8 +106,7 @@
             deltas: [
                 ['~', '[4~7] = [1, 2, 6, 7], [0~7]: 1, 2 를 놓음'],
                 ['+', '비교 +2 회 (누적 11)']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'place', name: '최종 병합', kind: '원리', goal: 2,
@@ -128,8 +122,7 @@
             deltas: [
                 ['~', '[0~7]: 3, 4, 5 를 놓음'],
                 ['+', '비교 +3 회 (누적 14)']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '정렬 완료', kind: '정리', goal: 2,
@@ -146,8 +139,7 @@
             deltas: [
                 ['~', '[0~7]: 6, 7, 8 을 놓음'],
                 ['+', '비교 +2 회 (누적 16)']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -191,11 +183,10 @@
                     cx: x, cy: 110 - h * 24, hw: 32, hh: 16, body: h * 24 + 20, tone: 'accent',
                     state: i === s.k ? 'now' : 'idle'
                 });
-                var valueLabel = label(x, 75 - h * 24, String(s.arr[i]));
-                if (!prev || prev.arr[i] !== s.arr[i] || i === s.k) k.mark(valueLabel, 'label');
+                label(x, 75 - h * 24, String(s.arr[i]));
                 label(x, 170, '[' + i + ']');
             }
-            k.mark(label(0, -170, '비교 ' + s.comparisons + '회'), 'label');
+            label(0, -170, '비교 ' + s.comparisons + '회');
         }
     });
 })();

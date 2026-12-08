@@ -53,8 +53,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '발행자는 "이 품질로 줄 수 있다", 구독자는 "이 품질로 받고 싶다" 를 말하고 DDS 가 둘을 맞춰 봅니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'offer', name: '제공', kind: '원리', goal: 0,
@@ -350,10 +349,9 @@
             });
 
             chips.forEach(function (c) {
-                var node = k.text(svg, {
+                k.text(svg, {
                     x: c.x, y: c.y, text: c.text, size: 9.5, bold: !c.dim, dim: c.dim
                 });
-                if (c.changed) k.mark(node, 'label');
             });
 
             if (step.slots) {
@@ -375,14 +373,13 @@
                         state: s.has ? (s.fresh ? 'now' : 'done')
                             : (s.tone === 'bad' ? 'now' : 'idle')
                     });
-                    var node = k.text(svg, {
+                    k.text(svg, {
                         x: s.x, y: SLOT_Y,
                         text: s.has ? s.text : (s.tone === 'bad' ? '없음' : '비어 있음'),
                         size: 10, bold: true,
                         tone: s.has ? undefined : (s.tone === 'bad' ? 'bad' : undefined),
                         dim: !s.has && s.tone !== 'bad', op: s.has ? s.op : 1
                     });
-                    if (s.fresh) k.mark(node, 'label');
                 });
                 var mv = step.xfer ? k.ez(k.seg(t, 0.05, 0.85)) : 0;
                 if (mv > 0 && mv < 1) {
@@ -400,17 +397,14 @@
             });
 
             var vy = step.slots ? 352 : 266;
-            var verdict = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: vy, text: step.verdict[0], size: 10, bold: true, tone: step.verdict[1],
                 wrap: 600, plate: true
             });
-            if (prev && prev !== step && prev.verdict[0] !== step.verdict[0]) {
-                k.mark(verdict, 'label');
-            }
             if (step.warn) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: 0, y: vy + 54, text: step.warn, size: 9.5, tone: 'warn', plate: true
-                }), 'label');
+                });
             }
             if (step.rank) {
                 k.text(svg, {

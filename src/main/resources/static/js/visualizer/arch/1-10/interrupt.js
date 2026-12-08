@@ -273,10 +273,9 @@
                 k.cell(svg, {
                     x: SAVE_X - sw / 2, y: sy, w: sw, h: sh, r: 3, tone: 'calm', state: 'done'
                 });
-                var savedText = k.text(svg, {
+                k.text(svg, {
                     x: SAVE_X, y: sy + sh / 2, text: SAVED[si], size: 7.5
                 });
-                if (!prev || si >= prev.stack) k.mark(savedText, 'label');
             }
 
             if (step.spot) {

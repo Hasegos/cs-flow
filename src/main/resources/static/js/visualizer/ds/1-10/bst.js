@@ -50,8 +50,7 @@
                 ['지금 하는 일', '규칙 확인', ''],
                 ['비교 횟수', '0 번', ''],
                 ['남은 후보', '7 개', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'search-root', name: '50 비교', kind: '원리', goal: 0,
@@ -178,8 +177,7 @@
                 ['지금 하는 일', '정리', ''],
                 ['균형', 'O(log n)', 'good'],
                 ['치우침', 'O(n)', 'bad']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -276,10 +274,9 @@
                     cx: p[0], cy: p[1], hw: hw, hh: 16, body: 28, tone: tone, state: state,
                     rise: rise
                 });
-                var name = k.text(svg, {
+                k.text(svg, {
                     x: p[0], y: p[1] - rise, text: String(v), size: 10, bold: true, dim: dead
                 });
-                if (s.markAll) k.mark(name, 'label');
             });
 
             if (s.hit) {
@@ -292,12 +289,11 @@
                 var at = noteAt(where(n[0]), n[1]);
                 var tone = s.hit === n[0] || n[0] === s.fresh ? 'ok'
                     : (n[0] === s.cur ? 'accent' : null);
-                var made = k.text(svg, {
+                k.text(svg, {
                     x: at.x, y: at.y, text: n[2], size: 10, anchor: at.anchor,
                     wrap: n[1] === 'b' ? 180 : 125,
                     bold: n[0] === s.cur, tone: tone || undefined, plate: true
                 });
-                if (n[0] === s.cur || s.markAll) k.mark(made, 'label');
             });
 
             if (s.banner) {

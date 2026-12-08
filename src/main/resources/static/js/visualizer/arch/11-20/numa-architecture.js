@@ -48,7 +48,7 @@
                 title: '핵심',
                 body: '모두가 같은 길을 쓴다는 것은 공평하다는 뜻이자, 그 길이 좁으면 다 같이 막힌다는 뜻입니다.'
             },
-            value: 0, wide: true
+            value: 0
         },
         {
             key: 'bottleneck', name: '병목', kind: '함정', goal: 0,
@@ -82,7 +82,7 @@
                 ['~', '구조: UMA → NUMA'],
                 ['+', '길이 노드 수만큼 늘어난다']
             ],
-            value: 0, wide: true
+            value: 0
         },
         {
             key: 'local', name: '로컬', kind: '원리', goal: 2,
@@ -140,7 +140,7 @@
                 ['+', '접근이 흩어지면 대역폭이 노드 수만큼'],
                 ['-', '쏠리면 원격 접근이 늘어 느려진다']
             ],
-            value: 0, wide: true
+            value: 0
         }
     ];
 

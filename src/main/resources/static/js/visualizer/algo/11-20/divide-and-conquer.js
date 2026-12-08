@@ -42,8 +42,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '위에서 아래로 내려가며 나누고, 아래에서 위로 올라오며 합칩니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'split1', name: '분할 1', kind: '원리', goal: 0,
@@ -172,8 +171,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '조각 수는 두 배가 되지만 조각 크기가 절반이라 층마다 비용 합은 n 으로 같습니다.'
-            },
-            wide: true
+            }
         }
     ];
 

@@ -48,8 +48,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '알고리즘은 같고 대기 목록을 꺼내는 순서만 다릅니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'bfs0', name: 'BFS 시작', kind: '원리', goal: 0,
@@ -170,8 +169,7 @@
                 kind: 'insight',
                 title: '고르는 기준',
                 body: '가까운 것부터 필요하면 BFS, 끝까지 가 보고 되돌아오는 탐색이면 DFS 입니다.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -263,14 +261,14 @@
             }
             if (step.mode === 'dfs' || step.mode === 'bfs') {
                 var queue = step.list.length ? step.list.join(' · ') : '비어 있음';
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: 0, y: 232, text: step.cap + ':  ' + queue, size: 10, bold: true,
                     tone: tone, plate: true, wrap: 440
-                }), 'label');
+                });
             } else {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: 0, y: 232, text: step.cap, size: 10, bold: true, plate: true, wrap: 440
-                }), 'label');
+                });
             }
             if (step.mode === 'cmp' && t >= 0.4) {
                 step.now.forEach(function (id) {

@@ -33,8 +33,7 @@
                 ['원소 수', '8 개', ''],
                 ['방법', '버블 · 병합 · 퀵', ''],
                 ['목표', '오름차순', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'bubble-pass', name: '버블 한 패스', kind: '원리', goal: 0,
@@ -172,10 +171,6 @@
         }
     ];
 
-    STEPS.forEach(function (s) {
-        s.focus = s.end ? '-228 -140 456 370' : '-228 -140 456 320';
-    });
-
     /**
      * 막대 i 의 가로 자리. 간격 50 은 막대 폭 42 보다 커서 겹치지 않고, 나눈 단계는 가운데를 벌린다.
      *
@@ -273,11 +268,11 @@
             }
             if (step.tag) {
                 step.tag.forEach(function (line, li) {
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: 0, y: -92 - (step.tag.length - 1 - li) * em * 1.5, text: line, size: 10,
                         bold: true,
                         tone: 'warn', plate: true, op: k.ez(k.seg(t, 0.4, 0.85))
-                    }), 'label');
+                    });
                 });
             }
             for (i = 0; i < step.hot.length; i++) {

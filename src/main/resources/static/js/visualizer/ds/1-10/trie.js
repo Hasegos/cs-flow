@@ -28,8 +28,7 @@
                 ['지금 경로', '—', ''],
                 ['단어 끝인가', '—', ''],
                 ['저장된 단어', '5 개', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: '빈 루트', kind: '원리', goal: 0,
@@ -43,8 +42,7 @@
             ],
             deltas: [
                 ['+', '시작은 빈 문자열']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '접두사 CA', kind: '원리', goal: 0,
@@ -59,8 +57,7 @@
             ],
             deltas: [
                 ['+', 'C → A 간선 두 개 = "CA"']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '단어 끝', kind: '원리', goal: 1,
@@ -75,8 +72,7 @@
             ],
             deltas: [
                 ['+', 'R 에 단어 끝 표시']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'CAT 확인', kind: '원리', goal: 2,
@@ -94,8 +90,7 @@
             deltas: [
                 ['+', 'A 에서 T 로 갈라짐'],
                 ['+', '길이 3 → 비교 3 번']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '접두사 공유', kind: '정리', goal: 2,
@@ -113,8 +108,7 @@
             ],
             deltas: [
                 ['+', 'CAR 까지 노드 3 개를 세 단어가 공유']
-            ],
-            wide: true
+            ]
         }
     ];
 

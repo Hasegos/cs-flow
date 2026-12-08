@@ -40,8 +40,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '원소 자체는 저장하지 않고, 해시가 가리키는 칸만 켜 둡니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'add-apple', name: 'add apple', kind: '원리', goal: 0,
@@ -167,8 +166,7 @@
             deltas: [
                 ['+', '원소 3개를 비트 16개로 표현'],
                 ['-', '꺼내 볼 수도, 지울 수도 없음']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -305,11 +303,10 @@
                     x: cx, y: CHIP_Y + 1, text: step.word.replace(/^\w+\(|\)$/g, ''), size: 10,
                     bold: true
                 });
-                var lab = k.text(svg, {
+                k.text(svg, {
                     x: cx, y: CHIP_Y - CHIP_HH - 30, text: step.word + ' → 칸 ' + pos.join(', '),
                     size: 9, bold: true, tone: targetTone(pos[0]), plate: true
                 });
-                k.mark(lab, 'label');
             }
 
             for (var i = 0; i < M; i++) {
@@ -335,11 +332,10 @@
             }
 
             if (step.res) {
-                var res = k.text(svg, {
+                k.text(svg, {
                     x: 0, y: BASE_Y + 84, text: step.res, size: 9, bold: true, wrap: 560,
                     tone: step.resTone, plate: true
                 });
-                k.mark(res, 'label');
                 if (step.note) {
                     k.text(svg, { x: 0, y: BASE_Y + 136, text: step.note,
                         size: 8.5, dim: true, wrap: 560 });

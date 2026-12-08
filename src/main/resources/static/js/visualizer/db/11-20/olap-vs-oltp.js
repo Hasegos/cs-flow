@@ -37,8 +37,7 @@
                 ['작업', '—', ''],
                 ['대상', '주문 행', ''],
                 ['읽은 행', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'point', name: 'OLTP 단건 조회', kind: '원리', goal: 0,
@@ -51,8 +50,7 @@
                 ['작업', 'OLTP 단건 조회', ''],
                 ['대상', '주문 행', ''],
                 ['읽은 행', '1 행', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'write', name: 'OLTP 수정', kind: '원리', goal: 1,
@@ -65,8 +63,7 @@
                 ['작업', 'OLTP 수정 (100 → 150)', ''],
                 ['대상', '주문 행', ''],
                 ['읽은 행', '1 행', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'scan', name: 'OLAP 넓은 읽기', kind: '원리', goal: 1,
@@ -79,8 +76,7 @@
                 ['작업', 'OLAP 지역별 합계', ''],
                 ['대상', '지역 집계', ''],
                 ['읽은 행', '3 행 (전체)', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'aggregate', name: '집계 결과', kind: '원리', goal: 2,
@@ -96,8 +92,7 @@
                 ['작업', 'KR 400 · US 200', ''],
                 ['대상', '지역 집계', ''],
                 ['읽은 행', '3 행 (전체)', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '작업 형태', kind: '원리', goal: 2,
@@ -113,8 +108,7 @@
                 ['작업', 'OLTP 적은 행 · OLAP 많은 행', ''],
                 ['대상', '주문 행', ''],
                 ['읽은 행', '—', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -154,7 +148,7 @@
          * @param k 그리기 도구 (box · text · link ...)
          */
         scene: function (svg, step, prev, t, k) {
-            var i, e, a, b, node, rows, row, x, y, w, hot, label, rise, progress, px, py, active,
+            var i, e, a, b, node, rows, row, x, y, w, hot, rise, progress, px, py, active,
                 x1,
                 x2;
             for (i = 0; i < ROUTES.length; i++) {
@@ -189,13 +183,9 @@
                     rise: rise });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 82 + row * 22, text: rows[row], size: 10, plate: true
                     });
-                    var was = prev && (prev.records[i] || node[3]);
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
-                        k.mark(label, 'label');
-                    }
                 }
             }
         }

@@ -32,8 +32,7 @@
                 ['잔액 A · B', '1000 · 500', ''],
                 ['대상', '애플리케이션', ''],
                 ['감사 로그', '없음', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'debit', name: '차감', kind: '원리', goal: 0,
@@ -45,8 +44,7 @@
                 ['잔액 A · B', '900 · 500', ''],
                 ['대상', '계좌', ''],
                 ['감사 로그', '없음', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'credit', name: '입금', kind: '원리', goal: 1,
@@ -58,8 +56,7 @@
                 ['잔액 A · B', '900 · 600', ''],
                 ['대상', '계좌', ''],
                 ['감사 로그', '없음', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'trigger', name: '변경 이벤트', kind: '원리', goal: 1,
@@ -72,8 +69,7 @@
                 ['잔액 A · B', '900 · 600', ''],
                 ['대상', '감사 로그', ''],
                 ['감사 로그', '2 건', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'rollback', name: '실패 경로', kind: '원리', goal: 2,
@@ -86,8 +82,7 @@
                 ['잔액 A · B', '1000 · 500 (롤백)', 'warn'],
                 ['대상', '계좌', ''],
                 ['감사 로그', '롤백되어 기록 없음', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '호출과 자동 실행', kind: '원리', goal: 2,
@@ -100,8 +95,7 @@
                 ['잔액 A · B', '900 · 600', ''],
                 ['대상', '애플리케이션', ''],
                 ['감사 로그', '2 건', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -144,7 +138,7 @@
          * @param k 그리기 도구 (box · text · link ...)
          */
         scene: function (svg, step, prev, t, k) {
-            var i, e, a, b, node, rows, row, x, y, w, hot, label, rise, progress, px, py, active,
+            var i, e, a, b, node, rows, row, x, y, w, hot, rise, progress, px, py, active,
                 x1,
                 x2;
             for (i = 0; i < ROUTES.length; i++) {
@@ -180,13 +174,9 @@
                     rise: rise });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 78 + row * rowGap, text: rows[row], size: 11, plate: true
                     });
-                    var was = prev && (prev.records[i] || node[3]);
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
-                        k.mark(label, 'label');
-                    }
                 }
             }
         }

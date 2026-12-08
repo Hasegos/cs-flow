@@ -41,8 +41,7 @@
                 ['현재', 'RECEIVER', ''],
                 ['프로토콜', 'TCP', ''],
                 ['결과', 'ISN 1000 · 5000', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '순서·확인', kind: '원리', goal: 0,
@@ -55,8 +54,7 @@
                 ['현재', 'SENDER', ''],
                 ['프로토콜', 'TCP', ''],
                 ['결과', 'ack = 1101', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '유실·재전송', kind: '원리', goal: 0,
@@ -67,8 +65,7 @@
                 ['현재', 'NETWORK', ''],
                 ['프로토콜', 'TCP', ''],
                 ['결과', 'seq 1101 재전송', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '수신 윈도', kind: '원리', goal: 1,
@@ -81,8 +78,7 @@
                 ['현재', 'SENDER', ''],
                 ['프로토콜', 'TCP', ''],
                 ['결과', 'rwnd = 0 → 송신 멈춤', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'UDP', kind: '원리', goal: 1,
@@ -95,8 +91,7 @@
                 ['현재', 'RECEIVER', ''],
                 ['프로토콜', 'UDP', ''],
                 ['결과', 'hello 수신 (ACK 없음)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: 'UDP 유실', kind: '원리', goal: 2,
@@ -109,8 +104,7 @@
                 ['현재', 'NETWORK', ''],
                 ['프로토콜', 'UDP', ''],
                 ['결과', 'world 유실 · 응용이 처리', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -123,8 +117,7 @@
                 ['현재', 'NETWORK', ''],
                 ['프로토콜', 'TCP vs UDP', ''],
                 ['결과', '바이트 스트림 vs 데이터그램', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -194,11 +187,10 @@
             if (step.flow) {
                 a = NODES[step.from];
                 b = step.to >= 0 ? NODES[step.to] : a;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: b.x, y: Math.min(a.y, b.y) - 70, text: step.flow, size: 9, wrap: 180,
                     plate: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -211,12 +203,11 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + (n.y < 0 ? 100 : 78), text: step.values[i], size: 10,
                     wrap: 145,
                     plate: true, tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

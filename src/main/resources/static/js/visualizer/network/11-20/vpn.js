@@ -41,8 +41,7 @@
                 ['현재', '노트북', ''],
                 ['겉 헤더', '없음', ''],
                 ['안쪽 패킷', '평문 10.8.0.2 → 10.0.0.10', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '암호화', kind: '원리', goal: 0,
@@ -55,8 +54,7 @@
                 ['현재', '노트북', ''],
                 ['겉 헤더', '없음', ''],
                 ['안쪽 패킷', '암호문', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '캡슐화', kind: '원리', goal: 0,
@@ -69,8 +67,7 @@
                 ['현재', '노트북', ''],
                 ['겉 헤더', '노트북 → 203.0.113.10', ''],
                 ['안쪽 패킷', '암호문', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '인터넷 전달', kind: '원리', goal: 1,
@@ -83,8 +80,7 @@
                 ['현재', '인터넷', ''],
                 ['겉 헤더', '노트북 → 203.0.113.10', ''],
                 ['안쪽 패킷', '암호문 (중간 장비는 못 읽음)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '복호화', kind: '원리', goal: 1,
@@ -97,8 +93,7 @@
                 ['현재', 'VPN GW', ''],
                 ['겉 헤더', '제거', ''],
                 ['안쪽 패킷', '평문 10.8.0.2 → 10.0.0.10', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '응답', kind: '원리', goal: 2,
@@ -111,8 +106,7 @@
                 ['현재', 'VPN GW', ''],
                 ['겉 헤더', '203.0.113.10 → 노트북', ''],
                 ['안쪽 패킷', '암호문 (응답)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -125,8 +119,7 @@
                 ['현재', 'VPN GW', ''],
                 ['겉 헤더', '보호 범위', ''],
                 ['안쪽 패킷', '노트북 ~ 게이트웨이', 'warn']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -212,11 +205,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = b.y - 78;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 11, wrap: 170, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -230,11 +222,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 12, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 98, text: step.values[i], size: 11, wrap: 150, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

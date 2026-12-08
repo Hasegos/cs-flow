@@ -27,8 +27,7 @@
                 ['보는 것', '정점 6 · 간선 6', ''],
                 ['B 의 이웃', '—', ''],
                 ['B 의 차수', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: '정점 A', kind: '원리', goal: 0,
@@ -42,8 +41,7 @@
             ],
             deltas: [
                 ['+', '정점 A']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '간선 A—B', kind: '원리', goal: 0,
@@ -58,8 +56,7 @@
             ],
             deltas: [
                 ['+', 'A 와 B 를 잇는 간선 1 개']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: 'B의 이웃', kind: '원리', goal: 1,
@@ -74,8 +71,7 @@
             ],
             deltas: [
                 ['+', 'B 와 이웃한 정점: A, D, E']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'B의 차수', kind: '원리', goal: 1,
@@ -90,8 +86,7 @@
             ],
             deltas: [
                 ['+', 'B 의 차수 = 3']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '사이클', kind: '정리', goal: 2,
@@ -111,8 +106,7 @@
             deltas: [
                 ['+', '정점 5 개를 도는 사이클'],
                 ['~', '트리는 사이클이 없는 그래프']
-            ],
-            wide: true
+            ]
         }
     ];
 

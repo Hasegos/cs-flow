@@ -161,14 +161,9 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '역전 자체는 lock 때문에 생기고, 상속은 그 시간을 임계 구역 길이로 묶어 줍니다.'
-            },
-            wide: true
+            }
         }
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-300 -170 540 400';
-    });
 
     /**
      * 시각 t 의 가로 좌표.

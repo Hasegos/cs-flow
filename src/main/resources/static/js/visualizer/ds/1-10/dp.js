@@ -27,8 +27,7 @@
                 ['지금 호출', '—', ''],
                 ['누적 호출 수', '0', ''],
                 ['다시 계산한 호출', '0', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'enter', name: '재귀 진입', kind: '원리', goal: 0,
@@ -44,8 +43,7 @@
             ],
             deltas: [
                 ['+', 'fib(5) → fib(4) → fib(3) → fib(2) 진입']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'return', name: '왼쪽 분해', kind: '원리', goal: 0,
@@ -63,8 +61,7 @@
             deltas: [
                 ['+', 'fib(1) = 1, fib(0) = 0'],
                 ['~', 'fib(2) = 1 반환']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'enter', name: '기저 반환', kind: '원리', goal: 1,
@@ -83,8 +80,7 @@
             deltas: [
                 ['~', 'fib(3) = 2 반환'],
                 ['-', 'fib(1), fib(2) 를 다시 호출']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'return', name: '왼쪽 합산', kind: '원리', goal: 1,
@@ -102,8 +98,7 @@
             ],
             deltas: [
                 ['-', 'fib(2) 를 한 번 더 계산해 1']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'enter', name: '오른쪽 분해', kind: '원리', goal: 1,
@@ -136,8 +131,7 @@
             deltas: [
                 ['~', 'fib(4) = 3 반환'],
                 ['-', 'fib(3) 을 처음부터 다시 계산']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'enter', name: '반복 계산', kind: '원리', goal: 2,
@@ -187,8 +181,7 @@
             ],
             deltas: [
                 ['-', 'fib(2), fib(1) 을 또 계산']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '결과 5', kind: '정리', goal: 2,
@@ -243,8 +236,7 @@
             deltas: [
                 ['~', 'fib(5) = 5'],
                 ['-', '호출 15 번 중 9 번이 다시 계산']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -412,13 +404,11 @@
                     state: hot ? 'now' : done ? 'done' : 'idle', rise: hot ? 5 * k.ez(t) : 0
                 });
                 var known = s.resultById[id] !== undefined;
-                var name = k.text(svg, {
+                k.text(svg, {
                     x: p[0], y: p[1] + 2,
                     text: 'f(' + argOf(id) + ')' + (known ? '=' + s.resultById[id] : ''),
                     size: NODE_SIZE, bold: true
                 });
-                if (known && (!prev || prev.resultById[id] !== s.resultById[id]))
-                    k.mark(name, 'label');
             });
 
             var cap =

@@ -36,8 +36,7 @@
                 ['읽은 페이지', '0 개', ''],
                 ['대상', '루트', ''],
                 ['판단', '목표 41', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'root-compare', name: '첫 경계 비교', kind: '원리', goal: 0,
@@ -50,8 +49,7 @@
                 ['읽은 페이지', '1 개 (루트)', ''],
                 ['대상', '루트', ''],
                 ['판단', '41 ≥ 23 → 왼쪽 리프 건너뜀', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'root-compare', name: '다음 경계 비교', kind: '원리', goal: 1,
@@ -64,8 +62,7 @@
                 ['읽은 페이지', '1 개 (루트)', ''],
                 ['대상', '리프 1', ''],
                 ['판단', '41 < 52 → 가운데 리프', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'goto-leaf', name: '리프 페이지 읽기', kind: '원리', goal: 1,
@@ -78,8 +75,7 @@
                 ['읽은 페이지', '2 개', ''],
                 ['대상', '리프 1', ''],
                 ['판단', '값 5 개를 읽음', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'leaf-compare', name: '41 발견', kind: '원리', goal: 2,
@@ -92,8 +88,7 @@
                 ['읽은 페이지', '2 개', ''],
                 ['대상', '리프 1', ''],
                 ['판단', '41 발견', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '풀 스캔과 비교', kind: '원리', goal: 2,
@@ -106,8 +101,7 @@
                 ['읽은 페이지', '2 개 (루트 · 리프 1)', 'good'],
                 ['대상', '루트', ''],
                 ['풀 스캔', '값 7 개 비교', 'warn']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -203,16 +197,13 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 1 - rise, text: node[0], size: 11, bold: true });
-                var changed = prev
-                    && JSON.stringify(rows) !== JSON.stringify(prev.records[i] || node[3]);
                 rows.forEach(function (str, row) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: isRoot ? x + hw + 18 : x,
                         y: isRoot ? y - 12 + row * 26 : y + 84 + row * 26,
                         text: str,
                         anchor: isRoot ? 'start' : 'middle', size: 10, plate: true
                     });
-                    if (hot || changed) k.mark(label, 'label');
                 });
             });
         }

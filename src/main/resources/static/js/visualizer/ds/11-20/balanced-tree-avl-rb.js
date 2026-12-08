@@ -188,8 +188,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '이론 상한은 AVL 약 1.44 log2(n + 2), 레드-블랙 2 log2(n + 1) 입니다.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -337,11 +336,10 @@
             var q = cur[step.bad];
             k.fx(svg, { kind: 'spot', cx: q.x, cy: q.y, r: 24, tone: 'bad' });
         }
-        var cap = k.text(svg, {
+        k.text(svg, {
             x: 0, y: CAP_Y, text: step.cap, size: 10, bold: true,
             tone: step.bad !== undefined ? 'bad' : 'accent', plate: true
         });
-        k.mark(cap, 'label');
         k.text(svg, { x: 0, y: CAP_Y + 24, text: step.note, size: 9, dim: true });
     }
 

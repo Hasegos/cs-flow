@@ -46,8 +46,7 @@
                 ['현재', 'glibc', ''],
                 ['권한', 'Ring 3', ''],
                 ['RAX', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '인자 설정', kind: '원리', goal: 0,
@@ -60,8 +59,7 @@
                 ['현재', 'glibc', ''],
                 ['권한', 'Ring 3', ''],
                 ['RAX', '2 (open 번호)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '커널 진입', kind: '원리', goal: 0,
@@ -74,8 +72,7 @@
                 ['현재', '트랩', ''],
                 ['권한', 'Ring 0', 'warn'],
                 ['RAX', '2', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '핸들러 조회', kind: '원리', goal: 1,
@@ -88,8 +85,7 @@
                 ['현재', 'syscall 표', ''],
                 ['권한', 'Ring 0', 'warn'],
                 ['RAX', '2 → sys_open', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '파일 열기', kind: '원리', goal: 1,
@@ -102,8 +98,7 @@
                 ['현재', 'VFS', ''],
                 ['권한', 'Ring 0', 'warn'],
                 ['RAX', 'fd 3 준비', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '사용자 복귀', kind: '원리', goal: 2,
@@ -116,8 +111,7 @@
                 ['현재', 'APP', ''],
                 ['권한', 'Ring 3', ''],
                 ['RAX', '3 (fd)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -130,8 +124,7 @@
                 ['현재', 'APP', ''],
                 ['권한', 'Ring 3', ''],
                 ['RAX', '3 (fd)', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -197,10 +190,9 @@
                 k.link(svg, wire(a, b, { tone: 'accent', t: k.ez(t), ring: 'accent', ringR: 7 }));
             }
             if (step.flow) {
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: -60, y: -8, text: step.flow, size: 10, wrap: 200, bold: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -214,12 +206,11 @@
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
                 var above = n.y < 0;
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: above ? n.y - 60 : n.y + 78, text: step.values[i], size: 10,
                     wrap: 150,
                     plate: true, tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

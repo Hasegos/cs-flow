@@ -41,8 +41,7 @@
                 ['현재', 'NAT', ''],
                 ['변환 표', '비어 있음', ''],
                 ['결과', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: 'A 송신', kind: '원리', goal: 0,
@@ -55,8 +54,7 @@
                 ['현재', 'SERVER', ''],
                 ['변환 표', 'A:51000 ↔ :40001', ''],
                 ['결과', '출발지 변환', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: 'B 송신', kind: '원리', goal: 0,
@@ -69,8 +67,7 @@
                 ['현재', 'NAT', ''],
                 ['변환 표', '+ B:51000 ↔ :40002', ''],
                 ['결과', '포트 충돌 회피', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '응답 역변환', kind: '원리', goal: 1,
@@ -83,8 +80,7 @@
                 ['현재', 'HOST A', ''],
                 ['변환 표', '2 항목', ''],
                 ['결과', ':40001 → A:51000', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '미등록 포트', kind: '원리', goal: 1,
@@ -97,8 +93,7 @@
                 ['현재', 'NAT', ''],
                 ['변환 표', '2 항목', ''],
                 ['결과', ':40009 없음 → DROP', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '포트 포워딩', kind: '원리', goal: 2,
@@ -111,8 +106,7 @@
                 ['현재', 'HOST B', ''],
                 ['변환 표', '+ :8080 → B:80 (고정)', ''],
                 ['결과', '외부 시작 연결 전달', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -125,8 +119,7 @@
                 ['현재', 'NAT', ''],
                 ['변환 표', '동적 2 · 고정 1', ''],
                 ['결과', 'NAT 는 방화벽이 아님', 'warn']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -203,10 +196,9 @@
                 }
             }
             if (step.flow) {
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: 0, y: -70, text: step.flow, size: 10, wrap: 240, plate: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -219,11 +211,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 11, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 88, text: step.values[i], size: 10, wrap: 200, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

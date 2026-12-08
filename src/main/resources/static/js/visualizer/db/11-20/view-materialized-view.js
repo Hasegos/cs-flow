@@ -38,8 +38,7 @@
                 ['원본 KR 합계', '350', ''],
                 ['대상', 'VIEW', ''],
                 ['저장본 KR', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'select', name: '조회 시 계산', kind: '원리', goal: 0,
@@ -51,8 +50,7 @@
                 ['원본 KR 합계', '350', ''],
                 ['대상', 'VIEW', ''],
                 ['저장본 KR', '— (조회 때 계산)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'create', name: '구체화', kind: '원리', goal: 0,
@@ -65,8 +63,7 @@
                 ['원본 KR 합계', '350', ''],
                 ['대상', 'MATERIALIZED', ''],
                 ['저장본 KR', '350', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'insert', name: '원본 변경', kind: '원리', goal: 1,
@@ -82,8 +79,7 @@
                 ['원본 KR 합계', '500', ''],
                 ['대상', 'orders', ''],
                 ['저장본 KR', '350 (오래됨)', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'stale', name: '저장본 조회', kind: '원리', goal: 1,
@@ -96,8 +92,7 @@
                 ['원본 KR 합계', '500', ''],
                 ['대상', 'MATERIALIZED', ''],
                 ['저장본 KR', '350 (오래됨)', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'refresh', name: 'REFRESH', kind: '원리', goal: 2,
@@ -110,8 +105,7 @@
                 ['원본 KR 합계', '500', ''],
                 ['대상', 'MATERIALIZED', ''],
                 ['저장본 KR', '500', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '조회와 신선도', kind: '원리', goal: 2,
@@ -124,8 +118,7 @@
                 ['원본 KR 합계', '500', ''],
                 ['대상', 'VIEW', ''],
                 ['저장본 KR', '500 · 갱신은 REFRESH', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -133,10 +126,6 @@
         [0, 1],
         [0, 2]
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-350 -170 650 440';
-    });
 
     /**
      * 상자 이름에 맞춘 상자의 반폭.
@@ -202,15 +191,11 @@
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 82 + row * 26, text: rows[row], size: 10.5, bold: hot,
                         plate: true,
                         wrap: 300
                     });
-                    var was = prev && (prev.records[i] || node[3]);
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
-                        k.mark(label, 'label');
-                    }
                 }
             }
         }

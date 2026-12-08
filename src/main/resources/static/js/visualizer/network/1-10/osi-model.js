@@ -64,8 +64,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '위 계층은 아래 계층의 일을 모릅니다. 아래 계층은 받은 것을 통째로 데이터로 취급합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'transport', name: '전송 계층', kind: '원리', goal: 0,
@@ -344,22 +343,20 @@
             PIECES.forEach(function (p, i) {
                 var w = widths[i];
                 if (w <= 1) return;
-                var fresh = hasOf(step, p.key) && !hasOf(prev || step, p.key);
+                hasOf(step, p.key) && !hasOf(prev || step, p.key);
                 k.cell(svg, {
                     x: ux, y: BAND_Y - chipH / 2, w: w, h: chipH, r: 4, tone: p.tone, state: 'now'
                 });
-                var tn = k.text(svg, {
+                k.text(svg, {
                     x: ux + w / 2, y: BAND_Y + 1, text: p.label, size: 8.5, bold: true,
                     op: k.clamp01(w / fulls[i])
                 });
-                if (fresh || (step.strip && p.key === 'DATA')) k.mark(tn, 'label');
                 ux += w + 3;
             });
-            var pn = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: BAND_Y - chipH / 2 - em * 1.1, text: step.pdu, size: 9.5, bold: true,
                 tone: 'accent', plate: true
             });
-            if (!prev || prev.pdu !== step.pdu) k.mark(pn, 'label');
 
             if (step.travel) {
                 var pt = along(CABLE, k.ez(t));

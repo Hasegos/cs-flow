@@ -36,8 +36,7 @@
                 ['현재 버전', 'v1 = 1000', ''],
                 ['대상', 'v1', ''],
                 ['스냅샷 A 가 읽는 값', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'snapshot', name: '읽기 스냅샷', kind: '원리', goal: 0,
@@ -113,8 +112,7 @@
                 ['현재 버전', 'v3 = 300', ''],
                 ['대상', 'v3', ''],
                 ['스냅샷 A 가 읽는 값', '이전 버전 자리는 재사용', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -123,10 +121,6 @@
         [0, 1],
         [1, 2]
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-268 -195 536 330';
-    });
 
     /**
      * 칸에 적을 글을 한 줄에 하나씩 나눈다. ' | ' 로 이어 둔 글은 줄을 바꾼다.
@@ -207,7 +201,6 @@
                 var hot = step.hot === i;
                 var rise = hot ? 10 * k.back(k.seg(t, 0.15, 0.85)) : 0;
                 var rows = splitRows(step.records[i] || node.rows);
-                var before = prev ? splitRows(prev.records[i] || node.rows) : null;
                 k.box(svg, {
                     cx: node.x, cy: node.y, hw: node.hw, hh: HH, body: BODY, rise: rise,
                     tone: hot ? 'accent' : 'calm',
@@ -217,14 +210,13 @@
                     x: node.x, y: node.y + 3 - rise, text: node.name, size: 12, bold: true
                 });
                 rows.forEach(function (row, r) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: node.side ? node.x + node.hw + 14 : node.x,
                         y: node.side ? node.y + 6 + r * k.u(22) : node.y + HH + BODY + k.u(32)
                             + r * k.u(22),
                         text: row, size: 10, bold: r === 0 && !node.side, plate: true,
                         anchor: node.side ? 'start' : 'middle'
                     });
-                    if (hot || (before && before[r] !== row)) k.mark(label, 'label');
                 });
             });
         }

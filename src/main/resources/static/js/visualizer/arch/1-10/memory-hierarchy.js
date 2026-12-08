@@ -152,12 +152,6 @@
         }
     ];
 
-    STEPS.forEach(function (st) {
-        if (st.at < 0 || st.at === LAYERS.length - 1) return;
-        var g = layout(st.at);
-        st.focus = [-330, Math.min(g.cy + g.body / 2 - 215, -150), 500, 430];
-    });
-
     /**
      * 층 i 의 중심과 크기. 아래로 갈수록 넓어진다.
      *

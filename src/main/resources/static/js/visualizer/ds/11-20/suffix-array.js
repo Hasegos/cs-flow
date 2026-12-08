@@ -26,8 +26,7 @@
                 ['이번 접미사', '—', ''],
                 ['SA', '[ ]', ''],
                 ['놓은 접미사', '0 / 6', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: '접미사 a', kind: '원리', goal: 0,
@@ -41,8 +40,7 @@
             ],
             deltas: [
                 ['+', 'SA 에 5 추가']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '접미사 ana', kind: '원리', goal: 0,
@@ -56,8 +54,7 @@
             ],
             deltas: [
                 ['+', 'SA 에 3 추가']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '접미사 anana', kind: '원리', goal: 1,
@@ -71,8 +68,7 @@
             ],
             deltas: [
                 ['+', 'SA 에 1 추가']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '접미사 banana', kind: '원리', goal: 1,
@@ -86,8 +82,7 @@
             ],
             deltas: [
                 ['+', 'SA 에 0 추가']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '접미사 na', kind: '원리', goal: 1,
@@ -101,8 +96,7 @@
             ],
             deltas: [
                 ['+', 'SA 에 4 추가']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-6', name: '접미사 nana', kind: '원리', goal: 2,
@@ -116,8 +110,7 @@
             ],
             deltas: [
                 ['+', 'SA 에 2 추가']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '정렬 결과', kind: '정리', goal: 2,
@@ -133,16 +126,10 @@
             ],
             deltas: [
                 ['~', '문자열 대신 시작 인덱스 6 개만 저장']
-            ],
-            wide: true
+            ]
         }
     ];
 
-    var FOCUS = '-240 -215 480 480';
-
-    STEPS.forEach(function (st) {
-        st.focus = FOCUS;
-    });
 
     var SA = [5, 3, 1, 0, 4, 2];
     var WORD = 'banana';
@@ -205,11 +192,10 @@
                     x: x, y: y + 1 - (hot ? 5 * k.ez(t) : 0), text: String(SA[i]), size: 10,
                     bold: true
                 });
-                var suffix = k.text(svg, {
+                k.text(svg, {
                     x: x + 62, y: y, text: WORD.slice(SA[i]), size: 10, bold: hot, anchor: 'start',
                     plate: true
                 });
-                if (hot) k.mark(suffix, 'label');
             }
             if (s.cap2) {
                 k.text(svg, {

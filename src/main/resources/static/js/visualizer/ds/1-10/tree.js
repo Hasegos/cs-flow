@@ -52,8 +52,7 @@
                 ['노드', '7 개', ''],
                 ['간선', '6 개', ''],
                 ['높이', '2', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'root', name: '루트', kind: '원리', goal: 0,
@@ -260,25 +259,25 @@
                         size: 10, bold: true,
                         tone: 'warn', plate: true, op: seen
                     });
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: -150 + i * 50, y: 156, text: NODES[id].v, size: 11, bold: true, op: seen
-                    }), 'label');
+                    });
                     if (i < 6) {
-                        k.mark(k.text(svg, {
+                        k.text(svg, {
                             x: -125 + i * 50, y: 156, text: '→', size: 10, dim: true, op: seen
-                        }), 'label');
+                        });
                     }
                 }
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: -300, y: 156, text: '방문', size: 10, dim: true, anchor: 'start'
-                }), 'label');
+                });
             }
             if (step.tag) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: step.tagAt[0], y: step.tagAt[1], text: step.tag, size: 10, bold: true,
                     tone: 'warn', plate: true,
                     op: k.ez(k.seg(t, 0.35, 0.8))
-                }), 'label');
+                });
             }
         }
     });

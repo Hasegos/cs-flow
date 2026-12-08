@@ -42,8 +42,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '<code>counter++</code> 는 하나의 동작처럼 보여도 CPU 에서는 세 동작입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'race-read', name: '둘 다 R=0', kind: '함정', goal: 0,
@@ -210,8 +209,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '락 순서를 잘못 잡으면 교착 상태가 됩니다. 락은 필요한 만큼만, 같은 순서로 잡으세요.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -299,10 +297,10 @@
                 var near = a.x === b.x ? 0.2 : 0.28;
                 var pos = f[0].charAt(0) === 'T' ? near : (f[1].charAt(0) === 'T' ? 1 - near : 0.5);
                 var lp = labelPos(k, p, q, f[2], FLOW_SIZE, pos);
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: lp.x, y: lp.y, text: f[2], size: FLOW_SIZE, bold: true, tone: f[3],
                     plate: true
-                }), 'label');
+                });
             });
 
             keys.forEach(function (key) {
@@ -321,21 +319,18 @@
                 k.text(svg, { x: n.x, y: n.y - rise, text: name, size: 12, bold: true });
                 if (key.charAt(0) === 'T') {
                     var info = step.thr[Number(key.charAt(1)) - 1];
-                    var changed = !prev || prev.thr[Number(key.charAt(1)) - 1] !== info;
                     var parts = info.split(' · ');
                     var infoTone = info.indexOf('BLOCKED') === 0 ? 'bad' : undefined;
-                    var infoLabel = k.text(svg, {
+                    k.text(svg, {
                         x: n.x, y: n.y - n.hh - 48 - rise, text: parts[0], size: 9.5, bold: true,
                         tone: infoTone, plate: true
                     });
                     if (parts[1]) {
-                        var detail = k.text(svg, {
+                        k.text(svg, {
                             x: n.x, y: n.y - n.hh - 25 - rise, text: parts[1], size: 9.5,
                             tone: infoTone, plate: true
                         });
-                        if (changed) k.mark(detail, 'label');
                     }
-                    if (changed) k.mark(infoLabel, 'label');
                 } else if (key === 'GUARD') {
                     k.text(svg, {
                         x: n.x + n.hw + 14, y: n.y + 22, text: step.guardInfo || '', size: 10.5,
@@ -343,12 +338,11 @@
                         anchor: 'start', plate: true
                     });
                 } else {
-                    var memoryLabel = k.text(svg, {
+                    k.text(svg, {
                         x: n.x, y: n.y + n.body + n.hh + k.u(28), text: step.memInfo, size: 11,
                         bold: true,
                         tone: step.lost ? 'bad' : (step.ok ? 'ok' : undefined), plate: true
                     });
-                    if (!prev || prev.memInfo !== step.memInfo) k.mark(memoryLabel, 'label');
                 }
             });
 

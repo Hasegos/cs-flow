@@ -63,8 +63,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '간선은 목록 순서대로 확인합니다. 앞에서 줄어든 값은 같은 라운드의 뒤쪽 간선에서 바로 쓰입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'round1', name: '라운드 1', kind: '원리', goal: 0,
@@ -162,16 +161,10 @@
                 kind: 'warn',
                 title: '함정',
                 body: 'V-1번 뒤에도 완화가 일어나면 최단 거리는 정의되지 않습니다. 그 신호가 곧 음수 사이클 탐지입니다.'
-            },
-            wide: true
+            }
         }
     ];
 
-    var FOCUS = '-300 -190 600 520';
-
-    STEPS.forEach(function (st) {
-        st.focus = FOCUS;
-    });
 
     /**
      * 간선 목록을 라운드마다 한 번씩 완화한 결과를 만든다.

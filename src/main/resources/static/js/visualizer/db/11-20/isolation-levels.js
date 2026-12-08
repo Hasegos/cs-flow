@@ -38,8 +38,7 @@
                 ['커밋된 값', '1000', ''],
                 ['대상', 'T1 읽기', ''],
                 ['T1 이 읽은 값', '—', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'dirty', name: '미커밋 변경', kind: '원리', goal: 0,
@@ -50,8 +49,7 @@
                 ['커밋된 값', '1000 (T2 미커밋 500)', ''],
                 ['대상', 'T2 쓰기', ''],
                 ['T1 이 읽은 값', '표준 RU 는 500 을 읽을 수 있음', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'rc', name: 'Read Committed', kind: '원리', goal: 1,
@@ -63,8 +61,7 @@
                 ['커밋된 값', '1000', ''],
                 ['대상', 'T1 읽기', ''],
                 ['T1 이 읽은 값', '1000 (RC)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'commit', name: 'T2 커밋', kind: '원리', goal: 1,
@@ -77,8 +74,7 @@
                 ['커밋된 값', '500', ''],
                 ['대상', '커밋 상태', ''],
                 ['T1 이 읽은 값', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'repeat', name: '다시 읽기', kind: '원리', goal: 2,
@@ -91,8 +87,7 @@
                 ['커밋된 값', '500', ''],
                 ['대상', 'T1 읽기', ''],
                 ['T1 이 읽은 값', 'RC 500 · RR 1000', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: 'Serializable', kind: '원리', goal: 2,
@@ -105,8 +100,7 @@
                 ['커밋된 값', '500', ''],
                 ['대상', 'T2 쓰기', ''],
                 ['T1 이 읽은 값', '직렬화 실패 → 재시도', 'warn']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -201,12 +195,10 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
-                var before = JSON.stringify(prev ? prev.records[i] || node[3] : rows);
                 rows.forEach(function (row, r) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + LABEL_Y + r * LABEL_GAP, text: row, size: 10, plate: true
                     });
-                    if (hot || JSON.stringify(rows) !== before) k.mark(label, 'label');
                 });
             });
         }

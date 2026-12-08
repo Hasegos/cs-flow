@@ -45,8 +45,7 @@
                 ['송신 횟수', '0 번', ''],
                 ['받은 호스트', '0 대', ''],
                 ['원하는 호스트', '3 대', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'unicast', name: '유니캐스트', kind: '트레이드오프', goal: 0,
@@ -297,11 +296,10 @@
                 });
                 var b = step.badge[h];
                 if (b) {
-                    var badge = k.text(svg, {
+                    k.text(svg, {
                         x: HOST_X[h], y: HOST_BOT + 43, text: b, size: 10, bold: true,
                         tone: tone, plate: true
                     });
-                    if (!prev || !prev.badge || prev.badge[h] !== b) k.mark(badge, 'label');
                 }
             });
 
@@ -327,14 +325,14 @@
             });
 
             if (step.member) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: BAR_X1, y: BAR_Y - 34, anchor: 'end',
                     text: 'IGMP 가입자  ' + step.member.join(' · '),
                     size: 10, bold: true, tone: 'ok', plate: true
-                }), 'label');
+                });
             }
 
-            k.mark(k.text(svg, { x: 0, y: CAP_Y, text: step.cap, size: 10, bold: true }), 'label');
+            k.text(svg, { x: 0, y: CAP_Y, text: step.cap, size: 10, bold: true });
             if (step.frame) k.text(svg, {
                 x: 0, y: CAP_Y + 34, text: step.frame, size: 10, dim: true
             });
@@ -355,10 +353,9 @@
                 k.text(svg, {
                     x: tableX + 12, y: y, anchor: 'start', text: ADDRS[i][0], size: 10, bold: true
                 });
-                var val = k.text(svg, {
+                k.text(svg, {
                     x: tableX + colW[0] + 6, y: y, anchor: 'start', text: ADDRS[i][1], size: 10
                 });
-                if (last) k.mark(val, 'label');
             }
         }
     });

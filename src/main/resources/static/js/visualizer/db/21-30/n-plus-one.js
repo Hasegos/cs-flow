@@ -37,8 +37,7 @@
                 ['쿼리 수', '1', ''],
                 ['대상', '영속성 컨텍스트', ''],
                 ['초기화된 팀', '0 / 5', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'lazy', name: '첫 컬렉션', kind: '원리', goal: 0,
@@ -51,8 +50,7 @@
                 ['쿼리 수', '2', ''],
                 ['대상', 'DB', ''],
                 ['초기화된 팀', '1 / 5', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'repeat', name: '반복 접근', kind: '원리', goal: 1,
@@ -65,8 +63,7 @@
                 ['쿼리 수', '6 (1 + 5)', 'bad'],
                 ['대상', '영속성 컨텍스트', ''],
                 ['초기화된 팀', '5 / 5', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'fetch', name: 'JOIN FETCH', kind: '원리', goal: 1,
@@ -79,8 +76,7 @@
                 ['쿼리 수', '1 (JOIN FETCH)', 'good'],
                 ['대상', 'DB', ''],
                 ['초기화된 팀', '5 / 5', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'batch', name: '배치 조회', kind: '원리', goal: 2,
@@ -93,8 +89,7 @@
                 ['쿼리 수', '2 (IN 조회)', 'good'],
                 ['대상', '영속성 컨텍스트', ''],
                 ['초기화된 팀', '5 / 5', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '페이징 주의', kind: '원리', goal: 2,
@@ -107,8 +102,7 @@
                 ['쿼리 수', 'N+1 6 · fetch 1 · batch 2', ''],
                 ['대상', 'DB', ''],
                 ['초기화된 팀', '5 / 5', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -153,7 +147,7 @@
          * @param k 그리기 도구 (box · text · link ...)
          */
         scene: function (svg, step, prev, t, k) {
-            var i, e, a, b, node, rows, row, x, y, hot, label, rise, progress, active, x1, x2, ly;
+            var i, e, a, b, node, rows, row, x, y, hot, rise, progress, active, x1, x2, ly;
             for (i = 0; i < ROUTES.length; i++) {
                 e = ROUTES[i];
                 active = JSON.stringify(step.edges).indexOf(JSON.stringify(e)) >= 0;
@@ -187,13 +181,9 @@
                     rise: rise });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 12, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 88 + row * 26, text: rows[row], size: 11, plate: true
                     });
-                    var was = prev && (prev.records[i] || node[3]);
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(was))) {
-                        k.mark(label, 'label');
-                    }
                 }
             }
         }

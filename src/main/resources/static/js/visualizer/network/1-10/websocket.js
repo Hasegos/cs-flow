@@ -33,8 +33,7 @@
                 ['현재', 'SERVER', ''],
                 ['프로토콜', 'HTTP/1.1', ''],
                 ['프레임', 'GET + Upgrade', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: '101 응답', kind: '원리', goal: 0,
@@ -45,8 +44,7 @@
                 ['현재', 'BROWSER', ''],
                 ['프로토콜', 'HTTP → WebSocket', 'good'],
                 ['프레임', '101 Switching Protocols', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '텍스트 전송', kind: '원리', goal: 0,
@@ -57,8 +55,7 @@
                 ['현재', 'SERVER', ''],
                 ['프로토콜', 'WebSocket', ''],
                 ['프레임', 'TEXT (opcode 1 · MASK 1)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '서버 푸시', kind: '원리', goal: 1,
@@ -69,8 +66,7 @@
                 ['현재', 'BROWSER', ''],
                 ['프로토콜', 'WebSocket', ''],
                 ['프레임', 'TEXT (서버 → 브라우저 · MASK 0)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'Ping Pong', kind: '원리', goal: 1,
@@ -81,8 +77,7 @@
                 ['현재', 'BROWSER', ''],
                 ['프로토콜', 'WebSocket', ''],
                 ['프레임', 'Ping 0x9 · Pong 0xA', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '바이너리', kind: '원리', goal: 2,
@@ -93,8 +88,7 @@
                 ['현재', 'SERVER', ''],
                 ['프로토콜', 'WebSocket', ''],
                 ['프레임', 'BINARY (opcode 2)', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -105,8 +99,7 @@
                 ['현재', 'SERVER', ''],
                 ['프로토콜', 'WebSocket 닫힘', ''],
                 ['프레임', 'Close 0x8 · 1000', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -177,11 +170,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = b.y - 70;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 9, wrap: 180, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -194,11 +186,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 78, text: step.values[i], size: 10, wrap: 145, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

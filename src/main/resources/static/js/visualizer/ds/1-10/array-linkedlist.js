@@ -34,8 +34,7 @@
                 ['배열 원소', '4 / 5', ''],
                 ['리스트 노드', '4 개', ''],
                 ['삽입할 값', '20', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'a-find', name: '배열 위치 찾기', kind: '원리', goal: 0,
@@ -176,9 +175,6 @@
         { v: '40', ad: '0xC00', x: 80 },
         { v: '50', ad: '0xD00', x: 160 }
     ];
-
-    for (var si = 1; si <= 6; si++) STEPS[si].focus = si <= 4 ? '-222 -200 444 340'
-        : '-255 -135 510 390';
 
     /**
      * 배열 칸 i 의 자리. 가로 간격 80 은 블록 폭 64 보다 커서 겹치지 않는다.
@@ -340,11 +336,11 @@
                     : lNode(step.tag.t === 'n' ? 4 : step.tag.i);
                 var tone = step.tag.t === 'n' ? 'ok' : (step.atone || step.ltone || 'warn');
                 var below = step.tag.t === 'n';
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: p.cx, y: below ? p.cy + p.hh + p.body + 54 : p.cy - p.hh - 26,
                     text: step.tag.text,
                     size: 10, bold: true, tone: tone, plate: true, op: k.ez(k.seg(t, 0.35, 0.8))
-                }), 'label');
+                });
             }
         }
     });

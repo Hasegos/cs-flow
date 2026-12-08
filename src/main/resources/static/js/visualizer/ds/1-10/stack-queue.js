@@ -36,8 +36,7 @@
                 ['스택 top', '-1', ''],
                 ['큐 front / rear', '0 / 0', ''],
                 ['저장된 값', '0 개', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'push', name: 'Push 세 번', kind: '원리', goal: 0,
@@ -320,11 +319,11 @@
                 k.fx(svg, { cx: og.cx, cy: og.cy, r: 16, kind: 'spot', tone: 'warn' });
                 var bx = isS ? og.cx - og.hw - 12 : og.cx;
                 var by = isS ? og.cy + 2 : og.cy + og.hh + og.body + 54;
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: bx, y: by, text: '반환 ' + o.v, size: 10, bold: true, tone: 'warn',
                     anchor: isS ? 'end' : 'middle', plate: true,
                     op: k.ez(k.seg(t, 0.5, 0.9))
-                }), 'label');
+                });
                 chip.setAttribute('opacity', 1 - k.ez(k.seg(t, 0.6, 0.95)));
             }
         }

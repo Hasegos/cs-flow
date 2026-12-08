@@ -47,8 +47,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '발행자는 누가 받는지 지정하지 않고 토픽에 내보낼 뿐입니다. 받는 쪽도 누가 보냈는지 몰라도 됩니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'create', name: '발행 · 구독 생성', kind: '원리', goal: 0,
@@ -353,14 +352,12 @@
             }
 
             notes.forEach(function (n) {
-                var node = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y, text: n.text, size: n.size, bold: n.bold, tone: n.tone,
                     dim: n.dim, plate: n.plate
                 });
-                if (n.pin) k.mark(node, 'label');
             });
             pin.forEach(function (node) {
-                k.mark(node, 'label');
             });
 
             if (step.subs === 3) {

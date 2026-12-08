@@ -156,8 +156,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '서버는 허용 목록을 알려 줄 뿐이고, 실제로 막고 푸는 것은 브라우저입니다.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -228,12 +227,11 @@
                     w: cur ? 2.4 : 1.8, op: cur ? 1 : 0.55, dash: e[4] === 'ok' ? '6 5' : null,
                     t: cur ? k.ez(t) : undefined, ring: cur ? e[4] : undefined, ringR: 6
                 });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: (x1 + x2) / 2, y: y - 18, text: e[3], size: 9.5, bold: cur,
                     tone: cur ? e[4] : undefined,
                     dim: !cur, plate: true, wrap: 220
                 });
-                if (cur) k.mark(label, 'label');
             }
 
             k.text(svg, {

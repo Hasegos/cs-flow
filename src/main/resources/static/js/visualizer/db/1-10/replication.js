@@ -32,8 +32,7 @@
                 ['PRIMARY 로그', '#1 ~ #3', ''],
                 ['대상', 'PRIMARY', ''],
                 ['REPLICA 로그', '#1 ~ #3', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'write', name: '쓰기 요청', kind: '원리', goal: 0,
@@ -44,8 +43,7 @@
                 ['PRIMARY 로그', '#1 ~ #3', ''],
                 ['대상', 'CLIENT', ''],
                 ['REPLICA 로그', '#1 ~ #3', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'persist', name: '원본 기록', kind: '원리', goal: 0,
@@ -57,8 +55,7 @@
                 ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'PRIMARY', ''],
                 ['REPLICA 로그', '#1 ~ #3', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'async', name: '비동기 응답', kind: '원리', goal: 1,
@@ -71,8 +68,7 @@
                 ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'CLIENT', ''],
                 ['REPLICA 로그', '#1 ~ #3 (복제 전 응답)', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'lag', name: '복제 지연', kind: '원리', goal: 1,
@@ -85,8 +81,7 @@
                 ['PRIMARY 로그', '장애', 'bad'],
                 ['대상', 'REPLICA', ''],
                 ['REPLICA 로그', '#1 ~ #3 으로 승격 · #4 유실', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'sync', name: '동기 복제', kind: '원리', goal: 2,
@@ -99,8 +94,7 @@
                 ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'REPLICA', ''],
                 ['REPLICA 로그', '#1 ~ #4 · ACK', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '속도와 안전', kind: '원리', goal: 2,
@@ -113,8 +107,7 @@
                 ['PRIMARY 로그', '#1 ~ #4', ''],
                 ['대상', 'CLIENT', ''],
                 ['REPLICA 로그', '#1 ~ #4', 'good']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -196,13 +189,10 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 1 - rise, text: node[0], size: 11, bold: true });
-                var changed = prev
-                    && JSON.stringify(rows) !== JSON.stringify(prev.records[i] || node[3]);
                 rows.forEach(function (str, row) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 84 + row * 26, text: str, size: 10, plate: true
                     });
-                    if (hot || changed) k.mark(label, 'label');
                 });
             });
         }

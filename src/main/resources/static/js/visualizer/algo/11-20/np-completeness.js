@@ -28,8 +28,7 @@
                 ['지금 후보', '—', ''],
                 ['합', '—', ''],
                 ['확인한 후보', '0 / 64', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'step-1', name: '공집합 검사', kind: '원리', goal: 0,
@@ -43,8 +42,7 @@
             ],
             deltas: [
                 ['-', '합 0 ≠ 9']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: '후보 탐색', kind: '원리', goal: 0,
@@ -59,8 +57,7 @@
             ],
             deltas: [
                 ['-', '{3} 합 3, {34} 합 34 ≠ 9']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: '다른 후보', kind: '원리', goal: 1,
@@ -74,8 +71,7 @@
             ],
             deltas: [
                 ['-', '합 37 ≠ 9']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: '추가 탐색', kind: '원리', goal: 1,
@@ -89,8 +85,7 @@
             ],
             deltas: [
                 ['-', '합 4 ≠ 9']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: '계속 탐색', kind: '원리', goal: 1,
@@ -105,8 +100,7 @@
             deltas: [
                 ['~', '확인한 후보: 5 → 20'],
                 ['-', '합이 9 인 후보 없음']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-6', name: '발견과 검증', kind: '원리', goal: 2,
@@ -123,8 +117,7 @@
             deltas: [
                 ['+', '{4, 5} 합 9 발견'],
                 ['+', '검증은 덧셈 1 번']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '탐색 대 검증', kind: '정리', goal: 2,
@@ -141,8 +134,7 @@
             deltas: [
                 ['-', '찾기: 최악 2^n 개 확인'],
                 ['+', '검증: 덧셈 n 번 이하']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -183,12 +175,9 @@
                     cx: p[0], cy: p[1], hw: hw, hh: 22, body: 24, tone: done ? 'ok' : 'accent',
                     state: hot ? 'now' : done ? 'done' : 'idle', rise: rise
                 });
-                k.mark(
-                    k.text(svg, {
-                        x: p[0], y: p[1] - rise, text: String(value), size: 13, bold: true
-                    }),
-                    'label'
-                );
+                k.text(svg, {
+                    x: p[0], y: p[1] - rise, text: String(value), size: 13, bold: true
+                });
             }
 
             /**
@@ -199,12 +188,9 @@
              * @param tone 색 (없으면 본문색)
              */
             function label(y, value, tone) {
-                k.mark(
-                    k.text(svg, {
-                        x: 0, y: y, text: value, size: 11, bold: true, plate: true, tone: tone
-                    }),
-                    'label'
-                );
+                k.text(svg, {
+                    x: 0, y: y, text: value, size: 11, bold: true, plate: true, tone: tone
+                });
             }
 
             var a = [3, 34, 4, 12, 5, 2],

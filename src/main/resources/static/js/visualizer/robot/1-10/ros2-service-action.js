@@ -33,8 +33,7 @@
                 ['통신', '서비스', ''],
                 ['대상', '클라이언트', ''],
                 ['상태', 'future 대기', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'response', name: '서비스 응답', kind: '원리', goal: 0,
@@ -47,8 +46,7 @@
                 ['통신', '서비스', ''],
                 ['대상', '서버', ''],
                 ['상태', 'future 완료 (sum = 5)', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'goal', name: '액션 목표', kind: '원리', goal: 0,
@@ -61,8 +59,7 @@
                 ['통신', '액션', ''],
                 ['대상', '클라이언트', ''],
                 ['상태', '목표 전송', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'accept', name: '목표 수락', kind: '원리', goal: 1,
@@ -75,8 +72,7 @@
                 ['통신', '액션', ''],
                 ['대상', '액션 상태', ''],
                 ['상태', 'EXECUTING', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'feedback', name: '진행 피드백', kind: '원리', goal: 1,
@@ -89,8 +85,7 @@
                 ['통신', '액션', ''],
                 ['대상', '클라이언트', ''],
                 ['상태', 'EXECUTING · 피드백 0, 1, 1', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'cancel', name: '취소 요청', kind: '원리', goal: 2,
@@ -103,8 +98,7 @@
                 ['통신', '액션', ''],
                 ['대상', '서버', ''],
                 ['상태', 'CANCELING', 'warn']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'done', name: '최종 상태', kind: '원리', goal: 2,
@@ -117,8 +111,7 @@
                 ['통신', '액션', ''],
                 ['대상', '액션 상태', ''],
                 ['상태', 'CANCELED', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -148,7 +141,7 @@
          * @param k 그리기 도구 (box · text · link ...)
          */
         scene: function (svg, step, prev, t, k) {
-            var i, e, a, b, node, rows, row, x, y, w, hot, label, rise, px, py, active, dir, ly, x1,
+            var i, e, a, b, node, rows, row, x, y, w, hot, rise, px, py, active, dir, ly, x1,
                 x2;
 
             /**
@@ -174,13 +167,13 @@
                     tone: active ? 'accent' : 'calm', t: active ? k.ez(k.seg(t, 0.08, 0.92)) : null,
                     op: active ? 0.8 : 0.22, dash: active ? null : '5 5',
                     arrow: active ? 'end' : 'none' });
-                if (active) {
+                if (active) {
                     px = (x1 + x2) / 2;
                     py = ly + (i === 0 ? -26 : 28);
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: px, y: py, text: step.flow, size: 10, bold: true, tone: 'accent',
                         plate: true, op: t < 1 ? k.ez(k.seg(t, 0.2, 0.6)) : 1
-                    }), 'label');
+                    });
                 }
             }
             for (i = 0; i < NODES.length; i++) {
@@ -197,10 +190,9 @@
                     rise: rise });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 84 + row * 24, text: rows[row], size: 10, plate: true
                     });
-                    k.mark(label, 'label');
                 }
             }
         }

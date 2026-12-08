@@ -44,8 +44,7 @@
                 ['힙 크기', '0', ''],
                 ['규칙', '부모 ≥ 자식', ''],
                 ['넣을 순서', '4 · 8 · 15 …', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'insert1', name: '4 · 8 삽입', kind: '원리', goal: 1,
@@ -323,10 +322,10 @@
                 });
             }
             if (step.tag) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: 0, y: CAP_Y, text: step.tag, size: 10, bold: true, tone: 'warn',
                     plate: true, wrap: 640, op: k.ez(k.seg(t, 0.4, 0.85))
-                }), 'label');
+                });
             }
             if (step.hot.length > 1 && step.size > 0) {
                 var fg = tNode(step.hot[0]);

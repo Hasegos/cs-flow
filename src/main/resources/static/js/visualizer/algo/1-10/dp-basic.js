@@ -166,10 +166,6 @@
         }
     ];
 
-    STEPS.forEach(function (S) {
-        S.wide = true;
-    });
-
     /**
      * 표 칸 (r, c) 의 가운데 좌표.
      *

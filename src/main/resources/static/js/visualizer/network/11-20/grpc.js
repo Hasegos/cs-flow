@@ -65,8 +65,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '호출 방식은 .proto 파일의 rpc 정의에서 stream 키워드로 정합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'unary', name: '단항', kind: '원리', goal: 1,
@@ -300,9 +299,9 @@
                 }
             }
 
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: CAP_Y, text: step.cap, size: 10, bold: true, wrap: 540
-            }), 'label');
+            });
             if (step.frame) k.text(svg, {
                 x: 0, y: SUB_Y, text: step.frame, size: 9, dim: true, wrap: 540
             });
@@ -312,10 +311,10 @@
                     x: BYTES_X, y: JSON_Y - 26, anchor: 'start', text: 'JSON 23 바이트', size: 9,
                     bold: true, dim: true
                 });
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: BYTES_X, y: PB_Y - 26, anchor: 'start', text: 'Protobuf 8 바이트', size: 9,
                     bold: true, tone: 'ok'
-                }), 'label');
+                });
                 for (var b = 0; b < JSON_LEN; b++) {
                     k.cell(svg, {
                         x: BYTES_X + b * BYTE_GAP, y: JSON_Y - 8, w: BYTE_W, h: 16, r: 2,

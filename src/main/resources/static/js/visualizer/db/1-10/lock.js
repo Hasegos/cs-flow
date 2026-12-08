@@ -42,8 +42,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '락은 읽기 락과 쓰기 락 두 종류로 나뉩니다. 어떤 짝이 충돌하는지가 동시성의 규칙입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'shared', name: '공유락', kind: '원리', goal: 0,
@@ -167,8 +166,7 @@
             deltas: [
                 ['-', 'B 롤백, 이서연 행 락 해제'],
                 ['~', 'A 가 이서연 행 X 락을 얻음']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -299,15 +297,12 @@
                     x: p.cx, y: p.cy + k.u(5), text: ROW_NAME[id], size: 11, bold: true
                 });
                 var above = id === 'r1';
-                var lab = k.text(svg, {
+                k.text(svg, {
                     x: p.cx, y: above ? p.cy - p.hh - k.u(16) : p.cy + p.hh + p.body + k.u(28),
                     text: holdText(holds), size: 10.5, bold: true,
                     tone: holds.length ? (hasX ? 'warn' : 'accent') : undefined, dim: !holds.length,
                     plate: true
                 });
-                if (prev
-                    && holdText(holds) !== holdText(id === 'r1' ? prev.h1
-                        : prev.h2)) k.mark(lab, 'label');
             });
 
             ['A', 'B'].forEach(function (id) {
@@ -320,11 +315,10 @@
                     state: stateOf(step, id)
                 });
                 k.text(svg, { x: p.cx, y: p.cy + k.u(5), text: 'Txn ' + id, size: 11, bold: true });
-                var lab = k.text(svg, {
+                k.text(svg, {
                     x: p.cx, y: p.cy + p.hh + p.body + k.u(28), text: step.stat[id], size: 10.5,
                     bold: true, tone: dead || wait ? 'bad' : undefined, plate: true
                 });
-                if (prev && prev.stat[id] !== step.stat[id]) k.mark(lab, 'label');
             });
 
             if (step.key === 'intro') k.fx(svg, {

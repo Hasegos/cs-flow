@@ -45,8 +45,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '프로세스는 실행 중에도 CPU 를 쓰는 때보다 기다리는 때가 훨씬 많습니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'new-ready', name: 'NEW → READY', kind: '원리', goal: 0,
@@ -180,8 +179,7 @@
             deltas: [
                 ['~', '전이마다 PCB 가 갱신된다'],
                 ['+', 'READY ↔ RUNNING 은 스케줄러가 정한다']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -253,12 +251,11 @@
             bold: true, dim: true
         });
         step.pcb.forEach(function (line, i) {
-            var value = k.text(svg, {
+            k.text(svg, {
                 x: x0 + e * 0.8 + (i % 2) * (w / 2), y: top + e * (2.5 + Math.floor(i / 2) * 1.35),
                 anchor: 'start',
                 text: line, size: 10, bold: i === 1, tone: i === 1 && at > 0 ? 'accent' : undefined
             });
-            if (!prev || prev.pcb[i] !== line) k.mark(value, 'label');
         });
     }
 

@@ -121,11 +121,6 @@
         }
     ];
 
-    var FOCUS = '-400 -250 800 620';
-
-    STEPS.forEach(function (st) {
-        st.focus = FOCUS;
-    });
 
     /**
      * i 번째 비트 칸의 가운데 x.

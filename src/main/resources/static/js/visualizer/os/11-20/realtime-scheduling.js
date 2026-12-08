@@ -37,8 +37,7 @@
                 ['현재', 'T1', ''],
                 ['스케줄러', '—', ''],
                 ['마감', 'U = 34/35 ≈ 97.1%', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-1', name: 'RM 시작', kind: '원리', goal: 0,
@@ -51,8 +50,7 @@
                 ['현재', 'CPU', ''],
                 ['스케줄러', 'RM (주기 짧은 T1 우선)', ''],
                 ['마감', '—', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-2', name: 'RM 선점', kind: '원리', goal: 0,
@@ -63,8 +61,7 @@
                 ['현재', 'CPU', ''],
                 ['스케줄러', 'RM', ''],
                 ['마감', 't=5 T1 이 선점', '']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-3', name: 'RM 실패', kind: '원리', goal: 1,
@@ -75,8 +72,7 @@
                 ['현재', 'CPU', ''],
                 ['스케줄러', 'RM', ''],
                 ['마감', 'T2 완료 8 > 마감 7', 'bad']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-4', name: 'EDF 시작', kind: '원리', goal: 1,
@@ -89,8 +85,7 @@
                 ['현재', 'CPU', ''],
                 ['스케줄러', 'EDF (마감 가까운 쪽 우선)', ''],
                 ['마감', 'T2 완료 6 ≤ 마감 7', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'step-5', name: 'EDF 충족', kind: '원리', goal: 2,
@@ -103,8 +98,7 @@
                 ['현재', 'CPU', ''],
                 ['스케줄러', 'EDF', ''],
                 ['마감', '모두 충족', 'good']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -118,8 +112,7 @@
                 ['현재', 'CPU', ''],
                 ['스케줄러', 'RM vs EDF', ''],
                 ['마감', 'EDF 는 U ≤ 1 이면 충족', '']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -187,11 +180,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = b.y - 78;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 11, wrap: 170, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -205,11 +197,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 12, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 98, text: step.values[i], size: 11, wrap: 150, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

@@ -26,8 +26,7 @@
                 ['왼쪽 L', '[0] = 1', ''],
                 ['오른쪽 R', '[8] = 15', ''],
                 ['현재 합', '16', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'move-right', name: '합이 큼', kind: '원리', goal: 0,
@@ -41,8 +40,7 @@
             ],
             deltas: [
                 ['-', '16 > 9 → R 을 왼쪽으로']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'move-right', name: '오른쪽 축소', kind: '원리', goal: 0,
@@ -57,8 +55,7 @@
             deltas: [
                 ['~', 'R: 8 → 7'],
                 ['-', '14 > 9 → R 을 왼쪽으로']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'move-right', name: '다시 축소', kind: '원리', goal: 1,
@@ -73,8 +70,7 @@
             deltas: [
                 ['~', 'R: 7 → 6'],
                 ['-', '12 > 9 → R 을 왼쪽으로']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'move-right', name: '한 번 더 축소', kind: '원리', goal: 1,
@@ -89,8 +85,7 @@
             deltas: [
                 ['~', 'R: 6 → 5'],
                 ['-', '10 > 9 → R 을 왼쪽으로']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'move-left', name: '합이 작음', kind: '원리', goal: 2,
@@ -105,8 +100,7 @@
             deltas: [
                 ['~', 'R: 5 → 4'],
                 ['-', '8 < 9 → L 을 오른쪽으로']
-            ],
-            wide: false
+            ]
         },
         {
             key: 'found', name: '합 9 발견', kind: '정리', goal: 2,
@@ -122,8 +116,7 @@
             deltas: [
                 ['~', 'L: 0 → 1'],
                 ['+', '2 + 7 = 9 발견']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -186,7 +179,7 @@
                 if (i === s.right)
                     label(k.lerp(((prev ? prev.right : s.right) - 4) * 80, x, k.ez(t)), 85, 'R');
             }
-            k.mark(label(0, 170, '목표 9 · 현재 합 ' + (arr[s.left] + arr[s.right])), 'label');
+            label(0, 170, '목표 9 · 현재 합 ' + (arr[s.left] + arr[s.right]));
         }
     });
 })();
