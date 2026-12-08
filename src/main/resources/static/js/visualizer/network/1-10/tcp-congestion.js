@@ -34,9 +34,9 @@
             body: 'cwnd=1 MSS에서 시작합니다. ACK가 돌아오며 RTT마다 대략 두 배 증가합니다.',
             from: 0, to: 1, values: ['cwnd 1', '경로 탐색', 'ACK'], flow: 'cwnd=1 MSS',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
+                ['cwnd', '1 MSS', ''],
+                ['ssthresh', '16 MSS', '']
             ],
             wide: false
         },
@@ -48,9 +48,9 @@
             values: ['cwnd 16', 'ssthresh 16', 'ACK'],
             flow: '1→2→4→8→16',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', '수신자', ''],
-                ['예시', '설명용 상태', '']
+                ['cwnd', '16 MSS', 'good'],
+                ['ssthresh', '16 MSS', '']
             ],
             wide: false
         },
@@ -60,9 +60,9 @@
             body: '이후 RTT당 약 1 MSS씩 증가해 17,18,19,20으로 커집니다.',
             from: 0, to: 1, values: ['cwnd 20', '선형 증가', 'ACK'], flow: 'RTT마다 약 +1 MSS',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
+                ['cwnd', '20 MSS', ''],
+                ['ssthresh', '16 MSS', '']
             ],
             wide: false
         },
@@ -74,9 +74,9 @@
             values: ['재전송', '패킷 유실', '3 duplicate ACK'],
             flow: '3 dup ACK → 재전송',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', '송신자', ''],
-                ['예시', '설명용 상태', '']
+                ['cwnd', '20 MSS (손실 감지)', 'warn'],
+                ['ssthresh', '16 MSS', '']
             ],
             wide: false
         },
@@ -88,9 +88,9 @@
             values: ['cwnd 10', 'ssthresh 10', '새 ACK'],
             flow: '회복 뒤 cwnd≈절반',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
+                ['cwnd', '10 MSS', 'warn'],
+                ['ssthresh', '10 MSS', '']
             ],
             wide: false
         },
@@ -102,9 +102,9 @@
             values: ['cwnd 1', 'ssthresh 7', 'ACK 지연'],
             flow: 'RTO → cwnd=1',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
+                ['cwnd', '1 MSS', 'bad'],
+                ['ssthresh', '7 MSS', '']
             ],
             wide: false
         },
@@ -116,9 +116,9 @@
             values: ['min(cwnd,rwnd)', '혼잡 제어', '흐름 제어'],
             flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
+                ['전송 상한', 'min(cwnd, rwnd)', ''],
+                ['ssthresh', '—', '']
             ],
             wide: true
         }
