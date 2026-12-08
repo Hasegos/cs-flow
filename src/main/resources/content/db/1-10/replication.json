@@ -3,7 +3,7 @@
   "slug": "replication",
   "title": "복제",
   "templateName": "replication",
-  "metaDescription": "복제 CS 지식 정리 — Primary-Replica 구조, 동기·비동기 복제, 장애 조치(Failover) 흐름을 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
+  "metaDescription": "복제(Replication)는 Primary의 데이터를 하나 이상의 Replica에 계속 복사해 장애에 대비하고 읽기 부하를 나누는 방법입니다. 동기 · 비동기 복제와 장애 조치(Failover) 흐름을 시각화로 정리했습니다.",
   "published": true,
   "updatedOn": "2026-12-08",
   "order": 8,
