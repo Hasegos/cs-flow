@@ -38,7 +38,7 @@
         '루트, 부모, 자식, 리프가 무엇인지',
         '서브트리도 그 자체로 하나의 이진 트리라는 것',
         '전위 · 중위 · 후위 순회가 루트를 방문하는 때',
-        '순회가 재귀와 같은 모양이라는 것'
+        '세 순회 모두 노드를 한 번씩 방문해 O(n) 이라는 것'
     ];
 
     var STEPS = [
@@ -224,9 +224,8 @@
                 b = pos(EDGES[i][1]);
                 var lit = false;
                 for (var e = 0; e < step.edges.length; e++) {
-                    if (step.edges[e][0] === EDGES[i][0] && step.edges[
-                        e
-                    ][1] === EDGES[i][1]) lit = true;
+                    var se = step.edges[e];
+                    if (se[0] === EDGES[i][0] && se[1] === EDGES[i][1]) lit = true;
                 }
                 k.line(svg, {
                     x1: a.cx, y1: a.cy + a.hh + 7, x2: b.cx,
