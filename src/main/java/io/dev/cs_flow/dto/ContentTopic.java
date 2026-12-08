@@ -10,6 +10,7 @@ import java.util.List;
  * @param subject         과목 slug (폴더 이름과 같아야 한다)
  * @param slug            토픽 slug (파일 이름과 같아야 한다)
  * @param title           제목
+ * @param seoTitle        탭 · 검색 결과 · 공유용 제목, 없으면 null (검색어가 많은 토픽에만 쓴다)
  * @param templateName    본문 템플릿 이름
  * @param metaDescription 검색 · 공유용 설명, 없으면 null
  * @param published       발행 여부
@@ -27,6 +28,7 @@ public record ContentTopic(
         String subject,
         String slug,
         String title,
+        String seoTitle,
         String templateName,
         String metaDescription,
         Boolean published,

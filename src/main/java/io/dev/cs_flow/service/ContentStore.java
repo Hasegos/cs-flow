@@ -75,7 +75,7 @@ public class ContentStore {
             if (!t.published() && !showUnpublished) {
                 continue;
             }
-            TopicInfo info = new TopicInfo(t.slug(), t.title(), t.templateName(), t.metaDescription(),
+            TopicInfo info = new TopicInfo(t.slug(), t.title(), t.seoTitle(), t.templateName(), t.metaDescription(),
                     allSubjects.get(t.subject()), t.tags().stream().map(TopicTagView::new).toList(),
                     t.visual(), t.updatedOn(), t.order(), t.seq(), 0, 0);
             visible.add(info);

@@ -8,6 +8,7 @@ import java.util.List;
  *
  * @param slug            토픽 영문 식별자
  * @param title           제목
+ * @param seoTitle        탭 · 검색 결과 · 공유용 제목, 없으면 null
  * @param templateName    본문 템플릿 이름
  * @param metaDescription 검색 · 공유용 설명, 없으면 null
  * @param subject         소속 과목
@@ -22,6 +23,7 @@ import java.util.List;
 public record TopicInfo(
         String slug,
         String title,
+        String seoTitle,
         String templateName,
         String metaDescription,
         SubjectView subject,
@@ -42,6 +44,19 @@ public record TopicInfo(
      * @return 숫자가 채워진 사본
      */
     public TopicInfo withCounts(long view, long like) {
-        return new TopicInfo(slug, title, templateName, metaDescription, subject, tags, visual, updatedOn, order, seq, view, like);
+        return new TopicInfo(slug, title, seoTitle, templateName, metaDescription, subject, tags, visual, updatedOn,
+                order, seq, view, like);
+    }
+
+    /**
+     * 브라우저 탭 · 검색 결과 · 공유에 쓸 페이지 제목을 돌려준다.
+     * {@code seoTitle}이 있으면 "{seoTitle} | CS Flow", 없으면 "{title} | CS 지식 정리 - CS Flow" 다.
+     *
+     * @return 페이지 제목
+     */
+    public String pageTitle() {
+        return seoTitle == null || seoTitle.isBlank()
+                ? title + " | CS 지식 정리 - CS Flow"
+                : seoTitle + " | CS Flow";
     }
 }
