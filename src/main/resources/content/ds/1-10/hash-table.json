@@ -3,9 +3,9 @@
   "slug": "hash-table",
   "title": "해시 테이블",
   "templateName": "hash-table",
-  "metaDescription": "해시 테이블 CS 지식 정리 — 해시 함수, 체이닝·오픈 어드레싱 충돌 해결, 적재율 동작 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "해시 테이블(Hash Table)은 키(Key)를 해시 함수로 변환해 배열 인덱스에 직접 매핑하는 자료구조입니다. 해시 함수, 체이닝·오픈 어드레싱 충돌 해결, 적재율 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 3,
   "seq": 33,
   "tags": [

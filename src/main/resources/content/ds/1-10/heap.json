@@ -3,9 +3,9 @@
   "slug": "heap",
   "title": "힙",
   "templateName": "heap",
-  "metaDescription": "힙 CS 지식 정리 — Max-Heap 삽입·삭제, 힙 정렬, 우선순위 큐 동작 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "힙(Heap)은 완전 이진 트리 기반의 자료구조로, 부모 노드가 항상 자식 노드보다 크거나(Max-Heap) 작은(Min-Heap) 조건을 만족합니다. Max-Heap 삽입·삭제, 힙 정렬, 우선순위 큐 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 6,
   "seq": 36,
   "tags": [

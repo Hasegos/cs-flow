@@ -3,9 +3,9 @@
   "slug": "balanced-tree-avl-rb",
   "title": "균형 이진트리(AVL/RB)",
   "templateName": "balanced-tree-avl-rb",
-  "metaDescription": "균형 이진 탐색 트리 CS 지식 정리 — AVL 트리의 회전과 레드-블랙 트리의 균형 유지 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "AVL 트리와 레드-블랙 트리는 삽입 · 삭제 때 회전으로 높이를 O(log n)으로 유지하는 균형 이진 탐색 트리입니다. 정렬된 입력에 BST가 한쪽으로 치우치는 문제와 두 트리의 균형 유지 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 11,
   "seq": 91,
   "tags": [
