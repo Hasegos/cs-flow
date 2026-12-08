@@ -32,7 +32,8 @@ public class HomeController {
         log.info("홈 페이지 요청");
         model.addAttribute("subjects", subjectService.getPublishedSubjects());
         model.addAttribute("topicIndexJson", topicService.getTopicIndexJson());
-        model.addAttribute("meta", PageMeta.of("/", "CS 정리 | CS 지식 인터랙티브 학습 플랫폼 - CS Flow", null, false));
+        model.addAttribute("meta",
+                PageMeta.of("/", "CS 정리 | CS 지식 인터랙티브 학습 플랫폼 - CS Flow", null, false));
         return "home";
     }
 }
