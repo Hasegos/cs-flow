@@ -3,9 +3,9 @@
   "slug": "zombie-orphan-process",
   "title": "좀비 / 고아 프로세스",
   "templateName": "zombie-orphan-process",
-  "metaDescription": "좀비·고아 프로세스 CS 지식 정리 — 종료 후 회수되지 않는 좀비와 부모를 잃은 고아 프로세스의 생성과 처리 과정을 인터랙티브 시각화로 학습하세요. 개발자 면접 운영체제 핵심 개념.",
+  "metaDescription": "좀비 프로세스는 종료했지만 부모가 종료 상태를 회수(wait)하지 않아 기록만 남은 프로세스, 고아 프로세스는 부모가 먼저 종료한 프로세스입니다. 생기는 과정과 처리 방법을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 17,
   "seq": 77,
   "tags": [
