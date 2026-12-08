@@ -139,6 +139,10 @@
                             <span class="overview-point__dot"></span>
                             <span><strong>CFS / EEVDF</strong> — CFS(Completely Fair Scheduler)는 2007년부터 Linux의 기본 스케줄러로, 각 프로세스의 가상 실행 시간(vruntime)을 red-black tree로 관리해 vruntime이 가장 작은 프로세스를 선택하고 nice 값으로 CPU 비율을 조절합니다. Linux 6.6(2023년 10월)부터는 SCHED_NORMAL의 기본 스케줄러가 EEVDF(Earliest Eligible Virtual Deadline First)로 교체되어, lag와 virtual deadline을 기준으로 다음 프로세스를 고릅니다.</span>
                         </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① FCFS 는 먼저 온 긴 일 때문에 뒤가 오래 기다린다는 것<br>② SJF 가 평균 대기를 가장 짧게 만드는 이유<br>③ RR 이 응답은 고르지만 평균 대기는 늘어나는 이유<br>④ 알고리즘마다 평균 대기 시간이 달라진다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                        </div>
                     </div>
 
 

@@ -133,6 +133,10 @@
                             <span class="overview-point__dot"></span>
                             <span><strong>파일 디스크립터 (fd)</strong> — open() 시스템 콜이 반환하는 정수입니다. 프로세스의 파일 디스크립터 테이블 인덱스이며, 그 항목은 열린 파일 정보를 거쳐 inode를 가리킵니다. 관례상 0(stdin), 1(stdout), 2(stderr)입니다.</span>
                         </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 경로 탐색이 항상 루트 inode 에서 시작한다는 것<br>② inode 가 파일 크기와 데이터 블록 위치를 담는 방식<br>③ FAT 이 클러스터를 연결 리스트로 잇는다는 것<br>④ 두 방식에서 원하는 데이터까지 가는 비용이 다른 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                        </div>
                     </div>
 
 

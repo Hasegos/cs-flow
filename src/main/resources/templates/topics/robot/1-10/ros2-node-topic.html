@@ -32,7 +32,7 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">ROS2 노드와 토픽(발행·구독)</span>
                 </nav>
 
-                <span class="topic-hero__slug">robot · 1</span>
+                <span class="topic-hero__slug">robot · 01</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">ROS2 노드와 토픽(발행·구독)</h1>
 
                 <div class="topic-tags">
@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 노드가 토픽에 발행하고 다른 노드가 구독하는 기본 흐름<br>② DDS 디스커버리가 이름 · 타입 · QoS 로 둘을 잇는 방식<br>③ 구독자가 느릴 때 큐가 손실을 정하는 방식<br>④ 한 토픽에 여러 노드가 붙어도 타입이 맞아야 연결된다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 같은 이름 · 타입 · QoS 로 만든 발행자와 구독자를 DDS 디스커버리가 잇는 방식<br>② 발행한 메시지가 구독자 콜백으로 전달되는 흐름<br>③ 구독자가 느릴 때 큐가 손실을 정하는 방식<br>④ 한 토픽에 여러 노드가 붙어도 타입이 맞아야 연결된다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

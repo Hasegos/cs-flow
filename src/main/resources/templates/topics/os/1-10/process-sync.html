@@ -139,6 +139,10 @@
                             <span class="overview-point__dot"></span>
                             <span><strong>CAS (Compare-And-Swap)</strong> — 하드웨어 원자 명령어로 락 없이 공유 변수를 안전하게 갱신합니다. Java의 AtomicInteger는 락 없는 스레드 안전 연산을 제공하고, GCC에는 __atomic_compare_exchange 내장 함수가 있습니다. Lock-Free 알고리즘의 기반입니다.</span>
                         </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 락 없이 공유 변수를 갱신하면 갱신이 사라진다는 것<br>② 뮤텍스가 임계 구역을 한 스레드에만 허용하는 방식<br>③ 세마포어가 동시 접근 수를 N 개로 제한하는 방식<br>④ 상황에 따라 동기화 도구를 고르는 기준<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                        </div>
                     </div>
 
 
