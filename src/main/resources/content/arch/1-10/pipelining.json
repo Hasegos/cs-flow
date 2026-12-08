@@ -3,9 +3,9 @@
   "slug": "pipelining",
   "title": "파이프라이닝",
   "templateName": "pipelining",
-  "metaDescription": "파이프라이닝 CS 지식 정리 — IF, ID, EX, MEM, WB 파이프라인 단계와 해저드 해결법을 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터구조 핵심 개념.",
+  "metaDescription": "파이프라이닝은 명령어 실행을 IF · ID · EX · MEM · WB 단계로 나눠 여러 명령어를 겹쳐 처리하는 CPU 기법입니다. 데이터 · 제어 · 구조적 해저드와 해결 방법을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 4,
   "seq": 4,
   "tags": [

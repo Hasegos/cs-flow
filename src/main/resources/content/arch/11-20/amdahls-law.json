@@ -3,9 +3,9 @@
   "slug": "amdahls-law",
   "title": "암달의 법칙",
   "templateName": "amdahls-law",
-  "metaDescription": "암달의 법칙 CS 지식 정리 — 병렬 비율과 코어 수에 따른 속도 향상 한계, 수확 체감을 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
+  "metaDescription": "암달의 법칙은 프로그램의 일부만 빨라졌을 때 전체 속도 향상을 계산하는 법칙으로, 병렬화할 수 없는 부분이 속도 향상의 한계를 정합니다. 공식과 수확 체감을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 11,
   "seq": 61,
   "tags": [
