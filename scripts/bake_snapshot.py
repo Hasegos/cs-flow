@@ -9,7 +9,7 @@ sitemap은 Cloudflare 에지 캐시(1일)를 피하려고 매번 다른 쿼리�
 서버가 꺼졌을 때 전체 검색을 브라우저가 하도록 토픽 목록(/data/search.json)도 자산으로 굽는다.
 AI 검색 · 답변 엔진용 사이트 목차(/llms.txt)와 IndexNow 키 파일도 자산으로 굽는다.
 sitemap에 없는 /study, /search(검색어 없는 빈 화면), /errors(에러 사전 목록 첫 페이지), /interview(면접 계획 화면)도 굽는다.
-과목 페이지는 정렬(default/view/like)과 페이지 조합마다 {과목}/_list/{정렬}-{페이지}.html로 따로 굽는다.
+과목 페이지는 기본 정렬 말고 정렬(view/like)마다 {과목}/_list/{정렬}.html로 따로 굽는다(과목 화면은 쪽을 나누지 않는다).
 """
 import os
 import re
@@ -29,10 +29,9 @@ MIN_PAGES = 100
 WAIT_SECONDS = 180
 UA = "csflow-snapshot/1.0"
 VISITOR_COOKIE = "cv=00000000-0000-4000-8000-00000000c5f1"
-SORTS = ("default", "view", "like")
+SORTS = ("view", "like")
 EXTRA_PAGES = ("/study", "/search", "/errors", "/interview")
 SUBJECT_RE = re.compile(r"^/(arch|os|network|ds|algo|db|robot)$")
-PAGE_RE = re.compile(r"[?&;](?:amp;)?page=(\d+)")
 ASSET_RE = re.compile(r'''(?:href|src)=["'](/[^"'#]+?)["']''')
 CSS_URL_RE = re.compile(r'url\(["\']?(/[^"\')]+)["\']?\)')
 ASSET_EXT = (".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".txt", ".json")
@@ -113,17 +112,17 @@ def bake_page(path: str) -> tuple[str, bytes]:
     return path, body
 
 
-def bake_list(combo: tuple[str, str, int]) -> tuple[str, bytes]:
-    """과목 목록의 (과목, 정렬, 페이지) 조합 하나를 {과목}/_list/{정렬}-{페이지}.html로 굽는다."""
-    slug, sort, page = combo
-    query = f"/{slug}?sort={sort}&page={page}"
+def bake_list(combo: tuple[str, str]) -> tuple[str, bytes]:
+    """과목 목록의 (과목, 정렬) 조합 하나를 {과목}/_list/{정렬}.html로 굽는다."""
+    slug, sort = combo
+    query = f"/{slug}?sort={sort}"
     status, body = fetch(query)
     if status == 0:
         return query, b""
     if status != 200:
         errors.append(f"{status} {query}")
         return query, b""
-    save(OUT / slug / "_list" / f"{sort}-{page}.html", body)
+    save(OUT / slug / "_list" / f"{sort}.html", body)
     return query, body
 
 
@@ -138,16 +137,13 @@ def bake_asset(path: str) -> bytes:
     return body
 
 
-def list_combos(bodies: dict[str, bytes]) -> list[tuple[str, str, int]]:
-    """과목 기본 페이지의 페이지 링크에서 전체 쪽수를 읽어 정렬 · 페이지 조합 목록을 만든다."""
+def list_combos(bodies: dict[str, bytes]) -> list[tuple[str, str]]:
+    """구운 과목 기본 페이지마다 정렬 조합 목록을 만든다."""
     combos = []
     for path, body in bodies.items():
         match = SUBJECT_RE.match(path)
-        if not match or not body:
-            continue
-        pages = [int(n) for n in PAGE_RE.findall(body.decode("utf-8", "ignore"))]
-        total = max(pages) + 1 if pages else 1
-        combos += [(match.group(1), sort, page) for sort in SORTS for page in range(total)]
+        if match and body:
+            combos += [(match.group(1), sort) for sort in SORTS]
     return combos
 
 
