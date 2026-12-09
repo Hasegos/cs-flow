@@ -3,9 +3,9 @@
   "slug": "arp",
   "title": "ARP(주소 결정 프로토콜)",
   "templateName": "arp",
-  "metaDescription": "ARP CS 지식 정리 — IP 주소로 MAC 주소를 알아내는 요청·응답 과정과 ARP 캐시를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "ARP(Address Resolution Protocol)는 같은 네트워크에서 IP 주소로 상대의 MAC 주소를 알아내는 프로토콜입니다. 브로드캐스트 요청 · 응답 과정과 ARP 캐시를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 11,
   "seq": 81,
   "tags": [

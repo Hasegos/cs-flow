@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">캐시 메모리 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">캐시 메모리 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -11,7 +11,7 @@
     <th:block th:replace="~{fragments/header :: header}"></th:block>
 
     <main>
-        <!-- 히어로 -->
+        <!-- hero -->
         <section class="topic-hero">
             <div class="topic-hero__bg-grid"></div>
             <div class="topic-hero__glow"></div>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -139,6 +141,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>세트 연관 매핑 (Set Associative)</strong> — 직접·연관 매핑의 절충안입니다. 캐시를 세트로 나누고 각 세트 내에서 연관 매핑을 적용합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 히트와 미스가 갈리는 자리<br>② 방금 쓴 블록을 다시 쓸 때 캐시가 버는 시간<br>③ 슬롯이 꽉 찼을 때 무엇을 내보내는지<br>④ 내보낸 블록을 다시 찾으면 또 미스가 되는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -255,7 +261,7 @@
                 </div>
             </div>
 
-            <!-- 탭 2: 작동 원리 (시각화) -->
+            <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
                 <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">

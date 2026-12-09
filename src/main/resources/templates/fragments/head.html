@@ -10,36 +10,36 @@
             crossorigin="anonymous"></script>
 
     <!-- SEO -->
-    <meta name="keywords" content="CS지식, 컴퓨터구조, 운영체제, 네트워크, 자료구조, 알고리즘, 데이터베이스, 개발자면접, CS공부">
     <meta name="description" th:if="${topic}" th:content="${topic.metaDescription}">
-    <meta name="description" th:unless="${topic}" th:content="${pageDescription} ?: 'CS 정리, 컴퓨터 구조·운영체제·네트워크·자료구조·알고리즘·데이터베이스를 인터랙티브 시각화로 학습하세요. 개발자 면접 CS 핵심 개념 총정리.'">
+    <meta name="description" th:unless="${topic}" th:content="${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.'">
 
     <!-- 검색·필터 결과 -->
-    <meta name="robots" content="noindex, follow" th:if="${noindex}">
+    <meta name="robots" content="noindex, follow" th:if="${meta?.noindex}">
 
     <!-- Canonical -->
-    <link rel="canonical" th:href="${canonicalUrl} ?: 'https://csflow.kr/'">
+    <link rel="canonical" th:href="${meta?.canonicalUrl} ?: 'https://csflow.kr/'">
 
     <!-- OG -->
     <meta property="og:site_name" content="CS Flow">
+    <meta property="og:locale" content="ko_KR">
     <meta property="og:type" content="website">
     <meta property="og:title"
-          th:content="${topic != null} ? (${topic.title} + ' | CS 지식 정리 - CS Flow') : (${pageTitle} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
+          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
     <meta property="og:description"
-          th:content="${topic != null} ? ${topic.metaDescription} : (${pageDescription} ?: '컴퓨터 구조, 운영체제, 네트워크, 자료구조, 알고리즘, 데이터베이스 CS 지식을 인터랙티브 시각화로 학습하세요.')">
+          th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.')">
     <meta property="og:url"
-          th:content="${canonicalUrl} ?: 'https://csflow.kr/'">
-    <meta property="og:image" th:content="${ogImage} ?: 'https://csflow.kr/img/og_image.png'">
+          th:content="${meta?.canonicalUrl} ?: 'https://csflow.kr/'">
+    <meta property="og:image" th:content="${meta?.ogImage} ?: 'https://csflow.kr/img/og_image.png'">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title"
-          th:content="${topic != null} ? (${topic.title} + ' | CS Flow') : (${pageTitle} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
-    <meta name="twitter:image" th:content="${ogImage} ?: 'https://csflow.kr/img/og_image.png'">
+          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
+    <meta name="twitter:image" th:content="${meta?.ogImage} ?: 'https://csflow.kr/img/og_image.png'">
     <meta name="twitter:description"
-          th:content="${topic != null} ? ${topic.metaDescription} : (${pageDescription} ?: '컴퓨터 구조, 운영체제, 네트워크, 자료구조, 알고리즘, 데이터베이스 CS 지식을 인터랙티브 시각화로 학습하세요.')">
+          th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.')">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" th:href="@{/img/favicon.svg}">
@@ -62,10 +62,10 @@
     <link th:if="${topic}" rel="preload" th:href="@{/js/common/core.js}" as="script">
 
     <!-- 카카오톡 공유 SDK (토픽 페이지 전용) -->
-    <script th:if="${topic}" src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
+    <script th:if="${topic}" src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" defer></script>
     <meta th:if="${topic}" name="kakao-js-key" th:content="${kakaoJsKey}">
 
-    <!-- 학습 진행도 / 북마크. 과목 홈은 왼쪽 목차에 표시하려고 같이 읽는다. -->
+    <!-- 학습 진행도 / 북마크. 왼쪽 목차가 있는 화면(과목 홈 · 에러 사전)은 목차에 표시하려고 같이 읽는다. -->
     <script th:if="${topic != null or sideNavItems != null}" th:src="@{/js/common/learning.js}" defer></script>
 
     <!-- JSON-LD. SearchAction 은 검색 결과 안에 사이트 검색창을 띄우는 후보가 된다 -->
@@ -75,7 +75,7 @@
             "@type": "WebSite",
             "name": "CS Flow",
             "url": "https://csflow.kr",
-            "description": "컴퓨터 구조, 운영체제, 네트워크, 자료구조, 알고리즘, 데이터베이스 CS 지식 인터랙티브 학습 플랫폼",
+            "description": "컴퓨터 구조, 운영체제, 네트워크, 자료구조, 알고리즘, 데이터베이스, 로봇 · 임베디드 CS 지식을 2.5D 시각화로 익히는 학습 사이트",
             "inLanguage": "ko",
             "publisher": { "@id": "https://csflow.kr/#organization" },
             "potentialAction": {
@@ -104,9 +104,9 @@
         }
     </script>
 
-    <script th:if="${ldJson}" type="application/ld+json" th:utext="${ldJson}"></script>
+    <script th:if="${meta?.ldJson}" type="application/ld+json" th:utext="${meta?.ldJson}"></script>
     <meta th:if="${nextTopic}" name="csflow-next-topic"
           th:content="@{/{subject}/{topic}(subject=${nextTopic.subjectSlug}, topic=${nextTopic.slug})}"
           th:attr="data-title=${nextTopic.title}">
-    <script th:if="${breadcrumbLd}" type="application/ld+json" th:utext="${breadcrumbLd}"></script>
+    <script th:if="${meta?.breadcrumbLd}" type="application/ld+json" th:utext="${meta?.breadcrumbLd}"></script>
 </th:block>

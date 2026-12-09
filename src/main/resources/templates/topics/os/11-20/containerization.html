@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">VM vs 컨테이너 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">VM vs 컨테이너 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -80,8 +82,8 @@
                 <div class="overview">
 
                     <p class="overview__lead">
-                        서버 한 대에서 여러 애플리케이션을 서로 방해하지 않게 돌리려면 격리가 필요합니다. 오랫동안 쓰인 방법이 <strong>가상 머신(VM)</strong>입니다. 하이퍼바이저가 하드웨어를 가상화해 가상의 컴퓨터를 여러 대 만들고, 각 가상 컴퓨터에 게스트 운영체제를 따로 설치해 실행합니다. 격리는 강하지만 앱마다 운영체제 한 벌을 통째로 띄우는 비용이 듭니다.
-                        <strong>컨테이너</strong>는 다른 접근입니다. 운영체제를 새로 띄우지 않고, 호스트의 커널을 공유한 채 프로세스를 격리해 마치 독립된 환경처럼 보이게 합니다. 게스트 운영체제가 없어서 가볍고 빠르게 시작합니다.
+                        <strong>가상 머신(VM)</strong>과 <strong>컨테이너</strong>는 서버 한 대에서 여러 애플리케이션을 서로 방해하지 않게 격리해 돌리는 두 가지 방법입니다. 가상 머신은 하이퍼바이저가 하드웨어를 가상화해 가상의 컴퓨터를 여러 대 만들고, 각 가상 컴퓨터에 게스트 운영체제를 따로 설치해 실행합니다. 격리는 강하지만 앱마다 운영체제 한 벌을 통째로 띄우는 비용이 듭니다.
+                        컨테이너는 운영체제를 새로 띄우지 않고, 호스트의 커널을 공유한 채 프로세스를 격리해 마치 독립된 환경처럼 보이게 합니다. 게스트 운영체제가 없어서 가볍고 빠르게 시작합니다.
                     </p>
                     <p class="overview__lead">
                         컨테이너는 앱과 그 실행에 필요한 라이브러리, 설정을 이미지로 묶어 어디서나 같은 환경으로 실행하게 해 주어 배포와 확장에 널리 쓰입니다. 대신 호스트 커널을 공유하므로 격리 경계가 VM보다 얇고, 호스트와 같은 종류의 커널 위에서만 돌 수 있습니다.

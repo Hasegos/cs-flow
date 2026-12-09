@@ -17,16 +17,16 @@
         CLIENT: {
             name: 'CLIENT', note: 'Browser', tone: 'accent', icon: 'chip', cx: -230, cy: 40
         },
-        LOCAL:  {
+        LOCAL: {
             name: 'LOCAL', note: '재귀 리졸버', tone: 'ok', icon: 'stack', cx: -30, cy: 40
         },
-        ROOT:   {
+        ROOT: {
             name: 'ROOT', note: '. (루트)', tone: 'warn', icon: 'disk', cx: 200, cy: -135
         },
-        TLD:    {
+        TLD: {
             name: 'TLD', note: '.com 네임서버', tone: 'bad', icon: 'disk', cx: 200, cy: 45
         },
-        AUTH:   {
+        AUTH: {
             name: 'AUTH', note: 'example.com 권한', tone: 'calm', icon: 'disk', cx: 200, cy: 225
         }
     };
@@ -62,8 +62,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '브라우저는 한 번만 묻습니다. 여러 서버를 돌아다니는 일은 리졸버가 합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'client_to_local', name: '리졸버에 질의', kind: '원리', goal: 0,
@@ -88,8 +87,10 @@
             body: '리졸버가 루트 서버에 묻습니다. 루트 서버 주소는 리졸버에 미리 들어 있습니다. 루트는 IP 를 모르지만 '
                 + '<code>.com</code> TLD 네임서버가 어디인지는 압니다.',
             now: ['ROOT', 'LOCAL'],
-            flow: [['LOCAL', 'ROOT', 'example.com ?', 'warn', 0, 0.4],
-                   ['ROOT', 'LOCAL', '.com 네임서버는 여기', 'warn', 0.5, 0.9]],
+            flow: [
+                ['LOCAL', 'ROOT', 'example.com ?', 'warn', 0, 0.4],
+                ['ROOT', 'LOCAL', '.com 네임서버는 여기', 'warn', 0.5, 0.9]
+            ],
             res: 1, cache: 0, fx: null,
             hud: [
                 ['질의 대상', '루트 서버', ''],
@@ -106,8 +107,10 @@
             body: '리졸버가 <code>.com</code> TLD 서버에 같은 질문을 합니다. TLD 서버도 IP 는 모르지만 '
                 + 'example.com 을 관리하는 권한 네임서버의 주소는 압니다.',
             now: ['TLD', 'LOCAL'],
-            flow: [['LOCAL', 'TLD', 'example.com ?', 'bad', 0, 0.4],
-                   ['TLD', 'LOCAL', 'ns1.example.com 은 여기', 'bad', 0.5, 0.9]],
+            flow: [
+                ['LOCAL', 'TLD', 'example.com ?', 'bad', 0, 0.4],
+                ['TLD', 'LOCAL', 'ns1.example.com 은 여기', 'bad', 0.5, 0.9]
+            ],
             res: 2, cache: 0, fx: null,
             hud: [
                 ['질의 대상', 'TLD 서버', ''],
@@ -124,8 +127,10 @@
             body: '리졸버가 권한 서버에 A 레코드를 묻습니다. 이 서버는 도메인의 레코드를 직접 갖고 있어서 '
                 + '<code>93.184.216.34</code> 와 TTL <code>3600</code> 을 돌려줍니다.',
             now: ['AUTH', 'LOCAL'],
-            flow: [['LOCAL', 'AUTH', 'A 레코드 ?', 'calm', 0, 0.4],
-                   ['AUTH', 'LOCAL', '93.184.216.34', 'ok', 0.5, 0.9]],
+            flow: [
+                ['LOCAL', 'AUTH', 'A 레코드 ?', 'calm', 0, 0.4],
+                ['AUTH', 'LOCAL', '93.184.216.34', 'ok', 0.5, 0.9]
+            ],
             res: 3, cache: 0, fx: null,
             hud: [
                 ['질의 대상', '권한 서버', ''],
@@ -153,7 +158,7 @@
             ]
         },
         {
-            key: 'local_to_client', name: '클라이언트에 응답', kind: '원리', goal: 0,
+            key: 'local_to_client', name: '클라이언트에 응답', kind: '원리', goal: 2,
             title: '리졸버가 브라우저에 IP 를 돌려줍니다',
             body: '리졸버가 최종 IP 를 브라우저에 전달합니다. 브라우저는 이 주소로 TCP 연결을 시작합니다. '
                 + '브라우저가 한 번 물어 한 번 답을 받았을 뿐, 중간 과정은 보이지 않았습니다.',
@@ -175,8 +180,10 @@
             body: 'TTL 안에 같은 이름을 다시 물으면 리졸버가 캐시로 바로 답합니다. 루트 · TLD · 권한 서버는 '
                 + '건드리지 않습니다. 대신 레코드를 바꿔도 TTL 이 지나야 반영됩니다.',
             now: ['CLIENT', 'LOCAL'],
-            flow: [['CLIENT', 'LOCAL', 'example.com ?', 'accent', 0, 0.4],
-                   ['LOCAL', 'CLIENT', '93.184.216.34 (캐시)', 'ok', 0.5, 0.9]],
+            flow: [
+                ['CLIENT', 'LOCAL', 'example.com ?', 'accent', 0, 0.4],
+                ['LOCAL', 'CLIENT', '93.184.216.34 (캐시)', 'ok', 0.5, 0.9]
+            ],
             res: 3, cache: 1, fx: 'hit',
             hud: [
                 ['질의 대상', '로컬 DNS', 'good'],
@@ -302,10 +309,10 @@
                     x: lo.cx - cw / 2, y: cy + i * (ch + 5) - ch / 2, w: cw, h: ch, r: 4,
                     tone: i < res ? 'ok' : 'calm', state: state
                 });
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: lo.cx, y: cy + i * (ch + 5), text: label, size: 10,
                     bold: state === 'now', dim: i >= res
-                }), 'label');
+                });
             });
             if (step.cache) {
                 var ca = prev && prev.cache ? 1 : k.ez(k.seg(t, 0.3, 0.9));
@@ -345,11 +352,10 @@
             });
 
             notes.forEach(function (nt) {
-                var noteText = k.text(svg, {
+                k.text(svg, {
                     x: nt.x, y: nt.y, text: nt.text, size: nt.size || 9.5, bold: nt.bold,
                     tone: nt.tone, dim: nt.dim, plate: true
                 });
-                if (nt.bold) k.mark(noteText, 'label');
             });
         }
     });

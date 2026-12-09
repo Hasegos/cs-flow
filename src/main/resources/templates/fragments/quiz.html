@@ -1,6 +1,6 @@
 <th:block th:fragment="quiz">
     <div class="quiz-section" th:attr="data-topic-slug=${topic.slug}">
-        <div th:each="q, iter : ${quizQuestions}" class="quiz-question" th:attr="data-question-id=${q.id}">
+        <div th:each="q, iter : ${quizQuestions}" class="quiz-question" th:attr="data-question-id=${q.id},data-answer=${q.answer}">
             <p class="quiz-question__label" th:text="'Q' + (${iter.index} + 1)">Q1</p>
             <p class="quiz-question__prompt" th:text="${q.prompt}">문제</p>
             <div class="quiz-question__options">

@@ -29,10 +29,8 @@
         var steps = cfg.steps;
         var st = {
             now: 0, raf: null, timer: null, playing: false,
-            measuring: false, measuredOk: false,
-            uBoxW: 700, stageW: 900, solidBox: [], measured: {}, wrapped: {},
-            baseBox: null, hotBox: [], textBox: [], boxCache: [],
-            seeBox: null, camK: 1, camTx: 0, camTy: 0, svgPx: null, drawMs: 4
+            measuredOk: false, uBoxW: 700, stageW: 900, measured: {}, wrapped: {},
+            baseBox: null, svgPx: null, drawMs: 4
         };
         var env = { cfg: cfg, uid: uid, steps: steps, mount: mount, st: st };
         var player;

@@ -30,11 +30,10 @@
             body: 'HTTP GET에 Upgrade: websocket과 Sec-WebSocket-Key를 붙입니다.',
             from: 0, to: 1, values: ['GET Upgrade', 'HTTP 대기'], flow: 'GET Upgrade: websocket',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'HTTP/1.1', ''],
+                ['프레임', 'GET + Upgrade', '']
+            ]
         },
         {
             key: 'step-1', name: '101 응답', kind: '원리', goal: 0,
@@ -42,11 +41,10 @@
             body: '서버가 키를 검증하고 101 Switching Protocols로 응답합니다.',
             from: 1, to: 0, values: ['101 수신', '프로토콜 전환'], flow: '101 Switching Protocols',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'BROWSER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'HTTP → WebSocket', 'good'],
+                ['프레임', '101 Switching Protocols', '']
+            ]
         },
         {
             key: 'step-2', name: '텍스트 전송', kind: '원리', goal: 0,
@@ -54,11 +52,10 @@
             body: '연결 위에서 텍스트 프레임 OpCode=1을 보냅니다. 클라이언트 프레임은 마스킹합니다.',
             from: 0, to: 1, values: ['TEXT · MASK=1', '수신'], flow: 'TEXT opcode=1 · MASK=1',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'WebSocket', ''],
+                ['프레임', 'TEXT (opcode 1 · MASK 1)', '']
+            ]
         },
         {
             key: 'step-3', name: '서버 푸시', kind: '원리', goal: 1,
@@ -66,11 +63,10 @@
             body: '서버는 새 HTTP 요청 없이 독립적으로 메시지를 보낼 수 있습니다.',
             from: 1, to: 0, values: ['메시지 수신', 'TEXT · MASK=0'], flow: '서버 push · MASK=0',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'BROWSER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'WebSocket', ''],
+                ['프레임', 'TEXT (서버 → 브라우저 · MASK 0)', '']
+            ]
         },
         {
             key: 'step-4', name: 'Ping Pong', kind: '원리', goal: 1,
@@ -78,11 +74,10 @@
             body: 'Ping(0x9)에 Pong(0xA)으로 응답해 연결 생존을 확인합니다.',
             from: 1, to: 0, values: ['Pong 0xA', 'Ping 0x9'], flow: 'Ping 0x9 ↔ Pong 0xA',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', 'BROWSER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'WebSocket', ''],
+                ['프레임', 'Ping 0x9 · Pong 0xA', '']
+            ]
         },
         {
             key: 'step-5', name: '바이너리', kind: '원리', goal: 2,
@@ -90,11 +85,10 @@
             body: 'OpCode=2는 바이너리 프레임입니다. 양쪽이 동시에 송신할 수 있습니다.',
             from: 0, to: 1, values: ['BINARY 0x2', '바이너리 수신'], flow: 'BINARY opcode=2',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'WebSocket', ''],
+                ['프레임', 'BINARY (opcode 2)', '']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -102,11 +96,10 @@
             body: 'Close(0x8), 코드1000을 주고받고 TCP를 닫습니다. 하나의 연결에서 양방향 프레임을 교환했습니다.',
             from: 0, to: 1, values: ['CLOSE 1000', 'CLOSE 응답'], flow: 'Close 0x8 · 1000',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['프로토콜', 'WebSocket 닫힘', ''],
+                ['프레임', 'Close 0x8 · 1000', '']
+            ]
         }
     ];
 
@@ -177,11 +170,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = b.y - 70;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 9, wrap: 180, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -194,11 +186,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 78, text: step.values[i], size: 10, wrap: 145, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

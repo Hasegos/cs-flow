@@ -3,9 +3,9 @@
   "slug": "load-balancer",
   "title": "로드 밸런서",
   "templateName": "load-balancer",
-  "metaDescription": "로드 밸런서 CS 지식 정리 — Round Robin·Least Connection·IP Hash, L4·L7 로드 밸런싱 차이를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "로드 밸런서는 들어오는 네트워크 트래픽을 여러 서버에 분산시켜 고가용성과 성능을 확보하는 장치입니다. Round Robin·Least Connection·IP Hash, L4·L7 로드 밸런싱 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 8,
   "seq": 28,
   "tags": [

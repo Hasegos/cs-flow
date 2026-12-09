@@ -65,8 +65,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '호출 방식은 .proto 파일의 rpc 정의에서 stream 키워드로 정합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'unary', name: '단항', kind: '원리', goal: 1,
@@ -74,8 +73,10 @@
             body: '요청 메시지 1 개를 보내면 응답 메시지 1 개가 돌아옵니다. 일반적인 함수 호출과 같고 가장 흔한 방식입니다. '
                 + '예: 사용자 조회.',
             now: ['SRV'], done: ['CLI'],
-            msgs: [{ lane: 'req', label: '요청', slot: 0.5, a: 0.05, b: 0.45 },
-                   { lane: 'res', label: '응답', slot: 0.5, a: 0.5, b: 0.9 }],
+            msgs: [
+                { lane: 'req', label: '요청', slot: 0.5, a: 0.05, b: 0.45 },
+                { lane: 'res', label: '응답', slot: 0.5, a: 0.5, b: 0.9 }
+            ],
             cap: '단항 (Unary)', frame: '사용자 조회 — 요청 1 · 응답 1', frames: 0, bytes: false,
             hud: [
                 ['호출 방식', '단항', ''],
@@ -92,10 +93,12 @@
             body: '요청 1 개에 서버가 응답 메시지를 여러 개 이어서 보냅니다. 서버가 보내는 흐름이 끝날 때까지 연결이 유지됩니다. '
                 + '예: 시세 구독.',
             now: ['CLI'], done: ['SRV'],
-            msgs: [{ lane: 'req', label: '요청', slot: 0.5, a: 0.05, b: 0.35 },
-                   { lane: 'res', label: '응답 1', slot: 0.18, a: 0.35, b: 0.7 },
-                   { lane: 'res', label: '응답 2', slot: 0.5, a: 0.5, b: 0.85 },
-                   { lane: 'res', label: '응답 3', slot: 0.82, a: 0.65, b: 1 }],
+            msgs: [
+                { lane: 'req', label: '요청', slot: 0.5, a: 0.05, b: 0.35 },
+                { lane: 'res', label: '응답 1', slot: 0.18, a: 0.35, b: 0.7 },
+                { lane: 'res', label: '응답 2', slot: 0.5, a: 0.5, b: 0.85 },
+                { lane: 'res', label: '응답 3', slot: 0.82, a: 0.65, b: 1 }
+            ],
             cap: '서버 스트리밍', frame: '시세 구독 — 요청 1 · 응답 3', frames: 0, bytes: false,
             hud: [
                 ['호출 방식', '서버 스트리밍', ''],
@@ -111,10 +114,12 @@
             title: '클라이언트 스트리밍 — 요청이 이어집니다',
             body: '클라이언트가 요청 메시지를 여러 개 이어서 보내고, 서버는 다 받은 뒤 응답 1 개를 돌려줍니다. 예: 파일 업로드.',
             now: ['SRV'], done: ['CLI'],
-            msgs: [{ lane: 'req', label: '요청 1', slot: 0.18, a: 0, b: 0.35 },
-                   { lane: 'req', label: '요청 2', slot: 0.5, a: 0.15, b: 0.5 },
-                   { lane: 'req', label: '요청 3', slot: 0.82, a: 0.3, b: 0.65 },
-                   { lane: 'res', label: '응답', slot: 0.5, a: 0.7, b: 1 }],
+            msgs: [
+                { lane: 'req', label: '요청 1', slot: 0.18, a: 0, b: 0.35 },
+                { lane: 'req', label: '요청 2', slot: 0.5, a: 0.15, b: 0.5 },
+                { lane: 'req', label: '요청 3', slot: 0.82, a: 0.3, b: 0.65 },
+                { lane: 'res', label: '응답', slot: 0.5, a: 0.7, b: 1 }
+            ],
             cap: '클라이언트 스트리밍', frame: '파일 업로드 — 요청 3 · 응답 1', frames: 0, bytes: false,
             hud: [
                 ['호출 방식', '클라이언트 스트리밍', ''],
@@ -131,12 +136,14 @@
             body: '양쪽이 각자 메시지 흐름을 독립적으로 주고받습니다. 한쪽이 보내기를 끝낼 때까지 기다릴 필요가 없습니다. '
                 + '예: 채팅.',
             now: ['CLI', 'SRV'], done: [],
-            msgs: [{ lane: 'req', label: '요청 1', slot: 0.18, a: 0, b: 0.4 },
-                   { lane: 'req', label: '요청 2', slot: 0.5, a: 0.25, b: 0.65 },
-                   { lane: 'req', label: '요청 3', slot: 0.82, a: 0.5, b: 0.9 },
-                   { lane: 'res', label: '응답 1', slot: 0.18, a: 0.1, b: 0.5 },
-                   { lane: 'res', label: '응답 2', slot: 0.5, a: 0.35, b: 0.75 },
-                   { lane: 'res', label: '응답 3', slot: 0.82, a: 0.6, b: 1 }],
+            msgs: [
+                { lane: 'req', label: '요청 1', slot: 0.18, a: 0, b: 0.4 },
+                { lane: 'req', label: '요청 2', slot: 0.5, a: 0.25, b: 0.65 },
+                { lane: 'req', label: '요청 3', slot: 0.82, a: 0.5, b: 0.9 },
+                { lane: 'res', label: '응답 1', slot: 0.18, a: 0.1, b: 0.5 },
+                { lane: 'res', label: '응답 2', slot: 0.5, a: 0.35, b: 0.75 },
+                { lane: 'res', label: '응답 3', slot: 0.82, a: 0.6, b: 1 }
+            ],
             cap: '양방향 스트리밍', frame: '채팅 — 서로 기다리지 않음', frames: 0, bytes: false,
             hud: [
                 ['호출 방식', '양방향 스트리밍', ''],
@@ -292,9 +299,9 @@
                 }
             }
 
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: CAP_Y, text: step.cap, size: 10, bold: true, wrap: 540
-            }), 'label');
+            });
             if (step.frame) k.text(svg, {
                 x: 0, y: SUB_Y, text: step.frame, size: 9, dim: true, wrap: 540
             });
@@ -304,10 +311,10 @@
                     x: BYTES_X, y: JSON_Y - 26, anchor: 'start', text: 'JSON 23 바이트', size: 9,
                     bold: true, dim: true
                 });
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: BYTES_X, y: PB_Y - 26, anchor: 'start', text: 'Protobuf 8 바이트', size: 9,
                     bold: true, tone: 'ok'
-                }), 'label');
+                });
                 for (var b = 0; b < JSON_LEN; b++) {
                     k.cell(svg, {
                         x: BYTES_X + b * BYTE_GAP, y: JSON_Y - 8, w: BYTE_W, h: 16, r: 2,

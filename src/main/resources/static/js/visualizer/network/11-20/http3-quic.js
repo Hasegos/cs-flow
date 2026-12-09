@@ -44,8 +44,7 @@
                 ['첫 응답까지', '비교 전', ''],
                 ['핸드셰이크', '—', ''],
                 ['RTT', '50 ms', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'tcp-tls', name: 'TCP + TLS', kind: '원리', goal: 0,
@@ -62,8 +61,7 @@
             deltas: [
                 ['+', 'TCP 1 RTT'],
                 ['+', 'TLS 1 RTT']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'quic', name: 'QUIC', kind: '원리', goal: 0,
@@ -79,8 +77,7 @@
             ],
             deltas: [
                 ['~', '핸드셰이크: 2 RTT → 1 RTT']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'zero-rtt', name: '0-RTT', kind: '트레이드오프', goal: 0,
@@ -96,8 +93,7 @@
             deltas: [
                 ['~', '첫 응답: 100ms → 50ms'],
                 ['-', '재전송 공격 위험 — 안전한 요청에만']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'loss', name: '패킷 유실', kind: '함정', goal: 1,
@@ -249,13 +245,12 @@
                             x: cx, y: y + SEG_H / 2 + 18, text: RTT + 'ms', size: 10, dim: idle
                         });
                     });
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: RES_X, y: y, anchor: 'start',
                         text: '첫 응답 ' + RTT * row.segs.length + 'ms',
                         size: 10.5, bold: rowState === 'now', tone: idle ? undefined : 'ok',
                         dim: idle
                     });
-                    if (rowState === 'now') k.mark(label, 'label');
                 });
             } else if (step.mode === 'loss') {
                 capY = 128;
@@ -300,11 +295,11 @@
                     text: 'TCP 대기 ' + waitCount('tcp', step.lvl) + ' 개',
                     size: 9.5, bold: true, tone: 'bad'
                 });
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: QUIC_CX, y: PK_Y0 + 2 * PK_DY + 46,
                     text: 'QUIC 대기 ' + waitCount('quic', step.lvl) + ' 개',
                     size: 9.5, bold: true, tone: 'ok'
-                }), 'label');
+                });
             } else {
                 capY = 196;
                 k.link(svg, {
@@ -329,10 +324,10 @@
                     k.text(svg, { x: n[1], y: 2 - rise, text: n[2], size: 10.5, bold: true });
                 });
                 k.text(svg, { x: -250, y: 120, text: 'Wi-Fi 192.0.2.10', size: 8.5, dim: true });
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: -250, y: 150, text: '→ LTE 198.51.100.30', size: 8.5, bold: true,
                     tone: 'warn'
-                }), 'label');
+                });
                 k.text(svg, {
                     x: 0, y: -84, text: 'TCP : 주소 바뀜 → 끊김', size: 8.5, bold: true, tone: 'bad',
                     plate: true, wrap: 380
@@ -343,7 +338,7 @@
                 });
             }
 
-            k.mark(k.text(svg, { x: 0, y: capY, text: step.cap, size: 9.5, bold: true }), 'label');
+            k.text(svg, { x: 0, y: capY, text: step.cap, size: 9.5, bold: true });
             if (step.frame) k.text(svg, {
                 x: 0, y: capY + 38, text: step.frame, size: 9.5, dim: true, wrap: 640
             });

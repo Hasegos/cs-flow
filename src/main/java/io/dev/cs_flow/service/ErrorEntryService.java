@@ -1,22 +1,24 @@
 package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.exception.NotFoundException;
+import io.dev.cs_flow.common.util.BreadcrumbLd;
+import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.SearchPatterns;
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ContentError;
 import io.dev.cs_flow.dto.ErrorCategoryCount;
+import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.dto.SideNavItem;
 import io.dev.cs_flow.dto.ErrorEntrySummary;
 import io.dev.cs_flow.dto.ErrorEntryView;
 import io.dev.cs_flow.dto.TopicSearchCondition;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -28,8 +30,8 @@ import java.util.TreeMap;
 /**
  * 에러 사전 관련 비즈니스 로직을 처리하는 서비스.
  * <p>
- * 콘텐츠 JSON({@link ContentStore})에서 항목 단건 조회, 에러 문자열 검색, 검색 결과 요약 문구,
- * TechArticle JSON-LD 생성 기능을 제공한다. 검증되지 않은 항목은 JSON-LD를 만들지 않는다.
+ * 콘텐츠 JSON({@link ContentStore})에서 항목 단건 조회, 에러 문자열 검색, 분류 집계와 왼쪽 목차,
+ * 목록 · 항목 페이지의 head 메타와 TechArticle JSON-LD 생성 기능을 제공한다. 검증되지 않은 항목은 JSON-LD를 만들지 않는다.
  * </p>
  */
 @Slf4j
@@ -38,6 +40,7 @@ import java.util.TreeMap;
 public class ErrorEntryService {
 
     private static final int DESCRIPTION_MESSAGE_MAX = 90;
+    private static final String ERRORS_URL = SiteUrls.BASE + "/errors";
 
     private final ContentStore contentStore;
     private final ObjectMapper objectMapper;
@@ -50,27 +53,9 @@ public class ErrorEntryService {
      * @throws NotFoundException 해당 slug의 항목이 없을 경우
      */
     public ErrorEntryView getEntry(String slug) {
-        log.info("에러 항목 단건 조회 - slug: {}", slug);
+        log.debug("에러 항목 단건 조회 - slug: {}", slug);
         return contentStore.errorEntry(slug)
                 .orElseThrow(() -> new NotFoundException("존재하지 않는 에러 항목입니다. slug: " + slug));
-    }
-
-    /**
-     * 분류와 검색어에 맞는 항목 목록을 페이지 단위로 조회한다. 조건이 없으면 전체를 최신 등록 순으로 돌려준다.
-     *
-     * @param category  분류 slug, 전체면 null
-     * @param condition 검색 조건 (검색어만 사용, 소문자·공백 제거 부분 일치)
-     * @param page      페이지 번호 (0-based)
-     * @param size      페이지 크기
-     * @return 항목 Page 객체
-     */
-    public Page<ErrorEntryView> search(String category, TopicSearchCondition condition, int page, int size) {
-        log.info("에러 항목 목록 조회 - category: {}, condition: {}, page: {}, size: {}", category, condition, page, size);
-        List<ErrorEntryView> matched = searchAll(category, condition);
-        Pageable pageable = PageRequest.of(page, size);
-        int from = (int) Math.min(pageable.getOffset(), matched.size());
-        int to = Math.min(from + size, matched.size());
-        return new PageImpl<>(matched.subList(from, to), pageable, matched.size());
     }
 
     /**
@@ -109,7 +94,7 @@ public class ErrorEntryService {
     }
 
     /**
-     * 분류별 항목 수를 항목이 많은 분류부터 조회한다. 목록 화면의 분류 칩과 sitemap에 쓴다.
+     * 분류별 항목 수를 항목이 많은 분류부터 조회한다. 왼쪽 분류 목차, 분류 조회, sitemap에 쓴다.
      *
      * @return 분류별 항목 수 목록, 항목이 없으면 빈 리스트 반환
      */
@@ -129,13 +114,6 @@ public class ErrorEntryService {
                 .toList();
     }
 
-    /**
-     * 분류 slug에 해당하는 분류의 항목 수를 조회한다.
-     *
-     * @param category 분류 slug
-     * @return 해당 분류의 항목 수
-     * @throws NotFoundException 항목이 하나도 없는 분류일 경우
-     */
     /**
      * 왼쪽 목차에 쓸 분류 목록을 만든다. 맨 앞에 전체가 오고 그 뒤로 항목이 많은 분류 순이다.
      * <p>
@@ -165,15 +143,70 @@ public class ErrorEntryService {
     /**
      * 분류 하나의 항목 수와 이름을 돌려준다.
      *
-     * @param category 분류 슬러그
-     * @return 분류별 집계
+     * @param category 분류 slug, 전체 목록이면 null
+     * @return 분류별 집계, 분류가 null 이면 null
      * @throws NotFoundException 없는 분류일 때
      */
     public ErrorCategoryCount getCategory(String category) {
+        if (category == null) {
+            return null;
+        }
         return getCategories().stream()
                 .filter(c -> c.category().equals(category))
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("존재하지 않는 에러 분류입니다. category: " + category));
+    }
+
+    /**
+     * 목록 페이지의 사이트 안 경로를 만든다.
+     *
+     * @param category 분류 slug, 전체 목록이면 null
+     * @return {@code /errors} 또는 {@code /errors/category/{분류}}
+     */
+    public String listPath(String category) {
+        return category == null ? "/errors" : "/errors/category/" + category;
+    }
+
+    /**
+     * 목록 페이지의 head 메타를 만든다. 검색어로 거른 목록과 색인하지 않는 분류는 색인에서 뺀다.
+     *
+     * @param current   현재 분류, 전체 목록이면 null
+     * @param condition 검색 조건
+     * @return 페이지 메타
+     */
+    public PageMeta listMeta(ErrorCategoryCount current, TopicSearchCondition condition) {
+        String canonicalUrl = SiteUrls.BASE + listPath(current == null ? null : current.category());
+        List<BreadcrumbLd.Crumb> crumbs = new ArrayList<>(List.of(new BreadcrumbLd.Crumb("에러 사전", ERRORS_URL)));
+        String title;
+        String description;
+        if (current == null) {
+            title = "에러 메시지 사전 | CS Flow";
+            description = "에러 메시지 원문으로 찾는 원인과 해결 방법. 발생 환경과 근거 링크를 함께 정리하고, "
+                    + "직접 재현해 검증한 항목만 표시합니다.";
+        } else {
+            crumbs.add(new BreadcrumbLd.Crumb(current.label(), canonicalUrl));
+            title = current.label() + " 에러 메시지 모음 | CS Flow 에러 사전";
+            description = current.label() + " 에러 메시지 " + current.total()
+                    + "개의 원인과 해결 방법. 발생 환경과 근거 링크를 함께 정리하고, 직접 재현해 검증한 항목은 검증됨으로 표시합니다.";
+        }
+        String ogImage = OgImages.url("errors", current == null ? "_index" : "_category-" + current.category());
+        boolean noindex = condition.isFiltered() || (current != null && !current.indexable());
+        return new PageMeta(title, description, canonicalUrl, ogImage, BreadcrumbLd.build(crumbs), null, noindex);
+    }
+
+    /**
+     * 항목 페이지의 head 메타를 만든다. 검증되지 않은 항목은 색인에서 빼고 본문 JSON-LD 를 만들지 않는다.
+     *
+     * @param entry 대상 항목
+     * @return 페이지 메타
+     */
+    public PageMeta detailMeta(ErrorEntryView entry) {
+        String canonicalUrl = ERRORS_URL + "/" + URLEncoder.encode(entry.slug(), StandardCharsets.UTF_8);
+        String breadcrumbLd = BreadcrumbLd.build(List.of(
+                new BreadcrumbLd.Crumb("에러 사전", ERRORS_URL),
+                new BreadcrumbLd.Crumb(entry.title(), canonicalUrl)));
+        return new PageMeta(entry.shortTitle() + " 해결 | CS Flow", describe(entry), canonicalUrl,
+                OgImages.url("errors", entry.slug()), breadcrumbLd, buildLdJson(entry, canonicalUrl), !entry.verified());
     }
 
     /**
@@ -182,7 +215,7 @@ public class ErrorEntryService {
      * @param entry 대상 항목
      * @return 검색 결과에 보일 한 문장
      */
-    public String describe(ErrorEntryView entry) {
+    private String describe(ErrorEntryView entry) {
         String firstLine = entry.errorMessage().strip().lines().findFirst().orElse("").strip();
         if (firstLine.length() > DESCRIPTION_MESSAGE_MAX) {
             firstLine = firstLine.substring(0, DESCRIPTION_MESSAGE_MAX) + "…";
@@ -197,15 +230,11 @@ public class ErrorEntryService {
      * @param canonicalUrl 항목 페이지 canonical URL
      * @return JSON-LD 문자열, 검증되지 않았거나 직렬화에 실패하면 null
      */
-    public String buildLdJson(ErrorEntryView entry, String canonicalUrl) {
+    private String buildLdJson(ErrorEntryView entry, String canonicalUrl) {
         if (!entry.verified()) {
             return null;
         }
-        Map<String, Object> publisher = Map.of(
-                "@type", "Organization",
-                "name", "CS Flow",
-                "url", "https://csflow.kr"
-        );
+        Map<String, Object> publisher = SiteUrls.organization();
         LocalDate modified = entry.verifiedOn() != null ? entry.verifiedOn() : entry.createdOn();
         Map<String, Object> ld = new LinkedHashMap<>();
         ld.put("@context", "https://schema.org");

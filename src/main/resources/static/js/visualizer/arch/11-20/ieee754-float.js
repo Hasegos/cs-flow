@@ -12,7 +12,6 @@
 
     var BITS = '01000001010001100000000000000000';
     var SIGN_N = 1, EXP_N = 8, MANT_N = 23;
-    var VALUE = 12.375;
     var BW = 21, BGAP = 2.5;
     var ROW_BIT = -170;
 
@@ -45,8 +44,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '부동소수점은 수를 "부호 × 가수 × 2의 거듭제곱" 꼴로 나눠 담습니다. 과학적 표기법과 같은 생각입니다.'
-            },
-            value: 0
+            }
         },
         {
             key: 'sign', name: '부호', kind: '원리', goal: 0,
@@ -61,8 +59,7 @@
             ],
             deltas: [
                 ['~', '부호: — → +1']
-            ],
-            value: 0
+            ]
         },
         {
             key: 'exp', name: '지수', kind: '원리', goal: 1,
@@ -83,8 +80,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '빼지 않고 그대로 두면 지수를 음수로 쓸 수 없습니다. 127 을 더해 저장하고 읽을 때 빼는 방식입니다.'
-            },
-            value: 0
+            }
         },
         {
             key: 'mant', name: '가수', kind: '원리', goal: 2,
@@ -100,8 +96,7 @@
             deltas: [
                 ['~', '가수: — → 1.546875'],
                 ['+', '적지 않은 1 비트만큼 정밀도를 벌었다']
-            ],
-            value: 0
+            ]
         },
         {
             key: 'value', name: '값', kind: '원리', goal: 3,
@@ -122,16 +117,9 @@
                 kind: 'warn',
                 title: '함정',
                 body: '10진 소수 0.1 은 2진수로 무한히 반복됩니다. 유한한 비트에는 가장 가까운 값만 담기므로 오차가 생깁니다.'
-            },
-            value: VALUE
+            }
         }
     ];
-
-    var FOCUS = '-400 -250 800 620';
-
-    STEPS.forEach(function (st) {
-        st.focus = FOCUS;
-    });
 
     /**
      * i 번째 비트 칸의 가운데 x.
@@ -163,8 +151,6 @@
         aspect: 1.25,
         goals: GOALS,
         steps: STEPS,
-        countIndex: 2,
-        countUnit: '',
         legend: [
             { tone: 'bad', text: '부호 1비트' },
             { tone: 'accent', text: '지수 8비트' },

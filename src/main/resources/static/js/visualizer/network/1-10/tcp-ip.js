@@ -30,11 +30,10 @@
             body: '클라이언트 ISN=100으로 SYN을 전송합니다. SYN은 순서 번호 하나를 소비합니다.',
             from: 0, to: 1, values: ['SYN_SENT', 'LISTEN'], flow: 'SYN seq=100',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['클라이언트', 'SYN_SENT', ''],
+                ['서버', 'LISTEN', '']
+            ]
         },
         {
             key: 'step-1', name: 'SYN ACK', kind: '원리', goal: 0,
@@ -42,11 +41,10 @@
             body: '서버 ISN=300과 ack=101을 보냅니다.',
             from: 1, to: 0, values: ['SYN_SENT', 'SYN_RECEIVED'], flow: 'SYN ACK seq=300 ack=101',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'CLIENT', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['클라이언트', 'SYN_SENT', ''],
+                ['서버', 'SYN_RECEIVED', '']
+            ]
         },
         {
             key: 'step-2', name: 'ACK', kind: '원리', goal: 0,
@@ -54,11 +52,10 @@
             body: '클라이언트 seq=101,ack=301로 답하면 양쪽 연결이 수립됩니다.',
             from: 0, to: 1, values: ['ESTABLISHED', 'ESTABLISHED'], flow: 'ACK seq=101 ack=301',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['클라이언트', 'ESTABLISHED', 'good'],
+                ['서버', 'ESTABLISHED', 'good']
+            ]
         },
         {
             key: 'step-3', name: 'FIN', kind: '원리', goal: 1,
@@ -66,11 +63,10 @@
             body: '데이터 없이 종료하는 예시입니다. 클라이언트 FIN seq=101을 보냅니다.',
             from: 0, to: 1, values: ['FIN_WAIT_1', 'ESTABLISHED'], flow: 'FIN seq=101',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['클라이언트', 'FIN_WAIT_1', ''],
+                ['서버', 'ESTABLISHED', '']
+            ]
         },
         {
             key: 'step-4', name: 'FIN 확인', kind: '원리', goal: 1,
@@ -78,11 +74,10 @@
             body: '서버는 ack=102로 확인합니다. 서버의 송신 방향은 아직 열려 있습니다.',
             from: 1, to: 0, values: ['FIN_WAIT_2', 'CLOSE_WAIT'], flow: 'ACK ack=102',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', 'CLIENT', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['클라이언트', 'FIN_WAIT_2', ''],
+                ['서버', 'CLOSE_WAIT', '']
+            ]
         },
         {
             key: 'step-5', name: '서버 FIN', kind: '원리', goal: 2,
@@ -90,11 +85,10 @@
             body: '서버도 종료해 FIN seq=301을 보내고 LAST_ACK에서 기다립니다.',
             from: 1, to: 0, values: ['FIN_WAIT_2', 'LAST_ACK'], flow: 'FIN seq=301',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', 'CLIENT', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['클라이언트', 'FIN_WAIT_2', ''],
+                ['서버', 'LAST_ACK', '']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -102,11 +96,10 @@
             body: '클라이언트는 ack=302를 보내 TIME_WAIT, 서버는 CLOSED가 됩니다. 마지막 ACK 유실과 지연 세그먼트에 대비합니다.',
             from: 0, to: 1, values: ['TIME_WAIT → CLOSED', 'CLOSED'], flow: 'ACK ack=302',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', 'SERVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['클라이언트', 'TIME_WAIT → CLOSED', ''],
+                ['서버', 'CLOSED', '']
+            ]
         }
     ];
 
@@ -188,11 +181,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = b.y - 70;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 10, wrap: 180, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -205,11 +197,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 11, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 88, text: step.values[i], size: 10, wrap: 200, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

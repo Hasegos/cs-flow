@@ -3,9 +3,9 @@
   "slug": "bloom-filter",
   "title": "블룸 필터",
   "templateName": "bloom-filter",
-  "metaDescription": "블룸 필터 CS 지식 정리 — 여러 해시 함수와 비트 배열로 집합 소속 여부를 확률적으로 판별하는 원리를 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "블룸 필터는 여러 해시 함수와 비트 배열로 \"이 값이 집합에 있는가\"를 적은 메모리로 확률적으로 판별하는 자료구조입니다. 거짓 양성은 있어도 거짓 음성은 없는 이유를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 17,
   "seq": 97,
   "tags": [

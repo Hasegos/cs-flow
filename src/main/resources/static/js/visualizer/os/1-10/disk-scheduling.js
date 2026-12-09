@@ -50,7 +50,7 @@
                 title: '핵심',
                 body: '디스크 접근 시간의 대부분은 헤드를 옮기는 탐색 시간(seek)입니다.'
             },
-            value: 0, wide: true
+            value: 0
         },
         {
             key: 'fcfs', name: 'FCFS', kind: '원리', goal: 1,
@@ -138,8 +138,8 @@
                 + '계열이 균형 잡힌 선택입니다.',
             algo: 4,
             hud: [
-                ['가장 짧은 이동', 'SSTF', 'good'],
-                ['가장 긴 이동', 'FCFS', 'bad'],
+                ['가장 긴 이동', 'FCFS 640 트랙', 'bad'],
+                ['가장 짧은 이동', '236 트랙 (SSTF)', 'good'],
                 ['굶음 없음', 'SCAN 계열', '']
             ],
             deltas: [
@@ -151,7 +151,7 @@
                 title: '핵심',
                 body: '짧은 평균 이동과 공정성은 동시에 얻기 어려운 트레이드오프입니다.'
             },
-            value: 236, wide: true
+            value: 236
         }
     ];
 
@@ -265,9 +265,8 @@
                 y = TOP + row * ROW;
                 pts.push({ x: x, y: y });
                 if (i) {
-                    var a = pts[i - 1], jump = step.algo === 3 && seq[
-                        i - 1
-                    ] === 199 && seq[i] === 0;
+                    var a = pts[i - 1];
+                    var jump = step.algo === 3 && seq[i - 1] === 199 && seq[i] === 0;
                     var right = x > a.x, vertical = x === a.x;
                     var progress = k.seg(t, (i - 1) / (seq.length - 1), i / (seq.length - 1));
                     k.link(svg, {

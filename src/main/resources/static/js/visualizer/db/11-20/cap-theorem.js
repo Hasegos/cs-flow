@@ -41,8 +41,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '노드를 여러 대 두는 순간 노드 사이 연결이 끊길 가능성을 설계에 넣어야 합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'sync', name: '정상 복제', kind: '원리', goal: 0,
@@ -135,7 +134,7 @@
             }
         },
         {
-            key: 'ap', name: 'AP 선택', kind: '트레이드오프', goal: 3,
+            key: 'ap', name: 'AP 선택', kind: '트레이드오프', goal: 2,
             title: 'AP: B 가 오래된 값으로 응답합니다',
             body: 'B 는 가진 <code>x = 2</code> 를 바로 돌려줍니다. 요청에 응답했으니 가용성은 지켜지지만, A 에 이미 쓰인 최신값 '
                 + '<code>x = 3</code> 과 다른 값을 읽었으므로 일관성은 양보한 것입니다. 복구 뒤에는 충돌을 풀어 같은 값으로 수렴시킵니다.',
@@ -232,12 +231,11 @@
                 if (live) {
                     var msg = asked ? step.req : step.resp;
                     var tw = k.textW(msg.text, 9.5);
-                    var lab = k.text(svg, {
+                    k.text(svg, {
                         x: (x1 + x2) / 2 + side * (tw / 2 + 24), y: (y1 + y2) / 2,
                         text: msg.text, size: 9.5, bold: true, tone: asked ? 'accent' : msg.tone,
                         plate: true
                     });
-                    if (out && step.hot === 'C') k.mark(lab, 'label');
                 }
             });
 
@@ -268,20 +266,17 @@
                     x: n.cx - lw / 2, y: ly, w: lw, h: lh, r: 4, tone: tone,
                     state: on ? 'now' : 'done'
                 });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.cx, y: ly + lh / 2, text: str, size: 9.5, bold: true
                 });
-                if ((step.resp || (prev && (prev.a !== step.a || prev.b !== step.b)))
-                    && !on) k.mark(label, 'label');
             });
 
             var below = NODE[0].cy + NODE[0].hh + NODE[0].body + 34 + k.textW('가', 9.5) * 1.9 + 34;
             if (step.ask) {
-                var choice = k.text(svg, {
+                k.text(svg, {
                     x: 0, y: below, text: '거절하면 CP · 오래된 값을 주면 AP',
                     size: 9, bold: true, tone: 'warn', plate: true
                 });
-                k.mark(choice, 'label');
             }
             if (step.both) {
                 k.text(svg, {

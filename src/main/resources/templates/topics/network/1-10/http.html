@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">HTTP | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">HTTP | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -132,6 +134,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>REST vs GraphQL</strong> — REST는 URL 자원 중심으로 HTTP 메서드를 활용합니다. GraphQL은 단일 엔드포인트에서 클라이언트가 필요한 데이터 형태를 쿼리로 요청합니다. Over-fetching과 Under-fetching 문제를 해결하지만 캐싱이 복잡합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① HTTP/1.1 이 요청과 응답을 한 줄로 처리해 생기는 대기<br>② HTTP/2 가 한 연결에서 스트림을 동시에 보내는 방식<br>③ 같은 리소스 세 개가 3 왕복에서 1 왕복으로 줄어드는 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

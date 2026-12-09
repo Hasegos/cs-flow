@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">버스 구조 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">버스 구조 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -11,7 +11,7 @@
     <th:block th:replace="~{fragments/header :: header}"></th:block>
 
     <main>
-        <!-- 히어로 -->
+        <!-- hero -->
         <section class="topic-hero">
             <div class="topic-hero__bg-grid"></div>
             <div class="topic-hero__glow"></div>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -140,6 +142,10 @@
                             <span class="overview-point__dot"></span>
                             <span><strong>PCIe / USB</strong> — PCIe, SATA 같은 현대 연결은 직렬 점대점 방식이고, USB도 직렬 연결입니다. 병렬 공유 버스와 달리 장치마다 전용 경로를 갖는 구조가 많습니다.</span>
                         </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 주소 · 데이터 · 제어 버스가 각각 무엇을 나르는지<br>② 한 번의 전송에 세 버스가 함께 쓰인다는 것<br>③ 경로를 나눠 쓰기 때문에 중재가 필요한 이유<br>④ DMA 가 사용권을 받아 직접 옮기는 과정<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                        </div>
                     </div>
 
 
@@ -238,7 +244,7 @@
                 </div>
             </div>
 
-            <!-- 탭 2: 작동 원리 (시각화) -->
+            <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
                 <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">

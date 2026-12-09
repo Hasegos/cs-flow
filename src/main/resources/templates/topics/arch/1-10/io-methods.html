@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">I/O 방식 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">I/O 방식 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -63,7 +65,7 @@
             </div>
         </section>
 
-        <!-- tab nav -->
+        <!-- 탭 네비게이션 -->
         <nav class="topic-tabs">
             <div class="topic-tabs__inner">
                 <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
@@ -72,7 +74,7 @@
             </div>
         </nav>
 
-        <!-- tab content -->
+        <!-- 탭 콘텐츠 -->
         <div class="topic-content">
 
             <!-- 탭 1: 큰 그림 -->
@@ -138,6 +140,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>버스 중재 (Bus Arbitration)</strong> — CPU와 DMA가 동시에 버스를 요청할 때 DMA 컨트롤러가 버스 사용 권한을 중재합니다. DMA 완료 후 CPU에 버스가 반환됩니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 장치가 느려서 생기는 문제와 폴링의 낭비<br>② 인터럽트가 기다리는 시간을 돌려주는 방식<br>③ DMA 가 데이터 이동까지 가져가는 구조<br>④ 세 방식이 CPU 를 얼마나 쓰는지의 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -237,7 +243,7 @@
                 </div>
             </div>
 
-            <!-- 탭 2: 작동 원리 (시각화) -->
+            <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
                 <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">

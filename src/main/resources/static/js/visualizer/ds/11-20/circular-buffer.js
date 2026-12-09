@@ -40,8 +40,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '쓰기와 읽기는 인덱스 하나를 한 칸 옮기는 일이라 둘 다 O(1) 입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'enqueue', name: 'enqueue', kind: '원리', goal: 0,
@@ -176,8 +175,7 @@
             deltas: [
                 ['+', '칸 8 개를 모두 사용'],
                 ['-', 'size 갱신에 동기화 필요']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -337,11 +335,10 @@
             }
             var capH = (k.textW(step.cap, 10) > CAP_WRAP ? 2 : 1) * k.textW('가', 10) * 1.25;
             var cap2H = (k.textW(step.cap2, 8.5) > CAP_WRAP ? 2 : 1) * k.textW('가', 8.5) * 1.25;
-            var cap = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: CAP_Y + capH / 2, text: step.cap, size: 10, bold: true, wrap: CAP_WRAP,
                 tone: step.amb ? 'bad' : 'accent'
             });
-            k.mark(cap, 'label');
             k.text(svg, {
                 x: 0, y: CAP_Y + capH + 6 + cap2H / 2, text: step.cap2, size: 8.5, dim: true,
                 wrap: CAP_WRAP

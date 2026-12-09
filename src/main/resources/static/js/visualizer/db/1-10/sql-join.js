@@ -25,7 +25,11 @@
     var TOP = -120, RES_Y = 70;
     var NULL_ROW = '지우 | NULL';
     var INNER_ROWS = ['민준 | 101', '민준 | 102', '서연 | 103'];
-    var GOALS = ['사용자 키와 주문 키의 대응', 'INNER와 LEFT의 결과 차이', '1:N 중복과 CROSS의 행 수'];
+    var GOALS = [
+        '사용자 키와 주문 키의 대응',
+        'INNER와 LEFT의 결과 차이',
+        '1:N 중복과 CROSS의 행 수'
+    ];
 
     var STEPS = [
         {
@@ -36,11 +40,10 @@
             hotLinks: [], rows: [], rowsNew: 0, resultState: 'idle',
             caption: 'ON users.id = orders.user_id', head: '결과 (아직 비어 있음)',
             hud: [
-                ['단계', '1', ''],
+                ['연결 조건', 'USERS.id = ORDERS.user_id', ''],
                 ['대상', 'USERS · ORDERS', ''],
-                ['진행', '키로 연결', '']
-            ],
-            wide: true
+                ['결과 행', '—', '']
+            ]
         },
         {
             key: 'match', name: '첫 사용자', kind: '원리', goal: 0,
@@ -50,9 +53,9 @@
             hotLinks: [0, 1], rows: [], rowsNew: 0, resultState: 'idle',
             caption: 'id=1 → 주문 101, 102 두 건', head: '결과 (아직 비어 있음)',
             hud: [
-                ['단계', '2', ''],
+                ['연결 조건', 'id=1 → 주문 101, 102', ''],
                 ['대상', '민준', ''],
-                ['진행', '1 대 2 대응', '']
+                ['결과 행', '—', '']
             ]
         },
         {
@@ -63,7 +66,7 @@
             hotLinks: [0, 1, 2], rows: INNER_ROWS, rowsNew: 0, resultState: 'now',
             caption: 'INNER JOIN — 짝이 있는 행만', head: '결과 3행', note: '지우는 짝이 없어 빠짐',
             hud: [
-                ['단계', '3', ''],
+                ['조인', 'INNER', ''],
                 ['대상', '결과', ''],
                 ['결과 행', '3', 'good']
             ]
@@ -76,7 +79,7 @@
             hotLinks: [], rows: INNER_ROWS.concat([NULL_ROW]), rowsNew: 3, resultState: 'done',
             caption: 'LEFT JOIN — 왼쪽 행은 모두 남김', head: '결과 4행', note: '짝이 없으면 NULL',
             hud: [
-                ['단계', '4', ''],
+                ['조인', 'LEFT', ''],
                 ['대상', '결과', ''],
                 ['결과 행', '4', 'good']
             ]
@@ -89,9 +92,9 @@
             hotLinks: [], cross: true, rows: [], rowsNew: 0, resultState: 'now',
             caption: 'CROSS JOIN — 조건 없이 모든 조합', head: '결과 9행 (3 × 3)',
             hud: [
-                ['단계', '5', ''],
+                ['조인', 'CROSS', ''],
                 ['대상', '결과', ''],
-                ['결과 행', '9', 'warn']
+                ['결과 행', '9 (3 × 3)', 'warn']
             ]
         },
         {
@@ -102,11 +105,10 @@
             hotLinks: [], rows: [], rowsNew: 0, resultState: 'done', bars: true,
             caption: 'JOIN 종류마다 결과 행 수가 다릅니다', head: '결과 행 수 비교',
             hud: [
-                ['단계', '6', ''],
+                ['조인', 'INNER 3 · LEFT 4 · CROSS 9', ''],
                 ['대상', '결과', ''],
-                ['진행', '결과 행 수', '']
-            ],
-            wide: true
+                ['1:N', '부모 행이 반복됨', 'warn']
+            ]
         }
     ];
 
@@ -206,24 +208,22 @@
                 });
             });
 
-            var cap = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: RES_Y - 28, text: s.caption, size: 10, bold: true, tone: 'accent',
                 plate: true
             });
-            k.mark(cap, 'label');
 
             slot(svg, k, RES_X, RES_Y, RES_W, s.head, s.resultState === 'idle' ? 'idle' : 'done',
                 { head: true, tone: s.cross ? 'warn' : 'calm' });
             s.rows.forEach(function (row, i) {
                 var fresh = i >= s.rowsNew;
                 var isNull = row === NULL_ROW;
-                var made = slot(svg, k, RES_X, RES_Y + RH + 6 + i * PITCH, RES_W, row,
+                slot(svg, k, RES_X, RES_Y + RH + 6 + i * PITCH, RES_W, row,
                     fresh && s.resultState === 'now' ? 'now' : (isNull ? 'now' : 'done'),
                     {
                         tone: isNull ? 'warn' : (fresh ? 'accent' : 'calm'),
                         textTone: isNull ? 'warn' : undefined
                     });
-                if (fresh || isNull) k.mark(made, 'label');
             });
             if (s.note) {
                 k.text(svg, {
@@ -238,10 +238,10 @@
                         var x = -(3 * gw + 2 * gap) / 2 + o * (gw + gap);
                         var y = RES_Y + RH + 6 + u * PITCH;
                         k.cell(svg, { x: x, y: y, w: gw, h: RH, r: 5, tone: 'warn', state: 'now' });
-                        k.mark(k.text(svg, {
+                        k.text(svg, {
                             x: x + gw / 2, y: y + RH / 2, text: name + ' · ' + id, size: 9,
                             bold: true
-                        }), 'label');
+                        });
                     });
                 });
             }

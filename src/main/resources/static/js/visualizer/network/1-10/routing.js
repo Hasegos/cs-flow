@@ -47,11 +47,10 @@
             values: ['출발', '∞', '∞', '∞', '∞', '목적지'],
             flow: '선의 숫자 = 링크 비용',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'A', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['기준', '링크 비용 그래프', ''],
+                ['A → F', '—', '']
+            ]
         },
         {
             key: 'step-1', name: 'RIP 인접', kind: '원리', goal: 0,
@@ -61,11 +60,10 @@
             values: ['0홉', '1홉', '∞', '1홉', '∞', '∞'],
             flow: 'RIP: 1홉',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'B', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['기준', 'RIP 홉 수', ''],
+                ['A → F', '∞', '']
+            ]
         },
         {
             key: 'step-2', name: 'RIP 확장', kind: '원리', goal: 0,
@@ -73,11 +71,10 @@
             body: 'B에서 C와 E가 2홉입니다. 이 예시는 B,C를 먼저 탐색합니다.',
             from: 1, to: 2, values: ['0', '1', '2', '1', '2', '∞'], flow: 'RIP: 2홉',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', 'C', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['기준', 'RIP 홉 수', ''],
+                ['A → F', '∞', '']
+            ]
         },
         {
             key: 'step-3', name: 'RIP 확정', kind: '원리', goal: 1,
@@ -85,11 +82,10 @@
             body: 'A-B-C-F, A-D-E-F, A-B-E-F 모두 3홉입니다. 예시에서 첫 경로를 선택합니다.',
             from: 2, to: 5, values: ['0', '1', '2', '1', '2', '3홉'], flow: 'A-B-C-F · 3홉',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'F', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['기준', 'RIP 홉 수', ''],
+                ['A → F', '3 홉 (A-B-C-F)', 'good']
+            ]
         },
         {
             key: 'step-4', name: 'OSPF 인접', kind: '원리', goal: 1,
@@ -97,11 +93,10 @@
             body: 'OSPF는 링크 비용을 합산합니다. A에서 B=1, D=5로 다릅니다.',
             from: 0, to: 1, values: ['0', '1', '∞', '5', '∞', '∞'], flow: 'B=1 / D=5',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', 'B', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['기준', 'OSPF 링크 비용', ''],
+                ['A → F', '∞', '']
+            ]
         },
         {
             key: 'step-5', name: 'OSPF 확장', kind: '원리', goal: 2,
@@ -109,25 +104,23 @@
             body: 'B를 통해 C=2,E=3을 찾고 C를 통해 F=3으로 갱신합니다. E를 통한 F=4보다 작습니다.',
             from: 2, to: 5, values: ['0', '1', '2', '5', '3', '3'], flow: 'C 경유 F=3',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', 'F', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['기준', 'OSPF 링크 비용', ''],
+                ['A → F', '3 (C 경유)', 'good']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
             title: '정리',
             body: '홉 기준 동률이어도 비용은 3,7,4로 다릅니다. OSPF는 A-B-C-F 비용3을 고릅니다.',
             from: 5, to: -1,
-            values: ['출발', '비용1', '비용2', '우회 비용5', '비용3', '최소3'],
+            values: ['출발', '비용1', '비용2', '비용4', '비용3', '최소3'],
             flow: '', path: [0, 1, 2, 5],
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', 'F', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['기준', 'OSPF 링크 비용', ''],
+                ['A → F', '3 · A-B-C-F', 'good']
+            ]
         }
     ];
 
@@ -211,11 +204,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = -178;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 9, wrap: 180, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -229,11 +221,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 78, text: step.values[i], size: 10, wrap: 145, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

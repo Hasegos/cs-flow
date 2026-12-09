@@ -44,6 +44,9 @@ public class ContentLoader {
 
     private static final Pattern SLUG = Pattern.compile("^[a-z0-9]+(-[a-z0-9]+)*$");
     private static final Pattern OPTION = Pattern.compile("^[A-D]$");
+    private static final Pattern COLOR_ACCENT = Pattern.compile("^#[0-9a-fA-F]{3,6}$|^[a-zA-Z]+$");
+    private static final Pattern TEMPLATE_NAME = Pattern.compile("^[a-z0-9\\-]+$");
+    private static final Pattern VISUAL_KEY = Pattern.compile("^([a-z]+)/(\\d+-\\d+)/([a-z0-9\\-]+)$");
     private static final int MAX_REPORTED_ERRORS = 30;
     private static final int OPTION_COUNT = 4;
 
@@ -106,6 +109,7 @@ public class ContentLoader {
     /**
      * 파일 하나를 지정한 타입으로 읽는다. 실패하면 오류 목록에 쌓고 null을 돌려준다.
      *
+     * @param <T>      읽을 값의 타입
      * @param resolver 리소스 탐색기
      * @param mapper   JSON 매퍼
      * @param path     읽을 파일 경로
@@ -179,6 +183,7 @@ public class ContentLoader {
     /**
      * 리소스를 JSON으로 파싱한다. 문법 오류나 모르는 필드는 파일 이름과 함께 오류 목록에 쌓는다.
      *
+     * @param <T>      읽을 값의 타입
      * @param resource 읽을 파일
      * @param mapper   JSON 매퍼
      * @param type     변환할 타입
@@ -213,6 +218,9 @@ public class ContentLoader {
             checkSlug(where, "slug", s.slug(), 100);
             checkText(where, "name", s.name(), 100);
             checkText(where, "colorAccent", s.colorAccent(), 20);
+            if (s.colorAccent() != null && !COLOR_ACCENT.matcher(s.colorAccent()).matches()) {
+                errors.add(where + ": colorAccent는 #RGB · #RRGGBB 또는 색 이름이어야 합니다 - " + s.colorAccent());
+            }
             require(where, "published", s.published());
             if (s.order() == null || s.order() < 1) {
                 errors.add(where + ": order는 1 이상이어야 합니다");
@@ -237,6 +245,9 @@ public class ContentLoader {
         checkSlug(where, "slug", t.slug(), 100);
         checkText(where, "title", t.title(), 200);
         checkText(where, "templateName", t.templateName(), 200);
+        if (t.templateName() != null && !TEMPLATE_NAME.matcher(t.templateName()).matches()) {
+            errors.add(where + ": templateName은 소문자 · 숫자 · 하이픈만 쓸 수 있습니다 - " + t.templateName());
+        }
         require(where, "published", t.published());
         require(where, "updatedOn", t.updatedOn());
         if (t.metaDescription() != null && t.metaDescription().length() > 300) {
@@ -271,6 +282,7 @@ public class ContentLoader {
 
     /**
      * 시각화 정보를 검증한다. 발행된 토픽은 visual이 필수이고 visual이 있으면 키가 필수다.
+     * 키는 {과목}/{묶음}/{이름} 형식이고 과목이 토픽 과목과 같아야 한다 (뷰 이름을 이 키로 만든다).
      *
      * @param where 오류 메시지에 쓸 위치(파일 이름)
      * @param t     토픽
@@ -283,6 +295,12 @@ public class ContentLoader {
             return;
         }
         checkText(where, "visual.key", t.visual().key(), 200);
+        if (t.visual().key() != null) {
+            Matcher key = VISUAL_KEY.matcher(t.visual().key());
+            if (!key.matches() || !key.group(1).equals(t.subject())) {
+                errors.add(where + ": visual.key는 {과목}/{묶음}/{이름} 형식이고 과목이 같아야 합니다 - " + t.visual().key());
+            }
+        }
     }
 
     /**
@@ -646,7 +664,7 @@ public class ContentLoader {
     }
 
     /**
-     * 오류 메시지용으로 {@code 과목폴더/파일이름} 형태의 짧은 이름을 만든다.
+     * 오류 메시지용으로 {@code 과목폴더/묶음폴더/파일이름} 형태의 짧은 이름을 만든다.
      *
      * @param resource 리소스
      * @return {@code 과목폴더/묶음폴더/파일이름} 형태의 이름, 경로 구간이 3개 미만이면 전체 경로

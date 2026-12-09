@@ -11,21 +11,16 @@
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var NODES = [
-        [
-            '클라이언트', -200, 0, ['future 대기'],
-            [
-                '클라이언트', 'future 대기', 'AddTwoInts(2,3)', 'future: 5', 'Fibonacci order=5',
-                'feedback: 0,1,1', '최종 상태 수신'
-            ]
-        ],
-        [
-            '서버', 200, 0, ['콜백 등록'],
-            ['서버', '콜백 등록', 'sum = 5', '목표 확인', '목표 실행', '작업 중', '중단 중', '작업 종료']
-        ],
-        ['액션 상태', 0, 160, ['대기'], ['액션 상태', '대기', '목표 전송', 'EXECUTING', 'CANCELING', 'CANCELED']]
+        ['클라이언트', -200, 0, ['future 대기']],
+        ['서버', 200, 0, ['콜백 등록']],
+        ['액션 상태', 0, 160, ['대기']]
     ];
 
-    var GOALS = ['요청과 응답으로 완료되는 서비스', '목표 수락과 진행 피드백', '취소 요청과 최종 액션 상태'];
+    var GOALS = [
+        '요청과 응답으로 완료되는 서비스',
+        '목표 수락과 진행 피드백',
+        '취소 요청과 최종 액션 상태'
+    ];
 
     var STEPS = [
         {
@@ -35,11 +30,10 @@
             hot: 0, records: { '0': ['AddTwoInts(2,3)'] }, edges: [[0, 1]], visited: [],
             flow: 'a=2,b=3',
             hud: [
-                ['단계', '1', ''],
+                ['통신', '서비스', ''],
                 ['대상', '클라이언트', ''],
-                ['진행', '서비스 요청', '']
-            ],
-            wide: true
+                ['상태', 'future 대기', '']
+            ]
         },
         {
             key: 'response', name: '서비스 응답', kind: '원리', goal: 0,
@@ -49,11 +43,10 @@
             records: { '0': ['future: 5'], '1': ['sum = 5'] },
             edges: [[1, 0]], visited: [0], flow: 'sum=5',
             hud: [
-                ['단계', '2', ''],
+                ['통신', '서비스', ''],
                 ['대상', '서버', ''],
-                ['진행', '서비스 응답', '']
-            ],
-            wide: false
+                ['상태', 'future 완료 (sum = 5)', 'good']
+            ]
         },
         {
             key: 'goal', name: '액션 목표', kind: '원리', goal: 0,
@@ -63,11 +56,10 @@
             records: { '0': ['Fibonacci order=5'], '1': ['목표 확인'], '2': ['목표 전송'] },
             edges: [[0, 1]], visited: [0, 1], flow: 'order=5',
             hud: [
-                ['단계', '3', ''],
+                ['통신', '액션', ''],
                 ['대상', '클라이언트', ''],
-                ['진행', '액션 목표', '']
-            ],
-            wide: false
+                ['상태', '목표 전송', '']
+            ]
         },
         {
             key: 'accept', name: '목표 수락', kind: '원리', goal: 1,
@@ -77,11 +69,10 @@
             records: { '0': ['Fibonacci order=5'], '1': ['목표 실행'], '2': ['EXECUTING'] },
             edges: [[1, 0]], visited: [0, 1], flow: 'ACCEPTED',
             hud: [
-                ['단계', '4', ''],
+                ['통신', '액션', ''],
                 ['대상', '액션 상태', ''],
-                ['진행', '목표 수락', '']
-            ],
-            wide: false
+                ['상태', 'EXECUTING', '']
+            ]
         },
         {
             key: 'feedback', name: '진행 피드백', kind: '원리', goal: 1,
@@ -91,11 +82,10 @@
             records: { '0': ['feedback: 0,1,1'], '1': ['작업 중'], '2': ['EXECUTING'] },
             edges: [[1, 0]], visited: [0, 1, 2], flow: 'feedback',
             hud: [
-                ['단계', '5', ''],
+                ['통신', '액션', ''],
                 ['대상', '클라이언트', ''],
-                ['진행', '진행 피드백', '']
-            ],
-            wide: false
+                ['상태', 'EXECUTING · 피드백 0, 1, 1', '']
+            ]
         },
         {
             key: 'cancel', name: '취소 요청', kind: '원리', goal: 2,
@@ -105,11 +95,10 @@
             records: { '0': ['feedback: 0,1,1'], '1': ['중단 중'], '2': ['CANCELING'] },
             edges: [[0, 1]], visited: [0, 1, 2], flow: 'cancel',
             hud: [
-                ['단계', '6', ''],
+                ['통신', '액션', ''],
                 ['대상', '서버', ''],
-                ['진행', '취소 요청', '']
-            ],
-            wide: false
+                ['상태', 'CANCELING', 'warn']
+            ]
         },
         {
             key: 'done', name: '최종 상태', kind: '원리', goal: 2,
@@ -119,11 +108,10 @@
             records: { '0': ['최종 상태 수신'], '1': ['작업 종료'], '2': ['CANCELED'] },
             edges: [[1, 0]], visited: [0, 1, 2], flow: 'CANCELED',
             hud: [
-                ['단계', '7', ''],
+                ['통신', '액션', ''],
                 ['대상', '액션 상태', ''],
-                ['진행', '최종 상태', '']
-            ],
-            wide: true
+                ['상태', 'CANCELED', '']
+            ]
         }
     ];
 
@@ -153,7 +141,7 @@
          * @param k 그리기 도구 (box · text · link ...)
          */
         scene: function (svg, step, prev, t, k) {
-            var i, e, a, b, node, rows, row, x, y, w, hot, label, rise, px, py, active, dir, ly, x1,
+            var i, e, a, b, node, rows, row, x, y, w, hot, rise, px, py, active, dir, ly, x1,
                 x2;
 
             /**
@@ -179,13 +167,13 @@
                     tone: active ? 'accent' : 'calm', t: active ? k.ez(k.seg(t, 0.08, 0.92)) : null,
                     op: active ? 0.8 : 0.22, dash: active ? null : '5 5',
                     arrow: active ? 'end' : 'none' });
-                if (active) {
+                if (active) {
                     px = (x1 + x2) / 2;
                     py = ly + (i === 0 ? -26 : 28);
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: px, y: py, text: step.flow, size: 10, bold: true, tone: 'accent',
                         plate: true, op: t < 1 ? k.ez(k.seg(t, 0.2, 0.6)) : 1
-                    }), 'label');
+                    });
                 }
             }
             for (i = 0; i < NODES.length; i++) {
@@ -202,10 +190,9 @@
                     rise: rise });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 84 + row * 24, text: rows[row], size: 10, plate: true
                     });
-                    k.mark(label, 'label');
                 }
             }
         }

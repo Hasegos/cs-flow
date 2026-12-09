@@ -184,14 +184,15 @@
                     tone: 'warn', state: i < elems ? 'now' : 'idle'
                 });
             }
-            var taskText = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: -230 - k.u(20),
                 text: '할 일 — 원소 ' + elems + ' 개를 더한다', size: 10.5, bold: true
             });
-            if (prev && (prev.few ? 4 : ELEMS) !== elems) k.mark(taskText, 'label');
 
-            [[CPU, 'CPU', 'accent', CPU_CORES, 4, 26, step.cpu],
-             [GPU, 'GPU', 'ok', GPU_CORES, 8, 13, step.gpu]].forEach(function (one) {
+            [
+                [CPU, 'CPU', 'accent', CPU_CORES, 4, 26, step.cpu],
+                [GPU, 'GPU', 'ok', GPU_CORES, 8, 13, step.gpu]
+            ].forEach(function (one) {
                 var b = one[0], name = one[1], tone = one[2];
                 var cores = one[3], cols = one[4], size = one[5], on = one[6];
                 var busy = on ? Math.min(cores, elems) : 0;
@@ -219,11 +220,11 @@
 
                 if (on) {
                     var rounds = Math.ceil(elems / cores);
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: b.cx, y: gy + gh / 2 + k.u(68),
                         text: rounds + ' 번에 끝남', size: 11, bold: true,
                         tone: rounds === 1 ? 'ok' : 'warn', plate: true
-                    }), 'label');
+                    });
                 }
 
                 if (on) {

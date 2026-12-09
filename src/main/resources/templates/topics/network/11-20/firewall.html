@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">방화벽 패킷 필터링 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">방화벽 패킷 필터링 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -79,7 +81,7 @@
                 <div class="overview">
 
                     <p class="overview__lead">
-                        서버를 인터넷에 연결하면 누구나 그 서버에 패킷을 보낼 수 있습니다. 그 가운데는 정상적인 사용자의 요청도 있지만, 열려 있는 모든 포트를 두드려 보는 스캔이나 공격 시도도 섞여 있습니다. <strong>방화벽(firewall)</strong>은 네트워크의 경계나 서버 앞에서 들어오고 나가는 트래픽을 규칙에 따라 허용하거나 차단하는 장치(또는 소프트웨어)입니다. 건물의 출입문에서 출입증을 확인하는 경비와 비슷합니다.
+                        <strong>방화벽(firewall)</strong>은 네트워크의 경계나 서버 앞에서 들어오고 나가는 트래픽을 규칙에 따라 허용하거나 차단하는 장치(또는 소프트웨어)입니다. 건물의 출입문에서 출입증을 확인하는 경비와 비슷합니다. 서버를 인터넷에 연결하면 누구나 그 서버에 패킷을 보낼 수 있고, 그 가운데는 정상적인 사용자의 요청도 있지만 열려 있는 모든 포트를 두드려 보는 스캔이나 공격 시도도 섞여 있습니다.
                         가장 기본적인 방식인 <strong>패킷 필터링</strong>은 패킷 헤더의 출발지와 목적지 IP 주소, 포트 번호, 프로토콜 같은 값을 규칙과 비교해 통과 여부를 정합니다.
                     </p>
                     <p class="overview__lead">

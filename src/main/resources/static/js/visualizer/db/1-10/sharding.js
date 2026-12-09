@@ -17,7 +17,11 @@
         ['Shard 2', 210, 40, [], ['Shard 2', '302', '201 이상', '301 ~ 400 집중']]
     ];
 
-    var GOALS = ['키별 저장 위치 분리', '해시와 범위 라우팅', '범위 조회와 핫스팟의 교환'];
+    var GOALS = [
+        '키별 저장 위치 분리',
+        '해시와 범위 라우팅',
+        '범위 조회와 핫스팟의 교환'
+    ];
 
     var STEPS = [
         {
@@ -26,11 +30,10 @@
             body: '복제와 달리 샤드는 데이터를 나누어 저장합니다.',
             hot: 0, records: {}, edges: [], visited: [], flow: 'key % 3',
             hud: [
-                ['단계', '1', ''],
+                ['라우팅', 'key % 3', ''],
                 ['대상', '라우터', ''],
-                ['진행', '서로 다른 데이터', '']
-            ],
-            wide: true
+                ['샤드별 키', '—', '']
+            ]
         },
         {
             key: 'hash', name: '키 301', kind: '원리', goal: 0,
@@ -38,11 +41,10 @@
             body: '301 % 3 = 1이므로 Shard 1로 갑니다.',
             hot: 2, records: { '2': ['301'] }, edges: [[0, 2]], visited: [0], flow: '301 → 1',
             hud: [
-                ['단계', '2', ''],
+                ['라우팅', '301 % 3 = 1', ''],
                 ['대상', 'Shard 1', ''],
-                ['진행', '키 301', '']
-            ],
-            wide: false
+                ['샤드별 키', 'S1: 301', '']
+            ]
         },
         {
             key: 'hash', name: '키 302', kind: '원리', goal: 1,
@@ -51,11 +53,10 @@
             hot: 3, records: { '2': ['301'], '3': ['302'] }, edges: [[0, 3]], visited: [0, 2],
             flow: '302 → 2',
             hud: [
-                ['단계', '3', ''],
+                ['라우팅', '302 % 3 = 2', ''],
                 ['대상', 'Shard 2', ''],
-                ['진행', '키 302', '']
-            ],
-            wide: false
+                ['샤드별 키', 'S1: 301 · S2: 302', '']
+            ]
         },
         {
             key: 'hash', name: '키 303', kind: '원리', goal: 1,
@@ -65,11 +66,10 @@
             records: { '1': ['303'], '2': ['301'], '3': ['302'] },
             edges: [[0, 1]], visited: [0, 2, 3], flow: '303 → 0',
             hud: [
-                ['단계', '4', ''],
+                ['라우팅', '303 % 3 = 0', ''],
                 ['대상', 'Shard 0', ''],
-                ['진행', '키 303', '']
-            ],
-            wide: false
+                ['샤드별 키', 'S0: 303 · S1: 301 · S2: 302', '']
+            ]
         },
         {
             key: 'range', name: '범위 핫스팟', kind: '원리', goal: 2,
@@ -82,11 +82,10 @@
             },
             edges: [[0, 3]], visited: [0, 2, 3, 1], flow: '301~400',
             hud: [
-                ['단계', '5', ''],
+                ['라우팅', '범위 1~100 · 101~200 · 201~', ''],
                 ['대상', 'Shard 2', ''],
-                ['진행', '범위 핫스팟', '']
-            ],
-            wide: false
+                ['샤드별 키', '301~400 이 Shard 2 에 몰림', 'warn']
+            ]
         },
         {
             key: 'done', name: '조회와 분산', kind: '원리', goal: 2,
@@ -99,11 +98,10 @@
             },
             edges: [[0, 1], [0, 2], [0, 3]], visited: [0, 2, 3, 1], flow: '범위 조회',
             hud: [
-                ['단계', '6', ''],
+                ['라우팅', '해시 vs 범위', ''],
                 ['대상', '라우터', ''],
-                ['진행', '조회와 분산', '']
-            ],
-            wide: true
+                ['샤드별 키', '범위 조회는 여러 샤드를 확인', '']
+            ]
         }
     ];
 
@@ -193,17 +191,17 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
-                var before = JSON.stringify(prev ? prev.records[i] || node[3] : rows);
                 rows.forEach(function (row, r) {
-                    var label = i === 0
-                        ? k.text(svg, {
+                    if (i === 0) {
+                        k.text(svg, {
                             x: x + hw + 10, y: y + 8 + r * LABEL_GAP, anchor: 'start', text: row,
                             size: 10, plate: true
-                        })
-                        : k.text(svg, {
+                        });
+                    } else {
+                        k.text(svg, {
                             x: x, y: y + LABEL_Y + r * LABEL_GAP, text: row, size: 10, plate: true
                         });
-                    if (hot || JSON.stringify(rows) !== before) k.mark(label, 'label');
+                    }
                 });
             });
         }

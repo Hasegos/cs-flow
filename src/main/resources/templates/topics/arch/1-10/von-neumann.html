@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">폰 노이만 구조 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">폰 노이만 구조 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -11,7 +11,7 @@
     <th:block th:replace="~{fragments/header :: header}"></th:block>
 
     <main>
-        <!-- 히어로 -->
+        <!-- hero -->
         <section class="topic-hero">
             <div class="topic-hero__bg-grid"></div>
             <div class="topic-hero__glow"></div>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -125,6 +127,10 @@
                             <span class="overview-point__dot"></span>
                             <span><strong>하버드 구조와의 차이</strong> — 하버드 구조는 명령어 메모리와 데이터 메모리를 분리합니다. 현대 CPU는 내부적으로 하버드 구조를 쓰고 외부적으로 폰 노이만 구조를 씁니다.</span>
                         </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 명령어와 데이터를 한 메모리에 두는 프로그램 내장 방식<br>② 인출 · 해독 · 실행이 버스를 어떻게 쓰는지<br>③ 통로 하나가 성능을 묶는 폰 노이만 병목<br>④ 요즘 CPU 가 그 병목을 줄이는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                        </div>
                     </div>
 
                     <h2 class="overview__heading">폰 노이만 구조가 나온 배경</h2>
@@ -177,19 +183,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>CPU 구성 요소</strong> — <a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 폰 노이만 구조의 CPU 안에서 ALU, CU, 레지스터가 어떻게 협력하는지 봅니다.</span>
+                            <span><a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 폰 노이만 구조의 CPU 안에서 ALU, CU, 레지스터가 어떻게 협력하는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>명령어 사이클</strong> — <a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — 메모리에서 명령어를 꺼내 실행하는 반복 과정을 단계별로 봅니다.</span>
+                            <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — 메모리에서 명령어를 꺼내 실행하는 반복 과정을 단계별로 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시 메모리</strong> — <a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 폰 노이만 병목을 줄이는 대표적인 방법입니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 폰 노이만 병목을 줄이는 대표적인 방법입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리 계층 구조</strong> — <a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a> — 레지스터부터 SSD까지 속도와 용량이 어떻게 나뉘는지 봅니다.</span>
+                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a> — 레지스터부터 SSD까지 속도와 용량이 어떻게 나뉘는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -222,7 +228,7 @@
                 </div>
             </div>
 
-            <!-- 탭 2: 작동 원리 (시각화) -->
+            <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
                 <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">

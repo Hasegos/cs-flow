@@ -34,11 +34,10 @@
             body: 'cwnd=1 MSS에서 시작합니다. ACK가 돌아오며 RTT마다 대략 두 배 증가합니다.',
             from: 0, to: 1, values: ['cwnd 1', '경로 탐색', 'ACK'], flow: 'cwnd=1 MSS',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['cwnd', '1 MSS', ''],
+                ['ssthresh', '16 MSS', '']
+            ]
         },
         {
             key: 'step-1', name: '지수 증가', kind: '원리', goal: 0,
@@ -48,11 +47,10 @@
             values: ['cwnd 16', 'ssthresh 16', 'ACK'],
             flow: '1→2→4→8→16',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', '수신자', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['cwnd', '16 MSS', 'good'],
+                ['ssthresh', '16 MSS', '']
+            ]
         },
         {
             key: 'step-2', name: '혼잡 회피', kind: '원리', goal: 0,
@@ -60,11 +58,10 @@
             body: '이후 RTT당 약 1 MSS씩 증가해 17,18,19,20으로 커집니다.',
             from: 0, to: 1, values: ['cwnd 20', '선형 증가', 'ACK'], flow: 'RTT마다 약 +1 MSS',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['cwnd', '20 MSS', ''],
+                ['ssthresh', '16 MSS', '']
+            ]
         },
         {
             key: 'step-3', name: '중복 ACK', kind: '원리', goal: 1,
@@ -74,11 +71,10 @@
             values: ['재전송', '패킷 유실', '3 duplicate ACK'],
             flow: '3 dup ACK → 재전송',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', '송신자', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['cwnd', '20 MSS (손실 감지)', 'warn'],
+                ['ssthresh', '16 MSS', '']
+            ]
         },
         {
             key: 'step-4', name: '빠른 회복', kind: '원리', goal: 1,
@@ -88,11 +84,10 @@
             values: ['cwnd 10', 'ssthresh 10', '새 ACK'],
             flow: '회복 뒤 cwnd≈절반',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['cwnd', '10 MSS', 'warn'],
+                ['ssthresh', '10 MSS', '']
+            ]
         },
         {
             key: 'step-5', name: '타임아웃', kind: '원리', goal: 2,
@@ -102,11 +97,10 @@
             values: ['cwnd 1', 'ssthresh 7', 'ACK 지연'],
             flow: 'RTO → cwnd=1',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['cwnd', '1 MSS', 'bad'],
+                ['ssthresh', '7 MSS', '']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -116,11 +110,10 @@
             values: ['min(cwnd,rwnd)', '혼잡 제어', '흐름 제어'],
             flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', '라우터', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['전송 상한', 'min(cwnd, rwnd)', ''],
+                ['ssthresh', '—', '']
+            ]
         }
     ];
 
@@ -132,10 +125,6 @@
         BAR_H = 4.4,
         BAR_GAP = 32,
         BAR_W = 24;
-
-    STEPS.forEach(function (s) {
-        if (!s.wide) s.focus = '-1000 -1000 2000 2000';
-    });
 
     window.CsFlow.viz25.stage({
         mount: mount,
@@ -213,11 +202,10 @@
             }
             if (step.flow) {
                 b = NODES[step.to >= 0 ? step.to : step.from];
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: b.x, y: b.y - 76, text: step.flow, size: 10, wrap: 190, bold: true,
                     tone: 'accent', plate: true
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -230,11 +218,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 86, text: step.values[i], size: 10, wrap: 150, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
 
             var stageIndex = STEPS.indexOf(step);

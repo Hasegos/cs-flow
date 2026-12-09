@@ -21,7 +21,11 @@
         ['DB', 180, 0, ['팀 5개', '멤버 15명'], ['DB', '팀 5개', '멤버 15명', '조인 결과 15행', 'IN으로 멤버 15명']]
     ];
 
-    var GOALS = ['지연 로딩이 추가 SELECT를 만드는 순간', 'JOIN FETCH로 왕복 줄이기', '배치 조회와 페이징의 선택'];
+    var GOALS = [
+        '지연 로딩이 추가 SELECT를 만드는 순간',
+        'JOIN FETCH로 왕복 줄이기',
+        '배치 조회와 페이징의 선택'
+    ];
 
     var STEPS = [
         {
@@ -30,11 +34,10 @@
             body: '팀 목록 쿼리 한 번은 멤버 컬렉션을 아직 로딩하지 않습니다.',
             hot: 0, records: {}, edges: [[0, 1]], visited: [], flow: 'SELECT team',
             hud: [
-                ['단계', '1', ''],
+                ['쿼리 수', '1', ''],
                 ['대상', '영속성 컨텍스트', ''],
-                ['진행', '팀 목록', '']
-            ],
-            wide: true
+                ['초기화된 팀', '0 / 5', '']
+            ]
         },
         {
             key: 'lazy', name: '첫 컬렉션', kind: '원리', goal: 0,
@@ -44,11 +47,10 @@
             records: { '0': ['Team 1 초기화', '쿼리 누적 2'] },
             edges: [[0, 1]], visited: [0], flow: 'team_id=1',
             hud: [
-                ['단계', '2', ''],
+                ['쿼리 수', '2', ''],
                 ['대상', 'DB', ''],
-                ['진행', '첫 컬렉션', '']
-            ],
-            wide: false
+                ['초기화된 팀', '1 / 5', '']
+            ]
         },
         {
             key: 'repeat', name: '반복 접근', kind: '원리', goal: 1,
@@ -58,11 +60,10 @@
             records: { '0': ['Team 1~5 초기화', '쿼리 누적 6'] },
             edges: [[0, 1]], visited: [0, 1], flow: 'team_id=2~5',
             hud: [
-                ['단계', '3', ''],
+                ['쿼리 수', '6 (1 + 5)', 'bad'],
                 ['대상', '영속성 컨텍스트', ''],
-                ['진행', '반복 접근', '']
-            ],
-            wide: false
+                ['초기화된 팀', '5 / 5', '']
+            ]
         },
         {
             key: 'fetch', name: 'JOIN FETCH', kind: '원리', goal: 1,
@@ -72,11 +73,10 @@
             records: { '0': ['쿼리 1회'], '1': ['조인 결과 15행'] },
             edges: [[1, 0]], visited: [0, 1], flow: 'JOIN FETCH',
             hud: [
-                ['단계', '4', ''],
+                ['쿼리 수', '1 (JOIN FETCH)', 'good'],
                 ['대상', 'DB', ''],
-                ['진행', 'JOIN FETCH', '']
-            ],
-            wide: false
+                ['초기화된 팀', '5 / 5', '']
+            ]
         },
         {
             key: 'batch', name: '배치 조회', kind: '원리', goal: 2,
@@ -86,11 +86,10 @@
             records: { '0': ['쿼리 총 2회'], '1': ['IN으로 멤버 15명'] },
             edges: [[1, 0]], visited: [0, 1], flow: 'IN (1~5)',
             hud: [
-                ['단계', '5', ''],
+                ['쿼리 수', '2 (IN 조회)', 'good'],
                 ['대상', '영속성 컨텍스트', ''],
-                ['진행', '배치 조회', '']
-            ],
-            wide: false
+                ['초기화된 팀', '5 / 5', '']
+            ]
         },
         {
             key: 'done', name: '페이징 주의', kind: '원리', goal: 2,
@@ -100,11 +99,10 @@
             records: { '0': ['N+1: 6회', 'fetch: 1회', 'batch: 2회'], '1': ['IN으로 멤버 15명'] },
             edges: [], visited: [0, 1], flow: '쿼리 비교',
             hud: [
-                ['단계', '6', ''],
+                ['쿼리 수', 'N+1 6 · fetch 1 · batch 2', ''],
                 ['대상', 'DB', ''],
-                ['진행', '페이징 주의', '']
-            ],
-            wide: true
+                ['초기화된 팀', '5 / 5', '']
+            ]
         }
     ];
 
@@ -122,9 +120,9 @@
      */
     function halfW(node, k) {
         var w = Math.max(72, k.textW(node[0], 12) / 2 + 12);
-        for (var row = 0; row < node[4].length; row++) w = Math.max(w, k.textW(node[
-            4
-        ][row], 11) / 2 + 12);
+        for (var row = 0; row < node[4].length; row++) {
+            w = Math.max(w, k.textW(node[4][row], 11) / 2 + 12);
+        }
         return w;
     }
 
@@ -149,7 +147,7 @@
          * @param k 그리기 도구 (box · text · link ...)
          */
         scene: function (svg, step, prev, t, k) {
-            var i, e, a, b, node, rows, row, x, y, hot, label, rise, progress, active, x1, x2, ly;
+            var i, e, a, b, node, rows, row, x, y, hot, rise, progress, active, x1, x2, ly;
             for (i = 0; i < ROUTES.length; i++) {
                 e = ROUTES[i];
                 active = JSON.stringify(step.edges).indexOf(JSON.stringify(e)) >= 0;
@@ -183,12 +181,9 @@
                     rise: rise });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 12, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 88 + row * 26, text: rows[row], size: 11, plate: true
                     });
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                        i
-                    ] || node[3]))) k.mark(label, 'label');
                 }
             }
         }

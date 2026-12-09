@@ -18,16 +18,16 @@
         CLIENT: {
             name: 'CLIENT', note: 'Browser', tone: 'accent', icon: 'chip', cx: -280, cy: 30, hw: 58
         },
-        LB:     {
+        LB: {
             name: 'LB', note: '로드 밸런서', tone: 'warn', icon: 'bolt', cx: -90, cy: 30, hw: 50
         },
-        S1:     {
+        S1: {
             name: 'S1', note: 'App Server 1', tone: 'ok', icon: 'disk', cx: 130, cy: -160, hw: 50
         },
-        S2:     {
+        S2: {
             name: 'S2', note: 'App Server 2', tone: 'ok', icon: 'disk', cx: 130, cy: 30, hw: 50
         },
-        S3:     {
+        S3: {
             name: 'S3', note: 'App Server 3', tone: 'ok', icon: 'disk', cx: 130, cy: 220, hw: 50
         }
     };
@@ -66,8 +66,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '어느 서버로 보낼지 정하는 규칙이 곧 로드 밸런싱 알고리즘입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'forward', name: '첫 요청', kind: '원리', goal: 0,
@@ -154,10 +153,10 @@
             body: '클라이언트 IP 를 해시해 서버를 정하므로 같은 사용자는 항상 같은 서버로 갑니다. 세션 상태를 서버에 두는 '
                 + '경우에 쓰지만, 부하는 보지 않아 특정 서버로 몰릴 수 있습니다.',
             now: [SERVERS[PICK]],
-            legs: [[
-                PICK, 'req 6 · hash(' + CLIENT_IP + ') % 3 = ' + PICK, 'warn', 0.25, 0.55, 'req'
+            legs: [
+                [PICK, 'req 6 · hash(' + CLIENT_IP + ') % 3 = ' + PICK, 'warn', 0.25, 0.55, 'req'],
+                [PICK, 'req 7 · 같은 IP 는 같은 서버', 'warn', 0.6, 0.9, 'req']
             ],
-                   [PICK, 'req 7 · 같은 IP 는 같은 서버', 'warn', 0.6, 0.9, 'req']],
             conns: [2, 4, 1], alive: [1, 1, 1], algo: 'ih',
             hud: [
                 ['알고리즘', 'IP Hash', ''],
@@ -175,8 +174,10 @@
             body: '로드 밸런서는 주기적으로 <code>GET /health</code> 를 보냅니다. S2 가 응답하지 않아 풀에서 제외되고, '
                 + '해시가 가리키던 요청도 살아 있는 <code>S3</code> 로 우회됩니다. 이 서버의 세션은 잃습니다.',
             now: [SERVERS[PICK], SERVERS[NEXT]],
-            legs: [[PICK, 'GET /health 응답 없음', 'bad', 0.05, 0.4, 'health'],
-                   [NEXT, 'req 8 · 살아 있는 서버로', 'ok', 0.5, 0.9, 'req']],
+            legs: [
+                [PICK, 'GET /health 응답 없음', 'bad', 0.05, 0.4, 'health'],
+                [NEXT, 'req 8 · 살아 있는 서버로', 'ok', 0.5, 0.9, 'req']
+            ],
             conns: [2, 0, 2], alive: [1, 0, 1], algo: null, fx: 'down',
             hud: [
                 ['알고리즘', '헬스 체크', 'warn'],
@@ -308,9 +309,8 @@
             Object.keys(NODES).forEach(function (id) {
                 var n = NODES[id];
                 var si = SERVERS.indexOf(id);
-                var downNow = si >= 0 && step.alive[si] === 0 && (!prev || prev.alive[
-                    si
-                ] === 0 || t > 0.3);
+                var downNow = si >= 0 && step.alive[si] === 0
+                    && (!prev || prev.alive[si] === 0 || t > 0.3);
                 var state = stateOf(id, step, prev);
                 var rise = riseOf(id, step, prev, t, k);
                 k.box(svg, {
@@ -341,10 +341,10 @@
                         tone: busy ? 'bad' : 'ok', state: c < shown ? 'now' : 'idle'
                     });
                 }
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: n.cx + n.hw + 16 + SLOTS * 13 + 6, y: n.cy + 13, anchor: 'start',
                     text: shown + ' 연결', size: 9.5, bold: true, dim: shown === 0
-                }), 'label');
+                });
             });
 
             ALGOS.forEach(function (a) {

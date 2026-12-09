@@ -173,10 +173,6 @@
         }
     ];
 
-    STEPS.forEach(function (S) {
-        S.wide = true;
-    });
-
     /**
      * i 의 가장 낮은 1 비트.
      *

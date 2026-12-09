@@ -6,7 +6,9 @@
 조회수가 굽는 횟수만큼 오르지 않도록 고정 방문자 쿠키(cv)로 요청한다.
 sitemap은 Cloudflare 에지 캐시(1일)를 피하려고 매번 다른 쿼리를 붙여 받는다(저장되는 sitemap.xml은 같다).
 면접 계획은 브라우저에서 계산하므로 질문 목록(/data/interview.json)도 자산으로 굽는다.
-sitemap에 없는 /study, /search(검색어 없는 빈 화면), /errors(에러 사전 목록 첫 페이지)도 굽는다.
+서버가 꺼졌을 때 전체 검색을 브라우저가 하도록 토픽 목록(/data/search.json)도 자산으로 굽는다.
+AI 검색 · 답변 엔진용 사이트 목차(/llms.txt)와 IndexNow 키 파일도 자산으로 굽는다.
+sitemap에 없는 /study, /search(검색어 없는 빈 화면), /errors(에러 사전 목록 첫 페이지), /interview(면접 계획 화면)도 굽는다.
 과목 페이지는 정렬(default/view/like)과 페이지 조합마다 {과목}/_list/{정렬}-{페이지}.html로 따로 굽는다.
 """
 import os
@@ -28,7 +30,7 @@ WAIT_SECONDS = 180
 UA = "csflow-snapshot/1.0"
 VISITOR_COOKIE = "cv=00000000-0000-4000-8000-00000000c5f1"
 SORTS = ("default", "view", "like")
-EXTRA_PAGES = ("/study", "/search", "/errors")
+EXTRA_PAGES = ("/study", "/search", "/errors", "/interview")
 SUBJECT_RE = re.compile(r"^/(arch|os|network|ds|algo|db|robot)$")
 PAGE_RE = re.compile(r"[?&;](?:amp;)?page=(\d+)")
 ASSET_RE = re.compile(r'''(?:href|src)=["'](/[^"'#]+?)["']''')
@@ -184,7 +186,8 @@ def main() -> None:
             if not ref.startswith("/cdn-cgi/") and ref.split("?")[0].lower().endswith(ASSET_EXT):
                 assets.add(ref)
     # 면접 계획은 브라우저에서 계산하므로 질문 목록도 스냅샷에 넣어야 서버 없이 열린다
-    assets |= {"/robots.txt", "/ads.txt", "/data/interview.json"}
+    assets |= {"/robots.txt", "/ads.txt", "/llms.txt", "/907909c1eab6819926877f037487d5f2.txt",
+               "/data/interview.json", "/data/search.json"}
 
     with ThreadPoolExecutor(WORKERS) as pool:
         bodies = dict(zip(sorted(assets), pool.map(bake_asset, sorted(assets))))

@@ -20,7 +20,11 @@
         { name: '3월', x: 190, y: 30, hw: 56, rows: ['03-01 | 300'] }
     ];
 
-    var GOALS = ['논리 테이블과 물리 파티션', '키 조건으로 가지치기', '샤딩과 파티셔닝 구별'];
+    var GOALS = [
+        '논리 테이블과 물리 파티션',
+        '키 조건으로 가지치기',
+        '샤딩과 파티셔닝 구별'
+    ];
 
     var STEPS = [
         {
@@ -29,11 +33,10 @@
             body: '하나의 orders를 월 범위별 물리 파티션으로 나눕니다.',
             hot: 0, records: {}, edges: [], visited: [], flow: 'month=2',
             hud: [
-                ['단계', '1', ''],
+                ['조건', 'month = 2', ''],
                 ['대상', 'orders', ''],
-                ['진행', '논리 테이블', '']
-            ],
-            wide: true
+                ['읽는 파티션', '—', '']
+            ]
         },
         {
             key: 'route', name: '삽입 라우팅', kind: '원리', goal: 0,
@@ -41,9 +44,9 @@
             body: '02-17 주문은 2월 범위에 들어갑니다.',
             hot: 2, records: {}, edges: [[0, 2]], visited: [0], flow: '02-17',
             hud: [
-                ['단계', '2', ''],
+                ['조건', '02-17 삽입', ''],
                 ['대상', '2월', ''],
-                ['진행', '삽입 라우팅', '']
+                ['읽는 파티션', '2월', '']
             ]
         },
         {
@@ -52,9 +55,9 @@
             body: 'month=2 조건이 파티션 키와 맞습니다.',
             hot: 0, records: {}, edges: [], visited: [0, 2], flow: '조건 확인',
             hud: [
-                ['단계', '3', ''],
+                ['조건', 'month = 2', ''],
                 ['대상', 'orders', ''],
-                ['진행', '조건 확인', '']
+                ['읽는 파티션', '파티션 키와 비교', '']
             ]
         },
         {
@@ -65,9 +68,9 @@
             records: { '1': ['읽기 제외'], '3': ['읽기 제외'] },
             edges: [[0, 2]], visited: [0, 2], flow: 'prune',
             hud: [
-                ['단계', '4', ''],
+                ['조건', 'month = 2', ''],
                 ['대상', '2월', ''],
-                ['진행', '파티션 가지치기', '']
+                ['읽는 파티션', '2월만 (1 · 3월 제외)', 'good']
             ]
         },
         {
@@ -78,9 +81,9 @@
             records: { '1': ['읽기 제외'], '3': ['읽기 제외'] },
             edges: [[0, 2]], visited: [0, 2], flow: '2행 읽기',
             hud: [
-                ['단계', '5', ''],
+                ['조건', 'month = 2', ''],
                 ['대상', '2월', ''],
-                ['진행', '선택 범위 스캔', '']
+                ['읽는 파티션', '2월의 2 행', 'good']
             ]
         },
         {
@@ -91,11 +94,10 @@
             records: { '1': ['읽기 제외'], '3': ['읽기 제외'] },
             edges: [[0, 1], [0, 2], [0, 3]], visited: [0, 2], flow: '논리 테이블',
             hud: [
-                ['단계', '6', ''],
+                ['조건', '파티셔닝 ≠ 샤딩', ''],
                 ['대상', 'orders', ''],
-                ['진행', '샤딩과 구별', '']
-            ],
-            wide: true
+                ['읽는 파티션', '한 DB 안의 분할', '']
+            ]
         }
     ];
 
@@ -104,10 +106,6 @@
         [0, 1],
         [0, 3]
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-270 -172 540 352';
-    });
 
     /**
      * orders 아래에서 파티션 위로 내려가는 선의 양 끝. 옆 파티션으로 가는 선은 orders 옆면 아래에서 나온다.
@@ -190,7 +188,6 @@
                 var hot = step.hot === i;
                 var rise = hot ? 10 * k.back(k.seg(t, 0.15, 0.85)) : 0;
                 var rows = step.records[i] || node.rows;
-                var before = prev ? (prev.records[i] || node.rows) : null;
                 k.box(svg, {
                     cx: node.x, cy: node.y, hw: node.hw, hh: HH, body: BODY, rise: rise,
                     tone: hot ? 'accent' : 'calm',
@@ -200,14 +197,13 @@
                     x: node.x, y: node.y + 3 - rise, text: node.name, size: 12, bold: true
                 });
                 rows.forEach(function (row, r) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: node.side ? node.x + node.hw + 14 : node.x,
                         y: node.side ? node.y + 6 + r * k.u(22) : node.y + HH + BODY + k.u(32)
                             + r * k.u(22),
                         text: row.replace(' | ', ' · '), size: 10, plate: true,
                         anchor: node.side ? 'start' : 'middle'
                     });
-                    if (hot || (before && before[r] !== row)) k.mark(label, 'label');
                 });
             });
         }

@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">좀비 / 고아 프로세스 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">좀비 / 고아 프로세스 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -80,8 +82,8 @@
                 <div class="overview">
 
                     <p class="overview__lead">
-                        프로세스는 종료해도 곧바로 흔적 없이 사라지지 않습니다. 부모 프로세스가 자식이 어떻게 끝났는지(정상 종료인지, 오류 코드가 무엇인지) 알 수 있어야 하기 때문에, 커널은 종료한 자식의 종료 상태를 부모가 가져갈 때까지 프로세스 테이블에 남겨 둡니다. 실행은 끝났지만 부모가 아직 종료 상태를 회수하지 않아 이렇게 기록만 남은 프로세스를 <strong>좀비 프로세스(zombie process)</strong>라고 부릅니다.
-                        반대로 부모가 자식보다 먼저 종료해서 부모를 잃은 채 계속 실행 중인 프로세스는 <strong>고아 프로세스(orphan process)</strong>입니다.
+                        <strong>좀비 프로세스(zombie process)</strong>는 실행은 끝났지만 부모 프로세스가 아직 종료 상태를 회수하지 않아 프로세스 테이블에 기록만 남은 프로세스이고, <strong>고아 프로세스(orphan process)</strong>는 부모가 자식보다 먼저 종료해서 부모를 잃은 채 계속 실행 중인 프로세스입니다.
+                        프로세스는 종료해도 곧바로 흔적 없이 사라지지 않습니다. 부모 프로세스가 자식이 어떻게 끝났는지(정상 종료인지, 오류 코드가 무엇인지) 알 수 있어야 하기 때문에, 커널은 종료한 자식의 종료 상태를 부모가 가져갈 때까지 프로세스 테이블에 남겨 둡니다.
                     </p>
                     <p class="overview__lead">
                         두 이름은 비슷해 보이지만 상태가 전혀 다릅니다. 좀비는 이미 끝난 프로세스이고 고아는 아직 살아 있는 프로세스입니다. 고아는 init(PID 1)이 입양해서 종료될 때 회수해 주므로 보통 문제가 되지 않지만, 좀비는 부모가 회수하지 않으면 프로세스 테이블 항목을 계속 차지하다가 쌓이면 새 프로세스를 만들지 못하게 할 수 있습니다.

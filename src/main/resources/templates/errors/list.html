@@ -3,7 +3,7 @@
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
     <meta name="author" content="CS Flow">
-    <title th:text="${pageTitle}">에러 메시지 사전 | CS Flow</title>
+    <title th:text="${meta.title}">에러 메시지 사전 | CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/subject.css}">
     <link rel="stylesheet" th:href="@{/css/pages/error-dictionary.css}">
 </head>
@@ -32,14 +32,14 @@
                     <th:block th:if="${category}">
                         <a th:href="@{/errors}" class="subject-hero__breadcrumb-home">에러 사전</a>
                         <span class="subject-hero__breadcrumb-sep">/</span>
-                        <span class="subject-hero__breadcrumb-current" th:text="${categoryLabel}">분류</span>
+                        <span class="subject-hero__breadcrumb-current" th:text="${current.label}">분류</span>
                     </th:block>
                 </div>
 
                 <div class="subject-hero__meta">
                     <span class="subject-hero__slug" th:text="${category} ? ${category} : 'errors'">errors</span>
                 </div>
-                <h1 class="subject-hero__title" th:text="${category} ? (${categoryLabel} + ' 에러 메시지') : '에러 메시지 사전'">에러 메시지 사전</h1>
+                <h1 class="subject-hero__title" th:text="${category} ? (${current.label} + ' 에러 메시지') : '에러 메시지 사전'">에러 메시지 사전</h1>
                 <p class="errdict__lead">에러 메시지 원문으로 원인과 해결 방법을 찾습니다. 발생 환경과 근거 링크를 함께 적고, 직접 재현해 확인한 항목만 검증 표시를 붙입니다.</p>
                 <p class="subject-hero__count">
                     <span th:text="${totalElements}">0</span><th:block th:text="${filtered} ? '개 검색 결과' : '개 항목'">개 항목</th:block>
@@ -62,7 +62,7 @@
                 </div>
 
                 <!-- 결과 (입력 중 실시간 검색 시 이 영역만 교체) -->
-                <div class="topic-results" id="topic-results">
+                <div class="topic-results" id="topic-results" th:attr="data-filtered=${filtered}">
                 <div class="topic-filter__meta" th:if="${filtered}">
                     <p class="topic-filter__summary">
                         "<span th:text="${q}">검색어</span>"
@@ -75,6 +75,7 @@
                 <div class="topic-grid" th:if="${not #lists.isEmpty(entries)}">
                     <a th:each="entry, stat : ${entries}"
                        th:href="@{/errors/{slug}(slug=${entry.slug})}"
+                       th:attr="data-category=${entry.category}"
                        class="topic-card">
 
                         <div class="topic-card__number">

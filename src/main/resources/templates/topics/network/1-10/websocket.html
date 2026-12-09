@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">WebSocket | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">WebSocket | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -133,6 +135,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>보안</strong> — wss://(WebSocket Secure)는 TLS 위에서 동작합니다. WebSocket 핸드셰이크에는 CORS 검사가 없고 브라우저가 Origin 헤더를 보낼 뿐이라 서버가 Origin을 검증해야 합니다. 다른 사이트에서 연결을 맺게 하는 공격도 가능하므로 토큰 기반 인증을 함께 씁니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① HTTP 요청이 101 응답으로 WebSocket 연결이 되는 과정<br>② 서버 푸시와 Ping · Pong 으로 연결을 쓰고 확인하는 방식<br>③ 바이너리 프레임과 Close 로 연결을 닫는 절차<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

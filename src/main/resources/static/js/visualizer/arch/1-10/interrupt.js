@@ -12,17 +12,11 @@
     var HW = 66, HH = 32, BODY = 40;
 
     var NODES = {
-        PIC:   {
-            name: 'PIC', note: 'IRQ 컨트롤러', tone: 'warn', icon: 'bolt', cx: -190, cy: -90
-        },
-        CPU:   {
-            name: 'CPU', note: '메인 0x0106', tone: 'accent', icon: 'chip', cx:    0, cy: -90
-        },
-        IDT:   { name: 'IDT',  note: '벡터 테이블',   tone: 'calm',   icon: 'file',  cx:  190, cy: -90 },
-        ISR:   {
-            name: 'ISR', note: '키보드 0x0204', tone: 'ok', icon: 'bolt', cx:  190, cy: 150
-        },
-        STACK: { name: '스택', note: '컨텍스트 저장', tone: 'calm',   icon: 'stack', cx:    0, cy: 150 }
+        PIC: { name: 'PIC', note: 'IRQ 컨트롤러', tone: 'warn', icon: 'bolt', cx: -190, cy: -90 },
+        CPU: { name: 'CPU', note: '메인 0x0106', tone: 'accent', icon: 'chip', cx: 0, cy: -90 },
+        IDT: { name: 'IDT', note: '벡터 테이블', tone: 'calm', icon: 'file', cx: 190, cy: -90 },
+        ISR: { name: 'ISR', note: '키보드 0x0204', tone: 'ok', icon: 'bolt', cx: 190, cy: 150 },
+        STACK: { name: '스택', note: '컨텍스트 저장', tone: 'calm', icon: 'stack', cx: 0, cy: 150 }
     };
 
     var EDGES = [
@@ -111,7 +105,7 @@
             body: 'CPU 는 인터럽트 번호로 테이블을 뒤집니다. x86 실제 모드는 IVT, 보호 모드는 IDT 를 씁니다. '
                 + 'IRQ1 항목에서 ISR 주소 <code>0x0204</code> 를 얻습니다.',
             on: ['CPU', 'IDT'], stack: 2,
-            flow: [['CPU', 'IDT', '1번 항목', 'calm', 0, 0.85]],
+            flow: [['CPU', 'IDT', 'IRQ1', 'calm', 0, 0.85]],
             held: true,
             hud: [
                 ['실행 중', '멈춤 (인터럽트)', 'warn'],
@@ -279,10 +273,9 @@
                 k.cell(svg, {
                     x: SAVE_X - sw / 2, y: sy, w: sw, h: sh, r: 3, tone: 'calm', state: 'done'
                 });
-                var savedText = k.text(svg, {
+                k.text(svg, {
                     x: SAVE_X, y: sy + sh / 2, text: SAVED[si], size: 7.5
                 });
-                if (!prev || si >= prev.stack) k.mark(savedText, 'label');
             }
 
             if (step.spot) {

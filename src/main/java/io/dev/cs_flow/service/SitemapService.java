@@ -1,6 +1,8 @@
 package io.dev.cs_flow.service;
 
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ErrorEntryView;
+import io.dev.cs_flow.dto.SubjectView;
 import io.dev.cs_flow.dto.TopicInfo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -8,19 +10,18 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
- * 사이트맵 생성에 필요한 비즈니스 로직을 처리하는 서비스.
+ * 사이트맵 · llms.txt 생성에 필요한 비즈니스 로직을 처리하는 서비스.
  * <p>
- * 콘텐츠 JSON({@link ContentStore})의 공개된 토픽과 검증된 에러 항목으로 sitemap.xml 본문을 만든다.
+ * 콘텐츠 JSON({@link ContentStore})의 공개된 토픽과 검증된 에러 항목으로 sitemap.xml 과 llms.txt 본문을 만든다.
  * 메모리에 이미 있으므로 따로 캐시하지 않는다.
  * </p>
  */
 @Service
 @RequiredArgsConstructor
 public class SitemapService {
-
-    private static final String BASE_URL = "https://csflow.kr";
 
     private static final String CHANGE_FREQ_WEEKLY  = "weekly";
     private static final String CHANGE_FREQ_MONTHLY = "monthly";
@@ -32,55 +33,100 @@ public class SitemapService {
     private final ErrorEntryService errorEntryService;
 
     /**
-     * 공개된 모든 토픽 목록을 전체 순서대로 조회한다.
-     *
-     * @return 공개된 토픽 목록, 없으면 빈 리스트 반환
-     */
-    public List<TopicInfo> getPublishedTopics() {
-        return contentStore.topics();
-    }
-
-    /**
      * sitemap.xml 본문을 만든다.
      * <p>
-     * 홈, 정적 정책 페이지(개인정보처리방침·이용약관), 공개된 과목 홈 페이지, 공개된 토픽 개별 페이지 URL을 담는다.
+     * 홈, 정적 안내 페이지(소개 · 이용 가이드 · 개인정보처리방침 · 이용약관), 공개된 과목 홈 페이지, 공개된 토픽 개별 페이지 URL을 담는다.
      * 에러 사전은 검증된 항목이 있을 때만 목록 페이지, 색인 가능한 분류 페이지, 검증된 항목 URL을 담는다.
      * </p>
      *
      * @return XML 형식의 사이트맵 문자열
      */
     public String buildXml() {
-        List<TopicInfo> topics = getPublishedTopics();
+        List<TopicInfo> topics = contentStore.topics();
 
         StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
 
-        sb.append(url(BASE_URL + "/", newestOf(topics), CHANGE_FREQ_WEEKLY, "1.0"));
+        sb.append(url(SiteUrls.BASE + "/", newestOf(topics), CHANGE_FREQ_WEEKLY, "1.0"));
 
-        sb.append(url(BASE_URL + "/about",   null, CHANGE_FREQ_YEARLY, "0.5"));
-        sb.append(url(BASE_URL + "/guide",   null, CHANGE_FREQ_YEARLY, "0.5"));
-        sb.append(url(BASE_URL + "/privacy", null, CHANGE_FREQ_YEARLY, "0.3"));
-        sb.append(url(BASE_URL + "/terms",   null, CHANGE_FREQ_YEARLY, "0.3"));
+        sb.append(url(SiteUrls.BASE + "/about",   null, CHANGE_FREQ_YEARLY, "0.5"));
+        sb.append(url(SiteUrls.BASE + "/guide",   null, CHANGE_FREQ_YEARLY, "0.5"));
+        sb.append(url(SiteUrls.BASE + "/privacy", null, CHANGE_FREQ_YEARLY, "0.3"));
+        sb.append(url(SiteUrls.BASE + "/terms",   null, CHANGE_FREQ_YEARLY, "0.3"));
 
         topics.stream()
                 .map(t -> t.subject().slug())
                 .distinct()
                 .filter(slug -> slug.matches(SLUG_PATTERN))
-                .forEach(slug -> sb.append(url(BASE_URL + "/" + slug, subjectUpdatedOn(topics, slug),
+                .forEach(slug -> sb.append(url(SiteUrls.BASE + "/" + slug, subjectUpdatedOn(topics, slug),
                         CHANGE_FREQ_WEEKLY, "0.8")));
 
         topics.stream()
                 .filter(t -> t.subject().slug().matches(SLUG_PATTERN)
                         && t.slug().matches(SLUG_PATTERN))
                 .forEach(t -> sb.append(url(
-                        BASE_URL + "/" + t.subject().slug() + "/" + t.slug(),
+                        SiteUrls.BASE + "/" + t.subject().slug() + "/" + t.slug(),
                         t.updatedOn(), CHANGE_FREQ_MONTHLY, "0.7")));
 
         appendErrorEntries(sb);
 
         sb.append("</urlset>");
         return sb.toString();
+    }
+
+    /**
+     * llms.txt 본문을 만든다 (https://llmstxt.org 형식의 Markdown).
+     * <p>
+     * AI 검색 · 답변 엔진이 사이트 구조를 한 번에 읽도록, 사이트 소개 뒤에 공개된 과목마다 토픽 링크와 설명을
+     * 과목 안 순서대로 담고 끝에 부가 페이지를 담는다. 에러 사전은 검증된 항목이 있을 때만 담는다.
+     * </p>
+     *
+     * @return Markdown 형식의 llms.txt 문자열
+     */
+    public String buildLlmsTxt() {
+        List<SubjectView> subjects = contentStore.subjects().stream()
+                .filter(s -> s.slug().matches(SLUG_PATTERN))
+                .filter(s -> !contentStore.topicsOf(s.slug()).isEmpty())
+                .toList();
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("# CS Flow\n\n");
+        sb.append("> CS 전공 지식(")
+                .append(subjects.stream().map(SubjectView::name).collect(Collectors.joining(" · ")))
+                .append(")을 2.5D 시각화로 단계별로 돌려 보며 익히는 한국어 학습 사이트. ")
+                .append("토픽마다 큰 그림 · 작동 원리 · 퀴즈 세 탭으로 나뉜다.\n");
+
+        for (SubjectView subject : subjects) {
+            sb.append("\n## ").append(subject.name()).append("\n\n");
+            contentStore.topicsOf(subject.slug()).stream()
+                    .filter(t -> t.slug().matches(SLUG_PATTERN))
+                    .forEach(t -> sb.append(link(t.title(),
+                            SiteUrls.BASE + "/" + subject.slug() + "/" + t.slug(),
+                            t.metaDescription())));
+        }
+
+        sb.append("\n## Optional\n\n");
+        if (!errorEntryService.getVerifiedEntries().isEmpty()) {
+            sb.append(link("에러 사전", SiteUrls.BASE + "/errors", "자주 만나는 개발 에러의 원인과 해결 방법"));
+        }
+        sb.append(link("소개", SiteUrls.BASE + "/about", null));
+        sb.append(link("이용 가이드", SiteUrls.BASE + "/guide", null));
+        return sb.toString();
+    }
+
+    /**
+     * llms.txt 의 링크 한 줄을 만든다.
+     *
+     * @param title       링크 글자
+     * @param url         주소
+     * @param description 설명, 없으면 null (설명 없이 만든다)
+     * @return {@code - [제목](주소): 설명} 형식의 한 줄
+     */
+    private static String link(String title, String url, String description) {
+        String line = "- [" + title + "](" + url + ")";
+        boolean blank = description == null || description.isBlank();
+        return (blank ? line : line + ": " + description) + "\n";
     }
 
     /**
@@ -96,14 +142,14 @@ public class SitemapService {
             return;
         }
 
-        sb.append(url(BASE_URL + "/errors", newestErrorOf(entries), CHANGE_FREQ_WEEKLY, "0.6"));
+        sb.append(url(SiteUrls.BASE + "/errors", newestErrorOf(entries), CHANGE_FREQ_WEEKLY, "0.6"));
 
         errorEntryService.getCategories().stream()
                 .filter(c -> c.indexable() && c.category().matches(SLUG_PATTERN))
-                .forEach(c -> sb.append(url(BASE_URL + "/errors/category/" + c.category(),
+                .forEach(c -> sb.append(url(SiteUrls.BASE + "/errors/category/" + c.category(),
                         categoryUpdatedOn(entries, c.category()), CHANGE_FREQ_WEEKLY, "0.6")));
 
-        entries.forEach(e -> sb.append(url(BASE_URL + "/errors/" + e.slug(),
+        entries.forEach(e -> sb.append(url(SiteUrls.BASE + "/errors/" + e.slug(),
                 errorUpdatedOn(e), CHANGE_FREQ_MONTHLY, "0.6")));
     }
 
@@ -152,7 +198,7 @@ public class SitemapService {
      * 한 분류에 속한 에러 항목 중 가장 늦게 고친 날을 돌려준다.
      *
      * @param entries  검증된 에러 항목 전체
-     * @param category 분류 이름
+     * @param category 분류 slug
      * @return 가장 늦은 수정일, 항목이 없으면 null
      */
     private LocalDate categoryUpdatedOn(List<ErrorEntryView> entries, String category) {

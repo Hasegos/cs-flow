@@ -3,9 +3,9 @@
   "slug": "grpc",
   "title": "gRPC 통신",
   "templateName": "grpc",
-  "metaDescription": "gRPC CS 지식 정리 — HTTP/2와 Protocol Buffers 기반 RPC 통신과 REST와의 차이를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "gRPC는 구글이 만든 오픈 소스 RPC 프레임워크로, 다른 서버의 함수를 내 코드의 함수처럼 부르게 해 줍니다. HTTP/2와 Protocol Buffers 기반 통신과 REST와의 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 19,
   "seq": 89,
   "tags": [

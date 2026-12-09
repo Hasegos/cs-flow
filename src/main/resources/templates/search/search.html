@@ -55,7 +55,7 @@
                 </div>
 
                 <!-- 결과 (입력 중 실시간 검색 시 이 영역만 교체) -->
-                <div class="topic-results" id="topic-results">
+                <div class="topic-results" id="topic-results" th:attr="data-filtered=${q != null}">
 
                 <!-- 결과 있을 때 -->
                 <div class="topic-grid" th:if="${q != null and not #lists.isEmpty(topics)}">
@@ -94,8 +94,8 @@
 
                 <!-- 페이지네이션 -->
                 <nav class="pagination" th:if="${q != null and totalPages > 1}" aria-label="검색 결과 페이지 네비게이션">
-                    <a th:if="${currentPage > 0}"
-                       th:href="@{/search(page=${currentPage - 1})} + ${qQs}"
+                    <a th:if="${pageNumber > 0}"
+                       th:href="@{/search(page=${pageNumber - 1})} + ${condition.queryParam()}"
                        class="pagination__btn pagination__btn--prev"
                        aria-label="이전 페이지">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -103,7 +103,7 @@
                             <polyline points="15 18 9 12 15 6"/>
                         </svg>
                     </a>
-                    <span th:if="${currentPage == 0}"
+                    <span th:if="${pageNumber == 0}"
                           class="pagination__btn pagination__btn--disabled"
                           aria-disabled="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -114,17 +114,17 @@
 
                     <th:block th:each="p : ${pageRange}">
                         <span th:if="${p == -1}" class="pagination__ellipsis">…</span>
-                        <a th:if="${p != -1 && p != currentPage}"
-                           th:href="@{/search(page=${p})} + ${qQs}"
+                        <a th:if="${p != -1 && p != pageNumber}"
+                           th:href="@{/search(page=${p})} + ${condition.queryParam()}"
                            class="pagination__btn pagination__num"
                            th:text="${p + 1}">1</a>
-                        <span th:if="${p != -1 && p == currentPage}"
+                        <span th:if="${p != -1 && p == pageNumber}"
                               class="pagination__btn pagination__num pagination__num--active"
                               th:text="${p + 1}">1</span>
                     </th:block>
 
-                    <a th:if="${currentPage < totalPages - 1}"
-                       th:href="@{/search(page=${currentPage + 1})} + ${qQs}"
+                    <a th:if="${pageNumber < totalPages - 1}"
+                       th:href="@{/search(page=${pageNumber + 1})} + ${condition.queryParam()}"
                        class="pagination__btn pagination__btn--next"
                        aria-label="다음 페이지">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -132,7 +132,7 @@
                             <polyline points="9 18 15 12 9 6"/>
                         </svg>
                     </a>
-                    <span th:if="${currentPage == totalPages - 1}"
+                    <span th:if="${pageNumber == totalPages - 1}"
                           class="pagination__btn pagination__btn--disabled"
                           aria-disabled="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

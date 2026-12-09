@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">프로세스 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">프로세스 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -139,6 +141,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>IPC (Inter-Process Communication)</strong> — 독립된 주소 공간을 가진 프로세스 간 통신 방법. Pipe, Message Queue, Shared Memory, Socket, Signal 등이 있으며 각각 속도·복잡도 트레이드오프가 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 프로세스가 가질 수 있는 다섯 가지 상태<br>② 입출력을 요청하면 WAITING 으로 가는 이유<br>③ READY 와 RUNNING 사이를 스케줄러가 오가게 하는 것<br>④ PCB 가 상태 전이마다 갱신되는 정보<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -278,7 +284,7 @@
                 </div>
             </div>
 
-            <!-- 탭 2: 작동 원리 (시각화) -->
+            <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>

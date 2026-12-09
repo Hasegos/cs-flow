@@ -14,23 +14,17 @@
 
     var LANES = {
         addr: { name: 'ADDRESS', note: '단방향', tone: 'accent', y: -56 },
-        data: { name: 'DATA',    note: '양방향', tone: 'ok',     y: 0 },
-        ctrl: { name: 'CONTROL', note: '양방향', tone: 'warn',   y: 56 }
+        data: { name: 'DATA', note: '양방향', tone: 'ok', y: 0 },
+        ctrl: { name: 'CONTROL', note: '양방향', tone: 'warn', y: 56 }
     };
 
     var LANE_KEYS = ['addr', 'data', 'ctrl'];
 
     var NODES = {
-        CPU: {
-            name: 'CPU', note: '버스 마스터', tone: 'accent', icon: 'chip', cx: -215, cy: -215
-        },
-        MEM: {
-            name: '메모리', note: '슬레이브', tone: 'calm', icon: 'stack', cx:  105, cy: -215
-        },
-        ARB: { name: '중재기',  note: '사용권을 정한다', tone: 'warn',   icon: 'file',  cx: -105, cy:  150 },
-        IO:  {
-            name: 'I/O', note: '장치 · DMA', tone: 'calm', icon: 'disk', cx:  215, cy:  150
-        }
+        CPU: { name: 'CPU', note: '버스 마스터', tone: 'accent', icon: 'chip', cx: -215, cy: -215 },
+        MEM: { name: '메모리', note: '슬레이브', tone: 'calm', icon: 'stack', cx: 105, cy: -215 },
+        ARB: { name: '중재기', note: '사용권을 정한다', tone: 'warn', icon: 'file', cx: -105, cy: 150 },
+        IO: { name: 'I/O', note: '장치 · DMA', tone: 'calm', icon: 'disk', cx: 215, cy: 150 }
     };
 
     var GOALS = [
@@ -57,8 +51,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '주소선이 n 개면 2ⁿ 개의 주소를 구분합니다. 32개면 4 GiB 입니다.'
-            },
-            focus: '-470 -270 770 370'
+            }
         },
         {
             key: 'ctrl-read', name: 'READ', kind: '원리', goal: 0,
@@ -75,8 +68,7 @@
             deltas: [
                 ['~', '쓰는 차선: 주소 → 제어'],
                 ['+', '메모리가 읽기 요청임을 알게 된다']
-            ],
-            focus: '-470 -270 770 370'
+            ]
         },
         {
             key: 'data-in', name: '데이터', kind: '원리', goal: 1,
@@ -98,8 +90,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '대역폭 = 버스 폭 × 클록 × 클록당 전송 횟수. DDR 은 상승 · 하강 엣지 양쪽에서 보내 클록당 2회입니다.'
-            },
-            focus: '-470 -270 770 370'
+            }
         },
         {
             key: 'addr-io', name: 'I/O 주소', kind: '원리', goal: 1,
@@ -117,8 +108,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '전용선을 깔면 장치가 늘 때마다 배선이 급격히 늘어납니다. 그래서 경로를 나눠 씁니다.'
-            },
-            focus: '-470 -270 770 540'
+            }
         },
         {
             key: 'ctrl-write', name: 'WRITE', kind: '원리', goal: 1,
@@ -135,8 +125,7 @@
             deltas: [
                 ['~', '쓰는 차선: 주소 → 제어'],
                 ['~', '상대만 메모리에서 I/O 로 바뀌었다']
-            ],
-            focus: '-470 -270 770 540'
+            ]
         },
         {
             key: 'data-out', name: '쓰기', kind: '원리', goal: 1,
@@ -149,8 +138,7 @@
                 ['버스 사용권', 'CPU'],
                 ['쓰는 차선', '데이터'],
                 ['거쳐 온 단계', '6 / 8']
-            ],
-            focus: '-470 -270 770 540'
+            ]
         },
         {
             key: 'request', name: '버스 요청', kind: '트레이드오프', goal: 2,
@@ -172,8 +160,7 @@
                 kind: 'warn',
                 title: '주의',
                 body: 'DMA 컨트롤러도 버스 마스터입니다. 중재가 필요한 이유 가운데 하나가 바로 DMA 입니다.'
-            },
-            focus: '-470 -100 770 350'
+            }
         },
         {
             key: 'grant', name: '승인 · DMA', kind: '정리', goal: 3,

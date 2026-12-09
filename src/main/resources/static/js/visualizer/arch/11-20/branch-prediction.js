@@ -139,10 +139,6 @@
         }
     ];
 
-    STEPS.forEach(function (s) {
-        s.focus = '-290 -150 560 340';
-    });
-
     /**
      * 블록 옆구리에서 선이 나가고 들어오는 자리.
      *
@@ -234,8 +230,10 @@
                 wrap: 140
             });
 
-            [['T', TAKEN, 'T1 · T2 · T3', '뛰어가는 길'],
-             ['F', FALL, 'F1 · F2', '그냥 다음 명령']].forEach(function (one) {
+            [
+                ['T', TAKEN, 'T1 · T2 · T3', '뛰어가는 길'],
+                ['F', FALL, 'F1 · F2', '그냥 다음 명령']
+            ].forEach(function (one) {
                 var key = one[0], b = one[1];
                 var again = !!step.refetch && key === 'T';
                 var on = picked === key || again;

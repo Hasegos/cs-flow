@@ -42,8 +42,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '위에서 아래로 내려가며 나누고, 아래에서 위로 올라오며 합칩니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'split1', name: '분할 1', kind: '원리', goal: 0,
@@ -103,9 +102,9 @@
             key: 'merge1', name: '결합 1', kind: '원리', goal: 2,
             title: '한 개짜리 둘을 합칩니다',
             body: '정렬된 두 조각을 앞에서부터 비교하며 하나로 합칩니다. <code>[' + list(piece(2, 0, true))
-                + ']</code> <code>['
-                + list(piece(2, 1, true)) + ']</code> <code>[' + list(piece(2, 2, true))
-                    + ']</code> <code>[' + list(piece(2, 3, true))
+                + ']</code> <code>[' + list(piece(2, 1, true))
+                + ']</code> <code>[' + list(piece(2, 2, true))
+                + ']</code> <code>[' + list(piece(2, 3, true))
                 + ']</code> 네 조각이 만들어지고 비교는 ' + C2 + '번입니다.',
             now: 2, split: 3, merged: 1,
             hud: [
@@ -122,8 +121,8 @@
             key: 'merge2', name: '결합 2', kind: '원리', goal: 2,
             title: '합친 조각을 다시 합칩니다',
             body: '합쳐서 정렬된 조각도 이미 정렬된 상태이므로 같은 방식으로 합칩니다. <code>[' + list(piece(1, 0, true))
-                + ']</code> 와 <code>[' + list(piece(1, 1, true)) + ']</code> 가 되었고 이 단계의 비교는 ' + C1
-                    + '번입니다.',
+                + ']</code> 와 <code>[' + list(piece(1, 1, true)) + ']</code> 가 되었고 '
+                + '이 단계의 비교는 ' + C1 + '번입니다.',
             now: 1, split: 3, merged: 2,
             hud: [
                 ['결합', '2 / 3', 'good'],
@@ -172,8 +171,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '조각 수는 두 배가 되지만 조각 크기가 절반이라 층마다 비용 합은 n 으로 같습니다.'
-            },
-            wide: true
+            }
         }
     ];
 

@@ -34,11 +34,10 @@
             body: '예시 T1은 C=2,P=5, T2는 C=4,P=7입니다. 마감은 다음 주기 시작입니다.',
             from: 0, to: -1, values: ['2 / 5', 'U=34/35', '4 / 7'], flow: 'U = 2/5 + 4/7',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'T1', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['스케줄러', '—', ''],
+                ['마감', 'U = 34/35 ≈ 97.1%', '']
+            ]
         },
         {
             key: 'step-1', name: 'RM 시작', kind: '원리', goal: 0,
@@ -48,11 +47,10 @@
             values: ['t=0~2', 'RM 고정 우선순위', '3/4 완료'],
             flow: 'RM: 주기5 우선',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'CPU', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['스케줄러', 'RM (주기 짧은 T1 우선)', ''],
+                ['마감', '—', '']
+            ]
         },
         {
             key: 'step-2', name: 'RM 선점', kind: '원리', goal: 0,
@@ -60,11 +58,10 @@
             body: 't=5에 새 T1이 도착하면 T2의 마감이 7이어도 선점해 t=5~7을 사용합니다.',
             from: 0, to: 1, values: ['t=5~7', 'T1 우선', '1 남음 · d=7'], flow: 't=5 · T1 선점',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', 'CPU', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['스케줄러', 'RM', ''],
+                ['마감', 't=5 T1 이 선점', '']
+            ]
         },
         {
             key: 'step-3', name: 'RM 실패', kind: '원리', goal: 1,
@@ -72,11 +69,10 @@
             body: 't=7에 T2가 한 단위 남아 마감을 놓치고 t=7~8에 끝납니다.',
             from: 2, to: 1, values: ['완료', 'RM miss', '완료 t=8 > 7'], flow: 'T2 완료8 > 마감7',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'CPU', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['스케줄러', 'RM', ''],
+                ['마감', 'T2 완료 8 > 마감 7', 'bad']
+            ]
         },
         {
             key: 'step-4', name: 'EDF 시작', kind: '원리', goal: 1,
@@ -86,11 +82,10 @@
             values: ['d=10 대기', 'EDF 동적 우선순위', 't=2~6 완료'],
             flow: 'EDF: T2 마감7 우선',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', 'CPU', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['스케줄러', 'EDF (마감 가까운 쪽 우선)', ''],
+                ['마감', 'T2 완료 6 ≤ 마감 7', 'good']
+            ]
         },
         {
             key: 'step-5', name: 'EDF 충족', kind: '원리', goal: 2,
@@ -100,11 +95,10 @@
             values: ['t=6~8 ≤ 10', 'U≈97.1%', 't=6 ≤ 7'],
             flow: 'T1 완료8 ≤ 마감10',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', 'CPU', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['스케줄러', 'EDF', ''],
+                ['마감', '모두 충족', 'good']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -115,11 +109,10 @@
             values: ['RM: 고정', '가정 필요', 'EDF: 마감 우선'],
             flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', 'CPU', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['스케줄러', 'RM vs EDF', ''],
+                ['마감', 'EDF 는 U ≤ 1 이면 충족', '']
+            ]
         }
     ];
 
@@ -187,11 +180,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = b.x;
                 var flowY = b.y - 78;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 11, wrap: 170, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -205,11 +197,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 12, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 98, text: step.values[i], size: 11, wrap: 150, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

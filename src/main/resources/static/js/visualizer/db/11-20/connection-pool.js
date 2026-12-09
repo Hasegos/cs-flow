@@ -43,8 +43,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '연결을 미리 만들어 두고 빌려 쓰고 반납하게 하면 이 비용을 줄일 수 있습니다. 그것이 커넥션 풀입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'prefill', name: '풀 채우기', kind: '원리', goal: 1,
@@ -94,8 +93,7 @@
             deltas: [
                 ['~', 'R1 완료 · C1 반납'],
                 ['+', '연결은 열린 채 재사용 대기']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'reuse', name: '재사용', kind: '원리', goal: 1,
@@ -220,11 +218,10 @@
                     x1: rEdge, y1: REQ[step.ret], x2: cL, y2: CONN_Y[0], arrow: 'end', head: 9,
                     tone: 'ok', w: 2.4, op: 0.9, dash: '5 5'
                 });
-                var returned = k.text(svg, {
+                k.text(svg, {
                     x: (rEdge + cL) / 2, y: REQ[step.ret] - 42, text: 'close() = 반납', size: 8.5,
                     bold: true, tone: 'ok', plate: true
                 });
-                k.mark(returned, 'label');
             }
             if (step.nopool) {
                 k.text(svg, {
@@ -249,16 +246,14 @@
                         x: CX - CONN_HW, y: y - CELL_HH, w: CONN_HW * 2, h: CELL_HH * 2, r: 8,
                         tone: step.busy[i] ? 'warn' : 'ok', state: on ? 'now' : 'done'
                     });
-                    var connText = k.text(svg, {
+                    k.text(svg, {
                         x: CX, y: y + 1, text: '연결 ' + (i + 1), size: 9.5, bold: true
                     });
-                    if (on) k.mark(connText, 'label');
                 });
-                var poolTitle = k.text(svg, {
+                k.text(svg, {
                     x: CX, y: -118, text: '커넥션 풀 (크기 3)', size: 9, bold: true, tone: 'accent',
                     plate: true
                 });
-                if (!prev || !prev.pool) k.mark(poolTitle, 'label');
             }
 
             step.reqs.forEach(function (id) {
@@ -269,10 +264,9 @@
                     x: RX - REQ_HW, y: yOf(id) - CELL_HH, w: REQ_HW * 2, h: CELL_HH * 2, r: 8,
                     tone: tone, state: on ? 'now' : 'done'
                 });
-                var reqText = k.text(svg, {
+                k.text(svg, {
                     x: RX, y: yOf(id) + 1, text: id, size: 9.5, bold: true
                 });
-                if (on) k.mark(reqText, 'label');
                 if (waiting) {
                     var w = k.text(svg, {
                         x: RX, y: REQ[id] + CELL_HH + 24, text: '대기 (연결 없음)', size: 8.5, bold: true,
@@ -288,19 +282,17 @@
                 tone: step.nopool ? 'bad' : 'calm', state: dOn ? 'now' : 'done'
             });
             k.icon(svg, { x: DB.cx, y: DB.cy - 16, kind: 'disk', size: 13, op: 0.85 });
-            var dbText = k.text(svg, {
+            k.text(svg, {
                 x: DB.cx, y: DB.cy + 18, text: 'DB', size: 10.5, bold: true
             });
-            if (dOn) k.mark(dbText, 'label');
             var used = step.busy.filter(function (b) {
                 return b;
             }).length;
-            var countLabel = k.text(svg, {
+            k.text(svg, {
                 x: DB.cx, y: DB.cy + DB.hh + 24,
                 text: step.nopool ? '연결 생성 ×3' : '동시 연결 ' + used + ' / 3',
                 size: 8.5, bold: true, tone: step.nopool ? 'bad' : undefined, plate: true
             });
-            k.mark(countLabel, 'label');
             if (dOn) k.fx(svg, { cx: DB.cx, cy: DB.cy, r: 44, kind: 'burst', tone: 'bad' });
             if (step.wait) {
                 k.fx(svg, { cx: RX, cy: REQ[step.wait], r: 44, kind: 'spot', tone: 'warn' });

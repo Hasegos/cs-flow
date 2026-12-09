@@ -38,8 +38,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '연속 할당에서는 프로세스가 필요로 하는 크기만큼의 이어진 빈 공간이 있어야 합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'p1', name: 'P1 할당', kind: '원리', goal: 0,
@@ -152,8 +151,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '대신 마지막 페이지에 남는 공간(내부 단편화)과 주소 변환 비용이 생깁니다.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -252,9 +250,9 @@
                     x: cx, y: BAR_Y - rise, text: label(id), size: 11, bold: true,
                     dim: state === 'idle'
                 });
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: cx, y: NAME_Y, text: size + 'KB', size: 11, dim: state === 'idle'
-                }), 'label');
+                });
             });
 
             if (step.frag) {

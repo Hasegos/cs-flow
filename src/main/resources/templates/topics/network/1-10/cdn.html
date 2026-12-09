@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">CDN | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">CDN | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -128,6 +130,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>Stale-While-Revalidate</strong> — 캐시가 만료되면 즉시 삭제하는 대신, 만료된 콘텐츠를 일시적으로 제공하면서 백그라운드에서 새 콘텐츠를 가져옵니다. 사용자는 캐시 미스 없이 응답을 받고, 잠시 후 최신 콘텐츠로 교체됩니다. 응답 속도를 우선하면서 최신성도 곧 따라오게 합니다(RFC 5861, 지원 여부는 CDN마다 다릅니다).</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 엣지가 오리진 앞에서 콘텐츠 사본을 들고 있다는 것<br>② 캐시 미스일 때 오리진까지 갔다 와 캐싱하는 순서<br>③ 캐시 히트가 오리진 요청 없이 끝나는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

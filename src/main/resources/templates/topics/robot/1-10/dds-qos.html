@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">DDS QoS(신뢰성·내구성) | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">DDS QoS(신뢰성·내구성) | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -32,12 +32,14 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">DDS QoS(신뢰성·내구성)</span>
                 </nav>
 
-                <span class="topic-hero__slug">robot · 3</span>
+                <span class="topic-hero__slug">robot · 03</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">DDS QoS(신뢰성·내구성)</h1>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -79,7 +81,7 @@
                 <div class="overview">
 
                     <p class="overview__lead">
-                        ROS 2 노드를 분명히 만들고 토픽 이름도 타입도 맞췄는데, 구독 노드에 데이터가 하나도 오지 않는 일이 있습니다. 코드에 오류도 없고 발행 노드는 잘 돌고 있습니다. 이럴 때 원인이 될 수 있는 것이 <strong>QoS(Quality of Service)</strong> 설정입니다. QoS는 발행자와 구독자가 데이터를 얼마나 믿을 수 있게, 얼마나 오래 보관하며 주고받을지를 정하는 규칙이고, 두 쪽의 규칙이 서로 맞지 않으면 둘은 연결되지 않습니다.
+                        <strong>QoS(Quality of Service)</strong>는 ROS 2의 통신 미들웨어인 DDS에서 발행자와 구독자가 데이터를 얼마나 믿을 수 있게, 얼마나 오래 보관하며 주고받을지를 정하는 규칙이고, 두 쪽의 규칙이 서로 맞지 않으면 둘은 연결되지 않습니다. 노드를 분명히 만들고 토픽 이름도 타입도 맞췄는데 구독 노드에 데이터가 하나도 오지 않는다면, 코드에 오류가 없고 발행 노드가 잘 돌고 있어도 QoS 설정이 원인일 수 있습니다.
                     </p>
                     <p class="overview__lead">
                         이 토픽에서는 발행자가 제공하고 구독자가 요청하는 QoS가 맞아 연결되는 과정, 센서용 발행자와 기본 구독자처럼 맞지 않아 데이터가 조용히 끊기는 경우, 그리고 내구성(durability) 설정이 늦게 시작한 구독자의 지난 메시지 수신을 가르는 모습을 단계별로 봅니다.

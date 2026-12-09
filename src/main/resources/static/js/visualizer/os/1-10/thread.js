@@ -22,7 +22,11 @@
         [1, 2]
     ];
 
-    var GOALS = ['스레드가 따로 갖는 것과 함께 쓰는 것', '문맥 교환 때문에 공유 변수의 갱신이 사라지는 과정', 'Mutex 로 임계 구역을 보호하는 방법'];
+    var GOALS = [
+        '스레드가 따로 갖는 것과 함께 쓰는 것',
+        '문맥 교환 때문에 공유 변수의 갱신이 사라지는 과정',
+        'Mutex 로 임계 구역을 보호하는 방법'
+    ];
 
     var STEPS = [
         {
@@ -31,11 +35,10 @@
             body: '스레드는 스택과 레지스터를 따로 갖고 Code·Data·Heap을 공유합니다.',
             from: 0, to: -1, values: ['RUNNING', '0', 'READY'], flow: '디스패치',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'T1', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['counter', '0', ''],
+                ['레지스터', 'T1 실행 · T2 READY', '']
+            ]
         },
         {
             key: 'step-1', name: 'T1 읽기', kind: '원리', goal: 0,
@@ -43,11 +46,10 @@
             body: 'T1이 counter=0을 R1에 읽지만 아직 쓰지 않았습니다.',
             from: 1, to: 0, values: ['R1=0', '0', 'READY'], flow: 'counter 0 → R1',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'T1', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['counter', '0', ''],
+                ['레지스터', 'T1 R1=0', '']
+            ]
         },
         {
             key: 'step-2', name: '문맥 교환', kind: '원리', goal: 0,
@@ -55,11 +57,10 @@
             body: '타임 퀀텀이 끝나 T1의 R1=0을 저장하고 T2를 실행합니다.',
             from: 0, to: 2, values: ['저장 R1=0', '0', 'RUNNING'], flow: 'TCB 저장 · 복원',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', 'T2', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['counter', '0', ''],
+                ['레지스터', 'T1 저장 · T2 실행', '']
+            ]
         },
         {
             key: 'step-3', name: 'T2 읽기', kind: '원리', goal: 1,
@@ -67,11 +68,10 @@
             body: 'T2도 counter=0을 읽습니다. 두 스레드 모두 같은 이전 값을 갖습니다.',
             from: 1, to: 2, values: ['R1=0', '0', 'R1=0'], flow: 'counter 0 → R1',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'T2', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['counter', '0', ''],
+                ['레지스터', 'T1 R1=0 · T2 R1=0', 'warn']
+            ]
         },
         {
             key: 'step-4', name: '갱신 분실', kind: '원리', goal: 1,
@@ -79,11 +79,10 @@
             body: 'T2가 1을 쓴 뒤 T1도 저장한 0에 1을 더해 씁니다. 기대 2와 달리 결과는 1입니다.',
             from: 2, to: 1, values: ['1 쓰기', '1 (기대 2)', '1 쓰기'], flow: 'R1+1 → counter 1',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', '공유 counter', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['counter', '1 (기대 2)', 'bad'],
+                ['레지스터', '둘 다 1 을 씀', 'bad']
+            ]
         },
         {
             key: 'step-5', name: 'Mutex', kind: '원리', goal: 2,
@@ -91,11 +90,10 @@
             body: 'counter=0으로 다시 시작해 T1이 락 안에서 0→1, 이어 T2가 1→2로 바꿉니다.',
             from: 0, to: 1, values: ['LOCK → 1', '2', 'LOCK → 2'], flow: 'LOCK → 0→1→2',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', '공유 counter', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['counter', '2', 'good'],
+                ['레지스터', 'Mutex 로 차례대로', '']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -103,11 +101,10 @@
             body: '공유 메모리는 빠르지만 read-modify-write는 원자적이지 않습니다. 임계 구역을 보호합니다.',
             from: 1, to: -1, values: ['독립 스택', '2 · 보호됨', '독립 스택'], flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', '공유 counter', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['counter', '2 · 보호됨', ''],
+                ['레지스터', '스택은 따로 · counter 는 공유', '']
+            ]
         }
     ];
 
@@ -191,11 +188,10 @@
             if (step.flow) {
                 a = NODES[step.from];
                 b = step.to >= 0 ? NODES[step.to] : a;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: b.x, y: b.x === 0 ? -30 : b.y - 70, text: step.flow, size: 9, wrap: 270,
                     plate: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -208,11 +204,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 78, text: step.values[i], size: 10, wrap: 145, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

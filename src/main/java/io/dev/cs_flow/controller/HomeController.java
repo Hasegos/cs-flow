@@ -1,5 +1,6 @@
 package io.dev.cs_flow.controller;
 
+import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.service.SubjectService;
 import io.dev.cs_flow.service.TopicService;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 @RequiredArgsConstructor
 public class HomeController {
-    
+
     private final SubjectService subjectService;
     private final TopicService topicService;
 
@@ -31,7 +32,8 @@ public class HomeController {
         log.info("홈 페이지 요청");
         model.addAttribute("subjects", subjectService.getPublishedSubjects());
         model.addAttribute("topicIndexJson", topicService.getTopicIndexJson());
-        model.addAttribute("canonicalUrl", "https://csflow.kr/");
+        model.addAttribute("meta",
+                PageMeta.of("/", "CS 정리 | CS 지식 인터랙티브 학습 플랫폼 - CS Flow", null, false));
         return "home";
     }
 }

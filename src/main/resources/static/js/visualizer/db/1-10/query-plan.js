@@ -19,7 +19,11 @@
         ]
     ];
 
-    var GOALS = ['조건에 맞는 행의 비율', '순차 접근과 인덱스 비용 계산', 'EXPLAIN에서 선택 경로 확인'];
+    var GOALS = [
+        '조건에 맞는 행의 비율',
+        '순차 접근과 인덱스 비용 계산',
+        'EXPLAIN에서 선택 경로 확인'
+    ];
 
     var STEPS = [
         {
@@ -28,11 +32,10 @@
             body: '인덱스가 있어도 비용에 따라 풀 스캔을 선택할 수 있습니다.',
             hot: 0, records: {}, edges: [], visited: [], flow: 'VIP',
             hud: [
-                ['단계', '1', ''],
+                ['조건', 'grade = VIP', ''],
                 ['대상', '조건', ''],
-                ['진행', '비용 기반 선택', '']
-            ],
-            wide: true
+                ['비용', '계산 전', '']
+            ]
         },
         {
             key: 'full-cost', name: '순차 접근 비용', kind: '원리', goal: 0,
@@ -40,11 +43,10 @@
             body: '설명용 모델에서 전체 1000행의 순차 접근 비용은 1000입니다.',
             hot: 1, records: { '1': ['비용 1000'] }, edges: [[0, 1]], visited: [0], flow: '1000행',
             hud: [
-                ['단계', '2', ''],
+                ['조건', 'grade = VIP', ''],
                 ['대상', '풀 스캔', ''],
-                ['진행', '순차 접근 비용', '']
-            ],
-            wide: false
+                ['비용', '풀 스캔 1000', '']
+            ]
         },
         {
             key: 'index-cost', name: '희귀 조건', kind: '원리', goal: 1,
@@ -54,11 +56,10 @@
             records: { '1': ['비용 1000'], '2': ['20 + 10 × 4 = 60'] },
             edges: [[0, 2]], visited: [0, 1], flow: '비용 60',
             hud: [
-                ['단계', '3', ''],
+                ['조건', 'grade = VIP (10 행)', ''],
                 ['대상', '인덱스', ''],
-                ['진행', '희귀 조건', '']
-            ],
-            wide: false
+                ['비용', '인덱스 20 + 10 × 4 = 60', '']
+            ]
         },
         {
             key: 'decide', name: '인덱스 선택', kind: '원리', goal: 1,
@@ -68,11 +69,10 @@
             records: { '1': ['비용 1000'], '2': ['20 + 10 × 4 = 60'] },
             edges: [[0, 2]], visited: [0, 1, 2], flow: '인덱스 선택',
             hud: [
-                ['단계', '4', ''],
+                ['조건', 'grade = VIP', ''],
                 ['대상', '인덱스', ''],
-                ['진행', '인덱스 선택', '']
-            ],
-            wide: false
+                ['비용', '60 < 1000 → 인덱스', 'good']
+            ]
         },
         {
             key: 'index-cost', name: '흔한 조건', kind: '원리', goal: 2,
@@ -82,11 +82,10 @@
             records: { '0': ['grade = NORMAL'], '1': ['비용 1000'], '2': ['비용 3220'] },
             edges: [[0, 1]], visited: [0, 1, 2], flow: 'NORMAL',
             hud: [
-                ['단계', '5', ''],
+                ['조건', 'grade = NORMAL (800 행)', ''],
                 ['대상', '풀 스캔', ''],
-                ['진행', '흔한 조건', '']
-            ],
-            wide: false
+                ['비용', '3220 > 1000 → 풀 스캔', 'warn']
+            ]
         },
         {
             key: 'done', name: 'EXPLAIN으로 확인', kind: '원리', goal: 2,
@@ -96,11 +95,10 @@
             records: { '0': ['grade = NORMAL'], '1': ['선택: 순차 스캔'], '2': ['희귀 조건에 유리'] },
             edges: [[0, 1]], visited: [0, 1, 2], flow: '풀 스캔',
             hud: [
-                ['단계', '6', ''],
+                ['조건', 'grade = NORMAL', ''],
                 ['대상', '풀 스캔', ''],
-                ['진행', 'EXPLAIN으로 확인', '']
-            ],
-            wide: true
+                ['비용', 'EXPLAIN 으로 확인', '']
+            ]
         }
     ];
 
@@ -108,10 +106,6 @@
         [0, 1],
         [0, 2]
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-300 -200 600 380';
-    });
 
     window.CsFlow.viz25.stage({
         mount: mount,
@@ -165,16 +159,11 @@
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: i === 0 ? y - 64 - row * 26 : y + 82 + row * 26, text: rows[row],
                         size: 10.5,
                         bold: hot, plate: true, wrap: 300
                     });
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                        i
-                    ] || node[3]))) {
-                        k.mark(label, 'label');
-                    }
                 }
             }
         }

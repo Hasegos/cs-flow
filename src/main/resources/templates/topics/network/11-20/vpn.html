@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">VPN 터널링 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">VPN 터널링 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -80,8 +82,8 @@
                 <div class="overview">
 
                     <p class="overview__lead">
-                        카페의 공용 와이파이에서 회사 내부 서버에 접속한다고 생각해 봅시다. 내부 서버의 주소는 사설 주소여서 인터넷에서는 닿지 않고, 암호화하지 않은 데이터를 공용 인터넷으로 보내면 중간의 네트워크 장비나 같은 와이파이를 쓰는 누군가가 내용을 볼 수 있습니다. 이 문제를 풀어 주는 것이 <strong>VPN(Virtual Private Network, 가상 사설망)</strong>입니다. VPN은 공용 인터넷 위에 암호화된 가상의 통로를 만들어, 물리적으로는 공용망을 지나면서도 논리적으로는 사설망처럼 통신하게 합니다.
-                        이 통로를 만드는 핵심 방법이 <strong>터널링(tunneling)</strong>입니다.
+                        <strong>VPN(Virtual Private Network, 가상 사설망)</strong>은 공용 인터넷 위에 암호화된 가상의 통로를 만들어, 물리적으로는 공용망을 지나면서도 논리적으로는 사설망처럼 통신하게 하는 기술입니다. 이 통로를 만드는 핵심 방법이 <strong>터널링(tunneling)</strong>입니다.
+                        카페의 공용 와이파이에서 회사 내부 서버에 접속한다고 생각해 봅시다. 내부 서버의 주소는 사설 주소여서 인터넷에서는 닿지 않고, 암호화하지 않은 데이터를 공용 인터넷으로 보내면 중간의 네트워크 장비나 같은 와이파이를 쓰는 누군가가 내용을 볼 수 있습니다. VPN은 이 두 문제를 함께 풉니다.
                     </p>
                     <p class="overview__lead">
                         터널링은 원래의 패킷(내부 패킷)을 다른 패킷 안에 넣어서(캡슐화) 보내는 방식입니다. 택배 상자를 더 큰 상자에 넣어 보내는 것과 비슷합니다. VPN에서는 내부 패킷 전체를 암호화한 뒤 새 헤더를 붙이므로, 중간 장비는 바깥 헤더만 볼 수 있을 뿐 안의 주소와 내용은 읽을 수 없습니다. 이 토픽에서는 캡슐화 과정, 노트북에서 사내 서버까지 패킷이 지나가는 여정, 그리고 VPN의 종류와 대표 방식을 단계별로 봅니다.

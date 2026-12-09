@@ -43,11 +43,10 @@
             values: ['Ring 3', 'open()', '대기', '대기', '대기', '없음'],
             flow: 'open(path, flags)',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'glibc', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['권한', 'Ring 3', ''],
+                ['RAX', '—', '']
+            ]
         },
         {
             key: 'step-1', name: '인자 설정', kind: '원리', goal: 0,
@@ -57,11 +56,10 @@
             values: ['Ring 3', 'RAX=2', 'syscall 준비', '대기', '대기', '없음'],
             flow: 'RAX=2 · RDI=path · RSI=0',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'glibc', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['권한', 'Ring 3', ''],
+                ['RAX', '2 (open 번호)', '']
+            ]
         },
         {
             key: 'step-2', name: '커널 진입', kind: '원리', goal: 0,
@@ -71,11 +69,10 @@
             values: ['복귀 대기', '인자 전달', 'Ring 0', '조회 준비', '대기', '없음'],
             flow: 'syscall · Ring 3 → 0',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', '트랩', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['권한', 'Ring 0', 'warn'],
+                ['RAX', '2', '']
+            ]
         },
         {
             key: 'step-3', name: '핸들러 조회', kind: '원리', goal: 1,
@@ -85,11 +82,10 @@
             values: ['복귀 대기', '인자 전달', 'Ring 0', '[2] sys_open', '경로 확인', '없음'],
             flow: 'sys_call_table[2]',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'syscall 표', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['권한', 'Ring 0', 'warn'],
+                ['RAX', '2 → sys_open', '']
+            ]
         },
         {
             key: 'step-4', name: '파일 열기', kind: '원리', goal: 1,
@@ -99,11 +95,10 @@
             values: ['복귀 대기', '인자 전달', 'Ring 0', 'sys_open', 'inode · 권한', '3'],
             flow: 'VFS → fd 3',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', 'VFS', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['권한', 'Ring 0', 'warn'],
+                ['RAX', 'fd 3 준비', '']
+            ]
         },
         {
             key: 'step-5', name: '사용자 복귀', kind: '원리', goal: 2,
@@ -113,11 +108,10 @@
             values: ['Ring 3 · fd=3', '반환 3', 'sysret', '완료', '완료', '3'],
             flow: 'sysret · RAX=3',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', 'APP', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['권한', 'Ring 3', ''],
+                ['RAX', '3 (fd)', 'good']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -127,11 +121,10 @@
             values: ['Ring 3', '래퍼', 'Ring 0 경계', '핸들러', '권한 검사', '결과 3'],
             flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', 'APP', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['권한', 'Ring 3', ''],
+                ['RAX', '3 (fd)', '']
+            ]
         }
     ];
 
@@ -197,10 +190,9 @@
                 k.link(svg, wire(a, b, { tone: 'accent', t: k.ez(t), ring: 'accent', ringR: 7 }));
             }
             if (step.flow) {
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: -60, y: -8, text: step.flow, size: 10, wrap: 200, bold: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -214,12 +206,11 @@
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
                 var above = n.y < 0;
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: above ? n.y - 60 : n.y + 78, text: step.values[i], size: 10,
                     wrap: 150,
                     plate: true, tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

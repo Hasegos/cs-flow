@@ -1,29 +1,31 @@
 package io.dev.cs_flow.controller;
 
-import io.dev.cs_flow.common.util.BreadcrumbLd;
-import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.PageRangeUtil;
 import io.dev.cs_flow.common.util.SubjectSlugs;
+import io.dev.cs_flow.dto.PageMeta;
 import io.dev.cs_flow.dto.SubjectView;
 import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicSearchCondition;
+import io.dev.cs_flow.dto.TopicSearchItem;
 import io.dev.cs_flow.service.SubjectService;
 import io.dev.cs_flow.service.TopicService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.List;
 
 /**
- * 과목 홈 페이지(태그·검색어 필터 포함)와 전체 검색 페이지 요청을 처리하는 컨트롤러.
+ * 과목 홈 페이지(태그·검색어 필터 포함)와 전체 검색 페이지, 검색 대체용 토픽 목록 요청을 처리하는 컨트롤러.
  */
 @Slf4j
 @Controller
@@ -37,7 +39,7 @@ public class SubjectController {
 
     /**
      * 과목 홈 페이지를 렌더링한다.
-     * 과목 정보와 해당 과목의 공개된 토픽을 한 번에 전달한다. 과목당 토픽이 20~23개라 페이지로 나누지 않는다.
+     * 과목 정보와 해당 과목의 공개된 토픽을 한 번에 전달한다. 과목당 토픽이 많아야 23개라 페이지로 나누지 않는다.
      * 검색어(q)·태그(tag)가 있으면 조건에 맞는 토픽만 보여주고, 검색엔진 색인에서 제외(noindex)한다.
      * 왼쪽 목차는 필터와 무관하게 과목 전체를 담아, 걸러 본 뒤에도 다른 토픽으로 바로 갈 수 있게 한다.
      *
@@ -62,11 +64,7 @@ public class SubjectController {
 
         SubjectView subject = subjectService.getPublishedSubject(subjectSlug);
         model.addAttribute("subject", subject);
-        model.addAttribute("ogImage", OgImages.url(subjectSlug, "_index"));
-        model.addAttribute("breadcrumbLd", BreadcrumbLd.build(List.of(
-                new BreadcrumbLd.Crumb(subject.name(), "https://csflow.kr/" + subjectSlug))));
-        model.addAttribute("pageTitle", subject.name() + " CS 지식 정리 | CS Flow");
-        model.addAttribute("pageDescription", subject.name() + " 핵심 개념을 인터랙티브 시각화와 퀴즈로 정리합니다. 개발자 면접 대비 " + subject.name() + " CS 지식 총정리.");
+        model.addAttribute("meta", subjectService.pageMeta(subject, condition));
         model.addAttribute("topics", topics);
         model.addAttribute("totalElements", topics.size());
         model.addAttribute("currentSubject", subjectSlug);
@@ -78,11 +76,8 @@ public class SubjectController {
         model.addAttribute("tags", topicService.getPublishedTags(subjectSlug));
         model.addAttribute("q", condition.query());
         model.addAttribute("tag", condition.tag());
+        model.addAttribute("condition", condition);
         model.addAttribute("filtered", condition.isFiltered());
-        model.addAttribute("qQs", queryString("q", condition.query()));
-        model.addAttribute("filterQs", queryString("q", condition.query()) + queryString("tag", condition.tag()));
-        model.addAttribute("noindex", condition.isFiltered());
-        model.addAttribute("canonicalUrl", "https://csflow.kr/" + subjectSlug);
         return "subject/subject";
     }
 
@@ -107,30 +102,32 @@ public class SubjectController {
             Page<TopicInfo> topicPage = topicService.getPublishedTopicsPageable(
                     null, condition, Math.max(0, page), PAGE_SIZE, "default");
             model.addAttribute("topics", topicPage.getContent());
-            model.addAttribute("currentPage", topicPage.getNumber());
+            model.addAttribute("pageNumber", topicPage.getNumber());
             model.addAttribute("totalPages", topicPage.getTotalPages());
             model.addAttribute("totalElements", topicPage.getTotalElements());
             model.addAttribute("pageRange", PageRangeUtil.build(topicPage.getNumber(), topicPage.getTotalPages()));
         }
         model.addAttribute("q", condition.query());
-        model.addAttribute("qQs", queryString("q", condition.query()));
-        model.addAttribute("noindex", true);
+        model.addAttribute("condition", condition);
         model.addAttribute("currentPage", "search");
-        model.addAttribute("canonicalUrl", "https://csflow.kr/search");
+        model.addAttribute("meta", PageMeta.of("/search", null, null, true));
         return "search/search";
     }
 
     /**
-     * 링크 뒤에 붙일 "&name=value" 문자열을 만든다. 값이 null이면 빈 문자열을 반환한다.
+     * 전체 검색의 정적 대체용 토픽 목록을 JSON으로 돌려준다.
+     * <p>
+     * 서버가 꺼져 Cloudflare 스냅샷이 응답하면 search.js가 이 목록을 걸러 결과를 그린다. 스냅샷을 구울 때 같이 굽는다.
+     * 조회수 · 추천수가 들어 있어 짧게 캐시하고, 검색 결과에 JSON이 뜰 이유는 없으므로 색인을 막는다.
+     * </p>
      *
-     * @param name  쿼리 파라미터 이름
-     * @param value 쿼리 파라미터 값, null이면 붙이지 않는다
-     * @return {@code &name=value} 문자열(값은 UTF-8로 URL 인코딩), 값이 null이면 빈 문자열
+     * @return 기본 순서의 공개 토픽 검색 항목 목록
      */
-    private static String queryString(String name, String value){
-        if (value == null) {
-            return "";
-        }
-        return "&" + name + "=" + URLEncoder.encode(value, StandardCharsets.UTF_8);
+    @GetMapping(value = "/data/search.json", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<TopicSearchItem>> searchData(){
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.maxAge(Duration.ofMinutes(10)).cachePublic())
+                .header("X-Robots-Tag", "noindex")
+                .body(topicService.getSearchItems());
     }
 }

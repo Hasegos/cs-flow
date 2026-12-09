@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">그래프 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">그래프 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -134,6 +136,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>활용 사례</strong> — BFS는 최단 경로 탐색(가중치 없는 그래프), 네트워크 브로드캐스트에 사용됩니다. DFS는 사이클 탐지, 위상 정렬, 연결 요소 찾기의 기반이 되며, 다음 토픽인 다익스트라 알고리즘은 BFS의 아이디어를 가중치 그래프로 확장한 것으로 볼 수 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 정점과 간선을 구분한다<br>② 연결 관계에서 이웃 정점과 차수를 읽는다<br>③ 간선을 따라 돌아오는 사이클을 찾는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

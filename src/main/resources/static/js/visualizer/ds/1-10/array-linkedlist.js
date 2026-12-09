@@ -18,8 +18,8 @@
     var GOALS = [
         '배열은 인덱스 계산으로 어디든 O(1) 에 닿는다는 것',
         '배열 중간 삽입이 원소 이동 때문에 O(n) 이라는 것',
-        '연결 리스트는 포인터 둘만 바꿔 삽입한다는 것',
-        '연결 리스트는 자리를 찾는 데 O(n) 이 든다는 것'
+        '연결 리스트는 자리를 찾는 데 O(n) 이 든다는 것',
+        '연결 리스트는 포인터 둘만 바꿔 삽입한다는 것'
     ];
 
     var STEPS = [
@@ -34,8 +34,7 @@
                 ['배열 원소', '4 / 5', ''],
                 ['리스트 노드', '4 개', ''],
                 ['삽입할 값', '20', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'a-find', name: '배열 위치 찾기', kind: '원리', goal: 0,
@@ -111,7 +110,7 @@
             ]
         },
         {
-            key: 'l-find', name: '리스트 찾기', kind: '트레이드오프', goal: 3,
+            key: 'l-find', name: '리스트 찾기', kind: '트레이드오프', goal: 2,
             title: 'head 부터 차례로 따라간다',
             body: '연결 리스트에는 인덱스가 없어 <code>head</code> 에서 next 를 따라 한 칸씩 갑니다. '
                 + '10 은 아니고 30 이 삽입 자리 바로 앞 노드입니다. 찾는 데 O(n) 이 듭니다.',
@@ -128,7 +127,7 @@
             ]
         },
         {
-            key: 'l-new', name: '새 노드', kind: '원리', goal: 2,
+            key: 'l-new', name: '새 노드', kind: '원리', goal: 3,
             title: '새 노드를 만들어 next 를 건다',
             body: '힙에 노드(값 20, 주소 <code>0xE00</code>)를 할당하고 next 를 30 의 옛 next 인 '
                 + '<code>0xC00</code> 으로 정합니다. 기존 노드는 하나도 건드리지 않았습니다.',
@@ -145,7 +144,7 @@
             ]
         },
         {
-            key: 'l-link', name: '포인터 연결', kind: '원리', goal: 2,
+            key: 'l-link', name: '포인터 연결', kind: '원리', goal: 3,
             title: '포인터 둘만 바꾸면 끝',
             body: '30 의 next 를 <code>0xE00</code> 으로 바꾸면 삽입이 끝납니다. 원소 이동 없이 포인터 두 번이면 '
                 + '되니 <code>O(1)</code> 이고, 배열은 2 번을 옮겼습니다. 대신 자리를 찾는 O(n) 은 남습니다.',
@@ -176,9 +175,6 @@
         { v: '40', ad: '0xC00', x: 80 },
         { v: '50', ad: '0xD00', x: 160 }
     ];
-
-    for (var si = 1; si <= 6; si++) STEPS[si].focus = si <= 4 ? '-222 -200 444 340'
-        : '-255 -135 510 390';
 
     /**
      * 배열 칸 i 의 자리. 가로 간격 80 은 블록 폭 64 보다 커서 겹치지 않는다.
@@ -340,11 +336,11 @@
                     : lNode(step.tag.t === 'n' ? 4 : step.tag.i);
                 var tone = step.tag.t === 'n' ? 'ok' : (step.atone || step.ltone || 'warn');
                 var below = step.tag.t === 'n';
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: p.cx, y: below ? p.cy + p.hh + p.body + 54 : p.cy - p.hh - 26,
                     text: step.tag.text,
                     size: 10, bold: true, tone: tone, plate: true, op: k.ez(k.seg(t, 0.35, 0.8))
-                }), 'label');
+                });
             }
         }
     });

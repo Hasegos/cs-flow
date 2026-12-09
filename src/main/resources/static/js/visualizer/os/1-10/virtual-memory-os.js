@@ -31,11 +31,10 @@
             body: '참조열 7,0,1,2,0,3,0,4,2,3,0,3,2와 프레임 3개를 사용합니다. 첫 페이지 7은 폴트입니다.',
             from: 0, to: -1, values: ['7', '비어 있음', '비어 있음'], flow: 'page 7 · FAULT',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', '프레임 0', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프레임', '7 · — · —', ''],
+                ['페이지 폴트', '1', '']
+            ]
         },
         {
             key: 'step-1', name: '참조 0·1', kind: '원리', goal: 0,
@@ -43,11 +42,10 @@
             body: '빈 프레임을 채워 누적 폴트가 3번이 됩니다.',
             from: 1, to: 2, values: ['7', '0', '1'], flow: 'page 0,1 · FAULT',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', '프레임 2', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프레임', '7 · 0 · 1', ''],
+                ['페이지 폴트', '3', '']
+            ]
         },
         {
             key: 'step-2', name: '참조 2', kind: '원리', goal: 0,
@@ -55,11 +53,10 @@
             body: 'FIFO는 가장 먼저 들어온 7을 내보냅니다. LRU도 이 시점에는 7을 교체합니다.',
             from: 0, to: -1, values: ['2', '0', '1'], flow: '7 → 2 교체',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', '프레임 0', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프레임', '2 · 0 · 1', 'warn'],
+                ['페이지 폴트', '4', '']
+            ]
         },
         {
             key: 'step-3', name: '참조 0', kind: '원리', goal: 1,
@@ -67,11 +64,10 @@
             body: '이미 적재된 페이지이므로 히트입니다. FIFO 포인터는 움직이지 않고 LRU는 사용 시각을 갱신합니다.',
             from: 1, to: -1, values: ['2', '0 · HIT', '1'], flow: 'page 0 · HIT',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', '프레임 1', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프레임', '2 · 0 · 1 (HIT)', 'good'],
+                ['페이지 폴트', '4', '']
+            ]
         },
         {
             key: 'step-4', name: '참조 3', kind: '원리', goal: 1,
@@ -79,11 +75,10 @@
             body: 'FIFO는 0을 교체하지만 LRU는 가장 오래 안 쓴 1을 교체합니다. 아래는 FIFO 상태입니다.',
             from: 1, to: -1, values: ['2', '3', '1'], flow: 'FIFO: 0 → 3',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', '프레임 1', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프레임', '2 · 3 · 1', 'warn'],
+                ['페이지 폴트', '5', '']
+            ]
         },
         {
             key: 'step-5', name: '정책 비교', kind: '원리', goal: 2,
@@ -93,11 +88,10 @@
             values: ['10 faults', '9 faults', '7 faults'],
             flow: '정책별 전체 참조열 비교',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', '정책 비교', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프레임', '정책별 전체 참조열', ''],
+                ['페이지 폴트', 'FIFO 10 · LRU 9 · OPT 7', '']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -106,11 +100,10 @@
             from: 0, to: -1, names: ['FIFO', 'LRU', 'Optimal'], values: ['적재 순서', '최근 사용', '미래 사용'],
             flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', '교체 기준', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['교체 기준', '적재 순서 · 최근 사용 · 미래', ''],
+                ['페이지 폴트', 'OPT 가 하한', '']
+            ]
         }
     ];
 
@@ -178,11 +171,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = step.names ? 0 : b.x;
                 var flowY = b.y - 78;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 11, wrap: 170, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -199,11 +191,10 @@
                     x: n.x, y: n.y - rise, text: step.names ? step.names[i] : n.name, size: 12,
                     bold: true
                 });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 98, text: step.values[i], size: 11, wrap: 150, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

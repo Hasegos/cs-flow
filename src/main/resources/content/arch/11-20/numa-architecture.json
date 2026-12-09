@@ -3,9 +3,9 @@
   "slug": "numa-architecture",
   "title": "NUMA 아키텍처",
   "templateName": "numa-architecture",
-  "metaDescription": "NUMA 아키텍처 CS 지식 정리 — 로컬·원격 메모리 접근 지연 차이와 UMA와의 비교, 서버 성능에 미치는 영향을 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
+  "metaDescription": "NUMA(Non-Uniform Memory Access)는 CPU 소켓마다 자기 메모리가 붙어 있어, 어느 메모리에 접근하느냐에 따라 지연 시간이 달라지는 구조입니다. 로컬 · 원격 접근 차이와 UMA 비교를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 16,
   "seq": 66,
   "tags": [

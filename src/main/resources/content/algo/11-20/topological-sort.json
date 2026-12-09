@@ -3,9 +3,9 @@
   "slug": "topological-sort",
   "title": "위상 정렬",
   "templateName": "topological-sort",
-  "metaDescription": "위상 정렬 CS 지식 정리 — 방향 비순환 그래프(DAG)에서 선후 관계를 지키는 정렬을 진입 차수와 큐로 구하는 과정을 인터랙티브 시각화로 학습하세요. 개발자 면접 알고리즘 핵심 개념.",
+  "metaDescription": "위상 정렬(topological sort)은 방향 그래프의 정점을 모든 간선이 앞쪽 정점에서 뒤쪽 정점으로 향하도록 한 줄로 세우는 일입니다. 방향 비순환 그래프(DAG)에서 선후 관계를 지키는 정렬을 진입 차수와 큐로 구하는 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 11,
   "seq": 101,
   "tags": [

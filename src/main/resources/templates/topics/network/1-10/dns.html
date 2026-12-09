@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">DNS | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">DNS | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -132,6 +134,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>DNS 라운드 로빈</strong> — 같은 도메인에 여러 A 레코드를 등록하면 DNS 서버가 순서를 바꿔가며 응답해 트래픽을 분산합니다. 단순하지만 기본 방식은 서버 상태를 확인하지 않아 장애 서버 주소도 돌려줄 수 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 브라우저가 리졸버에게 한 번만 묻고, 리졸버가 대신 돌아다니는 구조<br>② 루트 → TLD → 권한 서버로 범위가 좁아지며 IP 에 닿는 순서<br>③ 답을 TTL 동안 캐시해 다음 질의를 짧게 끝내는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

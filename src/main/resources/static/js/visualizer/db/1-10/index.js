@@ -20,7 +20,11 @@
         ['리프 2', 240, 30, ['52 | 58 | 63 | 74'], ['리프 2', '52 | 58 | 63 | 74']]
     ];
 
-    var GOALS = ['정렬된 리프와 분기 기준', '41을 찾는 두 페이지 경로', '풀 스캔과 읽기 비용 비교'];
+    var GOALS = [
+        '정렬된 리프와 분기 기준',
+        '41을 찾는 두 페이지 경로',
+        '풀 스캔과 읽기 비용 비교'
+    ];
 
     var STEPS = [
         {
@@ -29,11 +33,10 @@
             body: '목표 41을 찾습니다. 루트의 경계값으로 방문할 리프를 고릅니다.',
             hot: 0, records: {}, edges: [], visited: [], flow: '41',
             hud: [
-                ['단계', '1', ''],
+                ['읽은 페이지', '0 개', ''],
                 ['대상', '루트', ''],
-                ['진행', '정렬된 페이지', '']
-            ],
-            wide: true
+                ['판단', '목표 41', '']
+            ]
         },
         {
             key: 'root-compare', name: '첫 경계 비교', kind: '원리', goal: 0,
@@ -43,11 +46,10 @@
             records: { '0': ['23 | 52', '41 ≥ 23 → 오른쪽'] },
             edges: [[0, 2]], visited: [0], flow: '41 ≥ 23',
             hud: [
-                ['단계', '2', ''],
+                ['읽은 페이지', '1 개 (루트)', ''],
                 ['대상', '루트', ''],
-                ['진행', '첫 경계 비교', '']
-            ],
-            wide: false
+                ['판단', '41 ≥ 23 → 왼쪽 리프 건너뜀', '']
+            ]
         },
         {
             key: 'root-compare', name: '다음 경계 비교', kind: '원리', goal: 1,
@@ -57,11 +59,10 @@
             records: { '0': ['23 | 52', '41 < 52 → 가운데'] },
             edges: [[0, 2]], visited: [0], flow: '41 < 52',
             hud: [
-                ['단계', '3', ''],
+                ['읽은 페이지', '1 개 (루트)', ''],
                 ['대상', '리프 1', ''],
-                ['진행', '다음 경계 비교', '']
-            ],
-            wide: false
+                ['판단', '41 < 52 → 가운데 리프', '']
+            ]
         },
         {
             key: 'goto-leaf', name: '리프 페이지 읽기', kind: '원리', goal: 1,
@@ -71,11 +72,10 @@
             records: { '2': ['23 | 29 | 34', '41 | 47', '페이지 읽기 완료'] },
             edges: [[0, 2]], visited: [0, 2], flow: '리프 페이지',
             hud: [
-                ['단계', '4', ''],
+                ['읽은 페이지', '2 개', ''],
                 ['대상', '리프 1', ''],
-                ['진행', '리프 페이지 읽기', '']
-            ],
-            wide: false
+                ['판단', '값 5 개를 읽음', '']
+            ]
         },
         {
             key: 'leaf-compare', name: '41 발견', kind: '원리', goal: 2,
@@ -85,11 +85,10 @@
             records: { '2': ['23 | 29 | 34', '[41] | 47'] },
             edges: [[0, 2]], visited: [0, 2], flow: '41',
             hud: [
-                ['단계', '5', ''],
+                ['읽은 페이지', '2 개', ''],
                 ['대상', '리프 1', ''],
-                ['진행', '41 발견', '']
-            ],
-            wide: false
+                ['판단', '41 발견', 'good']
+            ]
         },
         {
             key: 'done', name: '풀 스캔과 비교', kind: '원리', goal: 2,
@@ -99,11 +98,10 @@
             records: { '2': ['23 | 29 | 34', '[41] | 47'] },
             edges: [[0, 2]], visited: [0, 2], flow: '2페이지',
             hud: [
-                ['단계', '6', ''],
+                ['읽은 페이지', '2 개 (루트 · 리프 1)', 'good'],
                 ['대상', '루트', ''],
-                ['진행', '풀 스캔과 비교', '']
-            ],
-            wide: true
+                ['풀 스캔', '값 7 개 비교', 'warn']
+            ]
         }
     ];
 
@@ -125,9 +123,9 @@
     function halfW(k, node) {
         var w = Math.max(60, k.textW(node[0], 11) / 2 + 24);
         if (node[1] !== 0) {
-            for (var row = 0; row < node[4].length; row++) w = Math.max(w, k.textW(node[
-                4
-            ][row], 10) / 2 + 8);
+            for (var row = 0; row < node[4].length; row++) {
+                w = Math.max(w, k.textW(node[4][row], 10) / 2 + 8);
+            }
         }
         return w;
     }
@@ -199,17 +197,13 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 1 - rise, text: node[0], size: 11, bold: true });
-                var changed = prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                    i
-                ] || node[3]);
                 rows.forEach(function (str, row) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: isRoot ? x + hw + 18 : x,
                         y: isRoot ? y - 12 + row * 26 : y + 84 + row * 26,
                         text: str,
                         anchor: isRoot ? 'start' : 'middle', size: 10, plate: true
                     });
-                    if (hot || changed) k.mark(label, 'label');
                 });
             });
         }

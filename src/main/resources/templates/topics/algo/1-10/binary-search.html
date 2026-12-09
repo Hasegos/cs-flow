@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">이진 탐색 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">이진 탐색 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -132,6 +134,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>실전에서의 의미</strong> — n=1,000,000개짜리 정렬된 데이터에서도 이진 탐색은 약 20번만 비교하면 됩니다. 데이터가 클수록 선형 탐색과의 격차는 상상 이상으로 벌어집니다 — 시각화의 마지막 "정리" 단계에서 비교 횟수를 확인해 보세요.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 가운데 값과 비교해 한쪽 절반을 통째로 버리는 것<br>② low · mid · high 가 움직이며 범위가 줄어드는 흐름<br>③ 비교 횟수가 선형 탐색보다 훨씬 적은 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

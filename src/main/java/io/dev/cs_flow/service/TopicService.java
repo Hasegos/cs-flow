@@ -2,13 +2,19 @@ package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.exception.NotFoundException;
 import io.dev.cs_flow.common.util.BotDetector;
+import io.dev.cs_flow.common.util.BreadcrumbLd;
+import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.SearchPatterns;
+import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.InterviewQuestionView;
 import io.dev.cs_flow.dto.TagCount;
+import io.dev.cs_flow.dto.PageMeta;
+import io.dev.cs_flow.dto.QuizQuestionView;
 import io.dev.cs_flow.dto.SideNavItem;
 import io.dev.cs_flow.dto.TopicIndexItem;
 import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicSearchCondition;
+import io.dev.cs_flow.dto.TopicSearchItem;
 import io.dev.cs_flow.dto.TopicTagView;
 import io.dev.cs_flow.model.TopicStat;
 import io.dev.cs_flow.repository.TopicStatRepository;
@@ -24,6 +30,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -62,7 +70,7 @@ public class TopicService {
      * @throws NotFoundException 해당 slug의 공개된 토픽이 없을 경우
      */
     public TopicInfo getPublishedTopic(String subjectSlug, String topicSlug){
-        log.info("토픽 단건 조회 - subjectSlug: {}, topicSlug: {}", subjectSlug, topicSlug);
+        log.debug("토픽 단건 조회 - subjectSlug: {}, topicSlug: {}", subjectSlug, topicSlug);
         return contentStore.topic(subjectSlug, topicSlug)
                 .orElseThrow(() -> new NotFoundException(
                         "존재하지않는 토픽입니다. subjectSlug: " + subjectSlug + ", topicSlug: " + topicSlug
@@ -132,13 +140,13 @@ public class TopicService {
      * @param condition   검색 조건 (검색어는 대소문자·띄어쓰기 무시 부분 일치, 태그는 정확히 일치)
      * @param page        페이지 번호 (0-based)
      * @param size        페이지 크기
-     * @param sort        정렬 기준 ("view"면 조회수 내림차순, "like"면 추천수 내림차순, 그 외는 발행 오름차순)
+     * @param sort        정렬 기준 ("view"면 조회수 내림차순, "like"면 추천수 내림차순, 그 외는 전체 순서(seq) 오름차순)
      * @return 공개된 토픽 Page 객체
      */
     @Transactional(readOnly = true)
     public Page<TopicInfo> getPublishedTopicsPageable(String subjectSlug, TopicSearchCondition condition,
                                                       int page, int size, String sort){
-        log.info("토픽 목록 조회 - subjectSlug: {}, condition: {}, page: {}, size: {}, sort: {}",
+        log.debug("토픽 목록 조회 - subjectSlug: {}, condition: {}, page: {}, size: {}, sort: {}",
                 subjectSlug, condition, page, size, sort);
         Map<String, TopicStat> stats = new HashMap<>();
         topicStatRepository.findAll().forEach(s -> stats.put(s.getSlug(), s));
@@ -187,7 +195,7 @@ public class TopicService {
     }
 
     /**
-     * 과목에 속한 공개 토픽 전체를 발행 순서대로 왼쪽 목차 형태로 조회한다.
+     * 과목에 속한 공개 토픽 전체를 전체 순서(seq)대로 왼쪽 목차 형태로 조회한다.
      * <p>
      * 과목 홈과 토픽 상세가 같은 목록을 쓴다. 조회수 · 추천수를 쓰지 않으므로 DB를 조회하지 않는다.
      * </p>
@@ -217,7 +225,7 @@ public class TopicService {
     /**
      * 조건에 맞는 공개된 토픽 전체를 한 번에 조회한다. 조회수 · 추천수는 DB 값을 slug로 합친다.
      * <p>
-     * 과목 홈은 토픽이 20~23개라 페이지로 나누지 않고 전부 보여 준다.
+     * 과목 홈은 토픽이 많아야 23개라 페이지로 나누지 않고 전부 보여 준다.
      * 페이지 단위가 필요한 검색 화면은 {@link #getPublishedTopicsPageable} 쪽을 쓴다.
      * </p>
      *
@@ -229,6 +237,20 @@ public class TopicService {
     @Transactional(readOnly = true)
     public List<TopicInfo> getPublishedTopics(String subjectSlug, TopicSearchCondition condition, String sort){
         return getPublishedTopicsPageable(subjectSlug, condition, 0, Integer.MAX_VALUE, sort).getContent();
+    }
+
+    /**
+     * 전체 검색의 정적 대체용 토픽 목록을 만든다. 서버가 꺼져 스냅샷이 응답할 때 브라우저가 이 목록을 걸러 결과를 그린다.
+     *
+     * @return 기본 순서의 공개 토픽 검색 항목 (조회수 · 추천수는 만든 시점 값)
+     */
+    @Transactional(readOnly = true)
+    public List<TopicSearchItem> getSearchItems(){
+        return getPublishedTopics(null, new TopicSearchCondition(null, null), "default").stream()
+                .map(t -> new TopicSearchItem(t.slug(), t.title(), t.subject().slug(), t.subject().name(),
+                        t.subject().colorAccent(), t.tags().stream().map(TopicTagView::tag).toList(),
+                        t.viewCount(), t.likeCount()))
+                .toList();
     }
 
     /**
@@ -258,16 +280,16 @@ public class TopicService {
     }
 
     /**
-     * 내 학습 페이지에서 쓸 공개 토픽 목록을 JSON 문자열로 만든다.
+     * 홈 · 내 학습 페이지에서 쓸 공개 토픽 목록을 JSON 문자열로 만든다.
      * <p>
-     * 브라우저에 저장된 학습 기록(slug)을 제목·과목과 매칭하는 데 쓰인다.
+     * 브라우저에 저장된 학습 기록(slug)을 제목·과목과 매칭하는 데 쓰인다 (이어서 학습하기, 내 학습 목록).
      * </p>
      *
      * @return [{slug, title, subjectSlug}] 형태의 JSON 문자열
      */
     @Cacheable("topicIndex")
     public String getTopicIndexJson(){
-        log.info("공개 토픽 목록(JSON) 조회");
+        log.debug("공개 토픽 목록(JSON) 조회");
         List<TopicIndexItem> items = contentStore.topics().stream()
                 .map(t -> new TopicIndexItem(t.slug(), t.title(), t.subject().slug()))
                 .toList();
@@ -275,30 +297,133 @@ public class TopicService {
     }
 
     /**
-     * 토픽 학습 페이지용 JSON-LD(LearningResource)를 생성한다.
+     * 토픽 학습 페이지의 head 메타를 만든다. 제목과 설명은 head 조각이 토픽에서 바로 읽는다.
+     *
+     * @param topic 대상 토픽
+     * @return 정식 주소 · 미리보기 이미지 · 빵부스러기 · 본문 JSON-LD 를 담은 페이지 메타
+     */
+    public PageMeta pageMeta(TopicInfo topic){
+        String subjectUrl = SiteUrls.BASE + "/" + topic.subject().slug();
+        String canonicalUrl = subjectUrl + "/" + URLEncoder.encode(topic.slug(), StandardCharsets.UTF_8);
+        String breadcrumbLd = BreadcrumbLd.build(List.of(
+                new BreadcrumbLd.Crumb(topic.subject().name(), subjectUrl),
+                new BreadcrumbLd.Crumb(topic.title(), canonicalUrl)));
+        String imageUrl = OgImages.url(topic.subject().slug(), topic.slug());
+        return new PageMeta(null, null, canonicalUrl, imageUrl,
+                breadcrumbLd, buildLdJson(topic, canonicalUrl, imageUrl), false);
+    }
+
+    /**
+     * 토픽 학습 페이지용 JSON-LD 를 만든다. 학습 자료(LearningResource)와, 퀴즈가 있으면 퀴즈(Quiz)를 담는다.
      *
      * @param topic        대상 토픽
      * @param canonicalUrl 토픽 페이지 canonical URL
-     * @return JSON-LD 문자열, 직렬화 실패 시 null
+     * @param imageUrl     미리보기 이미지 절대 주소, 없으면 null
+     * @return {@code @graph} 형식의 JSON-LD 문자열, 직렬화 실패 시 null
      */
-    public String buildLdJson(TopicInfo topic, String canonicalUrl){
+    private String buildLdJson(TopicInfo topic, String canonicalUrl, String imageUrl){
+        Map<String, Object> resource = new LinkedHashMap<>();
+        resource.put("@type", "LearningResource");
+        resource.put("name", topic.title());
+        resource.put("description", topic.metaDescription());
+        resource.put("url", canonicalUrl);
+        resource.put("inLanguage", "ko");
+        if (topic.updatedOn() != null) {
+            resource.put("dateModified", topic.updatedOn().toString());
+        }
+        if (!topic.tags().isEmpty()) {
+            resource.put("keywords", topic.tags().stream()
+                    .map(TopicTagView::tag)
+                    .collect(Collectors.joining(", ")));
+        }
+        resource.put("about", thing(topic.subject().name()));
+        resource.put("learningResourceType", List.of("인터랙티브 시각화", "퀴즈"));
+        resource.put("isAccessibleForFree", true);
+        if (imageUrl != null) {
+            resource.put("image", imageUrl);
+        }
+        resource.put("provider", SiteUrls.organization());
+
+        List<Object> graph = new ArrayList<>(List.of(resource));
+        List<QuizQuestionView> quizzes = contentStore.quizzes(topic.slug());
+        if (!quizzes.isEmpty()) {
+            graph.add(quizLd(topic, quizzes));
+        }
+
         Map<String, Object> ld = new LinkedHashMap<>();
         ld.put("@context", "https://schema.org");
-        ld.put("@type", "LearningResource");
-        ld.put("name", topic.title());
-        ld.put("description", topic.metaDescription());
-        ld.put("url", canonicalUrl);
-        ld.put("provider", Map.of(
-                "@type", "Organization",
-                "name", "CS Flow",
-                "url", "https://csflow.kr"
-        ));
+        ld.put("@graph", graph);
         try {
             return objectMapper.writeValueAsString(ld).replace("<", "\\u003c");
         } catch (Exception e) {
             log.warn("JSON-LD 직렬화 실패 - topicSlug: {}", topic.slug(), e);
             return null;
         }
+    }
+
+    /**
+     * 퀴즈 문항을 Google 교육 Q&A 형식의 Quiz JSON-LD 로 만든다. 정답 외 보기는 suggestedAnswer 로 담는다.
+     *
+     * @param topic   대상 토픽
+     * @param quizzes 퀴즈 문항 목록 (비어 있지 않다)
+     * @return Quiz 맵
+     */
+    private Map<String, Object> quizLd(TopicInfo topic, List<QuizQuestionView> quizzes){
+        List<Map<String, Object>> questions = new ArrayList<>();
+        for (QuizQuestionView q : quizzes) {
+            Map<String, String> options = new LinkedHashMap<>();
+            options.put("A", q.optionA());
+            options.put("B", q.optionB());
+            options.put("C", q.optionC());
+            options.put("D", q.optionD());
+
+            Map<String, Object> accepted = answer(options.get(q.answer()));
+            if (q.explanation() != null && !q.explanation().isBlank()) {
+                accepted.put("answerExplanation",
+                        Map.of("@type", "Comment", "text", q.explanation()));
+            }
+            Map<String, Object> question = new LinkedHashMap<>();
+            question.put("@type", "Question");
+            question.put("eduQuestionType", "Multiple choice");
+            question.put("text", q.prompt());
+            question.put("suggestedAnswer", options.entrySet().stream()
+                    .filter(e -> !e.getKey().equals(q.answer()) && e.getValue() != null)
+                    .map(e -> answer(e.getValue()))
+                    .toList());
+            question.put("acceptedAnswer", accepted);
+            questions.add(question);
+        }
+
+        Map<String, Object> quiz = new LinkedHashMap<>();
+        quiz.put("@type", "Quiz");
+        quiz.put("name", topic.title() + " 퀴즈");
+        quiz.put("about", thing(topic.title()));
+        quiz.put("inLanguage", "ko");
+        quiz.put("hasPart", questions);
+        return quiz;
+    }
+
+    /**
+     * JSON-LD 의 보기 하나(Answer)를 만든다.
+     *
+     * @param text 보기 글
+     * @return Answer 맵 (해설을 덧붙일 수 있게 바꿀 수 있는 맵)
+     */
+    private static Map<String, Object> answer(String text){
+        Map<String, Object> answer = new LinkedHashMap<>();
+        answer.put("@type", "Answer");
+        answer.put("text", text);
+        return answer;
+    }
+
+    /**
+     * JSON-LD 의 주제(Thing)를 만든다.
+     *
+     * @param name 주제 이름
+     * @return Thing 맵
+     */
+    private static Map<String, Object> thing(String name){
+        return Map.of("@type", "Thing", "name", name);
     }
 
     /**

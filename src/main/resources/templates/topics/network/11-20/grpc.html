@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">gRPC 통신 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">gRPC 통신 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -38,6 +38,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -79,7 +81,7 @@
                 <div class="overview">
 
                     <p class="overview__lead">
-                        서비스가 여러 개로 나뉘면 서비스끼리 서로의 기능을 호출해야 합니다. 이때 다른 서버에 있는 함수를 내 코드의 함수처럼 부르게 해 주는 방식이 <strong>RPC(Remote Procedure Call, 원격 프로시저 호출)</strong>이고, <strong>gRPC</strong>는 구글이 만든 오픈 소스 RPC 프레임워크입니다. 호출할 함수와 주고받을 데이터의 구조를 <strong>.proto</strong> 파일에 한 번 정의하면, 여러 언어의 클라이언트와 서버 코드를 자동으로 만들어 줍니다.
+                        <strong>gRPC</strong>는 구글이 만든 오픈 소스 <strong>RPC(Remote Procedure Call, 원격 프로시저 호출)</strong> 프레임워크로, 다른 서버에 있는 함수를 내 코드의 함수처럼 부르게 해 줍니다. 호출할 함수와 주고받을 데이터의 구조를 <strong>.proto</strong> 파일에 한 번 정의하면, 여러 언어의 클라이언트와 서버 코드를 자동으로 만들어 줍니다. 서비스가 여러 개로 나뉘어 서비스끼리 서로의 기능을 호출해야 할 때 쓰입니다.
                     </p>
                     <p class="overview__lead">
                         gRPC는 전송에 <strong>HTTP/2</strong>를, 메시지 직렬화에 기본적으로 <strong>Protocol Buffers</strong>를 씁니다. 이진 형식이라 JSON보다 작고 빠르며, HTTP/2의 스트림 덕분에 요청과 응답이 꼭 1:1일 필요가 없어 서버 스트리밍, 클라이언트 스트리밍, 양방향 스트리밍도 지원합니다. 이 토픽에서는 네 가지 호출 방식, 직렬화 크기 차이, HTTP/2 다중화를 단계별로 봅니다.

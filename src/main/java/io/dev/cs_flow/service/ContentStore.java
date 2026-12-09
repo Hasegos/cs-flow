@@ -6,7 +6,6 @@ import io.dev.cs_flow.dto.ContentQuiz;
 import io.dev.cs_flow.dto.ContentSubject;
 import io.dev.cs_flow.dto.ContentTopic;
 import io.dev.cs_flow.dto.ErrorEntryView;
-import io.dev.cs_flow.dto.InterviewDetail;
 import io.dev.cs_flow.dto.InterviewQuestionData;
 import io.dev.cs_flow.dto.InterviewQuestionView;
 import io.dev.cs_flow.dto.QuizQuestionView;
@@ -23,6 +22,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -47,9 +47,7 @@ public class ContentStore {
     private final Map<String, TopicInfo> topicBySlug = new HashMap<>();
     private final Map<String, List<TopicInfo>> topicsBySubject = new HashMap<>();
     private final Map<String, List<QuizQuestionView>> quizzesByTopic = new HashMap<>();
-    private final Map<String, String> correctByQuizId = new HashMap<>();
     private final Map<String, List<InterviewQuestionView>> interviewsByTopic = new HashMap<>();
-    private final Map<String, InterviewDetail> interviewById = new HashMap<>();
     private final List<InterviewQuestionData> interviewData = new ArrayList<>();
     private final List<ErrorEntryView> errorEntries;
     private final Map<String, ErrorEntryView> errorBySlug = new HashMap<>();
@@ -77,7 +75,7 @@ public class ContentStore {
             if (!t.published() && !showUnpublished) {
                 continue;
             }
-            TopicInfo info = new TopicInfo(t.slug(), t.title(), t.templateName(), t.metaDescription(),
+            TopicInfo info = new TopicInfo(t.slug(), t.title(), t.seoTitle(), t.templateName(), t.metaDescription(),
                     allSubjects.get(t.subject()), t.tags().stream().map(TopicTagView::new).toList(),
                     t.visual(), t.updatedOn(), t.order(), t.seq(), 0, 0);
             visible.add(info);
@@ -105,7 +103,7 @@ public class ContentStore {
     }
 
     /**
-     * 토픽의 퀴즈를 화면용 문항과 정답 색인으로 나눠 담는다.
+     * 토픽의 퀴즈를 정답을 포함한 화면용 문항으로 담는다.
      *
      * @param t 토픽
      */
@@ -113,14 +111,14 @@ public class ContentStore {
         List<QuizQuestionView> views = new ArrayList<>();
         for (ContentQuiz q : t.quizzes()) {
             List<String> o = q.options();
-            views.add(new QuizQuestionView(q.id(), q.prompt(), o.get(0), o.get(1), o.get(2), o.get(3), q.hint(), q.explanation()));
-            correctByQuizId.put(q.id(), q.correctOption());
+            views.add(new QuizQuestionView(q.id(), q.prompt(), o.get(0), o.get(1), o.get(2), o.get(3), q.hint(), q.explanation(),
+                    q.correctOption().toUpperCase(Locale.ROOT)));
         }
         quizzesByTopic.put(t.slug(), List.copyOf(views));
     }
 
     /**
-     * 토픽의 면접 질문을 화면용 목록, 질문 ID별 내용, 브라우저로 내려보낼 전체 목록으로 나눠 담는다.
+     * 토픽의 면접 질문을 토픽 화면용 목록과 브라우저로 내려보낼 전체 목록으로 나눠 담는다.
      *
      * @param t 토픽
      */
@@ -133,7 +131,6 @@ public class ContentStore {
                 List<String> followUps = q.followUps() == null ? List.of() : List.copyOf(q.followUps());
                 int level = q.level() == null ? DEFAULT_LEVEL : q.level();
                 boolean core = Boolean.TRUE.equals(q.core());
-                interviewById.put(q.id(), new InterviewDetail(q.id(), t.subject(), t.slug(), q.question(), q.answer(), keywords));
                 interviewData.add(new InterviewQuestionData(q.id(), t.subject(), t.slug(), q.question(),
                         q.answer(), keywords, followUps, level, core));
             }
@@ -221,33 +218,13 @@ public class ContentStore {
     }
 
     /**
-     * 질문 ID로 면접 질문의 내용을 찾는다. 없으면 비어 있다.
-     *
-     * @param questionId 면접 질문 ID
-     * @return 질문 내용, 없으면 비어 있다
-     */
-    public Optional<InterviewDetail> interviewDetail(String questionId) {
-        return Optional.ofNullable(interviewById.get(questionId));
-    }
-
-    /**
-     * 토픽 slug로 퀴즈 문항(정답 제외)을 출제 순서대로 돌려준다.
+     * 토픽 slug로 퀴즈 문항(정답 포함)을 출제 순서대로 돌려준다.
      *
      * @param topicSlug 토픽 영문 식별자
      * @return 퀴즈 문항 목록, 없으면 빈 리스트
      */
     public List<QuizQuestionView> quizzes(String topicSlug) {
         return quizzesByTopic.getOrDefault(topicSlug, List.of());
-    }
-
-    /**
-     * 문항 ID의 정답 보기(A~D)를 돌려준다. 없는 문항이면 비어 있다.
-     *
-     * @param questionId 퀴즈 문항 ID
-     * @return 정답 보기(A~D), 없으면 비어 있다
-     */
-    public Optional<String> correctOption(String questionId) {
-        return Optional.ofNullable(correctByQuizId.get(questionId));
     }
 
     /**

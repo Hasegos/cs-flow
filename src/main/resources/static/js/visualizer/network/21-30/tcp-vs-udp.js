@@ -38,11 +38,10 @@
             values: ['ISN1000', 'TCP ≥20B 헤더', 'ISN5000'],
             flow: 'SYN → SYN ACK → ACK',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'RECEIVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'TCP', ''],
+                ['결과', 'ISN 1000 · 5000', '']
+            ]
         },
         {
             key: 'step-1', name: '순서·확인', kind: '원리', goal: 0,
@@ -52,11 +51,10 @@
             values: ['seq1001 len100', '바이트 스트림', 'ACK1101'],
             flow: '100B 수신 → ack1101',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'SENDER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'TCP', ''],
+                ['결과', 'ack = 1101', 'good']
+            ]
         },
         {
             key: 'step-2', name: '유실·재전송', kind: '원리', goal: 0,
@@ -64,11 +62,10 @@
             body: '1101~1200이 유실되면 RTO 또는 중복 ACK로 감지해 같은 번호로 재전송합니다.',
             from: 0, to: 1, values: ['seq1101 재전송', '손실', '기대1101'], flow: 'seq1101 재전송',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', 'NETWORK', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'TCP', ''],
+                ['결과', 'seq 1101 재전송', 'warn']
+            ]
         },
         {
             key: 'step-3', name: '수신 윈도', kind: '원리', goal: 1,
@@ -78,11 +75,10 @@
             values: ['전송 대기', '흐름 제어', '300/300 · rwnd0'],
             flow: 'ACK · rwnd=0',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'SENDER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'TCP', ''],
+                ['결과', 'rwnd = 0 → 송신 멈춤', 'warn']
+            ]
         },
         {
             key: 'step-4', name: 'UDP', kind: '원리', goal: 1,
@@ -92,11 +88,10 @@
             values: ['hello', 'UDP 8B 헤더', 'hello 수신'],
             flow: 'UDP datagram hello',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', 'RECEIVER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'UDP', ''],
+                ['결과', 'hello 수신 (ACK 없음)', '']
+            ]
         },
         {
             key: 'step-5', name: 'UDP 유실', kind: '원리', goal: 2,
@@ -106,11 +101,10 @@
             values: ['hello,world,bye', 'world 유실', 'hello,bye'],
             flow: 'world 유실 · bye는 수신',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', 'NETWORK', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['프로토콜', 'UDP', ''],
+                ['결과', 'world 유실 · 응용이 처리', 'bad']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -120,11 +114,10 @@
             values: ['TCP: 복구', '용도별 선택', 'UDP: 응용 책임'],
             flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', 'NETWORK', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['프로토콜', 'TCP vs UDP', ''],
+                ['결과', '바이트 스트림 vs 데이터그램', '']
+            ]
         }
     ];
 
@@ -194,11 +187,10 @@
             if (step.flow) {
                 a = NODES[step.from];
                 b = step.to >= 0 ? NODES[step.to] : a;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: b.x, y: Math.min(a.y, b.y) - 70, text: step.flow, size: 9, wrap: 180,
                     plate: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -211,12 +203,11 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + (n.y < 0 ? 100 : 78), text: step.values[i], size: 10,
                     wrap: 145,
                     plate: true, tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

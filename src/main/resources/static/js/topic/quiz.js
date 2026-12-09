@@ -132,7 +132,7 @@
     }
 
     /**
-     * 보기를 눌렀을 때 서버에 채점을 맡기고 결과를 보여 준다. 실패하면 시도 횟수를 되돌리고 다시 고르게 한다.
+     * 보기를 눌렀을 때 문제에 든 정답(data-answer)과 비교해 채점하고 결과를 보여 준다. 서버 없이 동작한다.
      *
      * @param question 문제 요소
      * @param btn 누른 보기 단추
@@ -145,35 +145,27 @@
 
         setOptionsDisabled(question, true);
 
-        window.CsFlow.postJson('/api/quiz/check', { questionId: questionId, selected: selected })
-            .then(function (data) {
-                if (typeof data.correct !== 'boolean') throw new Error('invalid response');
-                saveAttempt(questionId, selected, data.correct, attempt);
+        var correct = selected === question.getAttribute('data-answer');
+        saveAttempt(questionId, selected, correct, attempt);
 
-                if (data.correct) {
-                    btn.classList.add('quiz-option--correct');
-                    showBlock(question, 'quiz-question__explanation');
-                    showBlock(question, 'quiz-question__retry');
-                    if (isAllCorrect()) {
-                        document.dispatchEvent(new CustomEvent('csflow:quiz-all-correct', {
-                            detail: { slug: topicSlug }
-                        }));
-                    }
-                    return;
-                }
-                btn.classList.add('quiz-option--wrong');
-                if (attempt === 1) {
-                    showBlock(question, 'quiz-question__hint');
-                } else {
-                    showBlock(question, 'quiz-question__explanation');
-                }
-                showBlock(question, 'quiz-question__retry');
-            })
-            .catch(function () {
-                question.setAttribute('data-attempt', String(attempt - 1));
-                setOptionsDisabled(question, false);
-                window.CsFlow.showToast('지금은 채점할 수 없습니다. 잠시 후 다시 시도해 주세요');
-            });
+        if (correct) {
+            btn.classList.add('quiz-option--correct');
+            showBlock(question, 'quiz-question__explanation');
+            showBlock(question, 'quiz-question__retry');
+            if (isAllCorrect()) {
+                document.dispatchEvent(new CustomEvent('csflow:quiz-all-correct', {
+                    detail: { slug: topicSlug }
+                }));
+            }
+            return;
+        }
+        btn.classList.add('quiz-option--wrong');
+        if (attempt === 1) {
+            showBlock(question, 'quiz-question__hint');
+        } else {
+            showBlock(question, 'quiz-question__explanation');
+        }
+        showBlock(question, 'quiz-question__retry');
     }
 
     window.CsFlow.quiz = { isAllCorrect: isAllCorrect };

@@ -22,7 +22,11 @@
         ]
     ];
 
-    var GOALS = ['쿼리 정의와 결과 저장 구별', '원본 변경 후 저장본 지연', 'REFRESH의 비용과 조회 제약'];
+    var GOALS = [
+        '쿼리 정의와 결과 저장 구별',
+        '원본 변경 후 저장본 지연',
+        'REFRESH의 비용과 조회 제약'
+    ];
 
     var STEPS = [
         {
@@ -31,11 +35,10 @@
             body: '일반 뷰는 결과 데이터 대신 SELECT 정의를 저장합니다.',
             hot: 1, records: {}, edges: [[0, 1]], visited: [], flow: 'SELECT 정의',
             hud: [
-                ['단계', '1', ''],
+                ['원본 KR 합계', '350', ''],
                 ['대상', 'VIEW', ''],
-                ['진행', '일반 뷰', '']
-            ],
-            wide: true
+                ['저장본 KR', '—', '']
+            ]
         },
         {
             key: 'select', name: '조회 시 계산', kind: '원리', goal: 0,
@@ -44,11 +47,10 @@
             hot: 1, records: { '1': ['KR 350 | US 200'] }, edges: [[0, 1]], visited: [1],
             flow: 'SUM',
             hud: [
-                ['단계', '2', ''],
+                ['원본 KR 합계', '350', ''],
                 ['대상', 'VIEW', ''],
-                ['진행', '조회 시 계산', '']
-            ],
-            wide: false
+                ['저장본 KR', '— (조회 때 계산)', '']
+            ]
         },
         {
             key: 'create', name: '구체화', kind: '원리', goal: 0,
@@ -58,11 +60,10 @@
             records: { '1': ['KR 350 | US 200'], '2': ['KR 350 | US 200'] },
             edges: [[0, 2]], visited: [1], flow: 'CREATE',
             hud: [
-                ['단계', '3', ''],
+                ['원본 KR 합계', '350', ''],
                 ['대상', 'MATERIALIZED', ''],
-                ['진행', '구체화', '']
-            ],
-            wide: false
+                ['저장본 KR', '350', 'good']
+            ]
         },
         {
             key: 'insert', name: '원본 변경', kind: '원리', goal: 1,
@@ -75,11 +76,10 @@
             },
             edges: [], visited: [1, 2], flow: 'INSERT KR150',
             hud: [
-                ['단계', '4', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'orders', ''],
-                ['진행', '원본 변경', '']
-            ],
-            wide: false
+                ['저장본 KR', '350 (오래됨)', 'bad']
+            ]
         },
         {
             key: 'stale', name: '저장본 조회', kind: '원리', goal: 1,
@@ -89,11 +89,10 @@
             records: { '0': ['KR 합계 500'], '1': ['KR 350 | US 200'], '2': ['KR 350 (오래됨)'] },
             edges: [], visited: [1, 2, 0], flow: 'SELECT 저장본',
             hud: [
-                ['단계', '5', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'MATERIALIZED', ''],
-                ['진행', '저장본 조회', '']
-            ],
-            wide: false
+                ['저장본 KR', '350 (오래됨)', 'bad']
+            ]
         },
         {
             key: 'refresh', name: 'REFRESH', kind: '원리', goal: 2,
@@ -103,11 +102,10 @@
             records: { '0': ['KR 합계 500'], '1': ['KR 350 | US 200'], '2': ['KR 500 | US 200'] },
             edges: [[0, 2]], visited: [1, 2, 0], flow: 'REFRESH',
             hud: [
-                ['단계', '6', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'MATERIALIZED', ''],
-                ['진행', 'REFRESH', '']
-            ],
-            wide: false
+                ['저장본 KR', '500', 'good']
+            ]
         },
         {
             key: 'done', name: '조회와 신선도', kind: '원리', goal: 2,
@@ -117,11 +115,10 @@
             records: { '0': ['KR 합계 500'], '1': ['최신 원본 계산'], '2': ['빠른 저장본 조회'] },
             edges: [[0, 1], [0, 2]], visited: [1, 2, 0], flow: '조회 비교',
             hud: [
-                ['단계', '7', ''],
+                ['원본 KR 합계', '500', ''],
                 ['대상', 'VIEW', ''],
-                ['진행', '조회와 신선도', '']
-            ],
-            wide: true
+                ['저장본 KR', '500 · 갱신은 REFRESH', '']
+            ]
         }
     ];
 
@@ -129,10 +126,6 @@
         [0, 1],
         [0, 2]
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-350 -170 650 440';
-    });
 
     /**
      * 상자 이름에 맞춘 상자의 반폭.
@@ -142,7 +135,7 @@
      * @returns 반폭
      */
     function halfW(k, node) {
-        return Math.max(72, k.textW(node[0], 11) / 2 + 14);
+        return Math.max(72, k.textW(node[0], 11) / 2 + 44);
     }
 
     window.CsFlow.viz25.stage({
@@ -198,16 +191,11 @@
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
                 for (row = 0; row < rows.length; row++) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 82 + row * 26, text: rows[row], size: 10.5, bold: hot,
                         plate: true,
                         wrap: 300
                     });
-                    if (hot || (prev && JSON.stringify(rows) !== JSON.stringify(prev.records[
-                        i
-                    ] || node[3]))) {
-                        k.mark(label, 'label');
-                    }
                 }
             }
         }

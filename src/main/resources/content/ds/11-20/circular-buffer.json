@@ -3,9 +3,9 @@
   "slug": "circular-buffer",
   "title": "원형 버퍼",
   "templateName": "circular-buffer",
-  "metaDescription": "원형 버퍼 CS 지식 정리 — head·tail 포인터로 고정 크기 배열을 순환하며 쓰는 큐 구현을 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "원형 버퍼(ring buffer)는 고정 크기 배열의 끝과 처음을 이어 원처럼 쓰는 큐로, 원소를 옮기지 않아 읽기 · 쓰기가 O(1)입니다. head · tail 포인터가 배열을 순환하는 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 19,
   "seq": 99,
   "tags": [

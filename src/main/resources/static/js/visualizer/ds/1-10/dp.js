@@ -10,7 +10,11 @@
     var mount = document.getElementById('visualizer-container');
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
-    var GOALS = ['재귀 호출이 쌓이고 반환되는 순서를 따른다', '같은 부분 문제가 반복 계산되는 것을 찾는다', '계산 결과를 저장해야 하는 이유를 이해한다'];
+    var GOALS = [
+        '재귀 호출이 쌓이고 반환되는 순서를 따른다',
+        '같은 부분 문제가 반복 계산되는 것을 찾는다',
+        '계산 결과를 저장해야 하는 이유를 이해한다'
+    ];
 
     var STEPS = [
         {
@@ -20,11 +24,10 @@
                 + '계산합니다.',
             type: 'intro', id: null, entered: [], returned: [], resultById: {},
             hud: [
-                ['현재 연산', '호출 전', ''],
-                ['진행', '1 / 8', ''],
-                ['현재 연산', '0', '']
-            ],
-            wide: true
+                ['지금 호출', '—', ''],
+                ['누적 호출 수', '0', ''],
+                ['다시 계산한 호출', '0', '']
+            ]
         },
         {
             key: 'enter', name: '재귀 진입', kind: '원리', goal: 0,
@@ -34,14 +37,13 @@
             type: 'enter', id: 'LLL', entered: ['root', 'L', 'LL', 'LLL'], returned: [],
             resultById: {},
             hud: [
-                ['현재 연산', '재귀 진입', ''],
-                ['진행', '2 / 8', ''],
-                ['현재 연산', '4', '']
+                ['지금 호출', 'fib(2) 진입', ''],
+                ['누적 호출 수', '4', ''],
+                ['다시 계산한 호출', '0', '']
             ],
             deltas: [
-                ['~', '호출 전 → fib(2) 호출 (누적 호출 수: 4)']
-            ],
-            wide: false
+                ['+', 'fib(5) → fib(4) → fib(3) → fib(2) 진입']
+            ]
         },
         {
             key: 'return', name: '왼쪽 분해', kind: '원리', goal: 0,
@@ -52,14 +54,14 @@
             entered: ['root', 'L', 'LL', 'LLL', 'LLLL', 'LLLR'],
             returned: ['LLLL', 'LLLR', 'LLL'], resultById: { LLLL: 1, LLLR: 0, LLL: 1 },
             hud: [
-                ['현재 연산', '왼쪽 분해', ''],
-                ['진행', '3 / 8', ''],
-                ['현재 연산', '6', '']
+                ['지금 호출', 'fib(2) = 1 반환', ''],
+                ['누적 호출 수', '6', ''],
+                ['다시 계산한 호출', '0', '']
             ],
             deltas: [
-                ['~', 'fib(2) 호출 (누적 호출 수: 4) → fib(2) = fib(1) + fib(0) = 1 반환']
-            ],
-            value: 1, wide: false
+                ['+', 'fib(1) = 1, fib(0) = 0'],
+                ['~', 'fib(2) = 1 반환']
+            ]
         },
         {
             key: 'enter', name: '기저 반환', kind: '원리', goal: 1,
@@ -71,14 +73,14 @@
             returned: ['LLLL', 'LLLR', 'LLL', 'LLR', 'LL'],
             resultById: { LLLL: 1, LLLR: 0, LLL: 1, LLR: 1, LL: 2 },
             hud: [
-                ['현재 연산', '기저 반환', ''],
-                ['진행', '4 / 8', ''],
-                ['현재 연산', '8', '']
+                ['지금 호출', 'fib(2) 다시 진입', ''],
+                ['누적 호출 수', '8', ''],
+                ['다시 계산한 호출', '2', 'bad']
             ],
             deltas: [
-                ['~', 'fib(2) = fib(1) + fib(0) = 1 반환 → fib(2) 호출 (누적 호출 수: 8)']
-            ],
-            wide: false
+                ['~', 'fib(3) = 2 반환'],
+                ['-', 'fib(1), fib(2) 를 다시 호출']
+            ]
         },
         {
             key: 'return', name: '왼쪽 합산', kind: '원리', goal: 1,
@@ -90,14 +92,13 @@
             returned: ['LLLL', 'LLLR', 'LLL', 'LLR', 'LL', 'LRL', 'LRR', 'LR'],
             resultById: { LLLL: 1, LLLR: 0, LLL: 1, LLR: 1, LL: 2, LRL: 1, LRR: 0, LR: 1 },
             hud: [
-                ['현재 연산', '왼쪽 합산', ''],
-                ['진행', '5 / 8', ''],
-                ['현재 연산', '10', '']
+                ['지금 호출', 'fib(2) = 1 다시 반환', ''],
+                ['누적 호출 수', '10', ''],
+                ['다시 계산한 호출', '4', 'bad']
             ],
             deltas: [
-                ['~', 'fib(2) 호출 (누적 호출 수: 8) → fib(2) = fib(1) + fib(0) = 1 반환']
-            ],
-            value: 1, wide: false
+                ['-', 'fib(2) 를 한 번 더 계산해 1']
+            ]
         },
         {
             key: 'enter', name: '오른쪽 분해', kind: '원리', goal: 1,
@@ -123,14 +124,14 @@
             returned: ['LLLL', 'LLLR', 'LLL', 'LLR', 'LL', 'LRL', 'LRR', 'LR', 'L'],
             resultById: { LLLL: 1, LLLR: 0, LLL: 1, LLR: 1, LL: 2, LRL: 1, LRR: 0, LR: 1, L: 3 },
             hud: [
-                ['현재 연산', '오른쪽 분해', ''],
-                ['진행', '6 / 8', ''],
-                ['현재 연산', '13', '']
+                ['지금 호출', 'fib(1) 진입 (fib(3) 다시)', ''],
+                ['누적 호출 수', '13', ''],
+                ['다시 계산한 호출', '7', 'bad']
             ],
             deltas: [
-                ['~', 'fib(2) = fib(1) + fib(0) = 1 반환 → fib(1) 호출 (누적 호출 수: 13)']
-            ],
-            wide: false
+                ['~', 'fib(4) = 3 반환'],
+                ['-', 'fib(3) 을 처음부터 다시 계산']
+            ]
         },
         {
             key: 'enter', name: '반복 계산', kind: '원리', goal: 2,
@@ -174,14 +175,13 @@
                 RLR: 0, RL: 1
             },
             hud: [
-                ['현재 연산', '반복 계산', ''],
-                ['진행', '7 / 8', ''],
-                ['현재 연산', '15', '']
+                ['지금 호출', 'fib(1) 다시 진입', ''],
+                ['누적 호출 수', '15', ''],
+                ['다시 계산한 호출', '9', 'bad']
             ],
             deltas: [
-                ['~', 'fib(1) 호출 (누적 호출 수: 13) → fib(1) 호출 (누적 호출 수: 15)']
-            ],
-            wide: false
+                ['-', 'fib(2), fib(1) 을 또 계산']
+            ]
         },
         {
             key: 'done', name: '결과 5', kind: '정리', goal: 2,
@@ -229,14 +229,14 @@
                 RLR: 0, RL: 1, RR: 1, R: 2, root: 5
             },
             hud: [
-                ['현재 연산', '결과 5', ''],
-                ['진행', '8 / 8', ''],
-                ['현재 연산', '15', '']
+                ['지금 호출', 'fib(5) = 5', 'good'],
+                ['누적 호출 수', '15', ''],
+                ['다시 계산한 호출', '9', 'bad']
             ],
             deltas: [
-                ['~', 'fib(1) 호출 (누적 호출 수: 15) → 완료: fib(5) = 5']
-            ],
-            wide: true
+                ['~', 'fib(5) = 5'],
+                ['-', '호출 15 번 중 9 번이 다시 계산']
+            ]
         }
     ];
 
@@ -267,7 +267,7 @@
     place('root', 0);
 
     var CAP_Y = 250;
-    var RULE = '=값 은 돌려준 결과 · 주황 = 이미 계산한 값을 또 계산한 호출';
+    var RULE = 'f(n)=값 은 그 호출이 돌려준 결과 · 주황 = 이미 계산한 값을 또 계산한 호출';
 
     /**
      * 호출 id 의 자식 id 들 (왼쪽, 오른쪽 순). 호출 트리에 없는 자식은 뺀다.
@@ -404,13 +404,11 @@
                     state: hot ? 'now' : done ? 'done' : 'idle', rise: hot ? 5 * k.ez(t) : 0
                 });
                 var known = s.resultById[id] !== undefined;
-                var name = k.text(svg, {
+                k.text(svg, {
                     x: p[0], y: p[1] + 2,
                     text: 'f(' + argOf(id) + ')' + (known ? '=' + s.resultById[id] : ''),
                     size: NODE_SIZE, bold: true
                 });
-                if (known && (!prev || prev.resultById[id] !== s.resultById[id]))
-                    k.mark(name, 'label');
             });
 
             var cap =

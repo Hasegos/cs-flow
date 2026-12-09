@@ -31,7 +31,7 @@
             title: '두 스레드가 counter 를 함께 씁니다',
             body: '같은 프로세스의 두 스레드는 Heap 과 Data 영역을 공유합니다. 둘이 같은 변수 <code>counter</code> 에 '
                 + '<code>counter++</code> 를 하면, 이 한 줄은 읽기 → 더하기 → 쓰기 세 동작이라 사이에 끼어들 틈이 있습니다.',
-            now: ['MEM'], guard: null, t3: false, thr: ['READY', 'READY', ''], counter: 0,
+            now: ['MEM'], guard: null, t3: false, thr: ['READY', 'READY', ''],
             memName: 'counter', memInfo: 'counter = 0', flows: [],
             hud: [
                 ['counter', '0', ''],
@@ -42,8 +42,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '<code>counter++</code> 는 하나의 동작처럼 보여도 CPU 에서는 세 동작입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'race-read', name: '둘 다 R=0', kind: '함정', goal: 0,
@@ -52,7 +51,7 @@
                 + 'TCB 에 R=0 을 저장해 둔 채 멈추고, T2 도 아직 쓰기 전의 counter 를 읽어 <code>R=0</code> 을 얻습니다.',
             now: ['T1', 'T2'], guard: null, t3: false,
             thr: ['READY · TCB 에 R=0', 'RUNNING · R=0', ''],
-            counter: 0, memName: 'counter', memInfo: 'counter = 0',
+            memName: 'counter', memInfo: 'counter = 0',
             flows: [
                 ['MEM', 'T1', '읽기 0', 'accent', 0, 0.42],
                 ['MEM', 'T2', '읽기 0', 'ok', 0.5, 0.95]
@@ -64,7 +63,7 @@
             ],
             deltas: [
                 ['~', 'T1: 읽기 후 컨텍스트 스위치'],
-                ['!', 'T2 도 R=0']
+                ['~', 'T2 도 R=0']
             ]
         },
         {
@@ -74,7 +73,7 @@
                 + 'T2 의 쓰기가 덮어써져 두 번 더했는데 한 번만 반영됩니다. 갱신 분실(Lost Update)입니다.',
             now: ['MEM'], guard: null, t3: false, lost: true,
             thr: ['RUNNING · R=0', 'READY · 쓰기 끝', ''],
-            counter: 1, memName: 'counter', memInfo: 'counter = 1  (기대 2)',
+            memName: 'counter', memInfo: 'counter = 1  (기대 2)',
             flows: [
                 ['T2', 'MEM', '쓰기 1', 'ok', 0, 0.45],
                 ['T1', 'MEM', '쓰기 1', 'accent', 0.5, 0.95]
@@ -101,7 +100,7 @@
                 + 'LOCKED 라 <code>Blocked</code> 로 잠들어 기다립니다. 한 번에 하나만 들어가는 상호 배제입니다.',
             now: ['GUARD', 'T1', 'T2'], guard: 'Mutex', t3: false,
             thr: ['RUNNING · 임계 구역', 'BLOCKED · lock 대기', ''],
-            counter: 0, memName: 'counter', memInfo: 'counter = 0', guardInfo: 'LOCKED · 소유 T1',
+            memName: 'counter', memInfo: 'counter = 0', guardInfo: 'LOCKED · 소유 T1',
             flows: [
                 ['T1', 'GUARD', 'lock() 성공', 'ok', 0, 0.5],
                 ['T2', 'GUARD', 'lock() 대기', 'bad', 0.5, 0.95]
@@ -128,12 +127,13 @@
                 + '가 깨어나 잠금을 얻고 <code>counter = 2</code> 로 만듭니다. 읽기 · 더하기 · 쓰기가 끊기지 않아 기대값과 같습니다.',
             now: ['MEM', 'T2'], guard: 'Mutex', t3: false, ok: true,
             thr: ['READY · 완료', 'RUNNING · counter++', ''],
-            counter: 2, memName: 'counter', memInfo: 'counter = 2  (기대 2)',
+            memName: 'counter', memInfo: 'counter = 2  (기대 2)',
             guardInfo: 'LOCKED · 소유 T2',
-            flows: [['T1', 'GUARD', 'unlock()', 'ok', 0, 0.35], [
-                'GUARD', 'T2', 'T2 깨어남', 'ok', 0.4, 0.7
+            flows: [
+                ['T1', 'GUARD', 'unlock()', 'ok', 0, 0.35],
+                ['GUARD', 'T2', 'T2 깨어남', 'ok', 0.4, 0.7],
+                ['GUARD', 'MEM', 'counter = 2', 'ok', 0.72, 0.97]
             ],
-                ['GUARD', 'MEM', 'counter = 2', 'ok', 0.72, 0.97]],
             hud: [
                 ['counter', '2', 'good'],
                 ['기대값', '2', ''],
@@ -151,11 +151,12 @@
                 + 'S 를 줄이며 들어가고, S 가 0 이 되자 T3 는 <code>Blocked</code> 되어 기다립니다.',
             now: ['GUARD', 'T1', 'T2'], guard: 'Semaphore', t3: true,
             thr: ['RUNNING · 사용 중', 'RUNNING · 사용 중', 'BLOCKED · wait 대기'],
-            counter: 0, memName: '공유 자원', memInfo: '사용 중: T1 · T2', guardInfo: 'S = 0  (처음 2)',
-            flows: [['T1', 'GUARD', 'wait → S=1', 'accent', 0, 0.3], [
-                'T2', 'GUARD', 'wait → S=0', 'ok', 0.33, 0.62
+            memName: '공유 자원', memInfo: '사용 중: T1 · T2', guardInfo: 'S = 0  (처음 2)',
+            flows: [
+                ['T1', 'GUARD', 'wait → S=1', 'accent', 0, 0.3],
+                ['T2', 'GUARD', 'wait → S=0', 'ok', 0.33, 0.62],
+                ['T3', 'GUARD', 'wait → 대기', 'bad', 0.66, 0.95]
             ],
-                ['T3', 'GUARD', 'wait → 대기', 'bad', 0.66, 0.95]],
             hud: [
                 ['S', '0', 'warn'],
                 ['사용 중', '2 개', ''],
@@ -173,7 +174,7 @@
                 + '동시에 쓰는 스레드는 늘 2 개를 넘지 않습니다.',
             now: ['T3', 'MEM'], guard: 'Semaphore', t3: true,
             thr: ['READY · 반납 완료', 'RUNNING · 사용 중', 'RUNNING · 사용 중'],
-            counter: 0, memName: '공유 자원', memInfo: '사용 중: T2 · T3', guardInfo: 'S = 0',
+            memName: '공유 자원', memInfo: '사용 중: T2 · T3', guardInfo: 'S = 0',
             flows: [
                 ['T1', 'GUARD', 'signal → S=1', 'accent', 0, 0.4],
                 ['GUARD', 'T3', 'T3 진입 → S=0', 'ok', 0.45, 0.95]
@@ -193,7 +194,7 @@
             title: '허용 인원에 맞는 도구를 고릅니다',
             body: '한 명만 들어가야 하면 <code>뮤텍스</code>, 정해진 N 명까지 허용하려면 <code>세마포어</code>(N=1 이면 뮤텍스와 '
                 + '같은 효과)를 씁니다. 모두 끝나면 S 가 처음 값 2 로 돌아옵니다. 보호 장치가 없으면 경쟁 상태가 생깁니다.',
-            now: [], guard: 'Semaphore', t3: true, thr: ['READY', 'READY', 'READY'], counter: 0,
+            now: [], guard: 'Semaphore', t3: true, thr: ['READY', 'READY', 'READY'],
             memName: '공유 자원', memInfo: '사용 중: 없음', guardInfo: 'S = 2 로 복원', flows: [],
             hud: [
                 ['뮤텍스', '1 명 허용', ''],
@@ -208,8 +209,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '락 순서를 잘못 잡으면 교착 상태가 됩니다. 락은 필요한 만큼만, 같은 순서로 잡으세요.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -297,10 +297,10 @@
                 var near = a.x === b.x ? 0.2 : 0.28;
                 var pos = f[0].charAt(0) === 'T' ? near : (f[1].charAt(0) === 'T' ? 1 - near : 0.5);
                 var lp = labelPos(k, p, q, f[2], FLOW_SIZE, pos);
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: lp.x, y: lp.y, text: f[2], size: FLOW_SIZE, bold: true, tone: f[3],
                     plate: true
-                }), 'label');
+                });
             });
 
             keys.forEach(function (key) {
@@ -321,22 +321,16 @@
                     var info = step.thr[Number(key.charAt(1)) - 1];
                     var parts = info.split(' · ');
                     var infoTone = info.indexOf('BLOCKED') === 0 ? 'bad' : undefined;
-                    var infoLabel = k.text(svg, {
+                    k.text(svg, {
                         x: n.x, y: n.y - n.hh - 48 - rise, text: parts[0], size: 9.5, bold: true,
                         tone: infoTone, plate: true
                     });
                     if (parts[1]) {
-                        var detail = k.text(svg, {
+                        k.text(svg, {
                             x: n.x, y: n.y - n.hh - 25 - rise, text: parts[1], size: 9.5,
                             tone: infoTone, plate: true
                         });
-                        if (!prev || prev.thr[
-                            Number(key.charAt(1)) - 1
-                        ] !== info) k.mark(detail, 'label');
                     }
-                    if (!prev || prev.thr[
-                        Number(key.charAt(1))-1
-                    ] !== info) k.mark(infoLabel, 'label');
                 } else if (key === 'GUARD') {
                     k.text(svg, {
                         x: n.x + n.hw + 14, y: n.y + 22, text: step.guardInfo || '', size: 10.5,
@@ -344,12 +338,11 @@
                         anchor: 'start', plate: true
                     });
                 } else {
-                    var memoryLabel = k.text(svg, {
+                    k.text(svg, {
                         x: n.x, y: n.y + n.body + n.hh + k.u(28), text: step.memInfo, size: 11,
                         bold: true,
                         tone: step.lost ? 'bad' : (step.ok ? 'ok' : undefined), plate: true
                     });
-                    if (!prev || prev.memInfo !== step.memInfo) k.mark(memoryLabel, 'label');
                 }
             });
 

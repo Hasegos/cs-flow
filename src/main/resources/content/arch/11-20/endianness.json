@@ -3,9 +3,9 @@
   "slug": "endianness",
   "title": "엔디언(빅/리틀)",
   "templateName": "endianness",
-  "metaDescription": "엔디언 CS 지식 정리 — 빅 엔디언과 리틀 엔디언의 바이트 저장 순서와 네트워크 바이트 순서를 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
+  "metaDescription": "엔디언은 여러 바이트로 된 값을 메모리에 저장하는 바이트 순서입니다. 빅 엔디언과 리틀 엔디언의 차이와 네트워크 바이트 순서를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 20,
   "seq": 70,
   "tags": [

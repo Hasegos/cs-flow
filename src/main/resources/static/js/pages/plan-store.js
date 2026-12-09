@@ -133,9 +133,8 @@
     function isRealDate(iso) {
         var p = iso.split('-');
         var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
-        return d.getUTCFullYear() === +p[0] && d.getUTCMonth() + 1 === +p[
-            1
-        ] && d.getUTCDate() === +p[2];
+        return d.getUTCFullYear() === +p[0] && d.getUTCMonth() + 1 === +p[1]
+            && d.getUTCDate() === +p[2];
     }
 
     /**
@@ -250,7 +249,7 @@
     /* ===================== 화면용 모양 ===================== */
 
     /**
-     * 화면이 쓰는 계획 객체를 만든다. 서버가 내려주던 PlanView 와 같은 모양이다.
+     * 화면이 쓰는 계획 객체를 만든다.
      *
      * @param spec      계획 조건
      * @param questions /data/interview.json 으로 받은 질문 전체
@@ -280,7 +279,6 @@
             return {
                 date: d.date,
                 type: d.type,
-                subject: d.subject,
                 total: d.questionIds.length,
                 done: d.questionIds.filter(function (id) {
                     return done[id];
@@ -316,14 +314,11 @@
                 / 86400000);
 
         return {
-            link: format(spec),
             role: spec.role,
             startDate: spec.startDate,
             targetDate: spec.targetDate,
             restWeekdays: toDayNames(spec.restDays),
             dailyMinutes: spec.dailyMinutes,
-            variant: spec.variant || 0,
-            status: 'ACTIVE',
             today: today,
             daysLeft: Math.max(0, left),
             todayType: todayDay ? todayDay.type : null,

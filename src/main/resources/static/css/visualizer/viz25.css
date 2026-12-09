@@ -377,7 +377,7 @@
   white-space: nowrap;
 }
 
-.viz__kind[data-kind="문제"] {
+.viz__kind[data-kind="함정"] {
   background: var(--t-bad);
   border-color: var(--s-bad);
 }

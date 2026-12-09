@@ -48,8 +48,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '책 뒤의 찾아보기처럼 "단어 → 나온 쪽" 표를 미리 만들어 두는 것이 역색인입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'build', name: '색인 만들기', kind: '원리', goal: 0,
@@ -70,8 +69,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: 'PostgreSQL 에서는 tsvector 열에 GIN 인덱스를 만들면 이런 역색인이 만들어집니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'lookup', name: 'cat 검색', kind: '원리', goal: 1,
@@ -257,11 +255,10 @@
                     tone: step.scan ? 'warn' : (hit ? 'ok' : 'calm'),
                     state: step.scan || hit ? 'now' : 'done'
                 });
-                var dt = k.text(svg, {
+                k.text(svg, {
                     x: COL.docs - dw / 2 + 12, y: y + CH / 2, text: 'D' + (i + 1) + '  ' + d,
                     size: 8.5, bold: true, anchor: 'start', dim: step.dim
                 });
-                if (hit && step.hot === 'RESULT') k.mark(dt, 'label');
             });
             if (step.scan) {
                 k.text(svg, {
@@ -270,7 +267,6 @@
                 });
             }
 
-            var hlText = null;
             if (!step.idx) {
                 k.text(svg, { x: COL.idx, y: TOP + 40, text: '아직 색인이 없다', size: 8.5, dim: true });
             } else {
@@ -284,7 +280,7 @@
                         x: -idxW / 2 + wordW / 2, y: y + CH / 2, text: w, size: 8.5, bold: true,
                         dim: step.dim
                     });
-                    var p = k.text(svg, {
+                    k.text(svg, {
                         x: -idxW / 2 + wordW + 8, y: y + CH / 2, anchor: 'start', size: 8.5,
                         bold: hit,
                         tone: hit ? 'ok' : undefined,
@@ -292,32 +288,26 @@
                             return 'D' + n;
                         }).join(' '), dim: step.dim
                     });
-                    if (hit && !hlText) hlText = p;
                 });
             }
 
-            var firstRes = null;
             step.res.forEach(function (n, i) {
                 var y = TOP + i * PITCH;
                 k.cell(svg, {
                     x: COL.res - dw / 2, y: y, w: dw, h: CH, r: 4, tone: 'ok',
                     state: step.dim ? 'idle' : 'now'
                 });
-                var r = k.text(svg, {
+                k.text(svg, {
                     x: COL.res - dw / 2 + 12, y: y + CH / 2, text: 'D' + n + '  ' + DOCS[n - 1],
                     size: 8.5, bold: true, anchor: 'start', dim: step.dim
                 });
-                if (!firstRes) firstRes = r;
             });
             if (step.key === 'like') {
-                var cmp = k.text(svg, {
+                k.text(svg, {
                     x: COL.res, y: TOP + step.res.length * PITCH + 14, text: '색인으로 3개만 접근',
                     size: 9, bold: true, tone: 'ok', plate: true
                 });
-                k.mark(cmp, 'label');
             }
-            if (step.hot === 'RESULT' && hlText) k.mark(hlText, 'label');
-            if (step.hot === 'INDEX' && firstRes) k.mark(firstRes, 'label');
 
             if (!step.pipe) return;
             var hws = PIPE.map(function (p) {
@@ -344,11 +334,10 @@
                     state: step.hot === id ? 'now' : 'done'
                 });
                 k.text(svg, { x: px[i], y: PIPE_Y + 1, text: p.name, size: 9, bold: true });
-                var out = k.text(svg, {
+                k.text(svg, {
                     x: px[i], y: PIPE_Y + 24 + 20 + 34, text: p.out, size: 8.5, bold: true,
                     tone: 'accent', plate: true
                 });
-                if (step.hot === id) k.mark(out, 'label');
                 if (i > 0) {
                     k.link(svg, {
                         x1: px[i - 1] + hws[i - 1] + 3, y1: PIPE_Y + 8, x2: px[i] - hws[i] - 3,
@@ -358,12 +347,11 @@
                 }
             });
             if (step.hot === 'P3') {
-                var q = k.text(svg, {
+                k.text(svg, {
                     x: 0, y: PIPE_Y + 24 + 20 + 76,
                     text: "to_tsquery('fat & cat') @@ tsvector  →  t",
                     size: 9, bold: true, tone: 'ok', plate: true
                 });
-                k.mark(q, 'label');
             }
         }
     });

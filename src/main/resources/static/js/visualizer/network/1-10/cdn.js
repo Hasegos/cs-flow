@@ -13,13 +13,13 @@
     var HW = 70, HH = 39;
 
     var NODES = {
-        USER:   {
+        USER: {
             name: 'USER', note: '브라우저', tone: 'accent', icon: 'chip', cx: -250, cy: 0
         },
-        EDGE:   {
+        EDGE: {
             name: 'EDGE', note: 'CDN 엣지', tone: 'ok', icon: 'stack', cx: 0, cy: 0
         },
-        ORIGIN: { name: 'ORIGIN', note: '오리진 서버', tone: 'warn',   icon: 'disk',  cx: 250,  cy: 0 }
+        ORIGIN: { name: 'ORIGIN', note: '오리진 서버', tone: 'warn', icon: 'disk', cx: 250, cy: 0 }
     };
 
     var ORDER = ['USER', 'EDGE', 'ORIGIN'];
@@ -47,8 +47,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '거리는 줄일 수 없으니, 콘텐츠를 사용자 가까이로 옮깁니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'user_to_edge', name: '사용자 요청', kind: '원리', goal: 0,
@@ -158,8 +157,10 @@
             body: '같은 파일을 요청하면 엣지가 캐시 칸의 사본으로 바로 답합니다. 오리진 요청은 늘지 않고 '
                 + '헤더는 <code>X-Cache: HIT</code> 가 됩니다. 히트율이 높을수록 CDN 효율이 좋습니다.',
             now: ['USER', 'EDGE'],
-            flow: [['USER', 'EDGE', 'GET /image.png', 'accent', 0, 0.4],
-                   ['EDGE', 'USER', '200 OK (X-Cache: HIT)', 'ok', 0.5, 0.9]],
+            flow: [
+                ['USER', 'EDGE', 'GET /image.png', 'accent', 0, 0.4],
+                ['EDGE', 'USER', '200 OK (X-Cache: HIT)', 'ok', 0.5, 0.9]
+            ],
             cache: 1, fx: 'hit',
             hud: [
                 ['엣지 캐시', 'image.png', 'good'],
@@ -258,10 +259,9 @@
                 k.icon(svg, {
                     x: n.cx, y: n.cy - rise - 17, kind: n.icon, size: 13, op: lit ? 0.85 : 0.3
                 });
-                var nameText = k.text(svg, {
+                k.text(svg, {
                     x: n.cx, y: n.cy - rise + 16, text: n.name, size: 10, bold: true, dim: !lit
                 });
-                if (state === 'now') k.mark(nameText, 'label');
                 notes.push({ x: n.cx, y: n.cy + HH + 22, text: n.note, dim: !lit });
             });
 
@@ -274,10 +274,9 @@
             k.text(svg, {
                 x: SLOT.cx, y: SLOT.cy + 1, text: '비어 있음', size: 9.5, op: 0.42 * (1 - fill)
             });
-            var slotText = k.text(svg, {
+            k.text(svg, {
                 x: SLOT.cx, y: SLOT.cy + 1, text: 'image.png', size: 9.5, bold: true, op: fill
             });
-            if (slotState === 'now') k.mark(slotText, 'label');
             notes.push({
                 x: SLOT.cx, y: SLOT.cy + SLOT.hh + 22, text: '엣지 캐시 칸', dim: slotState === 'idle'
             });

@@ -3,9 +3,9 @@
   "slug": "suffix-array",
   "title": "접미사 배열",
   "templateName": "suffix-array",
-  "metaDescription": "접미사 배열 CS 지식 정리 — 모든 접미사를 정렬해 문자열 검색을 빠르게 하는 원리와 LCP 배열을 인터랙티브 시각화로 학습하세요. 개발자 면접 자료구조 핵심 개념.",
+  "metaDescription": "접미사 배열은 문자열의 모든 접미사를 사전순으로 정렬한 시작 인덱스 배열로, 패턴 검색을 이진 탐색으로 할 수 있게 해 줍니다. 만드는 과정과 LCP 배열을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 18,
   "seq": 98,
   "tags": [

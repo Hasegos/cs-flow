@@ -187,8 +187,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: 'ext4 같은 리눅스 파일 시스템은 inode 를, USB 와 SD 카드는 FAT 계열을 흔히 씁니다.'
-            },
-            wide: true
+            }
         }
     ];
 

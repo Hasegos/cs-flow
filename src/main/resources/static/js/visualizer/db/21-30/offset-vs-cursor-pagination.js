@@ -11,7 +11,6 @@
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var HH = 22;
-    var FOCUS = '-270 -85 540 260';
     var BODY = 30;
 
     var NODES = [
@@ -20,7 +19,11 @@
         { name: '반환', x: 205, y: -20, hw: 56, rows: [] }
     ];
 
-    var GOALS = ['건너뛰는 행의 비용', '인덱스에서 마지막 키 다음 탐색', '고유 정렬과 커서 전달'];
+    var GOALS = [
+        '건너뛰는 행의 비용',
+        '인덱스에서 마지막 키 다음 탐색',
+        '고유 정렬과 커서 전달'
+    ];
 
     var STEPS = [
         {
@@ -29,39 +32,36 @@
             body: '처음 열 개는 두 방식 모두 열 행을 읽습니다.',
             hot: 0, records: {}, edges: [[0, 1]], visited: [], flow: 'LIMIT 10',
             hud: [
-                ['단계', '1', ''],
+                ['조회', 'LIMIT 10', ''],
                 ['대상', '요청', ''],
-                ['진행', '첫 페이지', '']
-            ],
-            wide: true
+                ['거치는 행', '10 행', '']
+            ]
         },
         {
             key: 'offset', name: '뒤 페이지', kind: '원리', goal: 0,
             title: '뒤 페이지',
             body: 'OFFSET 999990은 앞의 999990행을 거친 뒤 마지막 열 행을 반환합니다.',
             hot: 1,
-            records: { 1: ['999990행 건너뜀', '마지막 10행 읽기'] },
+            records: { '1': ['999990행 건너뜀', '마지막 10행 읽기'] },
             edges: [[0, 1]], visited: [0], flow: 'OFFSET 999990',
             hud: [
-                ['단계', '2', ''],
+                ['조회', 'OFFSET 999990', ''],
                 ['대상', '인덱스 순서', ''],
-                ['진행', '뒤 페이지', '']
-            ],
-            focus: FOCUS
+                ['거치는 행', '1000000 행', 'bad']
+            ]
         },
         {
             key: 'result', name: '같은 열 행', kind: '원리', goal: 1,
             title: '같은 열 행',
             body: '반환 행 수는 작아도 거치는 행 수가 100만에 가깝습니다.',
             hot: 2,
-            records: { 1: ['999990행 건너뜀', '마지막 10행 읽기'], 2: ['999991 …', '1000000'] },
+            records: { '1': ['999990행 건너뜀', '마지막 10행 읽기'], '2': ['999991 …', '1000000'] },
             edges: [[1, 2]], visited: [0, 1], flow: '10행 반환',
             hud: [
-                ['단계', '3', ''],
+                ['조회', 'OFFSET 999990', ''],
                 ['대상', '반환', ''],
-                ['진행', '같은 열 행', '']
-            ],
-            focus: FOCUS
+                ['거치는 행', '반환 10 · 거침 약 100만', 'bad']
+            ]
         },
         {
             key: 'cursor', name: '마지막 키 전달', kind: '원리', goal: 1,
@@ -69,15 +69,16 @@
             body: 'id > 999990 ORDER BY id LIMIT 10으로 위치를 지정합니다.',
             hot: 0,
             records: {
-                0: ['cursor = 999990'], 1: ['999990행 건너뜀', '마지막 10행 읽기'], 2: ['999991 …', '1000000']
+                '0': ['cursor = 999990'],
+                '1': ['999990행 건너뜀', '마지막 10행 읽기'],
+                '2': ['999991 …', '1000000']
             },
             edges: [[0, 1]], visited: [0, 1, 2], flow: 'id > 999990',
             hud: [
-                ['단계', '4', ''],
+                ['조회', 'id > 999990', ''],
                 ['대상', '요청', ''],
-                ['진행', '마지막 키 전달', '']
-            ],
-            focus: FOCUS
+                ['거치는 행', '—', '']
+            ]
         },
         {
             key: 'seek', name: '인덱스 탐색', kind: '원리', goal: 2,
@@ -85,16 +86,16 @@
             body: '맞는 인덱스가 있으면 그 키 뒤에서 열 행만 읽습니다.',
             hot: 1,
             records: {
-                0: ['cursor = 999990'], 1: ['seek → 999990', '다음 10행 읽기'],
-                2: ['999991 …', '1000000']
+                '0': ['cursor = 999990'],
+                '1': ['seek → 999990', '다음 10행 읽기'],
+                '2': ['999991 …', '1000000']
             },
             edges: [[1, 2]], visited: [0, 1, 2], flow: '인덱스 SEEK',
             hud: [
-                ['단계', '5', ''],
+                ['조회', 'id > 999990', ''],
                 ['대상', '인덱스 순서', ''],
-                ['진행', '인덱스 탐색', '']
-            ],
-            focus: FOCUS
+                ['거치는 행', '10 행', 'good']
+            ]
         },
         {
             key: 'done', name: '안정적인 정렬', kind: '원리', goal: 2,
@@ -102,15 +103,16 @@
             body: '중복 정렬값에는 id를 함께 사용합니다. 커서는 임의 페이지 이동 대신 다음 구간 탐색에 맞습니다.',
             hot: 2,
             records: {
-                0: ['(created_at, id)'], 1: ['seek → 999990', '다음 10행 읽기'], 2: ['마지막 키를', '다음 커서로']
+                '0': ['(created_at, id)'],
+                '1': ['seek → 999990', '다음 10행 읽기'],
+                '2': ['마지막 키를', '다음 커서로']
             },
             edges: [[1, 2]], visited: [0, 1, 2], flow: '다음 커서',
             hud: [
-                ['단계', '6', ''],
+                ['조회', '(created_at, id) 커서', ''],
                 ['대상', '반환', ''],
-                ['진행', '안정적인 정렬', '']
-            ],
-            wide: true
+                ['거치는 행', '10 행', 'good']
+            ]
         }
     ];
 
@@ -175,7 +177,6 @@
                 var hot = step.hot === i;
                 var rise = hot ? 10 * k.back(k.seg(t, 0.15, 0.85)) : 0;
                 var rows = step.records[i] || node.rows;
-                var before = prev ? (prev.records[i] || node.rows) : null;
                 k.box(svg, {
                     cx: node.x, cy: node.y, hw: node.hw, hh: HH, body: BODY, rise: rise,
                     tone: hot ? 'accent' : 'calm',
@@ -185,12 +186,11 @@
                     x: node.x, y: node.y + 3 - rise, text: node.name, size: 11, bold: true
                 });
                 rows.forEach(function (row, r) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: node.x, y: node.y + HH + BODY + k.u(32) + r * k.u(22), text: row,
                         size: 10,
                         plate: true
                     });
-                    if (hot || (before && before[r] !== row)) k.mark(label, 'label');
                 });
             });
         }

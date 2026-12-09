@@ -30,8 +30,7 @@
                 ['버킷', '7 개', ''],
                 ['해시 함수', 'k % 7', ''],
                 ['저장된 키', '0 개', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'chain1', name: '충돌 없는 삽입', kind: '원리', goal: 0,
@@ -87,11 +86,15 @@
             body: '31 을 찾으려면 번호 3 의 버킷으로 가서 줄을 처음부터 비교합니다. 10 은 아니고 다음 31 이 맞습니다. '
                 + '평균은 <code>O(1)</code> 이지만 한 버킷에 몰리면 줄 길이만큼, 최악은 <code>O(n)</code> 입니다.',
             mode: 'chain', phase: 'search',
-            b: [[], [{ k: '22', s: 'exist' }], [], [
-                { k: '10', s: 'search' },
-                { k: '31', s: 'found' }
+            b: [
+                [],
+                [{ k: '22', s: 'exist' }],
+                [],
+                [{ k: '10', s: 'search' }, { k: '31', s: 'found' }],
+                [{ k: '4', s: 'exist' }],
+                [],
+                []
             ],
-                [{ k: '4', s: 'exist' }], [], []],
             hot: [[3, 0], [3, 1]],
             tag: { row: 3, text: '10 ≠ 31 → 다음, 31 = 31 발견' },
             hud: [
@@ -125,8 +128,7 @@
             deltas: [
                 ['+', '슬롯 4: 31'],
                 ['~', '시작 칸 3 은 점유, 한 칸 이동']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'open2', name: '클러스터링', kind: '함정', goal: 2,
@@ -333,11 +335,11 @@
                 }
                 if (step.tag) {
                     g = bucket(step.tag.row);
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: 36, y: g.cy + 2, text: step.tag.text, size: 10.5, bold: true,
                         tone: 'warn', plate: true,
                         anchor: 'start', wrap: 190, op: tagOp
-                    }), 'label');
+                    });
                 }
             } else {
                 k.text(svg,
@@ -363,11 +365,11 @@
                 }
                 if (step.tag) {
                     g = slot(step.tag.at);
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: Math.max(-95, Math.min(95, g.cx)), y: g.cy - g.hh - 46,
                         text: step.tag.text, size: 10.5,
                         bold: true, tone: 'warn', plate: true, op: tagOp
-                    }), 'label');
+                    });
                 }
             }
 

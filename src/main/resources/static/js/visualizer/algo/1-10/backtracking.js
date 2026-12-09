@@ -57,8 +57,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '같은 열이나 대각선에 퀸이 있으면 그 칸은 건너뜁니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'place', name: '놓기', kind: '원리', goal: 0,
@@ -186,8 +185,7 @@
                 kind: 'tip',
                 title: '정리',
                 body: '시도 → 막히면 취소 → 다른 선택. 취소를 잊지 않는 것이 백트래킹의 핵심입니다.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -296,10 +294,10 @@
                     k.fx(svg, { cx: q.x, cy: q.y, r: 22, kind: 'pop', tone: 'ok' });
                 });
             }
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: 3.4 * U, text: step.cap, size: 12, bold: true,
                 tone: step.dead.length ? 'bad' : (step.tone === 'ok' ? 'ok' : undefined), wrap: 520
-            }), 'label');
+            });
         }
     });
 })();

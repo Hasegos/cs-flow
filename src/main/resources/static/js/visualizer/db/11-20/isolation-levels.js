@@ -22,7 +22,11 @@
         ['커밋 상태', 0, 150, ['1000'], ['커밋 상태', '1000', '500']]
     ];
 
-    var GOALS = ['미커밋과 커밋 상태 구분', 'RC와 RR의 두 번째 읽기', '직렬화 충돌과 재시도'];
+    var GOALS = [
+        '미커밋과 커밋 상태 구분',
+        'RC와 RR의 두 번째 읽기',
+        '직렬화 충돌과 재시도'
+    ];
 
     var STEPS = [
         {
@@ -31,11 +35,10 @@
             body: '두 트랜잭션의 읽기 시점과 커밋 시점을 비교합니다.',
             hot: 0, records: {}, edges: [], visited: [], flow: '잔액 1000',
             hud: [
-                ['단계', '1', ''],
+                ['커밋된 값', '1000', ''],
                 ['대상', 'T1 읽기', ''],
-                ['진행', '동시 실행', '']
-            ],
-            wide: true
+                ['T1 이 읽은 값', '—', '']
+            ]
         },
         {
             key: 'dirty', name: '미커밋 변경', kind: '원리', goal: 0,
@@ -43,11 +46,10 @@
             body: 'T2가 500으로 수정했지만 아직 커밋하지 않았습니다. 표준 RU는 이를 읽을 수 있습니다.',
             hot: 1, records: { '1': ['500 (미커밋)'] }, edges: [[1, 0]], visited: [0], flow: '미커밋 500',
             hud: [
-                ['단계', '2', ''],
+                ['커밋된 값', '1000 (T2 미커밋 500)', ''],
                 ['대상', 'T2 쓰기', ''],
-                ['진행', '미커밋 변경', '']
-            ],
-            wide: false
+                ['T1 이 읽은 값', '표준 RU 는 500 을 읽을 수 있음', 'warn']
+            ]
         },
         {
             key: 'rc', name: 'Read Committed', kind: '원리', goal: 1,
@@ -56,11 +58,10 @@
             hot: 0, records: { '1': ['500 (미커밋)'] }, edges: [[2, 0]], visited: [0, 1],
             flow: 'RC 1000',
             hud: [
-                ['단계', '3', ''],
+                ['커밋된 값', '1000', ''],
                 ['대상', 'T1 읽기', ''],
-                ['진행', 'Read Committed', '']
-            ],
-            wide: false
+                ['T1 이 읽은 값', '1000 (RC)', 'good']
+            ]
         },
         {
             key: 'commit', name: 'T2 커밋', kind: '원리', goal: 1,
@@ -70,11 +71,10 @@
             records: { '1': ['COMMIT'], '2': ['500'] },
             edges: [[1, 2]], visited: [0, 1], flow: 'COMMIT',
             hud: [
-                ['단계', '4', ''],
+                ['커밋된 값', '500', ''],
                 ['대상', '커밋 상태', ''],
-                ['진행', 'T2 커밋', '']
-            ],
-            wide: false
+                ['T1 이 읽은 값', '—', '']
+            ]
         },
         {
             key: 'repeat', name: '다시 읽기', kind: '원리', goal: 2,
@@ -84,11 +84,10 @@
             records: { '0': ['RC: 500', 'RR: 1000'], '1': ['COMMIT'], '2': ['500'] },
             edges: [[2, 0]], visited: [0, 1, 2], flow: 'RC / RR',
             hud: [
-                ['단계', '5', ''],
+                ['커밋된 값', '500', ''],
                 ['대상', 'T1 읽기', ''],
-                ['진행', '다시 읽기', '']
-            ],
-            wide: false
+                ['T1 이 읽은 값', 'RC 500 · RR 1000', '']
+            ]
         },
         {
             key: 'done', name: 'Serializable', kind: '원리', goal: 2,
@@ -98,11 +97,10 @@
             records: { '0': ['PG RR: 팬텀 방지'], '1': ['충돌 → 재시도'], '2': ['500'] },
             edges: [], visited: [0, 1, 2], flow: '재시도',
             hud: [
-                ['단계', '6', ''],
+                ['커밋된 값', '500', ''],
                 ['대상', 'T2 쓰기', ''],
-                ['진행', 'Serializable', '']
-            ],
-            wide: true
+                ['T1 이 읽은 값', '직렬화 실패 → 재시도', 'warn']
+            ]
         }
     ];
 
@@ -197,12 +195,10 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
-                var before = JSON.stringify(prev ? prev.records[i] || node[3] : rows);
                 rows.forEach(function (row, r) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + LABEL_Y + r * LABEL_GAP, text: row, size: 10, plate: true
                     });
-                    if (hot || JSON.stringify(rows) !== before) k.mark(label, 'label');
                 });
             });
         }

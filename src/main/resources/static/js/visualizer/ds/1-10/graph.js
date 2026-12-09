@@ -9,7 +9,11 @@
     var mount = document.getElementById('visualizer-container');
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
-    var GOALS = ['정점과 간선을 구분한다', '연결 관계에서 이웃 정점과 차수를 읽는다', '간선을 따라 돌아오는 사이클을 찾는다'];
+    var GOALS = [
+        '정점과 간선을 구분한다',
+        '연결 관계에서 이웃 정점과 차수를 읽는다',
+        '간선을 따라 돌아오는 사이클을 찾는다'
+    ];
 
     var STEPS = [
         {
@@ -20,11 +24,10 @@
             highlight: { nodes: ['A', 'B', 'C', 'D', 'E', 'F'], edges: 'all' },
             label: null,
             hud: [
-                ['현재 연산', '전체 구조', ''],
-                ['진행', '1 / 6', ''],
-                ['현재 연산', '6', '']
-            ],
-            wide: true
+                ['보는 것', '정점 6 · 간선 6', ''],
+                ['B 의 이웃', '—', ''],
+                ['B 의 차수', '—', '']
+            ]
         },
         {
             key: 'step-1', name: '정점 A', kind: '원리', goal: 0,
@@ -32,30 +35,28 @@
             body: '정점(Vertex): 데이터를 담는 하나의 단위입니다. A~F 여섯 개의 정점이 있습니다.',
             highlight: { nodes: ['A'], edges: [] }, label: null,
             hud: [
-                ['현재 연산', '정점 A', ''],
-                ['진행', '2 / 6', ''],
-                ['현재 연산', '1', '']
+                ['보는 것', '정점 A', ''],
+                ['B 의 이웃', '—', ''],
+                ['B 의 차수', '—', '']
             ],
             deltas: [
-                ['~', '전체 구조 → 정점 A']
-            ],
-            wide: false
+                ['+', '정점 A']
+            ]
         },
         {
-            key: 'step-2', name: '간선 A—B', kind: '원리', goal: 1,
+            key: 'step-2', name: '간선 A—B', kind: '원리', goal: 0,
             title: '간선 A—B',
             body: '간선(Edge): 두 정점을 연결하는 관계입니다. 방향이 없는 무방향 간선은 A→B, B→A 양쪽 모두를 의미합니다.',
             highlight: { nodes: ['A', 'B'], edges: [['A', 'B']] },
             label: null,
             hud: [
-                ['현재 연산', '간선 A—B', ''],
-                ['진행', '3 / 6', ''],
-                ['현재 연산', '2', '']
+                ['보는 것', '간선 A—B', ''],
+                ['B 의 이웃', '—', ''],
+                ['B 의 차수', '—', '']
             ],
             deltas: [
-                ['~', '정점 A → 간선 A—B']
-            ],
-            wide: false
+                ['+', 'A 와 B 를 잇는 간선 1 개']
+            ]
         },
         {
             key: 'step-3', name: 'B의 이웃', kind: '원리', goal: 1,
@@ -64,30 +65,28 @@
             highlight: { nodes: ['B', 'A', 'D', 'E'], edges: [['A', 'B'], ['B', 'D'], ['B', 'E']] },
             label: 'adjacent',
             hud: [
-                ['현재 연산', 'B의 이웃', ''],
-                ['진행', '4 / 6', ''],
-                ['현재 연산', '4', '']
+                ['보는 것', 'B 의 이웃', ''],
+                ['B 의 이웃', 'A, D, E', 'good'],
+                ['B 의 차수', '—', '']
             ],
             deltas: [
-                ['~', '간선 A—B → B의 이웃']
-            ],
-            wide: false
+                ['+', 'B 와 이웃한 정점: A, D, E']
+            ]
         },
         {
-            key: 'step-4', name: 'B의 차수', kind: '원리', goal: 2,
+            key: 'step-4', name: 'B의 차수', kind: '원리', goal: 1,
             title: 'B의 차수',
             body: '차수(Degree): 정점 B에 연결된 간선의 수는 3개(A, D, E)입니다. 차수가 높을수록 그래프에서 허브 역할을 하는 정점입니다.',
             highlight: { nodes: ['B'], edges: [['A', 'B'], ['B', 'D'], ['B', 'E']] },
             label: 'degree',
             hud: [
-                ['현재 연산', 'B의 차수', ''],
-                ['진행', '5 / 6', ''],
-                ['현재 연산', '1', '']
+                ['보는 것', 'B 의 차수', ''],
+                ['B 의 이웃', 'A, D, E', ''],
+                ['B 의 차수', '3', 'good']
             ],
             deltas: [
-                ['~', 'B의 이웃 → B의 차수']
-            ],
-            wide: false
+                ['+', 'B 의 차수 = 3']
+            ]
         },
         {
             key: 'done', name: '사이클', kind: '정리', goal: 2,
@@ -100,14 +99,14 @@
             },
             label: 'cycle',
             hud: [
-                ['현재 연산', '사이클', ''],
-                ['진행', '6 / 6', ''],
-                ['현재 연산', '5', '']
+                ['보는 것', '사이클', ''],
+                ['사이클', 'A → B → E → F → C → A', 'good'],
+                ['B 의 차수', '3', '']
             ],
             deltas: [
-                ['~', 'B의 차수 → 사이클']
-            ],
-            wide: true
+                ['+', '정점 5 개를 도는 사이클'],
+                ['~', '트리는 사이클이 없는 그래프']
+            ]
         }
     ];
 
@@ -148,8 +147,8 @@
         goals: GOALS,
         steps: STEPS,
         legend: [
-            { tone: 'accent', text: '현재 원소' },
-            { tone: 'ok', text: '처리한 원소' }
+            { tone: 'accent', text: '짚는 정점 · 간선' },
+            { tone: 'calm', text: '나머지 정점 · 간선' }
         ],
 
         /**

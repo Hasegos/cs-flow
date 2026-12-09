@@ -48,7 +48,6 @@
     ];
 
     var NODE_HW = 38, NODE_HH = 17, NODE_BODY = 12;
-    var FULL = '-1000 -1000 2000 2000';
 
     var GOALS = [
         'Key-Value 는 키로 값 하나를 바로 찾지만 관계는 앱이 맞춘다는 것',
@@ -74,8 +73,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: 'NoSQL 은 한 가지가 아니라 데이터를 담는 모양이 다른 여러 모델의 묶음입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'kvput', name: 'KV 저장', kind: '원리', goal: 0,
@@ -93,8 +91,7 @@
             deltas: [
                 ['+', 'user:1001 → 버킷 2'],
                 ['+', 'orders:1001 → 버킷 0']
-            ],
-            focus: FULL
+            ]
         },
         {
             key: 'kvjoin', name: 'KV 조회', kind: '트레이드오프', goal: 0,
@@ -112,8 +109,7 @@
             deltas: [
                 ['+', 'GET 두 번'],
                 ['-', '조합은 애플리케이션의 몫']
-            ],
-            focus: FULL
+            ]
         },
         {
             key: 'doc', name: 'Document', kind: '원리', goal: 1,
@@ -130,8 +126,7 @@
             deltas: [
                 ['+', '주문이 문서 안 배열로 들어감'],
                 ['+', '배송지가 문서 안 객체로 들어감']
-            ],
-            focus: FULL
+            ]
         },
         {
             key: 'docq', name: '문서 검색', kind: '원리', goal: 1,
@@ -147,8 +142,7 @@
             ],
             deltas: [
                 ['+', 'find({ "orders.item": "Book" })']
-            ],
-            focus: FULL
+            ]
         },
         {
             key: 'graph', name: 'Graph', kind: '원리', goal: 2,
@@ -165,8 +159,7 @@
             deltas: [
                 ['+', 'Alice, Order#1, Book 노드'],
                 ['+', 'ORDERED, CONTAINS 관계']
-            ],
-            focus: FULL
+            ]
         },
         {
             key: 'hop1', name: '친구 찾기', kind: '원리', goal: 2,
@@ -182,8 +175,7 @@
             ],
             deltas: [
                 ['+', 'Alice → Bob, Carol']
-            ],
-            focus: FULL
+            ]
         },
         {
             key: 'hop2', name: '정리', kind: '트레이드오프', goal: 3,
@@ -204,8 +196,7 @@
                 kind: 'tip',
                 title: '알아두면 좋아요',
                 body: '질의가 키 하나, 문서 하나, 관계 탐색 중 어느 쪽에 가까운지로 모델을 고릅니다.'
-            },
-            wide: true
+            }
         }
     ];
 
@@ -321,10 +312,9 @@
         });
 
         if (step.reads) {
-            var rd = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: 128, text: '읽기 2번 + 앱이 조합', size: 10, bold: true, tone: 'warn'
             });
-            k.mark(rd, 'label');
         }
     }
 
@@ -363,11 +353,10 @@
             });
         }
         if (step.docHit) {
-            var q = k.text(svg, {
+            k.text(svg, {
                 x: 0, y: 108, text: 'find({ "orders.item": "Book" })', size: 10, bold: true,
                 tone: 'warn'
             });
-            k.mark(q, 'label');
         }
     }
 

@@ -34,11 +34,10 @@
             body: 'HTTPS 로그인 요청을 인증합니다. HTTP 자체는 요청 간 사용자를 기억하지 않습니다.',
             from: 0, to: 1, values: ['POST /login', '인증', '빈 저장소'], flow: 'HTTPS POST /login',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', 'APP', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['상태 저장', '없음', ''],
+                ['요청에 실림', 'POST /login', '']
+            ]
         },
         {
             key: 'step-1', name: '세션 저장', kind: '원리', goal: 0,
@@ -46,11 +45,10 @@
             body: '서버는 난수 sid와 사용자kim의 대응을 서버 저장소에 기록합니다.',
             from: 1, to: 2, values: ['응답 대기', 'sid 발급', 'sid → kim'], flow: 'sid → kim 저장',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', 'STORE', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['상태 저장', '서버: sid → kim', ''],
+                ['요청에 실림', '—', '']
+            ]
         },
         {
             key: 'step-2', name: '쿠키 저장', kind: '원리', goal: 0,
@@ -60,11 +58,10 @@
             values: ['쿠키 sid', 'Set-Cookie', '사용자 데이터'],
             flow: 'Set-Cookie: sid=…',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', 'BROWSER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['상태 저장', '서버: sid → kim', ''],
+                ['요청에 실림', 'Set-Cookie: sid', '']
+            ]
         },
         {
             key: 'step-3', name: '세션 조회', kind: '원리', goal: 1,
@@ -74,11 +71,10 @@
             values: ['Cookie: sid', 'GET /me', 'sid → kim'],
             flow: 'Cookie sid → 저장소 조회',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', 'STORE', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['상태 저장', '서버 저장소 조회', 'good'],
+                ['요청에 실림', 'Cookie: sid', '']
+            ]
         },
         {
             key: 'step-4', name: 'JWT 발급', kind: '원리', goal: 1,
@@ -87,11 +83,10 @@
             from: 1, to: 0, values: ['JWT 수신', '서명 생성', '필수 조회 없음'],
             flow: 'header.payload.signature',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', 'BROWSER', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['상태 저장', '서버 저장 없음 (서명 토큰)', ''],
+                ['요청에 실림', '—', '']
+            ]
         },
         {
             key: 'step-5', name: 'JWT 검증', kind: '원리', goal: 2,
@@ -101,11 +96,10 @@
             values: ['Bearer JWT', '서명·exp 검증', '즉시 폐기는 별도'],
             flow: 'Bearer JWT → 서명·만료 검증',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', 'APP', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['상태 저장', '서버 저장 없음', ''],
+                ['요청에 실림', 'Authorization: Bearer', 'good']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -115,11 +109,10 @@
             values: ['쿠키 / Bearer', '검증 책임', '세션 상태'],
             flow: '',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', 'APP', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['상태 저장', '쿠키 · 세션 · JWT', ''],
+                ['요청에 실림', '전달 · 상태 · 형식', '']
+            ]
         }
     ];
 
@@ -190,11 +183,10 @@
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var flowX = (a.x + b.x) / 2;
                 var flowY = -80;
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: flowX, y: flowY, text: step.flow, size: 9, wrap: 240, plate: true,
                     tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -208,11 +200,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 104, text: step.values[i], size: 10, wrap: 165, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

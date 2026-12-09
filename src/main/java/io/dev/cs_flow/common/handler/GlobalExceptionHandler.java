@@ -6,6 +6,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.ui.Model;
@@ -21,6 +23,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
  * 예외 종류에 따라 로그 레벨을 구분하여 기록하고,
  * 사용자에게는 단일 에러 페이지({@code error.html})를 렌더링한다.
  * 에러 페이지도 실제 상태 코드(400/404/405/500)로 응답해 검색엔진이 정상 페이지로 색인하지 않게 한다.
+ * 요청 · 응답 형식이 맞지 않는 경우(415/406)는 에러 페이지 없이 상태 코드만 돌려준다.
  * </p>
  */
 @Slf4j
@@ -43,11 +46,11 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * favicon.ico, chrome devtools 등 브라우저 자동 요청으로 인한
-     * 불필요한 ERROR 로그 오염 방지
+     * 매핑도 정적 파일도 없는 주소 요청을 처리한다. (404)
      * <p>
-     * 브라우저 요청이면 에러 페이지를 렌더링하고,
-     * API 요청이면 {@code 404 Not Found} 응답을 반환한다.
+     * 없는 과목 경로, favicon.ico · chrome devtools 같은 브라우저 자동 요청이 여기로 온다.
+     * 브라우저 요청이면 {@code warn} 으로 남기고 에러 페이지를 렌더링하고,
+     * 그 밖의 요청은 로그 없이 {@code 404 Not Found} 응답을 반환한다.
      * </p>
      *
      * @param e       발생한 NoResourceFoundException
@@ -128,6 +131,43 @@ public class GlobalExceptionHandler {
             return "error/error";
         }
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
+    }
+
+    /**
+     * 지원하지 않는 Content-Type 요청을 처리한다. (415)
+     * <p>
+     * JSON API 에 폼이나 텍스트 본문을 보낸 경우다. 서버 오류가 아니므로 {@code warn} 으로만 남긴다.
+     * </p>
+     *
+     * @param e       발생한 HttpMediaTypeNotSupportedException
+     * @param request 현재 HTTP 요청
+     * @return 415 ResponseEntity
+     */
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<Void> handleMediaTypeNotSupported(HttpMediaTypeNotSupportedException e,
+                                                            HttpServletRequest request){
+        log.warn("[415] 지원하지 않는 Content-Type - {} {}, {}", request.getMethod(), request.getRequestURI(),
+                e.getContentType());
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).build();
+    }
+
+    /**
+     * 응답 형식을 맞출 수 없는 요청을 처리한다. (406)
+     * <p>
+     * {@code /sitemap.xml} 처럼 형식이 정해진 주소를 {@code Accept: text/html} 만으로 요청한 경우다.
+     * 서버 오류가 아니므로 {@code warn} 으로만 남긴다.
+     * </p>
+     *
+     * @param e       발생한 HttpMediaTypeNotAcceptableException
+     * @param request 현재 HTTP 요청
+     * @return 406 ResponseEntity
+     */
+    @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)
+    public ResponseEntity<Void> handleMediaTypeNotAcceptable(HttpMediaTypeNotAcceptableException e,
+                                                             HttpServletRequest request){
+        log.warn("[406] 응답 형식을 맞출 수 없음 - {} {}, Accept: {}", request.getMethod(), request.getRequestURI(),
+                request.getHeader("Accept"));
+        return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).build();
     }
 
     /**

@@ -28,8 +28,8 @@
     var GOALS = [
         '같은 일을 두 설계가 어떻게 다르게 적는지',
         '메모리 접근을 어디까지 허용하느냐의 차이',
-        '명령어 수와 실제 속도가 왜 다른 이야기인지',
-        '요즘 x86 안쪽이 어떻게 생겼는지'
+        '요즘 x86 안쪽이 어떻게 생겼는지',
+        '명령어 수와 실제 속도가 왜 다른 이야기인지'
     ];
 
     var STEPS = [
@@ -66,7 +66,7 @@
                 ['+', '명령어 하나로 끝'],
                 ['-', '그 하나가 하는 일이 많다']
             ],
-            value: 1
+            value: 0
         },
         {
             key: 'risc', name: 'RISC', kind: '원리', goal: 1,
@@ -91,7 +91,7 @@
             value: 3
         },
         {
-            key: 'uop', name: '마이크로 연산', kind: '원리', goal: 3,
+            key: 'uop', name: '마이크로 연산', kind: '원리', goal: 2,
             title: '그런데 x86 안쪽을 열어 보면',
             body: '요즘 x86 CPU 는 복잡한 명령어를 안에서 더 단순한 <code>마이크로 연산</code> 으로 쪼개 실행합니다. '
                 + '겉모습은 CISC 인데 안쪽 실행은 RISC 와 비슷해졌습니다.',
@@ -109,7 +109,7 @@
             value: 3
         },
         {
-            key: 'blur', name: '정리', kind: '트레이드오프', goal: 2,
+            key: 'blur', name: '정리', kind: '트레이드오프', goal: 3,
             title: '명령어 수로 빠르기를 재지 않습니다',
             body: 'RISC 는 단순한 명령어를 많이, CISC 는 복잡한 명령어를 적게 쓰는 설계입니다. '
                 + '명령어가 적다고 빠른 것도, 많다고 느린 것도 아닙니다. '
@@ -195,11 +195,12 @@
                 text: '메모리 변수 하나를 고친다', size: 8.5, plate: true
             });
 
-            [[CISC, 'CISC', 'x86', 'warn', CISC_I, step.c],
-             [RISC, 'RISC', 'RISC-V', 'ok', RISC_I, step.r]].forEach(function (one) {
-                var B = one[0], name = one[1], isa = one[2], tone = one[
-                    3
-                ], list = one[4], n = one[5];
+            [
+                [CISC, 'CISC', 'x86', 'warn', CISC_I, step.c],
+                [RISC, 'RISC', 'RISC-V', 'ok', RISC_I, step.r]
+            ].forEach(function (one) {
+                var B = one[0], name = one[1], isa = one[2], tone = one[3];
+                var list = one[4], n = one[5];
                 var on = n > 0;
 
                 k.link(svg, {
@@ -226,11 +227,11 @@
                     insRow(k, svg, B.cx, y0 + i * k.u(64), insW, list[i], tone, i < n);
                 }
                 if (on) {
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: B.cx, y: y0 + list.length * k.u(64) + k.u(list.length === 1 ? 14 : 4),
                         text: isa + ' · 명령어 ' + n + ' 개', size: 10, bold: true, tone: tone,
                         plate: true
-                    }), 'label');
+                    });
                 }
             });
 

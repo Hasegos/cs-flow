@@ -3,9 +3,9 @@
   "slug": "sharding",
   "title": "샤딩",
   "templateName": "sharding",
-  "metaDescription": "샤딩 CS 지식 정리 — 수평 파티셔닝, Hash·Range 샤드 키 라우팅, 핫스팟 문제를 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
+  "metaDescription": "샤딩(Sharding)은 같은 스키마의 데이터를 여러 서버(샤드)에 나눠 저장해서 하나의 큰 테이블을 여러 개의 작은 테이블로 수평 분할하는 방법입니다. 수평 파티셔닝, Hash·Range 샤드 키 라우팅, 핫스팟 문제를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 9,
   "seq": 59,
   "tags": [

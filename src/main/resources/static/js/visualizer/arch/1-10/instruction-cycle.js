@@ -10,30 +10,36 @@
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
     var PHASES = [
-        { key: 'fetch',  name: '인출', note: '명령어를 가져온다',
-            tone: 'accent', icon: 'file', cx: -168, cy: -66, hw: 66, hh: 32, body: 44 },
-        { key: 'decode', name: '해독', note: '무엇을 할지 가른다',
-            tone: 'warn',   icon: 'chip', cx: 168,  cy: -66, hw: 66, hh: 32, body: 44 },
-        { key: 'exec',   name: '실행', note: '계산하거나 읽고 쓴다',
-            tone: 'ok',     icon: 'bolt', cx: 0,    cy: 128, hw: 66, hh: 32, body: 44 }
+        {
+            key: 'fetch', name: '인출', note: '명령어를 가져온다',
+            tone: 'accent', icon: 'file', cx: -168, cy: -66, hw: 66, hh: 32, body: 44
+        },
+        {
+            key: 'decode', name: '해독', note: '무엇을 할지 가른다',
+            tone: 'warn', icon: 'chip', cx: 168, cy: -66, hw: 66, hh: 32, body: 44
+        },
+        {
+            key: 'exec', name: '실행', note: '계산하거나 읽고 쓴다',
+            tone: 'ok', icon: 'bolt', cx: 0, cy: 128, hw: 66, hh: 32, body: 44
+        }
     ];
 
     var EDGES = [
-        { x1: -80, y1: -38, x2: 78,   y2: -38 },
-        { x1: 150, y1: 20,  x2: 30,   y2: 76 },
-        { x1: -30, y1: 76,  x2: -150, y2: 20 }
+        { x1: -80, y1: -38, x2: 78, y2: -38 },
+        { x1: 150, y1: 20, x2: 30, y2: 76 },
+        { x1: -30, y1: 76, x2: -150, y2: 20 }
     ];
 
     var REGS = ['PC', 'MAR', 'MDR', 'IR', 'ACC'];
 
     var CELLS = [
-        { addr: '0x00', val: 'LOAD  [0x05]',  tone: 'warn' },
-        { addr: '0x01', val: 'ADD   [0x06]',  tone: 'warn' },
-        { addr: '0x02', val: 'STORE [0x07]',  tone: 'warn' },
-        { addr: '0x03', val: 'HALT',          tone: 'warn' },
-        { addr: '0x05', val: '10',            tone: 'ok' },
-        { addr: '0x06', val: '20',            tone: 'ok' },
-        { addr: '0x07', val: '?',             tone: 'ok' }
+        { addr: '0x00', val: 'LOAD  [0x05]', tone: 'warn' },
+        { addr: '0x01', val: 'ADD   [0x06]', tone: 'warn' },
+        { addr: '0x02', val: 'STORE [0x07]', tone: 'warn' },
+        { addr: '0x03', val: 'HALT', tone: 'warn' },
+        { addr: '0x05', val: '10', tone: 'ok' },
+        { addr: '0x06', val: '20', tone: 'ok' },
+        { addr: '0x07', val: '?', tone: 'ok' }
     ];
 
     var GOALS = [
@@ -246,9 +252,9 @@
      */
     function along(pts, p) {
         var total = 0, i, len;
-        for (i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[
-            i - 1
-        ][0], pts[i][1] - pts[i - 1][1]);
+        for (i = 1; i < pts.length; i++) {
+            total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        }
         var d = p * total;
         for (i = 1; i < pts.length; i++) {
             len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
@@ -344,10 +350,9 @@
                     x: regX(i) + 36, y: -134 - k.textW('가', 8.5) * 0.75, text: key, size: 8.5,
                     bold: true, dim: !hit
                 });
-                var registerText = k.text(svg, {
+                k.text(svg, {
                     x: regX(i) + 36, y: -134 + rh / 2, text: step.regs[key], size: 9, bold: hit
                 });
-                if (prev && prev.regs[key] !== step.regs[key]) k.mark(registerText, 'label');
             });
             k.text(svg, {
                 x: 0, y: -134 - k.textW('가', 8.5) * 2.2, text: 'CPU 안의 레지스터', size: 8.5, dim: true

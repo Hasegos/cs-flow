@@ -24,7 +24,11 @@
         ]
     ];
 
-    var GOALS = ['행·열·셀 구분', '기본키의 유일성과 NULL 금지', '외래키와 참조 무결성'];
+    var GOALS = [
+        '행·열·셀 구분',
+        '기본키의 유일성과 NULL 금지',
+        '외래키와 참조 무결성'
+    ];
 
     var STEPS = [
         {
@@ -33,11 +37,10 @@
             body: 'id와 name은 열이며 사용자 한 명이 한 행입니다.',
             hot: 0, records: {}, edges: [], visited: [], flow: 'USERS',
             hud: [
-                ['단계', '1', ''],
+                ['보는 것', '행과 열', ''],
                 ['대상', 'USERS', ''],
-                ['진행', '행과 열', '']
-            ],
-            wide: true
+                ['규칙', '행 = 사용자 한 명', '']
+            ]
         },
         {
             key: 'cell', name: '셀', kind: '원리', goal: 0,
@@ -47,11 +50,10 @@
             records: { '0': ['id | name', '1 | [민준]', '2 | 서연'] },
             edges: [], visited: [0], flow: 'name',
             hud: [
-                ['단계', '2', ''],
+                ['보는 것', '셀', ''],
                 ['대상', 'USERS', ''],
-                ['진행', '셀', '']
-            ],
-            wide: false
+                ['규칙', 'id=1 의 name = 민준', '']
+            ]
         },
         {
             key: 'pkcol', name: '기본키', kind: '원리', goal: 1,
@@ -61,11 +63,10 @@
             records: { '0': ['PK: id | name', '1 | 민준', '2 | 서연'] },
             edges: [], visited: [0], flow: 'PK',
             hud: [
-                ['단계', '3', ''],
+                ['보는 것', '기본키 id', ''],
                 ['대상', 'USERS', ''],
-                ['진행', '기본키', '']
-            ],
-            wide: false
+                ['규칙', '중복 · NULL 불가', '']
+            ]
         },
         {
             key: 'attempt', name: '중복 거부', kind: '원리', goal: 1,
@@ -73,11 +74,10 @@
             body: 'id=2인 사용자가 있으므로 같은 키의 삽입을 거부합니다.',
             hot: 0, records: { '0': ['PK 2: 중복 거부'] }, edges: [], visited: [0], flow: '중복 2',
             hud: [
-                ['단계', '4', ''],
+                ['보는 것', 'INSERT id=2', ''],
                 ['대상', 'USERS', ''],
-                ['진행', '중복 거부', '']
-            ],
-            wide: false
+                ['규칙', '중복 → 거부', 'bad']
+            ]
         },
         {
             key: 'fkcol', name: '외래키', kind: '원리', goal: 2,
@@ -87,11 +87,10 @@
             records: { '0': ['id | name', '1 | 민준', '2 | 서연'] },
             edges: [[1, 0]], visited: [0], flow: 'user_id=1',
             hud: [
-                ['단계', '5', ''],
+                ['보는 것', '외래키 user_id', ''],
                 ['대상', 'ORDERS', ''],
-                ['진행', '외래키', '']
-            ],
-            wide: false
+                ['규칙', '주문 101 → 민준', '']
+            ]
         },
         {
             key: 'done', name: '참조 무결성', kind: '원리', goal: 2,
@@ -104,11 +103,10 @@
             },
             edges: [[1, 0]], visited: [0, 1], flow: 'FK 검사',
             hud: [
-                ['단계', '6', ''],
+                ['보는 것', '참조 무결성', ''],
                 ['대상', 'ORDERS', ''],
-                ['진행', '참조 무결성', '']
-            ],
-            wide: true
+                ['규칙', 'user_id=99 → 거부', 'bad']
+            ]
         }
     ];
 
@@ -179,13 +177,10 @@
                     rise: rise
                 });
                 k.text(svg, { x: x, y: y + 3 - rise, text: node[0], size: 11, bold: true });
-                var before = prev && (prev.records[i] || node[3]);
-                var changed = prev && JSON.stringify(rows) !== JSON.stringify(before);
                 rows.forEach(function (str, row) {
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: x, y: y + 86 + row * 28, text: str, size: 12, plate: true
                     });
-                    if (hot || changed) k.mark(label, 'label');
                 });
             });
         }

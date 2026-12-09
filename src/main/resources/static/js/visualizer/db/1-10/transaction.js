@@ -60,8 +60,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '여러 SQL 문을 하나의 작업 단위로 묶은 것이 트랜잭션입니다. 지켜야 할 성질이 ACID 입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'debit', name: '출금', kind: '원리', goal: 0,
@@ -152,8 +151,7 @@
                 ['~', '김민준: 50,000 → 30,000'],
                 ['~', '이서연: 30,000 → 50,000'],
                 ['+', '합계 80,000 유지']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'durable', name: '정전', kind: '원리', goal: 3,
@@ -186,8 +184,7 @@
             ],
             deltas: [
                 ['+', 'A · C · I · D 가 함께 지켜져야 안전한 송금']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -262,15 +259,18 @@
             var chain = [[0, 1], [1, 2]];
             chain.forEach(function (c) {
                 var a = RAIL[c[0]], b = RAIL[c[1]];
-                k.line(svg, { x1: a.cx + RAIL_HW + 2, y1: a.cy + 8, x2: b.cx - RAIL_HW - 2, y2: b.cy
-                    + 8,
-                    tone: 'calm', w: 1.6, dash: '4 4', op: 0.6 });
+                k.line(svg, {
+                    x1: a.cx + RAIL_HW + 2, y1: a.cy + 8, x2: b.cx - RAIL_HW - 2, y2: b.cy + 8,
+                    tone: 'calm', w: 1.6, dash: '4 4', op: 0.6
+                });
             });
             var fork = RAIL[2].cy + RAIL_HH + RAIL_BODY + 6, forkTo = RAIL[3].cy - RAIL_HH - 4;
-            var branch = [[150, fork, 150, forkTo], [
-                150, (fork + forkTo) / 2, 0, (fork + forkTo) / 2
-            ],
-                [0, (fork + forkTo) / 2, 0, forkTo]];
+            var mid = (fork + forkTo) / 2;
+            var branch = [
+                [150, fork, 150, forkTo],
+                [150, mid, 0, mid],
+                [0, mid, 0, forkTo]
+            ];
             branch.forEach(function (b) {
                 k.line(svg, {
                     x1: b[0], y1: b[1], x2: b[2], y2: b[3], tone: 'calm', w: 1.6, dash: '4 4',
@@ -316,18 +316,16 @@
                     state: stateOf(step, who)
                 });
                 k.text(svg, { x: a.cx, y: k.u(5), text: a.name, size: 10.5, bold: true });
-                var bl = k.text(svg, {
+                k.text(svg, {
                     x: a.cx, y: ACC.hh + ACC.body + 34, text: step.lost ? '—' : fmt(bal) + '원',
                     size: 10, bold: true,
                     tone: tone === 'calm' || tone === 'accent' ? undefined : tone, plate: true
                 });
-                var sl = k.text(svg, {
+                k.text(svg, {
                     x: a.cx, y: ACC.hh + ACC.body + 60, text: statusOf(step, who) || ' ', size: 8.5,
                     tone: failed || step.lost ? 'bad' : (step.committed ? 'ok' : 'warn'),
                     plate: !!statusOf(step, who)
                 });
-                if (prev && step.bal[i] !== prev.bal[i]) k.mark(bl, 'label');
-                if (prev && statusOf(prev, who) !== statusOf(step, who)) k.mark(sl, 'label');
             });
 
             var tok = step.tok;

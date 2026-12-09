@@ -2,16 +2,12 @@ package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.exception.NotFoundException;
 import io.dev.cs_flow.dto.LikeResult;
-import io.dev.cs_flow.model.TopicLike;
 import io.dev.cs_flow.repository.TopicLikeRepository;
 import io.dev.cs_flow.repository.TopicStatRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.Optional;
 
 /**
  * 토픽 추천(좋아요) 관련 비즈니스 로직을 처리하는 서비스.
@@ -33,12 +29,12 @@ public class TopicLikeService {
      * 토픽에 대한 방문자의 추천 여부를 조회한다.
      *
      * @param topicSlug 기준 토픽 영문 식별자
-     * @param visitorId 익명 방문자 식별자
-     * @return 추천했으면 {@code true}
+     * @param visitorId 익명 방문자 식별자, 없으면 null
+     * @return 추천했으면 {@code true}, 방문자를 모르면 {@code false}
      */
     @Transactional(readOnly = true)
     public boolean isLiked(String topicSlug, String visitorId){
-        return topicLikeRepository.findByTopicSlugAndVisitorId(topicSlug, visitorId).isPresent();
+        return visitorId != null && topicLikeRepository.existsByTopicSlugAndVisitorId(topicSlug, visitorId);
     }
 
     /**
@@ -54,7 +50,8 @@ public class TopicLikeService {
 
     /**
      * 토픽 추천을 토글한다. 이미 추천한 방문자면 추천을 취소하고,
-     * 아니면 새로 추천을 등록한다.
+     * 아니면 새로 추천을 등록한다. 지우기를 먼저 해 보고 지운 행이 없을 때만 넣으므로,
+     * 같은 방문자의 요청이 동시에 와도 추천 행은 하나만 남는다.
      *
      * @param topicSlug 토픽 영문 식별자
      * @param visitorId 익명 방문자 식별자
@@ -66,17 +63,15 @@ public class TopicLikeService {
         contentStore.topic(topicSlug)
                 .orElseThrow(() -> new NotFoundException("존재하지 않는 토픽입니다. slug: " + topicSlug));
 
-        Optional<TopicLike> existing = topicLikeRepository.findByTopicSlugAndVisitorId(topicSlug, visitorId);
-
         boolean liked;
-        if (existing.isPresent()) {
-            topicLikeRepository.delete(existing.get());
+        if (topicLikeRepository.deleteLike(topicSlug, visitorId) > 0) {
             topicStatRepository.decrementLikeCount(topicSlug);
             liked = false;
             log.info("추천 취소 - topicSlug: {}, visitorId: {}", topicSlug, visitorId);
         } else {
-            topicLikeRepository.save(new TopicLike(topicSlug, visitorId, LocalDateTime.now()));
-            topicStatRepository.incrementLikeCount(topicSlug);
+            if (topicLikeRepository.insertLike(topicSlug, visitorId) > 0) {
+                topicStatRepository.incrementLikeCount(topicSlug);
+            }
             liked = true;
             log.info("추천 등록 - topicSlug: {}, visitorId: {}", topicSlug, visitorId);
         }

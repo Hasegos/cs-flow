@@ -50,14 +50,13 @@
                 ['지금 하는 일', '규칙 확인', ''],
                 ['비교 횟수', '0 번', ''],
                 ['남은 후보', '7 개', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'search-root', name: '50 비교', kind: '원리', goal: 0,
             title: '40 을 찾습니다 — 루트 50 과 비교',
             body: '<code>40 &lt; 50</code> 이므로 오른쪽 가지 전체(70 · 60 · 80)를 한 번에 버립니다.',
-            show: TREE, cur: 50, path: [50], dead: [70, 60, 80], markAll: true,
+            show: TREE, cur: 50, path: [50], dead: [70, 60, 80],
             notes: [[50, 'r', '비교 1번 · 40 < 50 → 왼쪽'], [70, 'r', '여기는 모두 50보다 큼 → 버림']],
             hud: [
                 ['지금 하는 일', '40 탐색', 'good'],
@@ -73,7 +72,7 @@
             key: 'search-mid', name: '30 비교', kind: '원리', goal: 0,
             title: '30 과 비교',
             body: '<code>40 &gt; 30</code> 이므로 오른쪽으로 갑니다. 30 의 왼쪽 가지(20)도 버립니다.',
-            show: TREE, cur: 30, path: [50, 30], dead: [70, 60, 80, 20], markAll: true,
+            show: TREE, cur: 30, path: [50, 30], dead: [70, 60, 80, 20],
             notes: [
                 [50, 'r', '비교 1번 · 40 < 50 → 왼쪽'],
                 [30, 'l', '비교 2번 · 40 > 30 → 오른쪽'],
@@ -92,7 +91,7 @@
             key: 'search-hit', name: '찾음', kind: '원리', goal: 0,
             title: '40 을 찾았습니다',
             body: '3번 비교로 7개 중에서 찾았습니다. 한 번 비교할 때마다 후보가 거의 절반으로 줄었습니다.',
-            show: TREE, cur: 40, path: [50, 30, 40], dead: [70, 60, 80, 20], hit: 40, markAll: true,
+            show: TREE, cur: 40, path: [50, 30, 40], dead: [70, 60, 80, 20], hit: 40,
             notes: [
                 [50, 'r', '비교 1번 · 40 < 50'],
                 [30, 'l', '비교 2번 · 40 > 30'],
@@ -114,7 +113,6 @@
             body: '삽입은 탐색과 같습니다. 50 → 70 → 60 으로 내려가다 <code>65 &gt; 60</code> 인데 '
                 + '60 의 오른쪽이 비어 있으면 거기가 65 의 자리입니다.',
             show: TREE, cur: 60, path: [50, 70, 60], dead: [30, 20, 40, 80], slot: [110, 195],
-            markAll: true,
             notes: [
                 [50, 'r', '65 > 50 → 오른쪽'],
                 [70, 'r', '65 < 70 → 왼쪽'],
@@ -150,7 +148,7 @@
             title: '정렬된 순서로 넣으면 한 줄이 됩니다',
             body: '10 · 20 · 30 · 40 을 이 순서로 넣으면 모두 오른쪽으로만 붙습니다. '
                 + '40 을 찾으려면 4번 다 비교해야 하니, 높이가 n 이 되어 O(n) 입니다.',
-            chain: true, cur: 40, path: [10, 20, 30, 40], dead: [], markAll: true,
+            chain: true, cur: 40, path: [10, 20, 30, 40], dead: [],
             notes: [
                 [10, 'r', '비교 1번'],
                 [20, 'r', '비교 2번'],
@@ -178,8 +176,7 @@
                 ['지금 하는 일', '정리', ''],
                 ['균형', 'O(log n)', 'good'],
                 ['치우침', 'O(n)', 'bad']
-            ],
-            wide: true
+            ]
         }
     ];
 
@@ -276,10 +273,9 @@
                     cx: p[0], cy: p[1], hw: hw, hh: 16, body: 28, tone: tone, state: state,
                     rise: rise
                 });
-                var name = k.text(svg, {
+                k.text(svg, {
                     x: p[0], y: p[1] - rise, text: String(v), size: 10, bold: true, dim: dead
                 });
-                if (s.markAll) k.mark(name, 'label');
             });
 
             if (s.hit) {
@@ -290,15 +286,13 @@
             (s.notes || []).forEach(function (n) {
                 if (show.indexOf(n[0]) < 0) return;
                 var at = noteAt(where(n[0]), n[1]);
-                var tone = s.hit === n[0] || n[0] === s.fresh ? 'ok' : (n[
-                    0
-                ] === s.cur ? 'accent' : null);
-                var made = k.text(svg, {
+                var tone = s.hit === n[0] || n[0] === s.fresh ? 'ok'
+                    : (n[0] === s.cur ? 'accent' : null);
+                k.text(svg, {
                     x: at.x, y: at.y, text: n[2], size: 10, anchor: at.anchor,
                     wrap: n[1] === 'b' ? 180 : 125,
                     bold: n[0] === s.cur, tone: tone || undefined, plate: true
                 });
-                if (n[0] === s.cur || s.markAll) k.mark(made, 'label');
             });
 
             if (s.banner) {

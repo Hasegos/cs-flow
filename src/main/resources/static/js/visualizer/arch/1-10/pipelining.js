@@ -12,11 +12,11 @@
     var ISO = window.CsFlow.viz25.project.iso;
 
     var STAGES = [
-        { id: 'IF',  ko: '명령어 읽기' },
-        { id: 'ID',  ko: '해석' },
-        { id: 'EX',  ko: '연산' },
+        { id: 'IF', ko: '명령어 읽기' },
+        { id: 'ID', ko: '해석' },
+        { id: 'EX', ko: '연산' },
         { id: 'MEM', ko: '메모리 접근' },
-        { id: 'WB',  ko: '레지스터 저장' }
+        { id: 'WB', ko: '레지스터 저장' }
     ];
 
     var OPS = ['LOAD R1', 'ADD R2', 'STORE R2', 'SUB R3'];
@@ -48,7 +48,7 @@
                 title: '핵심',
                 body: '놀고 있는 네 칸을 다른 명령어가 채우게 만드는 것이 파이프라이닝입니다.'
             },
-            value: 0, wide: true
+            value: 0
         },
         {
             key: 'clk1', name: '클럭 1', kind: '원리', goal: 0,
@@ -64,7 +64,7 @@
             deltas: [
                 ['~', 'I1: 대기 → IF']
             ],
-            value: 0, focus: '-260 -190 340 250'
+            value: 0
         },
         {
             key: 'clk3', name: '클럭 3', kind: '원리', goal: 1,

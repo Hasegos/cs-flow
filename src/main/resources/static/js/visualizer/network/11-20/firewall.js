@@ -51,8 +51,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '먼저 일치한 규칙이 이기므로 규칙의 순서가 곧 정책입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'allow-ssh', name: '내부 SSH', kind: '원리', goal: 0,
@@ -72,6 +71,22 @@
             ]
         },
         {
+            key: 'allow-https', name: '외부 HTTPS', kind: '원리', goal: 0,
+            title: '2 번 규칙에 일치해 허용됩니다',
+            body: '1 번은 출발지가 달라 넘어가고, 2 번 "모든 출발지의 포트 443" 에 일치합니다. 웹 서비스는 어디서 오든 허용합니다.',
+            now: ['EXT'], done: ['FW', 'SRV'],
+            pkt: { from: 'EXT', to: 'SRV', pass: true },
+            cap: 'tcp 198.51.100.9 → :443', frame: '2 번 규칙에 일치 → 허용', match: 1, scan: 1,
+            hud: [
+                ['규칙 수', '4 개', ''],
+                ['통과', '2 개', 'good'],
+                ['차단', '0 개', '']
+            ],
+            deltas: [
+                ['+', '2 번 규칙 일치: 허용']
+            ]
+        },
+        {
             key: 'deny-ssh', name: '외부 SSH', kind: '함정', goal: 1,
             title: '어느 규칙에도 안 맞아 기본 거부됩니다',
             body: '출발지 <code>198.51.100.9</code>, 포트 22 패킷은 1 번(출발지 대역 불일치), 2 번(포트 불일치), '
@@ -81,7 +96,7 @@
             cap: 'tcp 198.51.100.9 → :22', frame: '앞 규칙에 모두 불일치 → 기본 거부', match: 3, scan: 3,
             hud: [
                 ['규칙 수', '4 개', ''],
-                ['통과', '1 개', ''],
+                ['통과', '2 개', ''],
                 ['차단', '1 개', 'bad']
             ],
             deltas: [
@@ -89,27 +104,11 @@
             ]
         },
         {
-            key: 'allow-https', name: '외부 HTTPS', kind: '원리', goal: 0,
-            title: '2 번 규칙에 일치해 허용됩니다',
-            body: '1 번은 출발지가 달라 넘어가고, 2 번 "모든 출발지의 포트 443" 에 일치합니다. 웹 서비스는 어디서 오든 허용합니다.',
-            now: ['SRV'], done: ['FW'],
-            pkt: { from: 'EXT', to: 'SRV', pass: true },
-            cap: 'tcp 198.51.100.9 → :443', frame: '2 번 규칙에 일치 → 허용', match: 1, scan: 1,
-            hud: [
-                ['규칙 수', '4 개', ''],
-                ['통과', '2 개', 'good'],
-                ['차단', '1 개', '']
-            ],
-            deltas: [
-                ['+', '2 번 규칙 일치: 허용']
-            ]
-        },
-        {
             key: 'deny-telnet', name: '텔넷', kind: '원리', goal: 1,
             title: '3 번 규칙이 명시적으로 막습니다',
             body: '포트 23(텔넷)은 3 번 규칙에 일치해 차단됩니다. 기본 거부가 있어도 위험한 포트를 눈에 보이게 막아 두면 '
                 + '의도가 남고, 나중에 허용 규칙을 넣을 때 실수를 줄입니다.',
-            now: ['FW'], done: ['SRV'],
+            now: ['EXT'], done: ['FW', 'SRV'],
             pkt: { from: 'EXT', to: 'SRV', pass: false },
             cap: 'tcp 198.51.100.9 → :23', frame: '3 번 규칙에 일치 → 차단', match: 2, scan: 2,
             hud: [
@@ -271,10 +270,10 @@
                 }
             }
 
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: capY, text: step.cap, size: 10.5, bold: true,
                 tone: step.pkt ? (step.pkt.pass ? 'ok' : 'bad') : 'calm'
-            }), 'label');
+            });
             if (step.frame) k.text(svg, {
                 x: 0, y: frameY, text: step.frame, size: 10.5, dim: true
             });
@@ -287,11 +286,10 @@
                     x: rowX, y: y - rowH / 2, w: rowW, h: rowH, r: 4,
                     tone: hit ? r[2] : 'calm', state: hit ? 'now' : (scanned ? 'done' : 'idle')
                 });
-                var line = k.text(svg, {
+                k.text(svg, {
                     x: rowX + 12, y: y, anchor: 'start', text: (i + 1) + '  ' + r[0] + '  ' + r[1],
                     size: 11, bold: hit, dim: !scanned
                 });
-                if (hit) k.mark(line, 'label');
             });
 
             if (step.state) {
@@ -307,13 +305,12 @@
                     state: hitRow || step.state === 1 ? 'now' : 'idle'
                 });
                 CONN.forEach(function (part, i) {
-                    var row = k.text(svg, {
+                    k.text(svg, {
                         x: rowX + 12, y: boxTop + 8 + lineH * (i + 0.5), anchor: 'start',
                         text: part,
                         size: 11, bold: hitRow,
                         op: step.state === 1 ? k.ez(k.seg(t, 0.4, 0.9)) : 1
                     });
-                    if (step.state < 3) k.mark(row, 'label');
                 });
             }
         }

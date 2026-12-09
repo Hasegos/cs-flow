@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">트리 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">트리 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -134,6 +136,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>활용 사례</strong> — 일반 이진 트리는 수식 트리(연산자 우선순위 표현), 허프만 코딩 트리, 트리 기반 자료구조의 기본 골격으로 쓰입니다. 탐색에 특화된 이진 탐색 트리(BST)는 다음 토픽에서 다룹니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 루트, 부모, 자식, 리프가 무엇인지<br>② 서브트리도 그 자체로 하나의 이진 트리라는 것<br>③ 전위 · 중위 · 후위 순회가 루트를 방문하는 때<br>④ 세 순회 모두 노드를 한 번씩 방문해 O(n) 이라는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 

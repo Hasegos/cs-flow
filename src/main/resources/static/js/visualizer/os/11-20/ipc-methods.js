@@ -39,11 +39,10 @@
             values: ['write 준비', '빈 버퍼', 'read 대기', '미연결'],
             flow: '단방향 바이트 스트림',
             hud: [
-                ['단계', '1 / 7', ''],
                 ['현재', '커널 버퍼', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['방식', '파이프', ''],
+                ['버퍼 · 공유 값', '빈 버퍼', '']
+            ]
         },
         {
             key: 'step-1', name: '쓰기', kind: '원리', goal: 0,
@@ -53,11 +52,10 @@
             values: ['A,B', 'A | B', 'read 대기', '미연결'],
             flow: 'write(A,B)',
             hud: [
-                ['단계', '2 / 7', ''],
                 ['현재', '커널 버퍼', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['방식', '파이프', ''],
+                ['버퍼 · 공유 값', 'A | B', '']
+            ]
         },
         {
             key: 'step-2', name: '읽기', kind: '원리', goal: 0,
@@ -65,11 +63,10 @@
             body: '소비자가 read로 A를 자기 버퍼에 복사합니다. FIFO 순서를 유지합니다.',
             from: 1, to: 2, values: ['전송함', 'B', 'A 수신', '미연결'], flow: 'read(A)',
             hud: [
-                ['단계', '3 / 7', ''],
                 ['현재', '소비자', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['방식', '파이프', ''],
+                ['버퍼 · 공유 값', 'B (A 를 읽음)', '']
+            ]
         },
         {
             key: 'step-3', name: '역압', kind: '원리', goal: 1,
@@ -79,11 +76,10 @@
             values: ['write 대기', '가득 참', '읽어서 비움', '미연결'],
             flow: '버퍼 공간이 흐름을 조절',
             hud: [
-                ['단계', '4 / 7', ''],
                 ['현재', '커널 버퍼', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['방식', '파이프', ''],
+                ['버퍼 · 공유 값', '가득 참 → write 대기', 'warn']
+            ]
         },
         {
             key: 'step-4', name: '공유 영역', kind: '원리', goal: 1,
@@ -93,11 +89,10 @@
             values: ['매핑', '경유하지 않음', '매핑', 'counter=0'],
             flow: '동일 물리 페이지 매핑',
             hud: [
-                ['단계', '5 / 7', ''],
                 ['현재', '공유 메모리', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['방식', '공유 메모리', ''],
+                ['버퍼 · 공유 값', 'counter = 0', '']
+            ]
         },
         {
             key: 'step-5', name: '동기화', kind: '원리', goal: 2,
@@ -107,11 +102,10 @@
             values: ['LOCK → 1', '경유하지 않음', 'LOCK → 2', 'counter=2'],
             flow: 'Mutex 로 직렬화',
             hud: [
-                ['단계', '6 / 7', ''],
                 ['현재', '소비자', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: false
+                ['방식', '공유 메모리', ''],
+                ['버퍼 · 공유 값', 'counter = 2 (Mutex)', 'good']
+            ]
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 2,
@@ -121,11 +115,10 @@
             values: ['같은 호스트', '순서 보장', 'read 로 수신', '락 필요'],
             flow: '원격 통신은 소켓',
             hud: [
-                ['단계', '7 / 7', ''],
                 ['현재', '공유 메모리', ''],
-                ['예시', '설명용 상태', '']
-            ],
-            wide: true
+                ['방식', '파이프 vs 공유 메모리', ''],
+                ['버퍼 · 공유 값', '복사 vs 락', '']
+            ]
         }
     ];
 
@@ -194,11 +187,10 @@
                 a = NODES[step.from];
                 b = step.to >= 0 ? NODES[step.to] : a;
                 var below = b === NODES[3];
-                var signal = k.text(svg, {
+                k.text(svg, {
                     x: below ? -185 : b.x, y: below ? b.y - 20 : b.y - 70, text: step.flow, size: 9,
                     wrap: below ? 150 : 230, plate: true, tone: 'accent'
                 });
-                k.mark(signal, 'label');
             }
             for (i = 0; i < NODES.length; i++) {
                 n = NODES[i];
@@ -211,11 +203,10 @@
                     state: active ? 'now' : changed ? 'done' : 'idle', rise: rise
                 });
                 k.text(svg, { x: n.x, y: n.y - rise, text: n.name, size: 10, bold: true });
-                var label = k.text(svg, {
+                k.text(svg, {
                     x: n.x, y: n.y + 84, text: step.values[i], size: 10, wrap: 190, plate: true,
                     tone: tone
                 });
-                if (active || changed) k.mark(label, 'label');
             }
         }
     });

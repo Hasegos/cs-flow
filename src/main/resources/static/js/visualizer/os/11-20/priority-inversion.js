@@ -30,7 +30,12 @@
         },
         B: {
             unlock: 3,
-            parts: [[2, 0, 3, 'run'], [0, 1, 3, 'wait'], [0, 3, 4, 'run'], [1, 4, 6, 'run']]
+            parts: [
+                [2, 0, 3, 'run'],
+                [0, 1, 3, 'wait'],
+                [0, 3, 4, 'run'],
+                [1, 4, 6, 'run']
+            ]
         }
     };
 
@@ -156,14 +161,9 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '역전 자체는 lock 때문에 생기고, 상속은 그 시간을 임계 구역 길이로 묶어 줍니다.'
-            },
-            wide: true
+            }
         }
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-300 -170 540 400';
-    });
 
     /**
      * 시각 t 의 가로 좌표.
@@ -234,9 +234,8 @@
                     k.text(svg, { x: cx, y: cy, text: '대기', size: 9, bold: true, tone: 'bad' });
                     return;
                 }
-                var boosted = step.chart === 'B' && p[0] === 2 && p[
-                    1
-                ] === 0 && step.upto > 2 && end > 2;
+                var boosted = step.chart === 'B' && p[0] === 2 && p[1] === 0
+                    && step.upto > 2 && end > 2;
                 k.box(svg, {
                     cx: cx, cy: cy, hw: w / 2, hh: HH, body: BODY,
                     tone: boosted ? 'accent' : TONES[p[0]], state: fresh ? 'now' : 'done',

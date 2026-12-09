@@ -36,8 +36,7 @@
                 kind: 'insight',
                 title: '전제',
                 body: '정렬되어 있어야 "가운데보다 크면 오른쪽" 이라는 판단이 성립합니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'mid7', name: '가운데 7', kind: '원리', goal: 0,
@@ -122,14 +121,9 @@
                 kind: 'tip',
                 title: '정리',
                 body: '정렬 비용이 이미 들어간 데이터에서 자주 찾을 때 이진 탐색이 이깁니다.'
-            },
-            wide: true
+            }
         }
     ];
-
-    STEPS.forEach(function (s) {
-        s.focus = '-250 -150 500 340';
-    });
 
     /**
      * 칸 i 의 가운데 x 좌표. 16 칸을 8 칸씩 두 줄로 놓는다.
@@ -243,10 +237,10 @@
                     size: 10.5, bold: true, tone: found ? 'ok' : 'warn', plate: true
                 });
             }
-            k.mark(k.text(svg, {
+            k.text(svg, {
                 x: 0, y: ROW_H / 2 + 112, text: step.cmp, size: 11, bold: true,
                 tone: found ? 'ok' : undefined, plate: true, wrap: 540
-            }), 'label');
+            });
             if (step.mid >= 0 && t >= 0.5 && !over) {
                 k.fx(svg, {
                     cx: cx(step.mid), cy: cy(step.mid), r: 34, kind: found ? 'pop' : 'spot',

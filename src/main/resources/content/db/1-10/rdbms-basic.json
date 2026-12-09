@@ -3,9 +3,9 @@
   "slug": "rdbms-basic",
   "title": "관계형 DB 기초",
   "templateName": "rdbms-basic",
-  "metaDescription": "관계형 DB 기초 CS 지식 정리 — 테이블·기본키·외래키 구조, 무결성 제약 조건을 인터랙티브 시각화로 학습하세요. 개발자 면접 데이터베이스 핵심 개념.",
+  "metaDescription": "관계형 데이터베이스(RDBMS)는 데이터를 표(테이블) 형태로 저장합니다. 테이블·기본키·외래키 구조, 무결성 제약 조건을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 1,
   "seq": 51,
   "tags": [

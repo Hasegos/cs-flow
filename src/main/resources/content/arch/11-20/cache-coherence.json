@@ -3,9 +3,9 @@
   "slug": "cache-coherence",
   "title": "캐시 일관성(MESI)",
   "templateName": "cache-coherence",
-  "metaDescription": "캐시 일관성 CS 지식 정리 — 멀티코어 캐시 불일치 문제와 MESI 프로토콜 상태 전이를 인터랙티브 시각화로 학습하세요. 개발자 면접 컴퓨터 구조 핵심 개념.",
+  "metaDescription": "캐시 일관성은 멀티코어 CPU에서 코어마다 가진 캐시가 같은 메모리 주소에 대해 같은 값을 보도록 맞추는 것입니다. 캐시 불일치 문제와 MESI 프로토콜 상태 전이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-02",
+  "updatedOn": "2026-12-08",
   "order": 15,
   "seq": 65,
   "tags": [

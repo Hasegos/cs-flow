@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">메모리 계층 구조 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">메모리 계층 구조 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -11,13 +11,16 @@
     <th:block th:replace="~{fragments/header :: header}"></th:block>
 
     <main>
+        <!-- hero -->
         <section class="topic-hero">
             <div class="topic-hero__bg-grid"></div>
             <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
+
                 <nav class="topic-breadcrumb">
                     <a th:href="@{/}" class="topic-breadcrumb__link">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                             <polyline points="9 22 9 12 15 12 15 22"/>
                         </svg>
@@ -28,11 +31,15 @@
                     <span class="topic-breadcrumb__sep">/</span>
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">메모리 계층 구조</span>
                 </nav>
+
                 <span class="topic-hero__slug">arch · 06</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">메모리 계층 구조</h1>
+
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -54,9 +61,11 @@
                     </button>
                 </div>
 
+
             </div>
         </section>
 
+        <!-- 탭 네비게이션 -->
         <nav class="topic-tabs">
             <div class="topic-tabs__inner">
                 <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
@@ -65,7 +74,10 @@
             </div>
         </nav>
 
+        <!-- 탭 콘텐츠 -->
         <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
             <div class="topic-panel is-active" id="panel-overview">
                 <div class="overview">
                     <p class="overview__lead">
@@ -125,6 +137,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>비용 구조</strong> — SRAM(캐시)은 비트당 트랜지스터가 더 많아(보통 6개, DRAM은 트랜지스터 1개와 커패시터 1개) 같은 용량에서 면적과 비용이 훨씬 큽니다. 이 때문에 캐시는 소용량으로만 사용됩니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 층마다 속도와 크기가 어떻게 달라지는지<br>② 왜 빠른 저장 장치는 작게 만들 수밖에 없는지<br>③ CPU 안과 밖 사이에 있는 속도 절벽<br>④ 캐시가 성능을 좌우하는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -246,6 +262,7 @@
                 </div>
             </div>
 
+            <!-- 탭 2: 작동 원리 -->
             <div class="topic-panel" id="panel-visualizer">
                 <div class="viz__tags">
                     <span class="viz-tag viz-tag--time">
@@ -277,6 +294,7 @@
 
         <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
 
+        <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
             <p class="related__label">Related Concepts</p>
             <div class="related__grid">

@@ -13,22 +13,12 @@
     var COL_X = -200, ROW_GAP = 92, INFO_X = -110;
 
     var LAYERS = [
-        {
-            name: '레지스터', time: '< 1 ns', size: '수백 B', tone: 'accent', icon: 'bolt'
-        },
-        {
-            name: 'L1 캐시', time: '1~4 ns', size: '32~128 KB', tone: 'accent', icon: 'bolt'
-        },
-        {
-            name: 'L2 캐시', time: '4~12 ns', size: '256KB~4MB', tone: 'calm', icon: 'chip'
-        },
-        {
-            name: 'L3 캐시', time: '20~40 ns', size: '4~64 MB', tone: 'calm', icon: 'chip'
-        },
-        {
-            name: '메인 메모리', time: '60~100 ns', size: '4~128 GB', tone: 'warn', icon: 'stack'
-        },
-        { name: '보조 기억 장치',  time: '50 µs~10 ms', size: '수백 GB~TB', tone: 'warn',   icon: 'disk'  }
+        { name: '레지스터', time: '< 1 ns', size: '수백 B', tone: 'accent', icon: 'bolt' },
+        { name: 'L1 캐시', time: '1~4 ns', size: '32~128 KB', tone: 'accent', icon: 'bolt' },
+        { name: 'L2 캐시', time: '4~12 ns', size: '256KB~4MB', tone: 'calm', icon: 'chip' },
+        { name: 'L3 캐시', time: '20~40 ns', size: '4~64 MB', tone: 'calm', icon: 'chip' },
+        { name: '메인 메모리', time: '60~100 ns', size: '4~128 GB', tone: 'warn', icon: 'stack' },
+        { name: '보조 기억 장치', time: '50 µs~10 ms', size: '수백 GB~TB', tone: 'warn', icon: 'disk' }
     ];
 
     var GOALS = [
@@ -161,12 +151,6 @@
             value: 1e7
         }
     ];
-
-    STEPS.forEach(function (st) {
-        if (st.at < 0 || st.at === LAYERS.length - 1) return;
-        var g = layout(st.at);
-        st.focus = [-330, Math.min(g.cy + g.body / 2 - 215, -150), 500, 430];
-    });
 
     /**
      * 층 i 의 중심과 크기. 아래로 갈수록 넓어진다.

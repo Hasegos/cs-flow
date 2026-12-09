@@ -1,5 +1,6 @@
 package io.dev.cs_flow.controller;
 
+import io.dev.cs_flow.dto.PageMeta;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,11 +19,9 @@ public class PolicyController {
      */
     @GetMapping("/about")
     public String about(Model model) {
-        model.addAttribute("canonicalUrl", "https://csflow.kr/about");
-        model.addAttribute("pageTitle", "소개 | CS Flow");
-        model.addAttribute("pageDescription",
+        model.addAttribute("meta", PageMeta.of("/about", "소개 | CS Flow",
                 "CS Flow 를 만든 이유와 만드는 방식. 글로만 읽으면 그려지지 않는 CS 개념을 "
-                        + "2.5D 시각화로 직접 돌려 보게 만든다. 본문은 공식 문서 · 논문 · 교재로 확인한 사실만 쓴다.");
+                        + "2.5D 시각화로 직접 돌려 보게 만든다. 본문은 공식 문서 · 논문 · 교재로 확인한 사실만 쓴다.", false));
         return "about/about";
     }
 
@@ -34,10 +33,8 @@ public class PolicyController {
      */
     @GetMapping("/guide")
     public String guide(Model model) {
-        model.addAttribute("canonicalUrl", "https://csflow.kr/guide");
-        model.addAttribute("pageTitle", "이용 가이드 | CS Flow");
-        model.addAttribute("pageDescription",
-                "CS Flow 사용법. 토픽 화면 구성, 시각화 조작과 키보드 단축키, 학습 기록과 목차 · 검색을 안내합니다.");
+        model.addAttribute("meta", PageMeta.of("/guide", "이용 가이드 | CS Flow",
+                "CS Flow 사용법. 토픽 화면 구성, 시각화 조작과 키보드 단축키, 학습 기록과 목차 · 검색을 안내합니다.", false));
         return "guide/guide";
     }
 
@@ -49,11 +46,9 @@ public class PolicyController {
      */
     @GetMapping("/privacy")
     public String privacy(Model model) {
-        model.addAttribute("canonicalUrl", "https://csflow.kr/privacy");
-        model.addAttribute("pageTitle", "개인정보처리방침 | CS Flow");
-        model.addAttribute("pageDescription",
+        model.addAttribute("meta", PageMeta.of("/privacy", "개인정보처리방침 | CS Flow",
                 "CS Flow 개인정보처리방침. 수집하는 항목과 보관 기간, 쿠키와 로컬 저장소 사용, "
-                        + "구글 애드센스를 포함한 제3자 광고 쿠키, 이용자 권리와 문의 방법을 적는다.");
+                        + "구글 애드센스를 포함한 제3자 광고 쿠키, 이용자 권리와 문의 방법을 적는다.", false));
         return "privacy/privacy";
     }
 
@@ -65,11 +60,9 @@ public class PolicyController {
      */
     @GetMapping("/terms")
     public String terms(Model model) {
-        model.addAttribute("canonicalUrl", "https://csflow.kr/terms");
-        model.addAttribute("pageTitle", "이용약관 | CS Flow");
-        model.addAttribute("pageDescription",
+        model.addAttribute("meta", PageMeta.of("/terms", "이용약관 | CS Flow",
                 "CS Flow 이용약관. 서비스 제공 범위와 중단, 콘텐츠 저작권과 인용 기준, "
-                        + "이용자가 지켜야 할 것, 책임의 한계와 문의처를 적는다.");
+                        + "이용자가 지켜야 할 것, 책임의 한계와 문의처를 적는다.", false));
         return "terms/terms";
     }
 }

@@ -3,9 +3,9 @@
   "slug": "multicast-broadcast",
   "title": "유니/멀티/브로드캐스트",
   "templateName": "multicast-broadcast",
-  "metaDescription": "유니캐스트·멀티캐스트·브로드캐스트 CS 지식 정리 — 전송 방식별 수신 대상 범위와 트래픽 차이를 인터랙티브 시각화로 학습하세요. 개발자 면접 네트워크 핵심 개념.",
+  "metaDescription": "유니캐스트는 한 대에게, 브로드캐스트는 같은 네트워크의 모두에게, 멀티캐스트는 가입한 그룹에게만 데이터를 보내는 전송 방식입니다. 방식별 수신 대상 범위와 트래픽 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-11-23",
+  "updatedOn": "2026-12-08",
   "order": 20,
   "seq": 90,
   "tags": [

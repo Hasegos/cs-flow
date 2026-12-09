@@ -63,8 +63,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '간선은 목록 순서대로 확인합니다. 앞에서 줄어든 값은 같은 라운드의 뒤쪽 간선에서 바로 쓰입니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'round1', name: '라운드 1', kind: '원리', goal: 0,
@@ -109,8 +108,8 @@
             key: 'round4', name: '라운드 4', kind: '원리', goal: 2,
             title: '마지막 라운드 — D 가 7 로 정해집니다',
             body: '새 값 5 가 C → D 로 전해져 D 가 8 에서 7 로 줄었습니다. 최단 거리는 <code>' + dText(R[3].d)
-                + '</code> 입니다. 음수 간선이 있어도 정답이 나옵니다. 음수 사이클만 없다면 최단 경로는 간선이 많아야 V-1개이므로 V-1번이면 '
-                    + '충분합니다.',
+                + '</code> 입니다. 음수 간선이 있어도 정답이 나옵니다. 음수 사이클만 없다면 '
+                + '최단 경로는 간선이 많아야 V-1개이므로 V-1번이면 충분합니다.',
             st: R[3], edges: EDGES, hot: hotOf(R[3]),
             hud: [
                 ['라운드', '4 / 4', 'good'],
@@ -144,9 +143,8 @@
             title: '음수 사이클이 있으면 확인 라운드에서도 줄어듭니다',
             body: 'B → A(1) 간선을 더하면 A → B → A 한 바퀴의 합이 -3 + 1 = <code>-2</code> 로 음수입니다. '
                 + '돌 때마다 거리가 2 씩 줄어 최단 거리가 정해지지 않습니다. 같은 방식으로 4번 돌린 뒤에도 확인 라운드에서 '
-                + '<code>' + eText(CYC[NG[4].upd[0]]) + '</code> 가 d[' + NAMES[
-                    CYC[NG[4].upd[0]][1]
-                ] + '] 를 또 줄입니다.',
+                + '<code>' + eText(CYC[NG[4].upd[0]]) + '</code> 가 '
+                + 'd[' + NAMES[CYC[NG[4].upd[0]][1]] + '] 를 또 줄입니다.',
             st: { d: NG[3].d, prev: NG[3].d, upd: [] },
             edges: CYC, hot: [1, 2], cycle: true, verdict: 'bad',
             hud: [
@@ -163,16 +161,9 @@
                 kind: 'warn',
                 title: '함정',
                 body: 'V-1번 뒤에도 완화가 일어나면 최단 거리는 정의되지 않습니다. 그 신호가 곧 음수 사이클 탐지입니다.'
-            },
-            wide: true
+            }
         }
     ];
-
-    var FOCUS = '-300 -190 600 520';
-
-    STEPS.forEach(function (st) {
-        st.focus = FOCUS;
-    });
 
     /**
      * 간선 목록을 라운드마다 한 번씩 완화한 결과를 만든다.

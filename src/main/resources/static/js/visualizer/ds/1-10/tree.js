@@ -38,7 +38,7 @@
         '루트, 부모, 자식, 리프가 무엇인지',
         '서브트리도 그 자체로 하나의 이진 트리라는 것',
         '전위 · 중위 · 후위 순회가 루트를 방문하는 때',
-        '순회가 재귀와 같은 모양이라는 것'
+        '세 순회 모두 노드를 한 번씩 방문해 O(n) 이라는 것'
     ];
 
     var STEPS = [
@@ -52,8 +52,7 @@
                 ['노드', '7 개', ''],
                 ['간선', '6 개', ''],
                 ['높이', '2', '']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'root', name: '루트', kind: '원리', goal: 0,
@@ -224,9 +223,8 @@
                 b = pos(EDGES[i][1]);
                 var lit = false;
                 for (var e = 0; e < step.edges.length; e++) {
-                    if (step.edges[e][0] === EDGES[i][0] && step.edges[
-                        e
-                    ][1] === EDGES[i][1]) lit = true;
+                    var se = step.edges[e];
+                    if (se[0] === EDGES[i][0] && se[1] === EDGES[i][1]) lit = true;
                 }
                 k.line(svg, {
                     x1: a.cx, y1: a.cy + a.hh + 7, x2: b.cx,
@@ -261,25 +259,25 @@
                         size: 10, bold: true,
                         tone: 'warn', plate: true, op: seen
                     });
-                    k.mark(k.text(svg, {
+                    k.text(svg, {
                         x: -150 + i * 50, y: 156, text: NODES[id].v, size: 11, bold: true, op: seen
-                    }), 'label');
+                    });
                     if (i < 6) {
-                        k.mark(k.text(svg, {
+                        k.text(svg, {
                             x: -125 + i * 50, y: 156, text: '→', size: 10, dim: true, op: seen
-                        }), 'label');
+                        });
                     }
                 }
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: -300, y: 156, text: '방문', size: 10, dim: true, anchor: 'start'
-                }), 'label');
+                });
             }
             if (step.tag) {
-                k.mark(k.text(svg, {
+                k.text(svg, {
                     x: step.tagAt[0], y: step.tagAt[1], text: step.tag, size: 10, bold: true,
                     tone: 'warn', plate: true,
                     op: k.ez(k.seg(t, 0.35, 0.8))
-                }), 'label');
+                });
             }
         }
     });

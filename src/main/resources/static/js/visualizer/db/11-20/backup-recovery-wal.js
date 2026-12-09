@@ -61,8 +61,7 @@
                 kind: 'insight',
                 title: '핵심',
                 body: '데이터 파일을 여기저기 쓰는 대신 로그를 순서대로 이어 붙이면 커밋이 빨라지고, 장애가 나도 로그로 복구할 수 있습니다.'
-            },
-            wide: true
+            }
         },
         {
             key: 'change', name: '변경', kind: '원리', goal: 0,
@@ -120,8 +119,7 @@
             deltas: [
                 ['-', '메모리의 더티 페이지 2개 소실'],
                 ['+', '디스크의 WAL 은 그대로']
-            ],
-            wide: true
+            ]
         },
         {
             key: 'replay', name: '재생', kind: '원리', goal: 2,
@@ -282,13 +280,10 @@
                         x: s.cx - half, y: cy, w: half * 2, h: k.u(20), r: 4,
                         tone: c[1], state: state === 'idle' ? 'idle' : 'now'
                     });
-                    var label = k.text(svg, {
+                    k.text(svg, {
                         x: s.cx, y: cy + k.u(10), text: c[0], size: 8.5, bold: true,
                         dim: state === 'idle'
                     });
-                    if ((step.skip === i && s.id === 'wal')
-                        || JSON.stringify(prev && prev[s.id]
-                            || []).indexOf(JSON.stringify(c)) < 0) k.mark(label, 'label');
                 });
             });
 

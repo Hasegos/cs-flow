@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.title} + ' | CS 지식 정리 - CS Flow'">라우팅 | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">라우팅 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
 
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
@@ -39,6 +39,8 @@
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
                 </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
 
                 <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
                     <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -125,7 +127,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>라우팅 루프와 분할 지평선</strong> — RIP에서 A→B→C 경로 장애 시 B와 C가 서로를 통해 A로 갈 수 있다고 잘못 학습하는 루프가 발생할 수 있습니다. 분할 지평선(Split Horizon)은 경로를 배운 방향으로 다시 광고하지 않아 이를 방지합니다.</span>
+                            <span><strong>라우팅 루프와 분할 지평선</strong> — RIP에서 A→B→C 경로 장애 시 B와 C가 서로를 통해 A로 갈 수 있다고 잘못 학습하는 루프가 발생할 수 있습니다. 분할 지평선(Split Horizon)은 경로를 배운 방향으로 다시 광고하지 않아 이를 방지합니다. 루프가 생기면 두 라우터가 서로의 오래된 경로를 믿고 홉 수를 1씩 늘려 주고받는데, 이를 <strong>무한 카운트(Count to Infinity)</strong> 문제라고 합니다. RIP가 16홉을 도달 불가(무한대)로 정한 것은 이 증가를 16에서 끊기 위해서이고, 그래서 쓸 수 있는 경로가 최대 15홉입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -134,6 +136,10 @@
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
                             <span><strong>SDN (소프트웨어 정의 네트워킹)</strong> — 제어 평면(Control Plane)을 데이터 평면(Data Plane)에서 분리해 중앙에서 라우팅을 제어합니다. OpenFlow 프로토콜로 스위치·라우터를 프로그래밍합니다. 일부 데이터센터와 클라우드 네트워크에서 쓰입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① RIP 가 모든 링크를 1 홉으로 세어 경로를 넓혀 가는 방식<br>② 홉 수가 같은 경로가 여럿일 때와 OSPF 가 링크 비용을 보는 차이<br>③ OSPF 가 비용 합이 가장 작은 경로를 고르는 과정<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
