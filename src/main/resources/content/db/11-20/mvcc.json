@@ -5,9 +5,10 @@
   "templateName": "mvcc",
   "metaDescription": "MVCC(다중 버전 동시성 제어)는 한 행의 여러 버전을 함께 유지해 읽기와 쓰기가 서로 기다리지 않게 하는 동시성 제어 방식입니다. 스냅샷 읽기와 버전 정리 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 12,
   "seq": 112,
+  "searchTerms": ["다중 버전 동시성 제어"],
   "tags": [
     "PostgreSQL",
     "동시성",

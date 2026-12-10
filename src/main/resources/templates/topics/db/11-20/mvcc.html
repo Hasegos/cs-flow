@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">MVCC</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>동시성이 좋아집니다</strong> — 조회가 많은 서비스에서 긴 읽기 작업이 쓰기를 막지 않습니다. 읽는 쪽은 읽는 동안 일관된 값을 봅니다.</span>
+                            <span><strong>동시성이 좋아집니다</strong>: 조회가 많은 서비스에서 긴 읽기 작업이 쓰기를 막지 않습니다. 읽는 쪽은 읽는 동안 일관된 값을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>대가는 이전 버전의 저장과 정리입니다</strong> — 수정이 많은 테이블에는 dead tuple이 쌓이고, 정리가 밀리면 테이블이 불어납니다.</span>
+                            <span><strong>대가는 이전 버전의 저장과 정리입니다</strong>: 수정이 많은 테이블에는 dead tuple이 쌓이고, 정리가 밀리면 테이블이 불어납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>오래 열린 트랜잭션이 정리를 막습니다</strong> — 스냅샷이나 트랜잭션 ID를 쥔 채 오래 열려 있는 트랜잭션보다 나중에 지워진 버전은 회수할 수 없어, 긴 트랜잭션이 테이블 비대화의 원인이 될 수 있습니다. 읽기 전용 트랜잭션도 해당합니다.</span>
+                            <span><strong>오래 열린 트랜잭션이 정리를 막습니다</strong>: 스냅샷이나 트랜잭션 ID를 쥔 채 오래 열려 있는 트랜잭션보다 나중에 지워진 버전은 회수할 수 없어, 긴 트랜잭션이 테이블 비대화의 원인이 될 수 있습니다. 읽기 전용 트랜잭션도 해당합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구현 방식은 데이터베이스마다 다릅니다</strong> — PostgreSQL은 이전 버전을 테이블 안에 두고, MySQL InnoDB는 클러스터드 인덱스 레코드를 제자리에서 수정하고 이전 값을 언두 로그에 보관해 필요할 때 복원합니다. InnoDB에서도 오래 열린 트랜잭션이 언두 로그 정리를 막습니다.</span>
+                            <span><strong>구현 방식은 데이터베이스마다 다릅니다</strong>: PostgreSQL은 이전 버전을 테이블 안에 두고, MySQL InnoDB는 클러스터드 인덱스 레코드를 제자리에서 수정하고 이전 값을 언두 로그에 보관해 필요할 때 복원합니다. InnoDB에서도 오래 열린 트랜잭션이 언두 로그 정리를 막습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 새 행 버전의 생성<br>② 스냅샷이 읽을 버전 선택<br>③ 오래된 버전과 VACUUM<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 새 행 버전의 생성<br>② 스냅샷이 읽을 버전 선택<br>③ 오래된 버전과 VACUUM<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -146,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>버전 4개</strong> — 값 1000인 행을 삽입하고 500, 300, 100으로 세 번 수정하면 같은 행의 버전이 4개가 됩니다. 이전 버전 3개의 xmax는 수정한 트랜잭션 ID로 표시됩니다.</span>
+                            <span><strong>버전 4개</strong>: 값 1000인 행을 삽입하고 500, 300, 100으로 세 번 수정하면 같은 행의 버전이 4개가 됩니다. 이전 버전 3개의 xmax는 수정한 트랜잭션 ID로 표시됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스냅샷별 값</strong> — 시각 2, 4, 8의 스냅샷으로 읽으면 각각 1000, 500, 100입니다. 읽기 세 개가 같은 행에서 서로 다른 값을 읽는 동안 쓰기는 한 번도 기다리지 않습니다.</span>
+                            <span><strong>스냅샷별 값</strong>: 시각 2, 4, 8의 스냅샷으로 읽으면 각각 1000, 500, 100입니다. 읽기 세 개가 같은 행에서 서로 다른 값을 읽는 동안 쓰기는 한 번도 기다리지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VACUUM의 기준</strong> — 가장 오래된 스냅샷이 시각 2에 묶여 있을 때 회수 가능한 버전은 0개이고, 기준이 8로 올라오면 v1, v2, v3 세 개가 회수되어 v4만 남습니다.</span>
+                            <span><strong>VACUUM의 기준</strong>: 가장 오래된 스냅샷이 시각 2에 묶여 있을 때 회수 가능한 버전은 0개이고, 기준이 8로 올라오면 v1, v2, v3 세 개가 회수되어 v4만 남습니다.</span>
                         </div>
                     </div>
 
@@ -162,27 +164,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>UPDATE는 행을 제자리에서 고친다</strong> — PostgreSQL에서 UPDATE는 새 행 버전을 만들고 기존 버전에 xmax를 표시합니다. 제자리 수정 방식(InnoDB)과 구현이 다릅니다.</span>
+                            <span><strong>UPDATE는 행을 제자리에서 고친다</strong>: PostgreSQL에서 UPDATE는 새 행 버전을 만들고 기존 버전에 xmax를 표시합니다. 제자리 수정 방식(InnoDB)과 구현이 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>MVCC가 있으면 잠금이 필요 없다</strong> — 읽기와 쓰기가 서로 막지 않을 뿐이고, 같은 행을 동시에 수정하는 두 쓰기는 서로 기다리거나 충돌로 중단됩니다.</span>
+                            <span><strong>MVCC가 있으면 잠금이 필요 없다</strong>: 읽기와 쓰기가 서로 막지 않을 뿐이고, 같은 행을 동시에 수정하는 두 쓰기는 서로 기다리거나 충돌로 중단됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이전 버전은 커밋하면 바로 사라진다</strong> — 이전 버전은 다른 트랜잭션이 볼 수 있는 동안 남고, VACUUM이 나중에 회수합니다.</span>
+                            <span><strong>이전 버전은 커밋하면 바로 사라진다</strong>: 이전 버전은 다른 트랜잭션이 볼 수 있는 동안 남고, VACUUM이 나중에 회수합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VACUUM이 디스크를 바로 줄여 준다</strong> — 일반 VACUUM은 회수한 공간을 같은 테이블이 다시 쓰게 할 뿐, 테이블 끝쪽 페이지가 완전히 빈 경우를 빼고는 운영체제에 돌려주지 않습니다. 파일을 줄이려면 VACUUM FULL처럼 테이블을 다시 쓰는 방법이 필요하고, 이는 테이블을 배타적으로 잠급니다.</span>
+                            <span><strong>VACUUM이 디스크를 바로 줄여 준다</strong>: 일반 VACUUM은 회수한 공간을 같은 테이블이 다시 쓰게 할 뿐, 테이블 끝쪽 페이지가 완전히 빈 경우를 빼고는 운영체제에 돌려주지 않습니다. 파일을 줄이려면 VACUUM FULL처럼 테이블을 다시 쓰는 방법이 필요하고, 이는 테이블을 배타적으로 잠급니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VACUUM은 공간 회수만 한다</strong> — 트랜잭션 ID가 32비트라 약 20억 트랜잭션 안에 오래된 행을 freeze하는 정리가 필요하고, 그러지 않으면 과거 행이 보이지 않게 됩니다. VACUUM과 autovacuum이 이 일도 맡습니다.</span>
+                            <span><strong>VACUUM은 공간 회수만 한다</strong>: 트랜잭션 ID가 32비트라 약 20억 트랜잭션 안에 오래된 행을 freeze하는 정리가 필요하고, 그러지 않으면 과거 행이 보이지 않게 됩니다. VACUUM과 autovacuum이 이 일도 맡습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>읽기는 항상 최신 값을 본다</strong> — 읽기는 자기 스냅샷의 값을 봅니다. 읽는 도중 다른 트랜잭션이 커밋해도 Repeatable Read 이상에서는 그 변경이 보이지 않습니다.</span>
+                            <span><strong>읽기는 항상 최신 값을 본다</strong>: 읽기는 자기 스냅샷의 값을 봅니다. 읽는 도중 다른 트랜잭션이 커밋해도 Repeatable Read 이상에서는 그 변경이 보이지 않습니다.</span>
                         </div>
                     </div>
 
@@ -192,15 +194,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>읽기가 많은 웹 서비스</strong> — 읽기가 쓰기와 서로 기다리지 않으므로 같은 데이터에 읽기와 쓰기가 섞여도 잠금 대기가 줄어듭니다.</span>
+                            <span><strong>읽기가 많은 웹 서비스</strong>: 읽기가 쓰기와 서로 기다리지 않으므로 같은 데이터에 읽기와 쓰기가 섞여도 잠금 대기가 줄어듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>일관된 스냅샷이 필요한 긴 읽기</strong> — 보고서나 백업처럼 시작 시점의 데이터를 일관되게 읽어야 하는 작업이 쓰기(DML)를 막지 않고 실행됩니다.</span>
+                            <span><strong>일관된 스냅샷이 필요한 긴 읽기</strong>: 보고서나 백업처럼 시작 시점의 데이터를 일관되게 읽어야 하는 작업이 쓰기(DML)를 막지 않고 실행됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>운영 점검</strong> — 오래 열린 트랜잭션과 dead tuple 수, autovacuum 동작을 감시해 테이블 비대화를 줄입니다.</span>
+                            <span><strong>운영 점검</strong>: 오래 열린 트랜잭션과 dead tuple 수, autovacuum 동작을 감시해 테이블 비대화를 줄입니다.</span>
                         </div>
                     </div>
 
@@ -208,19 +210,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/isolation-levels}">트랜잭션 격리 수준</a> — MVCC 스냅샷 위에서 이상 현상을 막는 방식을 봅니다.</span>
+                            <span><a th:href="@{/db/isolation-levels}">트랜잭션 격리 수준</a>: MVCC 스냅샷 위에서 이상 현상을 막는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — 커밋과 롤백, ACID를 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: 커밋과 롤백, ACID를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/lock}">락</a> — MVCC에서도 필요한 쓰기 충돌 제어를 봅니다.</span>
+                            <span><a th:href="@{/db/lock}">락</a>: MVCC에서도 필요한 쓰기 충돌 제어를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/index}">인덱스</a> — 행 버전이 늘어날 때 인덱스가 받는 영향과 이어집니다.</span>
+                            <span><a th:href="@{/db/index}">인덱스</a>: 행 버전이 늘어날 때 인덱스가 받는 영향과 이어집니다.</span>
                         </div>
                     </div>
 
@@ -230,23 +232,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/mvcc-intro.html" target="_blank" rel="noopener">PostgreSQL: Concurrency Control, Introduction</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/mvcc-intro.html" target="_blank" rel="noopener">PostgreSQL: Concurrency Control, Introduction</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/routine-vacuuming.html" target="_blank" rel="noopener">PostgreSQL: Routine Vacuuming</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/routine-vacuuming.html" target="_blank" rel="noopener">PostgreSQL: Routine Vacuuming</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/ddl-system-columns.html" target="_blank" rel="noopener">PostgreSQL: System Columns</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/ddl-system-columns.html" target="_blank" rel="noopener">PostgreSQL: System Columns</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html" target="_blank" rel="noopener">MySQL InnoDB Multi-Versioning</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html" target="_blank" rel="noopener">MySQL InnoDB Multi-Versioning</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Bernstein, P. A., Goodman, N., "Multiversion Concurrency Control — Theory and Algorithms", ACM Transactions on Database Systems 8(4), 1983</span>
+                            <span><strong>논문</strong>: Bernstein, P. A., Goodman, N., "Multiversion Concurrency Control — Theory and Algorithms", ACM Transactions on Database Systems 8(4), 1983</span>
                         </div>
                     </div>
                 </div>

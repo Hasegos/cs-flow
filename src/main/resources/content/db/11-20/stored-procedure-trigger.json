@@ -5,7 +5,7 @@
   "templateName": "stored-procedure-trigger",
   "metaDescription": "저장 프로시저(Stored Procedure)는 여러 SQL 문과 제어 흐름을 데이터베이스 서버에 저장해 두고 이름으로 호출해 실행하는 기능입니다. DB 안에 로직을 두는 방식과 이벤트 발생 시 자동 실행되는 트리거의 동작을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 17,
   "seq": 117,
   "tags": [
