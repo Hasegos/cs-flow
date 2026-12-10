@@ -5,7 +5,7 @@
   "templateName": "firewall",
   "metaDescription": "방화벽(firewall)은 네트워크의 경계나 서버 앞에서 들어오고 나가는 트래픽을 규칙에 따라 허용하거나 차단하는 장치(또는 소프트웨어)입니다. 패킷 필터링 규칙, 상태 기반 검사, 허용·차단 정책이 적용되는 흐름을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 16,
   "seq": 86,
   "tags": [

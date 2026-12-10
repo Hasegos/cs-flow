@@ -5,9 +5,10 @@
   "templateName": "subnetting-cidr",
   "metaDescription": "서브네팅은 IP 주소를 서브넷 마스크로 네트워크 부분과 호스트 부분으로 나누는 것이고, CIDR은 그 경계를 /24처럼 표기하는 방식입니다. 네트워크 · 호스트 주소 계산을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 14,
   "seq": 84,
+  "searchTerms": ["서브넷 마스크"],
   "tags": [
     "IP",
     "CIDR",

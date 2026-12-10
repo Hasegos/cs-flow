@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">VPN 터널링</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -116,23 +118,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공용망 구간을 보호합니다</strong> — 노트북에서 VPN 게이트웨이까지의 인터넷 구간에서 내용이 노출되지 않게 합니다.</span>
+                            <span><strong>공용망 구간을 보호합니다</strong>: 노트북에서 VPN 게이트웨이까지의 인터넷 구간에서 내용이 노출되지 않게 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>안쪽 패킷은 사설 주소를 씁니다</strong> — 내부 패킷은 사내망 주소로 가고, 바깥 패킷은 인터넷에서 통하는 공인 주소로 갑니다. 두 주소 체계가 겹쳐 있는 것이 터널링의 특징입니다.</span>
+                            <span><strong>안쪽 패킷은 사설 주소를 씁니다</strong>: 내부 패킷은 사내망 주소로 가고, 바깥 패킷은 인터넷에서 통하는 공인 주소로 갑니다. 두 주소 체계가 겹쳐 있는 것이 터널링의 특징입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>게이트웨이 뒤 구간은 VPN으로 보호되지 않습니다</strong> — VPN의 암호화는 노트북과 게이트웨이 사이에서만 유지되고, 게이트웨이를 지난 사내망 안에서는 원래의 패킷이 VPN의 보호 없이 전달됩니다(HTTPS 같은 응용 계층 암호화는 별개입니다).</span>
+                            <span><strong>게이트웨이 뒤 구간은 VPN으로 보호되지 않습니다</strong>: VPN의 암호화는 노트북과 게이트웨이 사이에서만 유지되고, 게이트웨이를 지난 사내망 안에서는 원래의 패킷이 VPN의 보호 없이 전달됩니다(HTTPS 같은 응용 계층 암호화는 별개입니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캡슐화에는 비용이 듭니다</strong> — 헤더가 추가되고 암·복호화를 하므로 한 패킷에 실을 수 있는 데이터 크기(MTU)가 줄고 처리 시간이 늘어납니다.</span>
+                            <span><strong>캡슐화에는 비용이 듭니다</strong>: 헤더가 추가되고 암·복호화를 하므로 한 패킷에 실을 수 있는 데이터 크기(MTU)가 줄고 처리 시간이 늘어납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 원래 패킷을 암호화하고 바깥 IP 헤더로 감싸는 과정<br>② 인터넷 구간에서 보이는 것과 게이트웨이의 복호화<br>③ 응답이 터널로 돌아오는 길과 보호 범위의 끝<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 원래 패킷을 암호화하고 바깥 IP 헤더로 감싸는 과정<br>② 인터넷 구간에서 보이는 것과 게이트웨이의 복호화<br>③ 응답이 터널로 돌아오는 길과 보호 범위의 끝<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -145,15 +147,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주소로 적은 예</strong> — 내부 패킷은 VPN 가상 주소 10.8.0.2에서 사내 서버 192.168.10.5로 가고, 외부 패킷은 NAT를 거친 뒤의 노트북 공인 주소 203.0.113.20에서 게이트웨이 198.51.100.1로 갑니다. 203.0.113.0/24와 198.51.100.0/24는 문서용 주소 대역입니다.</span>
+                            <span><strong>주소로 적은 예</strong>: 내부 패킷은 VPN 가상 주소 10.8.0.2에서 사내 서버 192.168.10.5로 가고, 외부 패킷은 NAT를 거친 뒤의 노트북 공인 주소 203.0.113.20에서 게이트웨이 198.51.100.1로 갑니다. 203.0.113.0/24와 198.51.100.0/24는 문서용 주소 대역입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>헤더 오버헤드</strong> — 외부 IP 헤더(IPv4는 최소 20바이트)와 VPN 헤더가 붙은 만큼 내부 패킷이 쓸 수 있는 크기가 줄어듭니다. WireGuard는 바깥 IP 헤더(IPv4 20바이트, IPv6 40바이트), UDP 8바이트, WireGuard 헤더와 인증 태그 32바이트가 붙어 IPv4에서는 60바이트, IPv6에서는 80바이트가 늘어납니다. wg-quick은 IPv6까지 감안해 기본 MTU를 인터페이스 MTU에서 80을 뺀 값으로 잡아, 이더넷 1500에서 1420이 됩니다.</span>
+                            <span><strong>헤더 오버헤드</strong>: 외부 IP 헤더(IPv4는 최소 20바이트)와 VPN 헤더가 붙은 만큼 내부 패킷이 쓸 수 있는 크기가 줄어듭니다. WireGuard는 바깥 IP 헤더(IPv4 20바이트, IPv6 40바이트), UDP 8바이트, WireGuard 헤더와 인증 태그 32바이트가 붙어 IPv4에서는 60바이트, IPv6에서는 80바이트가 늘어납니다. wg-quick은 IPv6까지 감안해 기본 MTU를 인터페이스 MTU에서 80을 뺀 값으로 잡아, 이더넷 1500에서 1420이 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>단계의 수</strong> — 캡슐화 탭은 내부 패킷 만들기, 암호화, 캡슐화, 중간 구간, 게이트웨이의 복원까지 5단계, 여정 탭은 노트북 · 인터넷 · 게이트웨이 · 서버 4개 지점을 거칩니다.</span>
+                            <span><strong>단계의 수</strong>: 캡슐화 탭은 내부 패킷 만들기, 암호화, 캡슐화, 중간 구간, 게이트웨이의 복원까지 5단계, 여정 탭은 노트북 · 인터넷 · 게이트웨이 · 서버 4개 지점을 거칩니다.</span>
                         </div>
                     </div>
 
@@ -161,19 +163,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VPN을 쓰면 인터넷이 빨라진다</strong> — 암호화와 캡슐화, 우회 경로 때문에 지연이 늘거나 속도가 떨어질 수 있습니다. VPN의 목적은 속도가 아니라 보호와 접근입니다.</span>
+                            <span><strong>VPN을 쓰면 인터넷이 빨라진다</strong>: 암호화와 캡슐화, 우회 경로 때문에 지연이 늘거나 속도가 떨어질 수 있습니다. VPN의 목적은 속도가 아니라 보호와 접근입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VPN을 쓰면 완전히 익명이 된다</strong> — 터널 끝의 VPN 서버 운영자는 접속 목적지와, HTTPS 등으로 따로 보호되지 않은 내용을 볼 수 있습니다. 로그인 정보나 쿠키처럼 기기에서 식별되는 정보도 그대로입니다.</span>
+                            <span><strong>VPN을 쓰면 완전히 익명이 된다</strong>: 터널 끝의 VPN 서버 운영자는 접속 목적지와, HTTPS 등으로 따로 보호되지 않은 내용을 볼 수 있습니다. 로그인 정보나 쿠키처럼 기기에서 식별되는 정보도 그대로입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VPN을 쓰면 모든 구간이 암호화된다</strong> — 암호화는 노트북과 VPN 게이트웨이 사이에만 적용됩니다. 게이트웨이를 지나 사내망이나 인터넷으로 나갈 때의 구간은 별도의 보호가 없으면 평문일 수 있습니다.</span>
+                            <span><strong>VPN을 쓰면 모든 구간이 암호화된다</strong>: 암호화는 노트북과 VPN 게이트웨이 사이에만 적용됩니다. 게이트웨이를 지나 사내망이나 인터넷으로 나갈 때의 구간은 별도의 보호가 없으면 평문일 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VPN은 악성코드를 막아 준다</strong> — VPN은 통신 경로를 보호할 뿐, 기기가 받는 파일이나 접속하는 사이트의 안전을 보장하지 않습니다.</span>
+                            <span><strong>VPN은 악성코드를 막아 준다</strong>: VPN은 통신 경로를 보호할 뿐, 기기가 받는 파일이나 접속하는 사이트의 안전을 보장하지 않습니다.</span>
                         </div>
                     </div>
 
@@ -183,19 +185,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>WireGuard</strong> — 설정 파일에 상대의 공개키와 허용할 주소 범위(AllowedIPs)를 적으면 터널이 만들어집니다. 보통 UDP를 쓰며 포트는 설정으로 정합니다.</span>
+                            <span><strong>WireGuard</strong>: 설정 파일에 상대의 공개키와 허용할 주소 범위(AllowedIPs)를 적으면 터널이 만들어집니다. 보통 UDP를 쓰며 포트는 설정으로 정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>IPsec</strong> — 사이트 간 VPN에 널리 쓰이고, 키 교환(IKE)은 UDP 포트 500을, NAT 뒤에서는 UDP 포트 4500의 NAT 통과 방식을 씁니다.</span>
+                            <span><strong>IPsec</strong>: 사이트 간 VPN에 널리 쓰이고, 키 교환(IKE)은 UDP 포트 500을, NAT 뒤에서는 UDP 포트 4500의 NAT 통과 방식을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>전체 터널과 분할 터널</strong> — 모든 트래픽을 터널로 보낼지(전체), 사내망으로 가는 트래픽만 터널로 보낼지(분할)를 라우팅(IPsec은 정책과 트래픽 셀렉터)으로 정합니다. 분할로 하면 인터넷 트래픽이 터널을 거치지 않아 부담이 줄지만, 그 구간은 VPN으로 보호되지 않습니다.</span>
+                            <span><strong>전체 터널과 분할 터널</strong>: 모든 트래픽을 터널로 보낼지(전체), 사내망으로 가는 트래픽만 터널로 보낼지(분할)를 라우팅(IPsec은 정책과 트래픽 셀렉터)으로 정합니다. 분할로 하면 인터넷 트래픽이 터널을 거치지 않아 부담이 줄지만, 그 구간은 VPN으로 보호되지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>클라우드 연결</strong> — 클라우드 사업자가 제공하는 사이트 간 VPN 서비스로 사내 네트워크와 클라우드의 가상 네트워크를 IPsec 터널로 잇는 구성이 흔합니다.</span>
+                            <span><strong>클라우드 연결</strong>: 클라우드 사업자가 제공하는 사이트 간 VPN 서비스로 사내 네트워크와 클라우드의 가상 네트워크를 IPsec 터널로 잇는 구성이 흔합니다.</span>
                         </div>
                     </div>
 
@@ -203,19 +205,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/https-tls}">HTTPS와 TLS</a> — 암호화 통신의 기본 원리와 인증서를 봅니다.</span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS와 TLS</a>: 암호화 통신의 기본 원리와 인증서를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/nat}">NAT</a> — 사설 주소와 공인 주소가 오가는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/nat}">NAT</a>: 사설 주소와 공인 주소가 오가는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — IP 헤더와 캡슐화의 기본 구조를 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a>: IP 헤더와 캡슐화의 기본 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/routing}">라우팅</a> — 터널로 보낼 트래픽을 정하는 경로 설정을 봅니다.</span>
+                            <span><a th:href="@{/network/routing}">라우팅</a>: 터널로 보낼 트래픽을 정하는 경로 설정을 봅니다.</span>
                         </div>
                     </div>
 
@@ -225,15 +227,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>IPsec</strong> — <a href="https://www.rfc-editor.org/rfc/rfc4301" target="_blank" rel="noopener">RFC 4301 Security Architecture for the Internet Protocol</a>, <a href="https://www.rfc-editor.org/rfc/rfc4303" target="_blank" rel="noopener">RFC 4303 IP Encapsulating Security Payload (ESP)</a>, <a href="https://www.rfc-editor.org/rfc/rfc7296" target="_blank" rel="noopener">RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2)</a></span>
+                            <span><strong>IPsec</strong>: <a href="https://www.rfc-editor.org/rfc/rfc4301" target="_blank" rel="noopener">RFC 4301 Security Architecture for the Internet Protocol</a>, <a href="https://www.rfc-editor.org/rfc/rfc4303" target="_blank" rel="noopener">RFC 4303 IP Encapsulating Security Payload (ESP)</a>, <a href="https://www.rfc-editor.org/rfc/rfc7296" target="_blank" rel="noopener">RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>WireGuard</strong> — <a href="https://www.wireguard.com/papers/wireguard.pdf" target="_blank" rel="noopener">WireGuard: Next Generation Kernel Network Tunnel (Donenfeld, NDSS 2017)</a>, <a href="https://www.wireguard.com/quickstart/" target="_blank" rel="noopener">WireGuard Quick Start</a>, <a href="https://www.wireguard.com/#cryptokey-routing" target="_blank" rel="noopener">Cryptokey Routing</a></span>
+                            <span><strong>WireGuard</strong>: <a href="https://www.wireguard.com/papers/wireguard.pdf" target="_blank" rel="noopener">WireGuard: Next Generation Kernel Network Tunnel (Donenfeld, NDSS 2017)</a>, <a href="https://www.wireguard.com/quickstart/" target="_blank" rel="noopener">WireGuard Quick Start</a>, <a href="https://www.wireguard.com/#cryptokey-routing" target="_blank" rel="noopener">Cryptokey Routing</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OpenVPN</strong> — <a href="https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual.html" target="_blank" rel="noopener">OpenVPN 2.6 Reference Manual</a></span>
+                            <span><strong>OpenVPN</strong>: <a href="https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual.html" target="_blank" rel="noopener">OpenVPN 2.6 Reference Manual</a></span>
                         </div>
                     </div>
                 </div>

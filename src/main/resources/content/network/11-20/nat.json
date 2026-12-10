@@ -5,7 +5,7 @@
   "templateName": "nat",
   "metaDescription": "NAT(Network Address Translation)는 사설 IP 주소를 공인 IP 주소로 바꿔 여러 장치가 공인 주소 하나로 인터넷에 접속하게 하는 기술입니다. 포트 기반 주소 변환(PAT) 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 13,
   "seq": 83,
   "tags": [
