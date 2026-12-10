@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">WebSocket</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 09</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">WebSocket</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">HTTP vs WebSocket</h3>
                             <p class="overview-card__desc">HTTP는 요청-응답 모델로, 서버가 먼저 데이터를 보낼 수 없습니다. 실시간 데이터가 필요하면 클라이언트가 계속 폴링해야 합니다. WebSocket은 연결 수립 후 양방향 채널이 열려 서버도 언제든 데이터를 푸시할 수 있습니다. 프레임 헤더가 작아 효율적입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">HTTP Upgrade 핸드셰이크</h3>
                             <p class="overview-card__desc">WebSocket 연결은 HTTP GET 요청으로 시작합니다. 클라이언트가 Upgrade: websocket, Connection: Upgrade 헤더와 Sec-WebSocket-Key를 전송합니다. 서버가 101 Switching Protocols로 응답하면 프로토콜이 전환됩니다. 이후 HTTP는 사용하지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">WebSocket 프레임</h3>
                             <p class="overview-card__desc">WebSocket 데이터는 프레임 단위로 전송됩니다. 프레임 헤더는 서버→클라이언트 2~10바이트, 클라이언트→서버 마스킹 키가 더해져 6~14바이트로 작습니다. OpCode로 Text(0x1), Binary(0x2), Ping(0x9), Pong(0xA), Close(0x8) 등을 구분합니다. 클라이언트→서버 메시지는 반드시 마스킹해야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Ping / Pong</h3>
                             <p class="overview-card__desc">연결 유지(Keep-alive) 메커니즘입니다. 한쪽이 Ping 프레임을 보내면 상대는 Pong으로 응답합니다. 네트워크 장애나 상대의 비정상 종료를 감지하는 데 쓰입니다. Pong 응답이 없을 때 연결을 닫을지는 구현이 정합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">서브프로토콜과 확장</h3>
                             <p class="overview-card__desc">Sec-WebSocket-Protocol 헤더로 서브프로토콜을 협상합니다. STOMP(메시지 브로커), MQTT(IoT) 같은 프로토콜이 WebSocket 위에서 동작할 수 있습니다. permessage-deflate 확장으로 메시지를 압축해 대역폭을 절약할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">SSE vs WebSocket</h3>
                             <p class="overview-card__desc">SSE(Server-Sent Events)는 서버→클라이언트 단방향 스트림으로, HTTP 위에서 동작합니다. 자동 재연결, EventSource API 등 간단한 장점이 있습니다. 단방향 알림(주식 시세, 뉴스 피드)에는 SSE가, 채팅·게임 같은 양방향 통신에는 WebSocket이 적합합니다.</p>
                         </div>
@@ -276,7 +267,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

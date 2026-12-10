@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">CDN</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 10</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">CDN</h1>
 
                 <div class="topic-tags">
@@ -87,32 +84,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">엣지 서버와 PoP</h3>
                             <p class="overview-card__desc">PoP(Point of Presence)는 CDN이 전 세계에 배치한 데이터 센터입니다. 각 PoP에는 엣지 서버가 있어 오리진 서버에서 콘텐츠를 캐싱합니다. 사용자는 DNS 응답이나 애니캐스트 라우팅으로 가까운 PoP에 연결됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">캐시 히트 / 미스</h3>
                             <p class="overview-card__desc">캐시 히트는 요청한 콘텐츠가 엣지 서버에 이미 있는 경우입니다. 응답이 빠르고 오리진 서버에 요청하지 않습니다. 캐시 미스는 콘텐츠가 없거나 만료된 경우로, 엣지 서버가 오리진에서 콘텐츠를 가져와 캐싱합니다. 히트율(Hit Rate)이 높을수록 CDN 효율이 좋습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Cache-Control 헤더</h3>
                             <p class="overview-card__desc">TTL(Time To Live)로 캐시 유효 기간을 설정합니다. max-age=31536000은 1년간 캐싱을 의미합니다. immutable은 콘텐츠가 변경되지 않음을 알려, 신선한 동안 브라우저가 재검증을 생략하게 합니다(RFC 8246). no-cache는 저장한 사본을 쓰기 전에 매번 재검증을 거치게 합니다. 정적 파일은 긴 TTL, HTML은 짧은 TTL을 권장합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">캐시 무효화</h3>
                             <p class="overview-card__desc">콘텐츠 변경 시 기존 캐시를 무효화합니다. URL에 해시를 포함하는 캐시 버스팅(app.a1b2c3.js)이 가장 효율적입니다. CDN API로 특정 파일이나 경로를 강제 퍼지(purge)할 수 있습니다. Cloudflare는 캐시 퍼지 API를 제공하므로 배포 과정에서 호출할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">동적 콘텐츠 가속</h3>
                             <p class="overview-card__desc">CDN은 정적 파일만 캐싱하지 않습니다. TCP 연결 재사용, TLS 종료 최적화, HTTP/2·3 지원으로 동적 API 응답도 가속합니다. Cloudflare는 Argo Smart Routing 같은 기능으로 경로를 골라 동적 요청의 지연을 줄이도록 안내합니다. 오리진 서버와 CDN 간 연결을 상시 유지합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">보안 기능</h3>
                             <p class="overview-card__desc">CDN은 DDoS 방어, WAF(Web Application Firewall), Bot 관리를 제공합니다. 오리진 IP를 감추면 공격자가 오리진에 직접 접근하기 어려워지지만, IP가 다른 경로로 알려지면 효과가 없습니다. 많은 CDN이 SSL/TLS 인증서의 발급과 갱신도 대신해 줍니다.</p>
                         </div>
@@ -271,7 +262,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

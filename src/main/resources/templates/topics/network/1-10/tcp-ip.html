@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">TCP/IP</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 02</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">TCP/IP</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">3-way Handshake</h3>
                             <p class="overview-card__desc">TCP 연결 수립 과정입니다. ① 클라이언트가 SYN(seq=x)을 보내 연결을 요청합니다. ② 서버가 SYN+ACK(seq=y, ack=x+1)로 응답합니다. ③ 클라이언트가 ACK(ack=y+1)를 보내 연결이 수립됩니다. 이 과정으로 양방향 통신 채널이 열립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">4-way Termination</h3>
                             <p class="overview-card__desc">TCP 연결 종료 과정입니다. ① 클라이언트가 FIN을 보냅니다. ② 서버가 ACK로 응답합니다(서버가 ACK와 FIN을 합쳐 보내면 3번이 됩니다)(서버는 아직 데이터 전송 가능). ③ 서버가 FIN을 보냅니다. ④ 클라이언트가 ACK를 보내고 TIME_WAIT 상태를 거쳐 완전히 종료됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">TCP 헤더 구조</h3>
                             <p class="overview-card__desc">출발지·목적지 포트(각 16비트), 시퀀스 번호(32비트), ACK 번호(32비트), 데이터 오프셋, 플래그(SYN·ACK·FIN·RST·PSH·URG), 윈도우 크기(16비트), 체크섬(16비트), 긴급 포인터로 구성됩니다. 최소 20바이트입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">흐름 제어 & 혼잡 제어</h3>
                             <p class="overview-card__desc">흐름 제어는 수신 측 버퍼 오버플로를 방지합니다. 수신 윈도우 크기로 송신 속도를 조절합니다. 혼잡 제어는 네트워크 혼잡을 방지합니다. Slow Start로 시작해 혼잡 윈도우를 조절하며, 패킷 손실 감지 시 전송 속도를 줄입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">TCP vs UDP</h3>
                             <p class="overview-card__desc">TCP는 연결 지향·순서 보장·신뢰성 전송·흐름·혼잡 제어를 제공하지만 오버헤드가 큽니다. UDP는 비연결·순서 미보장·빠른 전송이 특징입니다. 실시간 스트리밍·게임·DNS·VoIP는 UDP를, 파일 전송·HTTP·이메일은 TCP를 사용합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">TCP 상태 머신</h3>
                             <p class="overview-card__desc">TCP 연결은 상태 머신으로 동작합니다. CLOSED → SYN_SENT → ESTABLISHED(handshake 완료) → FIN_WAIT_1 → FIN_WAIT_2 → TIME_WAIT → CLOSED(종료). 서버 측은 LISTEN → SYN_RECEIVED → ESTABLISHED → CLOSE_WAIT → LAST_ACK → CLOSED 순서입니다.</p>
                         </div>
@@ -277,7 +268,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

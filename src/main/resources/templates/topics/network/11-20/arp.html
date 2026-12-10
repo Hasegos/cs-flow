@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">ARP(주소 결정 프로토콜)</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">ARP(주소 결정 프로토콜)</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">IP 주소와 MAC 주소</h3>
                             <p class="overview-card__desc">IP 주소는 네트워크 계층에서 최종 목적지를 가리키고, MAC 주소는 링크 계층에서 같은 네트워크 안의 다음 장치를 가리킵니다. 이더넷 프레임의 목적지는 MAC 주소로 적습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ARP 요청</h3>
                             <p class="overview-card__desc">"이 IP 주소의 MAC 주소는 무엇인가"를 묻는 메시지입니다. 상대의 MAC 주소를 모르므로 목적지 MAC을 ff:ff:ff:ff:ff:ff(브로드캐스트)로 해서 같은 네트워크 전체에 보냅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ARP 응답</h3>
                             <p class="overview-card__desc">요청에 대한 ARP 응답은, 요청한 IP 주소의 주인이 자기 MAC 주소를 담아 요청한 장치에게만 유니캐스트로 보냅니다. 다른 장치는 자기 IP가 아니면 요청에 응답하지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ARP 캐시</h3>
                             <p class="overview-card__desc">알아낸 IP와 MAC의 대응을 일정 시간 저장하는 표입니다. 캐시에 있으면 요청 없이 바로 프레임을 보내고, 일정 시간이 지나면 항목이 지워지거나 다시 확인됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">기본 게이트웨이</h3>
                             <p class="overview-card__desc">같은 네트워크 밖으로 가는 패킷을 대신 받아 전달하는 라우터입니다. 밖으로 보낼 때 ARP로 알아내는 MAC 주소는 최종 목적지가 아니라 이 게이트웨이의 것입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">브로드캐스트 도메인</h3>
                             <p class="overview-card__desc">링크 계층의 브로드캐스트가 닿는 범위입니다. 라우터는 브로드캐스트 프레임을 다른 네트워크로 넘기지 않으므로, ARP는 보통 같은 네트워크 안에서만 동작합니다.</p>
                         </div>
@@ -269,7 +260,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

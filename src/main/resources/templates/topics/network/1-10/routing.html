@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">라우팅</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 05</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">라우팅</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">정적 vs 동적 라우팅</h3>
                             <p class="overview-card__desc">정적 라우팅은 관리자가 수동으로 경로를 설정합니다. 오버헤드가 없고 예측 가능하지만 네트워크 변화에 자동 대응이 불가능합니다. 동적 라우팅은 프로토콜이 자동으로 경로를 학습하고 갱신합니다. 장애 발생 시 대체 경로를 자동으로 찾습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">RIP (거리 벡터)</h3>
                             <p class="overview-card__desc">Routing Information Protocol. 목적지까지의 홉(Hop) 수를 메트릭으로 사용합니다. 주기적으로(30초) 인접 라우터에 라우팅 테이블을 알립니다(RIPv1은 브로드캐스트, RIPv2는 멀티캐스트). 최대 홉 수 15로 소규모 네트워크에 적합합니다. 수렴 속도가 느리고 라우팅 루프 문제가 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OSPF (링크 상태)</h3>
                             <p class="overview-card__desc">Open Shortest Path First. 링크마다 설정하는 비용(Cost)을 메트릭으로 사용하며, 구현은 보통 대역폭에서 자동으로 계산합니다. 각 라우터가 전체 네트워크 토폴로지를 파악하고 다익스트라 알고리즘으로 최단 경로를 계산합니다. 변화가 생기면 LSA를 전파해 빠른 수렴을 얻고, 계층(Area) 설계로 확장성을 높입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">BGP (경계 게이트웨이)</h3>
                             <p class="overview-card__desc">Border Gateway Protocol. 인터넷의 AS(자율 시스템) 간 라우팅을 담당합니다. 경로 속성(AS-PATH, NEXT-HOP, MED 등)을 기반으로 정책적 라우팅을 수행합니다. 인터넷의 핵심 라우팅 프로토콜로 전 세계 AS 간 경로 정보를 교환합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">라우팅 테이블</h3>
                             <p class="overview-card__desc">목적지 네트워크, 서브넷 마스크, 게이트웨이(Next Hop), 인터페이스, 메트릭으로 구성됩니다. 패킷 수신 시 목적지 IP와 가장 길게 일치하는 항목(Longest Prefix Match)을 선택합니다. 기본 경로(0.0.0.0/0)는 일치 항목이 없을 때 사용하는 최후의 수단입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">AS와 IGP/EGP</h3>
                             <p class="overview-card__desc">AS(Autonomous System)는 단일 관리 체계 아래 있는 라우터 집합입니다. IGP(Interior Gateway Protocol)는 AS 내부 라우팅으로 RIP·OSPF·EIGRP가 있습니다. EGP(Exterior Gateway Protocol)는 AS 간 라우팅으로 인터넷에서는 BGP를 씁니다.</p>
                         </div>
@@ -289,7 +280,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
