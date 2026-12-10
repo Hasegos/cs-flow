@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">메모리 관리</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 06</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">메모리 관리</h1>
 
                 <div class="topic-tags">
@@ -87,32 +84,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">연속 할당 (Contiguous Allocation)</h3>
                             <p class="overview-card__desc">프로세스 전체를 연속된 하나의 메모리 영역에 배치합니다. 구현이 단순하고 주소 변환이 빠르지만, 메모리 해제 후 단편화가 누적되는 문제가 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">외부 단편화 (External Fragmentation)</h3>
                             <p class="overview-card__desc">총 여유 메모리는 충분하지만 연속된 공간이 없어 프로세스를 적재할 수 없는 현상입니다. 해결책은 압축(Compaction) 또는 페이징입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">페이징 (Paging)</h3>
                             <p class="overview-card__desc">물리 메모리를 고정 크기 프레임으로, 논리 메모리를 같은 크기 페이지로 나눕니다. 페이지를 빈 프레임 어디에나 배치할 수 있어 외부 단편화가 발생하지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">페이지 테이블</h3>
                             <p class="overview-card__desc">각 프로세스의 논리 페이지 번호와 물리 프레임 번호의 매핑 정보를 저장합니다. MMU(Memory Management Unit)가 주소 변환 시 참조합니다. TLB로 변환 속도를 높입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">내부 단편화 (Internal Fragmentation)</h3>
                             <p class="overview-card__desc">페이지 크기로 나누어떨어지지 않는 프로세스가 마지막 페이지의 남는 공간을 낭비합니다. 페이지 크기를 작게 하면 줄어들지만 페이지 테이블 크기가 커집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">세그멘테이션 (Segmentation)</h3>
                             <p class="overview-card__desc">프로그램을 코드·스택·힙 등 논리적 단위(세그먼트)로 나눠 각각을 독립적으로 관리합니다. 페이징과 달리 각 세그먼트 크기가 다릅니다. 현대 운영체제는 대부분 페이징을 중심으로 메모리를 관리합니다.</p>
                         </div>
@@ -279,7 +270,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">교착 상태</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 05</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">교착 상태</h1>
 
                 <div class="topic-tags">
@@ -87,32 +84,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">교착 상태 4조건 (코프만)</h3>
                             <p class="overview-card__desc">상호 배제(Mutual Exclusion) · 점유와 대기(Hold and Wait) · 비선점(No Preemption) · 순환 대기(Circular Wait) — 네 조건이 동시에 성립할 때만 교착 상태가 발생합니다. 하나만 깨도 예방됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">자원 할당 그래프 (RAG)</h3>
                             <p class="overview-card__desc">프로세스(원)와 자원(사각형)의 관계를 방향 그래프로 표현합니다. 요청 간선: 프로세스→자원. 할당 간선: 자원→프로세스. 그래프에 사이클이 존재하면 교착 상태이거나 교착 상태 가능성이 있습니다(자원 종류마다 인스턴스가 하나이면 사이클이 곧 교착 상태이고, 여러 개이면 사이클은 필요조건일 뿐입니다).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">교착 상태 예방</h3>
                             <p class="overview-card__desc">4조건 중 하나를 원천 차단합니다. 순환 대기 예방이 실무에서 가장 흔합니다 — Lock 획득 순서를 전역적으로 통일합니다. 비선점 허용(우선순위 기반 선점)이나 점유와 대기 금지(모든 자원 한꺼번에 요청)도 방법입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">은행원 알고리즘 (회피)</h3>
                             <p class="overview-card__desc">자원을 할당하기 전에 "안전 상태"인지 시뮬레이션합니다. 모든 프로세스가 순차적으로 완료될 수 있는 안전 순서가 존재하면 할당합니다. 최대 자원 요구량을 미리 선언해야 하는 단점이 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">교착 상태 탐지 · 복구</h3>
                             <p class="overview-card__desc">주기적으로 자원 할당 그래프의 사이클을 탐지합니다. 복구 방법: 프로세스 종료(하나씩 또는 전체), 자원 선점(특정 프로세스에서 자원 강제 회수 후 롤백). 교착 상태가 드물다고 보고 대처하지 않는 방식을 Tanenbaum 교재는 타조 알고리즘(Ostrich Algorithm)이라 부릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">라이브락 · 기아</h3>
                             <p class="overview-card__desc">라이브락(Livelock)은 프로세스가 실행은 되지만 상태가 계속 바뀌면서 진행되지 못하는 상태입니다. 기아(Starvation)는 낮은 우선순위 프로세스가 계속 자원을 할당받지 못합니다. 둘 다 교착 상태는 아니지만 유사한 문제입니다.</p>
                         </div>
@@ -279,7 +270,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

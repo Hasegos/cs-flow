@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">좀비 / 고아 프로세스</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 17</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">좀비 / 고아 프로세스</h1>
 
                 <div class="topic-tags">
@@ -92,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">종료 상태 회수</h3>
                             <p class="overview-card__desc">부모가 wait()나 waitpid()를 호출하면 종료한 자식의 종료 상태를 받아 가고, 이때 커널이 자식의 프로세스 테이블 항목을 완전히 지웁니다. 이 회수를 reaping(수확)이라고도 부릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">좀비 프로세스</h3>
                             <p class="overview-card__desc">종료는 했지만 부모가 회수하지 않은 자식입니다. 메모리 같은 자원은 대부분 반납되었고 PID, 종료 상태, 자원 사용 정보 같은 최소한의 정보만 남습니다. ps에서는 상태 Z, defunct로 보입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">고아 프로세스</h3>
                             <p class="overview-card__desc">부모가 먼저 종료되어 부모 없이 실행 중인 프로세스입니다. 커널이 이 프로세스의 부모를 init(PID 1, 보통 systemd)으로 바꿔 입양시키고, 이후 종료되면 init이 회수합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">SIGCHLD</h3>
                             <p class="overview-card__desc">자식이 종료하면 커널이 부모에게 SIGCHLD 신호를 보냅니다. 부모는 이 신호를 받았을 때 핸들러에서 waitpid를 호출해 자식을 회수하는 방식을 흔히 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">프로세스 테이블의 한계</h3>
                             <p class="overview-card__desc">프로세스 테이블의 항목과 PID는 무한하지 않습니다. 좀비가 항목을 차지한 채 쌓이면 새 프로세스를 만들 수 없게 될 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">입양과 서브리퍼</h3>
                             <p class="overview-card__desc">고아의 새 부모는 기본적으로 init이지만, 리눅스에서는 서브리퍼로 지정된 조상 프로세스가 있으면 그쪽이 입양합니다. 컨테이너의 PID 1은 해당 PID namespace의 init 역할을 합니다.</p>
                         </div>
@@ -259,7 +250,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

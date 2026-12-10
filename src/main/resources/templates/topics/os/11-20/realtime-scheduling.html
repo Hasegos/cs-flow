@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">실시간 스케줄링(RM/EDF)</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 19</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">실시간 스케줄링(RM/EDF)</h1>
 
                 <div class="topic-tags">
@@ -91,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">경성 · 연성 실시간</h3>
                             <p class="overview-card__desc">마감을 반드시 보장해야 하는 것이 경성, 응답 시간의 통계적 분포가 허용 범위 안이면 되는 것이 연성입니다. 경성 실시간일수록 최악의 경우를 미리 분석해야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">주기 작업 모델</h3>
                             <p class="overview-card__desc">작업마다 한 번 실행에 필요한 최대 시간(C)과 반복 주기(P)가 있고, 마감은 흔히 다음 주기가 시작될 때로 둡니다. 이용률은 C/P를 모든 작업에 대해 더한 값입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">RM (Rate Monotonic)</h3>
                             <p class="overview-card__desc">주기가 짧은(자주 실행되는) 작업일수록 높은 우선순위를 주는 고정 우선순위 방식입니다. 우선순위가 한 번 정해지면 바뀌지 않아 구현과 분석이 단순합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">EDF (Earliest Deadline First)</h3>
                             <p class="overview-card__desc">실행 가능한 작업 가운데 마감이 가장 가까운 것을 먼저 실행합니다. 작업이 도착할 때마다 우선순위를 다시 정하는 동적 우선순위 방식입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">이용률 한계</h3>
                             <p class="overview-card__desc">CPU 이용률이 한계 이하이면 마감을 보장할 수 있습니다. 주기와 마감이 같고 작업이 독립인 선점형 단일 프로세서에서 EDF의 한계는 100%이고, RM은 작업 수 n에 따라 n(2^(1/n) − 1)이며 작업이 많아지면 약 69%로 줄어듭니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">선점과 마감 실패</h3>
                             <p class="overview-card__desc">실시간 스케줄링은 높은 우선순위 작업이 낮은 작업을 선점할 수 있다고 가정합니다. 선점으로도 감당하지 못하면 어떤 작업이 마감을 넘기게 됩니다.</p>
                         </div>
@@ -266,7 +257,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

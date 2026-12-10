@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">프로세스 동기화</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">프로세스 동기화</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">임계 구역 (Critical Section)</h3>
                             <p class="overview-card__desc">공유 자원에 접근하는 코드 구간입니다. 올바른 동기화는 상호 배제(Mutual Exclusion) · 진행(Progress) · 한정 대기(Bounded Waiting) 세 조건을 모두 만족해야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Race Condition</h3>
                             <p class="overview-card__desc">둘 이상의 스레드가 공유 자원을 동시에 읽고 쓸 때 실행 순서에 따라 결과가 달라지는 현상입니다. counter++ 같은 비원자적 연산이 대표적인 발생 지점입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Mutex (상호 배제 락)</h3>
                             <p class="overview-card__desc">한 번에 하나의 스레드만 Lock을 획득하고 임계 구역에 진입할 수 있습니다. 일반적으로 Lock을 보유한 스레드가 Unlock합니다(Java의 ReentrantLock은 락을 갖지 않은 스레드가 풀려 하면 예외를 던집니다). 소유권(Ownership) 개념이 있어 이진 Semaphore와 구별됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Semaphore</h3>
                             <p class="overview-card__desc">정수 카운터(S)로 자원 접근을 제어합니다. wait(P): S가 0이면 블로킹, 0 초과면 S-- 후 진입. signal(V): S++하여 대기 중인 프로세스를 깨웁니다. 이진(0/1)과 계수형(N)으로 나뉩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Monitor</h3>
                             <p class="overview-card__desc">상호 배제와 조건 동기화를 언어 레벨에서 제공하는 고수준 추상화입니다. Java의 synchronized + wait()/notify()가 대표적인 예이며, Python에서는 threading.Condition이 이에 대응합니다(단순 with Lock은 상호 배제만 제공). 내부적으로 Mutex + Condition Variable로 구성됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Spinlock vs Blocking</h3>
                             <p class="overview-card__desc">Spinlock은 Lock이 해제될 때까지 CPU를 점유하며 바쁜 대기(Busy Waiting)합니다. 컨텍스트 스위치 비용이 없어 짧은 대기에 유리하고, 멀티코어에서 의미가 있습니다. Blocking은 스레드를 Sleep 시켜 CPU를 양보하므로 긴 대기에 적합합니다.</p>
                         </div>
@@ -285,7 +276,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
