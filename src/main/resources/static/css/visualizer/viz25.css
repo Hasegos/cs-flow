@@ -151,12 +151,16 @@
 }
 
 .viz__stage svg {
-  word-spacing: -0.3em;
   display: block;
   flex: 1;
   min-height: 0;
   width: 100%;
   font-family: var(--font-code);
+}
+
+/* 고정폭 글꼴의 넓은 띄어쓰기를 글자 크기에 비례해 좁힌다 */
+.viz__stage svg text {
+  word-spacing: -0.3em;
 }
 
 .viz__stage svg text {
