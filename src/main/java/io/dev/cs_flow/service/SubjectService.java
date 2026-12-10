@@ -5,12 +5,16 @@ import io.dev.cs_flow.common.util.BreadcrumbLd;
 import io.dev.cs_flow.common.util.OgImages;
 import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.PageMeta;
+import io.dev.cs_flow.dto.SubjectCardView;
 import io.dev.cs_flow.dto.SubjectView;
+import io.dev.cs_flow.dto.TopicIndexItem;
+import io.dev.cs_flow.dto.TopicInfo;
 import io.dev.cs_flow.dto.TopicSearchCondition;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -24,6 +28,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SubjectService {
 
+    private static final int HOME_TOPICS = 6;
+
     private final ContentStore contentStore;
 
     /**
@@ -34,6 +40,23 @@ public class SubjectService {
     public List<SubjectView> getPublishedSubjects(){
         log.debug("공개된 과목 목록 조회");
         return contentStore.subjects();
+    }
+
+    /**
+     * 홈에 보여 줄 과목 목록을 만든다. 과목마다 전체 토픽 수와 앞 순서 토픽 몇 개를 담는다.
+     *
+     * @return 과목 순서대로의 홈 과목 목록, 없으면 빈 리스트 반환
+     */
+    public List<SubjectCardView> getSubjectCards(){
+        return contentStore.subjects().stream().map(subject -> {
+            List<TopicInfo> topics = contentStore.topicsOf(subject.slug());
+            return new SubjectCardView(subject.slug(), subject.name(), subject.colorAccent(), topics.size(),
+                    topics.stream()
+                            .sorted(Comparator.comparingInt(TopicInfo::seq))
+                            .limit(HOME_TOPICS)
+                            .map(t -> new TopicIndexItem(t.slug(), t.title(), subject.slug()))
+                            .toList());
+        }).toList();
     }
 
     /**
