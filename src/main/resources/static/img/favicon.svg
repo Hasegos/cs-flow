@@ -1,15 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .bg { fill: #14100c; }
-    .text { fill: #e0a84e; }
-    @media (prefers-color-scheme: light) {
-      .bg { fill: #f2e9db; }
-      .text { fill: #e0a84e; }
-    }
-  </style>
-  <rect class="bg" width="100" height="100" rx="20"/>
-  <text class="text" x="50" y="68"
-        font-family="SF Pro Display, Inter, system-ui, sans-serif"
-        font-size="52" font-weight="700"
-        text-anchor="middle">CS</text>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a6efb0"/>
+      <stop offset="1" stop-color="#3f9e57"/>
+    </linearGradient>
+    <linearGradient id="die" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26332a"/>
+      <stop offset="1" stop-color="#101612"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="#0f1210"/>
+
+  <!-- 핀 -->
+  <g fill="#6fc87f">
+    <path d="M68 30h10v22H68zM87 30h10v22H87zM103 30h10v22h-10zM122 30h10v22h-10z"/>
+    <path d="M68 148h10v22H68zM87 148h10v22H87zM103 148h10v22h-10zM122 148h10v22h-10z"/>
+    <path d="M30 68h22v10H30zM30 87h22v10H30zM30 103h22v10H30zM30 122h22v10H30z"/>
+    <path d="M148 68h22v10h-22zM148 87h22v10h-22zM148 103h22v10h-22zM148 122h22v10h-22z"/>
+  </g>
+
+  <!-- 칩 -->
+  <rect x="50" y="50" width="100" height="100" rx="14" fill="url(#die)" stroke="url(#edge)" stroke-width="5"/>
+  <circle cx="65" cy="65" r="4" fill="#6fc87f"/>
+
+  <!-- CS -->
+  <g fill="none" stroke="#f2f7f3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M94 82H78Q70 82 70 90V110Q70 118 78 118H94"/>
+    <path d="M130 82H114Q106 82 106 91Q106 100 114 100H122Q130 100 130 109Q130 118 122 118H106"/>
+  </g>
 </svg>

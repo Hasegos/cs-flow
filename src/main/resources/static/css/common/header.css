@@ -217,23 +217,6 @@
   display: block;
 }
 
-/* === 아이콘 라이트 모드 전환 === */
-.gnb__logo-icon--dark  {
-  display: block;
-}
-
-.gnb__logo-icon--light {
-  display: none;
-}
-
-[data-theme="light"] .gnb__logo-icon--dark  {
-  display: none;
-}
-
-[data-theme="light"] .gnb__logo-icon--light {
-  display: block;
-}
-
 /* === 주제 탭 라이트 모드 === */
 [data-theme="light"] .topic-tabs {
   background: var(--bg-blur);
