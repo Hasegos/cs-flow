@@ -151,11 +151,12 @@
 }
 
 .viz__stage svg {
+  word-spacing: -0.3em;
   display: block;
   flex: 1;
   min-height: 0;
   width: 100%;
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
 }
 
 .viz__stage svg text {
@@ -303,11 +304,6 @@
   border-color: var(--v-line2);
 }
 
-.viz__ctl button:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
-
 .viz__legend i {
   display: inline-block;
   width: 9px;
@@ -364,7 +360,6 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--v-sub);
-  letter-spacing: 0.06em;
 }
 
 .viz__kind {
@@ -415,7 +410,7 @@
 }
 
 .viz__panel code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.9em;
   background: var(--v-surf2);
   border: 1px solid var(--v-line);
@@ -445,8 +440,6 @@
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   color: var(--v-sub);
   margin-bottom: 3px;
 }
@@ -497,8 +490,6 @@
   margin: 0 0 8px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--v-sub);
   font-weight: 600;
 }
@@ -591,40 +582,6 @@
 }
 
 /* === 패널 안 이동 === */
-.viz__nav {
-  display: flex;
-  gap: 8px;
-}
-
-.viz__nav button {
-  all: unset;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  padding: 9px 14px;
-  border: 1px solid var(--v-line2);
-  border-radius: 8px;
-  color: var(--v-sub);
-  text-align: center;
-}
-
-.viz__nav button:hover {
-  border-color: var(--s-accent);
-  color: var(--s-accent);
-}
-
-.viz__nav .is-go {
-  flex: 1;
-  background: var(--s-accent);
-  border-color: var(--s-accent);
-  color: var(--color-bg);
-  font-weight: 700;
-}
-
-.viz__nav .is-go:hover {
-  color: var(--color-bg);
-  filter: brightness(1.08);
-}
 
 .viz__keys {
   font-family: var(--font-mono);
@@ -661,8 +618,6 @@
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--v-sub);
 }
 
@@ -754,33 +709,6 @@
 }
 
 /* === 재생 === */
-.viz__ctl {
-  display: flex;
-  gap: 8px;
-  margin: 10px 0 0 14px;
-}
-
-.viz__ctl button {
-  all: unset;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  padding: 9px 18px;
-  border: 1px solid var(--v-line2);
-  border-radius: 8px;
-  color: var(--v-sub);
-}
-
-.viz__ctl button:hover {
-  border-color: var(--s-accent);
-  color: var(--s-accent);
-}
-
-.viz__ctl button.is-on {
-  border-color: var(--s-accent);
-  background: var(--s-accent);
-  color: var(--color-bg);
-}
 
 /* === 모션 어휘 === */
 @keyframes viz-pop {
@@ -986,10 +914,6 @@
     transition: opacity 0.25s;
   }
 
-  .viz__nav button {
-    transition: all 0.18s;
-  }
-
   .viz__track-fill {
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -1000,10 +924,6 @@
 
   .viz__lbl {
     transition: color 0.2s;
-  }
-
-  .viz__ctl button {
-    transition: all 0.18s;
   }
 
   .viz [data-fx="pop"] {
