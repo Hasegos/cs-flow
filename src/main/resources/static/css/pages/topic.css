@@ -376,30 +376,24 @@
   padding-left: 1.25rem;
 }
 
+/* 같은 크기 카드 대신 이름과 설명을 줄로 읽는다 */
 .overview__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
   margin-bottom: 2.5rem;
+  border-top: 1px solid var(--color-border);
 }
 
 .overview-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  transition: border-color var(--transition);
-}
-
-.overview-card:hover {
-  border-color: var(--color-border-hover);
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .overview-card__label {
-  font-family: var(--font-mono);
+  grid-column: 1 / -1;
   font-size: 0.85rem;
   color: var(--subject-accent, var(--color-purple));
-  margin-bottom: 0.6rem;
 }
 
 .overview-card__title {
@@ -745,8 +739,9 @@
 
 /* === 반응형 === */
 @media (max-width: 768px) {
-  .overview__grid  {
-    grid-template-columns: 1fr;
+  .overview-card  {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
   }
 
   .related__grid   {
@@ -840,4 +835,11 @@
     flex-wrap: wrap;
     gap: 0.4rem 1rem;
   }
+}
+
+/* 제목 아래 다른 표기 · 하위 용어 */
+.topic-hero__terms {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
 }
