@@ -5,31 +5,32 @@
     color-scheme: dark;
 
     /* 배경 */
-    --color-bg:         #14100c;
-    --color-surface:    #1e1813;
-    --color-surface-2:  #272019;
+    --color-bg:         #0f1210;
+    --color-surface:    #171b18;
+    --color-surface-2:  #202521;
 
     /* 보더 */
-    --color-border:       rgba(224, 168, 78, 0.20);
-    --color-border-hover: rgba(224, 168, 78, 0.48);
+    --color-border:       rgba(150, 176, 158, 0.18);
+    --color-border-hover: rgba(111, 200, 127, 0.5);
 
     /* 브랜드 */
-    --color-purple:     #e0a84e;
-    --color-purple-dim: rgba(224, 168, 78, 0.14);
+    --color-purple:     #6fc87f;
+    --color-purple-dim: rgba(111, 200, 127, 0.14);
     --color-teal:       #6fc87f;
     --color-teal-dim:   rgba(111, 200, 127, 0.14);
-    --brand-soft:       rgba(224, 168, 78, 0.12);
-    --brand-strong:     rgba(224, 168, 78, 0.30);
-    --bg-blur:          rgba(20, 16, 12, 0.88);
+    --brand-soft:       rgba(111, 200, 127, 0.12);
+    --brand-strong:     rgba(111, 200, 127, 0.30);
+    --bg-blur:          rgba(15, 18, 16, 0.88);
 
     /* 텍스트 */
-    --color-text:       #f2e9db;
-    --color-text-sub:   #b8a890;
-    --color-text-muted: #9a8a72;
+    --color-text:       #e8ede9;
+    --color-text-sub:   #a9b3aa;
+    --color-text-muted: #8b958c;
 
     /* 폰트 */
     --font-sans: 'Noto Sans KR', system-ui, sans-serif;
     --font-mono: var(--font-sans);
+    --font-head: 'IBM Plex Sans KR', 'Noto Sans KR', sans-serif;
     --font-code: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', monospace;
 
     /* 반경 */
@@ -55,7 +56,7 @@
     --side-nav-w-max: 480px;
     --side-nav-pad: 1.25rem;
 
-    --subject-accent: #e0a84e;
+    --subject-accent: #6fc87f;
 }
 
 /* === 라이트 모드 변수 === */
@@ -74,27 +75,27 @@
     color-scheme: light;
 
     /* 배경 */
-    --color-bg:         #f8f2e8;
-    --color-surface:    #fffdf7;
-    --color-surface-2:  #f0e8da;
+    --color-bg:         #f6f7f5;
+    --color-surface:    #ffffff;
+    --color-surface-2:  #edefeb;
 
     /* 보더 */
-    --color-border:       rgba(138, 90, 10, 0.22);
-    --color-border-hover: rgba(138, 90, 10, 0.5);
+    --color-border:       #dde1da;
+    --color-border-hover: rgba(27, 110, 67, 0.5);
 
     /* 브랜드 (동일 유지) */
-    --color-purple:     #8a5a0a;
-    --color-purple-dim: rgba(138, 90, 10, 0.12);
+    --color-purple:     #1b6e43;
+    --color-purple-dim: rgba(27, 110, 67, 0.12);
     --color-teal:       #2a6f38;
     --color-teal-dim:   rgba(42, 111, 56, 0.12);
-    --brand-soft:       rgba(138, 90, 10, 0.10);
-    --brand-strong:     rgba(138, 90, 10, 0.30);
-    --bg-blur:          rgba(248, 242, 232, 0.92);
+    --brand-soft:       rgba(27, 110, 67, 0.10);
+    --brand-strong:     rgba(27, 110, 67, 0.30);
+    --bg-blur:          rgba(246, 247, 245, 0.92);
 
     /* 텍스트 */
-    --color-text:       #1b1510;
-    --color-text-sub:   #5c4f3f;
-    --color-text-muted: #6e6252;
+    --color-text:       #161a16;
+    --color-text-sub:   #424a42;
+    --color-text-muted: #69726a;
 }
 
 /* === Reset === */
@@ -145,6 +146,7 @@ img, svg {
 }
 
 h1, h2, h3, h4 {
+    font-family: var(--font-head);
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.02em;
