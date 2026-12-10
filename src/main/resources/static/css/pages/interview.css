@@ -346,8 +346,8 @@
 }
 
 .interview-legend__item--review::before {
-  background: var(--color-teal-dim);
-  border-color: var(--color-teal);
+  background: var(--color-surface-2);
+  border-color: var(--color-text-muted);
 }
 
 .interview-legend__item--mock::before {
@@ -413,8 +413,8 @@
 }
 
 .interview-day--review {
-  background: var(--color-teal-dim);
-  border-color: var(--color-teal);
+  background: var(--color-surface-2);
+  border-color: var(--color-text-muted);
 }
 
 .interview-day--mock,
