@@ -260,7 +260,7 @@ def main() -> int:
             title = first(r'<h1 class="topic-hero__title">(.*?)</h1>', page)
             if is_error:
                 message = first(r'<pre class="errdict__message">(.*?)</pre>', page).splitlines()[0]
-                category = first(r'topic-hero__slug">errors · ([^<]*)', page)
+                category = first(r'topic-hero__slug">에러 사전 · ([^<]*)', page)
                 img = render("error", "에러 사전 · " + CATEGORIES.get(category, category), title, GREEN, message)
             else:
                 img = render("topic", names[group], title, accents[group])
