@@ -263,7 +263,7 @@
             + '검색 결과 <span>' + total + '</span>개 <a href="' + esc(form.getAttribute('action'))
             + '" class="topic-filter__reset" rel="nofollow">필터 초기화</a>';
         meta.appendChild(p);
-        [].forEach.call(meta.querySelectorAll('.topic-filter__tag'), function (chip) {
+        [].forEach.call(meta.querySelectorAll('a.topic-filter__tag'), function (chip) {
             var href = new URL(chip.getAttribute('href'), location.origin);
             var chipTag = href.searchParams.get('tag');
             chip.classList.toggle('is-active', (chipTag || null) === (tag || null));
