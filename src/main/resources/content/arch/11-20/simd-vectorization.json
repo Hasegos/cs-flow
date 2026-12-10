@@ -5,7 +5,7 @@
   "templateName": "simd-vectorization",
   "metaDescription": "SIMD(Single Instruction, Multiple Data)는 명령어 하나로 여러 데이터를 동시에 처리하는 방식이고, 벡터화는 반복문을 이런 명령으로 바꾸는 것입니다. 스칼라 연산과의 비교를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 14,
   "seq": 64,
   "tags": [

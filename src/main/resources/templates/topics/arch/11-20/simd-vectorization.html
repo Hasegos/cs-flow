@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">SIMD 벡터 연산</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -121,23 +123,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이득이 큰 곳은 규칙적인 데이터 배열입니다</strong> — 같은 연산을 많은 원소에 반복하는 이미지·오디오 처리와 행렬 계산이 대표적입니다. 원소를 하나씩 읽는 순서가 정해져 있고 원소끼리 서로 기다리지 않을수록 잘 맞습니다.</span>
+                            <span><strong>이득이 큰 곳은 규칙적인 데이터 배열입니다</strong>: 같은 연산을 많은 원소에 반복하는 이미지·오디오 처리와 행렬 계산이 대표적입니다. 원소를 하나씩 읽는 순서가 정해져 있고 원소끼리 서로 기다리지 않을수록 잘 맞습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이론상 상한은 레인 수입니다</strong> — 레인이 4개이면 덧셈 명령 수가 최대 4분의 1이 됩니다. 실제 실행 시간은 메모리에서 데이터를 가져오는 속도와 나머지 처리 때문에 이보다 덜 줄 수 있습니다. 데이터가 도착하지 않으면 연산 폭이 넓어도 기다립니다.</span>
+                            <span><strong>이론상 상한은 레인 수입니다</strong>: 레인이 4개이면 덧셈 명령 수가 최대 4분의 1이 됩니다. 실제 실행 시간은 메모리에서 데이터를 가져오는 속도와 나머지 처리 때문에 이보다 덜 줄 수 있습니다. 데이터가 도착하지 않으면 연산 폭이 넓어도 기다립니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>앞 결과를 뒤 반복이 읽으면 벡터화할 수 없습니다</strong> — a[i] = a[i - 1] + b[i]처럼 바로 앞 원소의 결과가 필요한 루프(루프 간 의존성)는 원소를 동시에 계산할 수 없습니다. 두 포인터가 같은 메모리를 가리킬 수 있는 경우에도 컴파일러는 안전하게 벡터화를 포기할 수 있습니다.</span>
+                            <span><strong>앞 결과를 뒤 반복이 읽으면 벡터화할 수 없습니다</strong>: a[i] = a[i - 1] + b[i]처럼 바로 앞 원소의 결과가 필요한 루프(루프 간 의존성)는 원소를 동시에 계산할 수 없습니다. 두 포인터가 같은 메모리를 가리킬 수 있는 경우에도 컴파일러는 안전하게 벡터화를 포기할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분기가 많거나 접근이 불규칙하면 불리합니다</strong> — 원소마다 처리 경로가 크게 다르거나 연속되지 않은 주소를 읽는 작업은 벡터 레지스터를 채우기 어렵습니다. 흩어진 주소를 한 번에 읽는 gather 명령이 있지만 연속된 메모리를 읽을 때만큼 효율적이라고 기대하기는 어렵습니다.</span>
+                            <span><strong>분기가 많거나 접근이 불규칙하면 불리합니다</strong>: 원소마다 처리 경로가 크게 다르거나 연속되지 않은 주소를 읽는 작업은 벡터 레지스터를 채우기 어렵습니다. 흩어진 주소를 한 번에 읽는 gather 명령이 있지만 연속된 메모리를 읽을 때만큼 효율적이라고 기대하기는 어렵습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 같은 연산을 많은 원소에 되풀이하는 일이 어떤 모양인지<br>② 스칼라 명령 하나가 다루는 데이터의 양<br>③ 벡터 레지스터의 레인이 무엇인지<br>④ 명령 수가 줄어도 시간이 같은 비율로 줄지 않는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 같은 연산을 많은 원소에 되풀이하는 일이 어떤 모양인지<br>② 스칼라 명령 하나가 다루는 데이터의 양<br>③ 벡터 레지스터의 레인이 무엇인지<br>④ 명령 수가 줄어도 시간이 같은 비율로 줄지 않는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -150,19 +152,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화의 8개 덧셈</strong> — 스칼라 방식은 덧셈 명령이 8개이고, 128비트 SIMD(float 4레인)는 8 ÷ 4 = 2개입니다. 같은 일을 하는 덧셈 명령이 4분의 1로 줄어듭니다.</span>
+                            <span><strong>이 시각화의 8개 덧셈</strong>: 스칼라 방식은 덧셈 명령이 8개이고, 128비트 SIMD(float 4레인)는 8 ÷ 4 = 2개입니다. 같은 일을 하는 덧셈 명령이 4분의 1로 줄어듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>float 1,024개를 더하는 경우</strong> — 128비트(4레인)는 1,024 ÷ 4 = 256개, 256비트(8레인)는 128개, 512비트(16레인)는 64개의 벡터 덧셈이 필요합니다. 스칼라는 1,024개입니다. 로드와 저장 명령은 계산에 넣지 않은 단순한 계산입니다.</span>
+                            <span><strong>float 1,024개를 더하는 경우</strong>: 128비트(4레인)는 1,024 ÷ 4 = 256개, 256비트(8레인)는 128개, 512비트(16레인)는 64개의 벡터 덧셈이 필요합니다. 스칼라는 1,024개입니다. 로드와 저장 명령은 계산에 넣지 않은 단순한 계산입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>작은 원소일수록 레인이 늘어납니다</strong> — 1920 × 1080 크기의 8비트 한 채널 이미지는 픽셀이 2,073,600개입니다. 128비트 레지스터에 8비트 값이 16개 들어가므로 2,073,600 ÷ 16 = 129,600번의 벡터 연산으로 한 번 훑을 수 있습니다.</span>
+                            <span><strong>작은 원소일수록 레인이 늘어납니다</strong>: 1920 × 1080 크기의 8비트 한 채널 이미지는 픽셀이 2,073,600개입니다. 128비트 레지스터에 8비트 값이 16개 들어가므로 2,073,600 ÷ 16 = 129,600번의 벡터 연산으로 한 번 훑을 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>나머지가 생기는 경우</strong> — 원소 10개를 4레인으로 처리하면 벡터 연산이 2번(원소 8개)이고, 남은 2개는 스칼라로 처리하면 2번이라 연산이 모두 4번입니다. 원소를 하나씩 처리하면 10번입니다.</span>
+                            <span><strong>나머지가 생기는 경우</strong>: 원소 10개를 4레인으로 처리하면 벡터 연산이 2번(원소 8개)이고, 남은 2개는 스칼라로 처리하면 2번이라 연산이 모두 4번입니다. 원소를 하나씩 처리하면 10번입니다.</span>
                         </div>
                     </div>
 
@@ -170,19 +172,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SIMD는 멀티스레딩과 같다</strong> — SIMD는 한 코어의 명령 하나가 여러 데이터를 다루는 방식이고, 멀티스레딩은 코어(또는 스레드)마다 따로 명령을 실행하는 방식입니다. 둘은 겹치지 않으며 함께 쓸 수 있습니다.</span>
+                            <span><strong>SIMD는 멀티스레딩과 같다</strong>: SIMD는 한 코어의 명령 하나가 여러 데이터를 다루는 방식이고, 멀티스레딩은 코어(또는 스레드)마다 따로 명령을 실행하는 방식입니다. 둘은 겹치지 않으며 함께 쓸 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>레인 수만큼 항상 빨라진다</strong> — 벡터화는 명령 수를 줄이지만 메모리에서 옮겨야 하는 데이터의 양은 그대로입니다. 그래서 메모리 대역폭이 병목인 작업은 레인 수만큼 빨라지지 않는 경우가 많고, 나머지 처리와 정렬되지 않은 데이터도 이득을 깎습니다.</span>
+                            <span><strong>레인 수만큼 항상 빨라진다</strong>: 벡터화는 명령 수를 줄이지만 메모리에서 옮겨야 하는 데이터의 양은 그대로입니다. 그래서 메모리 대역폭이 병목인 작업은 레인 수만큼 빨라지지 않는 경우가 많고, 나머지 처리와 정렬되지 않은 데이터도 이득을 깎습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컴파일러가 모든 루프를 알아서 벡터화한다</strong> — 컴파일러는 루프 간 의존성, 포인터 별칭, 복잡한 분기를 만나면 벡터화하지 못할 수 있습니다. 어떤 루프가 벡터화됐는지는 컴파일러가 주는 보고 옵션으로 확인합니다.</span>
+                            <span><strong>컴파일러가 모든 루프를 알아서 벡터화한다</strong>: 컴파일러는 루프 간 의존성, 포인터 별칭, 복잡한 분기를 만나면 벡터화하지 못할 수 있습니다. 어떤 루프가 벡터화됐는지는 컴파일러가 주는 보고 옵션으로 확인합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SIMD는 GPU에만 있는 개념이다</strong> — 일반 CPU에도 벡터 확장 명령이 있습니다. NVIDIA GPU는 스레드 32개 묶음(워프)이 한 번에 같은 명령을 실행하는 SIMT를 씁니다. SIMD와 비슷하지만 스레드마다 분기할 수 있고, 갈라지면 효율이 떨어집니다.</span>
+                            <span><strong>SIMD는 GPU에만 있는 개념이다</strong>: 일반 CPU에도 벡터 확장 명령이 있습니다. NVIDIA GPU는 스레드 32개 묶음(워프)이 한 번에 같은 명령을 실행하는 SIMT를 씁니다. SIMD와 비슷하지만 스레드마다 분기할 수 있고, 갈라지면 효율이 떨어집니다.</span>
                         </div>
                     </div>
 
@@ -192,19 +194,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컴파일러의 자동 벡터화</strong> — GCC 문서에 따르면 -ftree-vectorize는 루프 벡터화와 SLP 벡터화를 켭니다. 이 옵션은 -O3에서 켜지고, GCC 12부터는 -O2에서도 제한된 비용 모델(very-cheap)로 켜집니다. -fopt-info-vec 옵션으로 벡터화된 루프를 보고받을 수 있습니다.</span>
+                            <span><strong>컴파일러의 자동 벡터화</strong>: GCC 문서에 따르면 -ftree-vectorize는 루프 벡터화와 SLP 벡터화를 켭니다. 이 옵션은 -O3에서 켜지고, GCC 12부터는 -O2에서도 제한된 비용 모델(very-cheap)로 켜집니다. -fopt-info-vec 옵션으로 벡터화된 루프를 보고받을 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>NumPy</strong> — NumPy 문서는 일부 연산이 SIMD 명령으로 가속되며, 실행 중인 CPU가 지원하는 명령어 집합을 확인해 알맞은 구현을 고르는 구조를 설명합니다.</span>
+                            <span><strong>NumPy</strong>: NumPy 문서는 일부 연산이 SIMD 명령으로 가속되며, 실행 중인 CPU가 지원하는 명령어 집합을 확인해 알맞은 구현을 고르는 구조를 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자바 Vector API</strong> — OpenJDK의 JEP 448은 지원하는 CPU에서 최적의 벡터 명령으로 컴파일되도록 설계된 Vector API(jdk.incubator.vector)를 인큐베이터 모듈로 소개합니다.</span>
+                            <span><strong>자바 Vector API</strong>: OpenJDK의 JEP 448은 지원하는 CPU에서 최적의 벡터 명령으로 컴파일되도록 설계된 Vector API(jdk.incubator.vector)를 인큐베이터 모듈로 소개합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리와의 관계</strong> — 벡터 연산이 넓어질수록 데이터를 얼마나 빨리 공급하느냐가 중요해집니다. <a th:href="@{/arch/cache-memory}">캐시 메모리</a> 토픽에서 데이터가 가까이 있을 때와 아닐 때의 차이를 봅니다.</span>
+                            <span><strong>메모리와의 관계</strong>: 벡터 연산이 넓어질수록 데이터를 얼마나 빨리 공급하느냐가 중요해집니다. <a th:href="@{/arch/cache-memory}">캐시 메모리</a> 토픽에서 데이터가 가까이 있을 때와 아닐 때의 차이를 봅니다.</span>
                         </div>
                     </div>
 
@@ -212,23 +214,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/amdahls-law}">암달의 법칙</a> — 코드의 일부만 벡터화할 때 전체 성능 향상이 제한되는 이유를 봅니다.</span>
+                            <span><a th:href="@{/arch/amdahls-law}">암달의 법칙</a>: 코드의 일부만 벡터화할 때 전체 성능 향상이 제한되는 이유를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — 명령어를 겹쳐 실행하는 또 다른 병렬화 방식을 봅니다.</span>
+                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a>: 명령어를 겹쳐 실행하는 또 다른 병렬화 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a> — 독립된 명령어를 앞당겨 실행하는 명령어 수준 병렬성을 봅니다.</span>
+                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a>: 독립된 명령어를 앞당겨 실행하는 명령어 수준 병렬성을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 벡터 연산에 데이터를 공급하는 메모리 계층을 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: 벡터 연산에 데이터를 공급하는 메모리 계층을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cpu-components}">CPU 구성 요소</a> — 레지스터와 연산 장치가 어떻게 이루어지는지 봅니다.</span>
+                            <span><a th:href="@{/arch/cpu-components}">CPU 구성 요소</a>: 레지스터와 연산 장치가 어떻게 이루어지는지 봅니다.</span>
                         </div>
                     </div>
 
@@ -238,23 +240,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>GCC</strong> — <a href="https://gcc.gnu.org/projects/tree-ssa/vectorization.html" target="_blank" rel="noopener">Auto-vectorization in GCC</a>, <a href="https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html" target="_blank" rel="noopener">Options That Control Optimization — GCC documentation</a>, <a href="https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html" target="_blank" rel="noopener">GCC Developer Options(-fopt-info)</a>, <a href="https://gcc.gnu.org/gcc-12/changes.html" target="_blank" rel="noopener">GCC 12 Release Series Changes</a></span>
+                            <span><strong>GCC</strong>: <a href="https://gcc.gnu.org/projects/tree-ssa/vectorization.html" target="_blank" rel="noopener">Auto-vectorization in GCC</a>, <a href="https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html" target="_blank" rel="noopener">Options That Control Optimization — GCC documentation</a>, <a href="https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html" target="_blank" rel="noopener">GCC Developer Options(-fopt-info)</a>, <a href="https://gcc.gnu.org/gcc-12/changes.html" target="_blank" rel="noopener">GCC 12 Release Series Changes</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>명령어 집합 문서</strong> — <a href="https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html" target="_blank" rel="noopener">Intel Intrinsics Guide</a>, Arm Developer의 Neon · Scalable Vector Extensions 문서</span>
+                            <span><strong>명령어 집합 문서</strong>: <a href="https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html" target="_blank" rel="noopener">Intel Intrinsics Guide</a>, Arm Developer의 Neon · Scalable Vector Extensions 문서</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>NumPy · 자바 · GPU</strong> — <a href="https://numpy.org/doc/stable/reference/simd/index.html" target="_blank" rel="noopener">CPU/SIMD optimizations — NumPy documentation</a>, <a href="https://openjdk.org/jeps/448" target="_blank" rel="noopener">JEP 448: Vector API (Sixth Incubator)</a>, <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html" target="_blank" rel="noopener">CUDA C++ Programming Guide — NVIDIA</a></span>
+                            <span><strong>NumPy · 자바 · GPU</strong>: <a href="https://numpy.org/doc/stable/reference/simd/index.html" target="_blank" rel="noopener">CPU/SIMD optimizations — NumPy documentation</a>, <a href="https://openjdk.org/jeps/448" target="_blank" rel="noopener">JEP 448: Vector API (Sixth Incubator)</a>, <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html" target="_blank" rel="noopener">CUDA C++ Programming Guide — NVIDIA</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Flynn, "Very High-Speed Computing Systems", Proceedings of the IEEE 54(12), 1966</span>
+                            <span><strong>논문</strong>: Flynn, "Very High-Speed Computing Systems", Proceedings of the IEEE 54(12), 1966</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Hennessy, Patterson, "Computer Architecture: A Quantitative Approach", "Data-Level Parallelism in Vector, SIMD, and GPU Architectures" 장</span>
+                            <span><strong>교재</strong>: Hennessy, Patterson, "Computer Architecture: A Quantitative Approach", "Data-Level Parallelism in Vector, SIMD, and GPU Architectures" 장</span>
                         </div>
                     </div>
                 </div>
