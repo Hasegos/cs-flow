@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">모노토닉 스택</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 17</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">모노토닉 스택</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">단조 스택</h3>
                             <p class="overview-card__desc">바닥에서 맨 위로 갈수록 값이 한 방향으로만 변하는 스택입니다. 다음 큰 원소를 찾을 때는 값이 줄어드는 단조 감소 순서를 유지합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">꺼내며 답 확정</h3>
                             <p class="overview-card__desc">새 원소가 top보다 크면 top의 다음 큰 원소가 바로 그 새 원소로 정해집니다. 답이 정해진 원소는 스택에서 꺼내고 더 이상 보지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인덱스를 쌓는다</h3>
                             <p class="overview-card__desc">값 대신 인덱스를 넣으면 값은 배열에서 읽고, 거리나 너비 같은 위치 정보도 함께 얻습니다. 히스토그램과 주가 스팬이 이 정보를 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">다음 큰 원소</h3>
                             <p class="overview-card__desc">각 원소의 오른쪽에서 처음 나오는 더 큰 값입니다. 없으면 -1로 둡니다. 모노토닉 스택의 가장 기본적인 문제입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">상각 O(n)</h3>
                             <p class="overview-card__desc">while이 반복되어도 각 원소가 한 번 들어가고 최대 한 번 나오므로 전체 연산이 2n 이하입니다. 한 번의 반복이 길어도 n번 전체 비용을 n으로 나누면 원소당 상수 시간입니다(상각).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">경계 찾기</h3>
                             <p class="overview-card__desc">원소를 꺼낸 뒤 남은 top이 왼쪽에서 가장 가까운 더 큰(또는 더 작은) 원소입니다. 같은 값을 포함할지는 비교 조건에 따릅니다. 이 경계로 직사각형의 너비나 스팬 같은 범위를 계산합니다.</p>
                         </div>
@@ -285,7 +276,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

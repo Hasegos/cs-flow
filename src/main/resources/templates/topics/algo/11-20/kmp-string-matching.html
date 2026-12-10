@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">KMP 문자열 검색</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 14</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">KMP 문자열 검색</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">문자열 검색</h3>
                             <p class="overview-card__desc">텍스트 안에서 패턴과 같은 부분 문자열의 시작 위치를 찾는 문제입니다. 모든 일치 위치를 구하거나 처음 하나만 구하기도 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">접두사와 접미사</h3>
                             <p class="overview-card__desc">문자열의 앞쪽 일부가 접두사, 뒤쪽 일부가 접미사입니다. ABAB의 접두사 AB와 접미사 AB는 같고, 이 겹침이 KMP가 재사용하는 정보입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">실패 함수 π</h3>
                             <p class="overview-card__desc">π[i]는 패턴의 앞 i+1글자에서, 자기 자신을 제외하고 접두사이면서 접미사이기도 한 가장 긴 문자열의 길이입니다. 접두사 함수라고도 부릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">두 포인터 i와 j</h3>
                             <p class="overview-card__desc">i는 텍스트 위치, j는 지금까지 맞춘 패턴 글자 수입니다. 글자가 같으면 둘 다 전진하고, 다르면 j가 0보다 클 때 i는 두고 j만 π[j-1]로 줄이며 j가 0이면 i가 한 칸 전진합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">텍스트를 되돌리지 않음</h3>
                             <p class="overview-card__desc">텍스트 위치 i는 한 번도 뒤로 가지 않습니다. 이미 맞춘 글자의 정보는 j에 담겨 있어서 같은 글자를 처음부터 다시 확인하지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">겹치는 일치</h3>
                             <p class="overview-card__desc">패턴을 모두 맞추면 j를 π[m-1]로 줄여 이어갑니다. 그러면 AAA 안의 AA처럼 서로 겹치는 일치도 놓치지 않고 찾습니다.</p>
                         </div>
@@ -277,7 +268,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

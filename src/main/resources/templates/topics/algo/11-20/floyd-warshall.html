@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">플로이드-워셜</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 13</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">플로이드-워셜</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">모든 쌍 최단 경로</h3>
                             <p class="overview-card__desc">정점 쌍 (i, j) 전부에 대해 최단 거리를 구하는 문제(All-Pairs Shortest Path)입니다. 결과는 V × V 크기의 거리 행렬입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">경유지 k</h3>
                             <p class="overview-card__desc">경로 중간에 거치는 정점입니다. k 단계가 끝나면 경유지를 정점 1번부터 k번까지만 써서 구할 수 있는 최단 거리가 행렬에 들어 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">점화식</h3>
                             <p class="overview-card__desc">d[i][j] = min(d[i][j], d[i][k] + d[k][j])입니다. k를 거치는 쪽이 더 짧으면 그 값으로 바꿉니다. 이전 단계의 결과를 쌓아 가는 동적 계획법입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">삼중 반복문</h3>
                             <p class="overview-card__desc">경유지 k, 출발지 i, 도착지 j를 모두 도는 세 겹 반복문입니다. 바깥이 반드시 경유지 k여야 점화식이 성립합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">경로 복원</h3>
                             <p class="overview-card__desc">거리를 갱신할 때 next[i][j]도 함께 갱신해 두면, 거리 행렬만큼의 공간으로 모든 쌍의 실제 경로를 따라갈 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">음수 사이클 탐지</h3>
                             <p class="overview-card__desc">계산 후 대각선 d[i][i]가 0보다 작은 칸이 있으면 그래프에 음수 사이클이 있다는 신호입니다. 음수 간선 자체는 허용됩니다.</p>
                         </div>
@@ -281,7 +272,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">BFS / DFS</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">BFS / DFS</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">BFS — 큐(FIFO) 기반</h3>
                             <p class="overview-card__desc">먼저 발견한 노드를 먼저 방문합니다(First In First Out). 그래서 시작 노드와 가까운 노드부터 한 단계씩, 층(레벨) 단위로 넓게 퍼지며 탐색합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DFS — 스택(LIFO) 기반</h3>
                             <p class="overview-card__desc">가장 나중에 발견한 노드를 먼저 방문합니다(Last In First Out). 그래서 한 갈래를 끝까지 깊게 파고든 뒤에야 다른 갈래로 되돌아갑니다(백트래킹).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">같은 그래프, 다른 순서</h3>
                             <p class="overview-card__desc">그래프와 시작 노드가 완전히 같아도, 방문 대기열을 큐로 관리하는지 스택으로 관리하는지에 따라 두 번째 노드부터 방문 순서가 갈라지기 시작합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">시간복잡도는 동일</h3>
                             <p class="overview-card__desc">BFS와 DFS 모두 모든 노드와 간선을 한 번씩만 확인하므로 시간복잡도는 인접 리스트 기준 O(V+E)로 같습니다. 차이는 속도가 아니라 "방문 순서"에 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">언제 BFS를 쓰는가</h3>
                             <p class="overview-card__desc">시작 노드로부터 "가장 가까운" 경로나 최단 거리를 찾을 때 유리합니다. 층 단위로 퍼지기 때문에 간선 수 기준으로는 처음 도착한 경로가 곧 최단 경로입니다(간선마다 가중치가 다르면 해당하지 않습니다).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">언제 DFS를 쓰는가</h3>
                             <p class="overview-card__desc">한 갈래를 끝까지 따라가 봐야 하는 경우(백트래킹, 미로 탐색, 위상 정렬 등)에 유리합니다. 재귀 호출도 결국 함수 호출 스택을 쓰는 것이라 DFS와 원리가 같습니다.</p>
                         </div>
@@ -264,7 +255,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">위상 정렬</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">위상 정렬</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">위상 순서</h3>
                             <p class="overview-card__desc">모든 간선 u → v에서 u가 v보다 앞에 오는 정점의 나열입니다. 선후 관계가 없는 정점 쌍은 어느 쪽이 먼저 와도 되므로 올바른 순서가 여러 개일 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DAG</h3>
                             <p class="overview-card__desc">방향이 있고 사이클이 없는 그래프(Directed Acyclic Graph)입니다. 위상 순서가 존재하는 것과 DAG라는 것은 서로 필요충분조건입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">진입 차수</h3>
                             <p class="overview-card__desc">정점으로 들어오는 간선의 수입니다. 진입 차수가 0이면 먼저 끝내야 할 선행 정점이 없다는 뜻이라 지금 바로 처리할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Kahn 알고리즘</h3>
                             <p class="overview-card__desc">진입 차수가 0인 정점을 큐에서 꺼내 결과에 넣고, 나가는 간선을 지워 이웃의 진입 차수를 줄입니다. 0이 된 이웃을 큐에 넣는 일을 큐가 빌 때까지 반복합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DFS 방식</h3>
                             <p class="overview-card__desc">깊이 우선 탐색에서 정점의 탐색이 끝나는 순서를 기록하고 마지막에 뒤집습니다. DAG에서는 간선 u → v에서 v가 u보다 먼저 끝나기 때문에 뒤집으면 u가 앞에 옵니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">사이클 탐지</h3>
                             <p class="overview-card__desc">Kahn 알고리즘은 결과의 정점 수가 전체보다 적으면, DFS 방식은 탐색 중인 정점으로 되돌아오는 간선을 만나면 사이클이 있다고 판단합니다.</p>
                         </div>
@@ -292,7 +283,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

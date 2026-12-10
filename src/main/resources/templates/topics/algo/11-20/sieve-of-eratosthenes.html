@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">에라토스테네스의 체</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 18</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">에라토스테네스의 체</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">배수 지우기</h3>
                             <p class="overview-card__desc">2부터 지워지지 않은 가장 작은 수를 소수로 확정하고, 그 수의 배수를 모두 지웁니다. 이를 반복하면 남은 수가 소수입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">p²부터 시작</h3>
                             <p class="overview-card__desc">p × k에서 k가 p보다 작으면 k의 소인수가 이미 그 배수를 지웠습니다. 그래서 p의 배수는 p × p부터 지우면 충분합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">√n까지만</h3>
                             <p class="overview-card__desc">합성수는 자신의 제곱근 이하의 소인수를 가집니다. 그래서 p × p가 n 이하인 소수 p까지만 처리하면 n 이하의 합성수가 모두 지워집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">소수 표 한 번에</h3>
                             <p class="overview-card__desc">한 수의 소수 여부가 아니라 n 이하 모든 수의 소수 여부를 배열로 얻습니다. 이후 판정은 배열을 읽는 O(1)입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">O(n log log n)</h3>
                             <p class="overview-card__desc">소수 p마다 약 n/p칸을 지우고, 소수의 역수의 합이 log log n처럼 아주 천천히 자라므로 전체가 n log log n에 가깝습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">공간 O(n)</h3>
                             <p class="overview-card__desc">n + 1칸의 배열이 필요합니다. n이 매우 크면 비트 하나에 수 하나를 담거나 구간을 나눠 처리해 메모리를 줄입니다.</p>
                         </div>
@@ -280,7 +271,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

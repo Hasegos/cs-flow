@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">투 포인터 / 슬라이딩 윈도우</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 10</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">투 포인터 / 슬라이딩 윈도우</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">투 포인터</h3>
                             <p class="overview-card__desc">정렬된 배열의 양 끝에서 포인터 두 개가 서로를 향해 이동합니다. 합이 목표보다 작으면 왼쪽을, 크면 오른쪽을 움직여 원하는 조건에 맞춰갑니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">슬라이딩 윈도우</h3>
                             <p class="overview-card__desc">배열 위를 이동하는 "창(window)"을 유지합니다. 오른쪽 끝을 늘려 조건을 만족시키고, 만족하는 동안 왼쪽 끝을 줄여 더 나은 답(더 짧은 구간 등)을 찾습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">왜 정렬이 필요한가 (투 포인터)</h3>
                             <p class="overview-card__desc">배열이 정렬되어 있어야 "합이 작으면 왼쪽을 옮긴다"는 판단이 성립합니다. 정렬되어 있지 않다면 이 판단 자체가 의미를 잃습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">왜 O(n)인가</h3>
                             <p class="overview-card__desc">두 기법 모두 각 포인터가 배열을 한 번씩만 훑고, 각자 한 방향으로만 움직이며 뒤로 가지 않습니다. 그래서 전체 이동 횟수가 최대 2n(또는 n)번으로 제한됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">언제 투 포인터, 언제 슬라이딩 윈도우</h3>
                             <p class="overview-card__desc">"정렬된 배열에서 두 값의 관계"를 다루면 투 포인터, "연속된 구간(부분 배열/부분 문자열)의 합이나 길이"를 다루면 슬라이딩 윈도우인 경우가 많습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">완전탐색과의 차이</h3>
                             <p class="overview-card__desc">모든 쌍이나 모든 구간을 다 확인하면 O(n²)이 걸립니다. 두 포인터가 "필요 없는 경우의 수"를 아예 건너뛰어 버려서, 확인하는 횟수 자체를 줄이는 것이 핵심입니다.</p>
                         </div>
@@ -252,7 +243,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

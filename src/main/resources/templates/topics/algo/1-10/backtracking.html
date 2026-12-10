@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">백트래킹</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 08</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">백트래킹</h1>
 
                 <div class="topic-tags">
@@ -87,32 +84,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">N-Queens 문제</h3>
                             <p class="overview-card__desc">N×N 체스판에 퀸 N개를 서로 공격하지 못하게(같은 행·열·대각선에 있지 않게) 배치하는 문제입니다. 이 시각화는 4×4 보드, 4개의 퀸으로 진행합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">한 행씩 채워나가기</h3>
                             <p class="overview-card__desc">각 행에 퀸을 하나씩, 왼쪽 열부터 순서대로 시도합니다. 이전 행의 퀸들과 충돌하지 않는 첫 번째 열을 찾으면 그 자리에 놓고 다음 행으로 넘어갑니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">가지치기(Pruning)</h3>
                             <p class="overview-card__desc">어떤 행에서 안전한 열이 하나도 없으면, 그 아래로는 답이 나올 수 없다는 뜻입니다. 더 내려가지 않고 즉시 포기하는 것이 가지치기이며, 이것이 완전탐색보다 백트래킹이 빠른 이유입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">되돌아가기(Backtrack)</h3>
                             <p class="overview-card__desc">막히면 방금 놓은 퀸을 치우고 이전 행으로 돌아가, 그 행에서 아직 시도하지 않은 다음 열을 시도합니다. 이전 행의 열도 다 시도했다면 한 단계 더 위로 돌아갑니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">탐색 트리</h3>
                             <p class="overview-card__desc">각 시도를 노드로, 다음 행으로의 진행을 간선으로 그리면 탐색 전체가 나무 모양이 됩니다. 막다른 가지는 잘려나가고(가지치기), 해로 이어지는 가지만 뿌리부터 끝까지 살아남습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">완전탐색과의 차이</h3>
                             <p class="overview-card__desc">모든 배치(4⁴=256가지)를 다 확인하는 대신, 충돌이 확인되는 즉시 그 갈래를 포기하므로 실제로 확인하는 경우의 수가 훨씬 적습니다. 이 시각화에서는 22개의 탐색 노드만으로 모든 해를 찾습니다.</p>
                         </div>
@@ -251,7 +242,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
