@@ -104,7 +104,7 @@
                     <a th:each="topic, stat : ${topics}"
                        th:href="@{/{subjectSlug}/{topicSlug}(subjectSlug=${subject.slug}, topicSlug=${topic.slug})}"
                        class="topic-card"
-                       th:attr="data-tags=${#strings.listJoin(topic.tags.![tag], '|')}"
+                       th:attr="data-tags=${#strings.listJoin(topic.tags.![tag], '|')},data-terms=${#strings.listJoin(topic.searchTerms, '|')}"
                        th:style="'--card-index: ' + ${stat.index}">
 
                         <div class="topic-card__number">

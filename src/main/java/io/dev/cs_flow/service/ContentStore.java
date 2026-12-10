@@ -77,6 +77,7 @@ public class ContentStore {
             }
             TopicInfo info = new TopicInfo(t.slug(), t.title(), t.seoTitle(), t.templateName(), t.metaDescription(),
                     allSubjects.get(t.subject()), t.tags().stream().map(TopicTagView::new).toList(),
+                    t.searchTerms() == null ? List.of() : List.copyOf(t.searchTerms()),
                     t.visual(), t.updatedOn(), t.order(), t.seq(), 0, 0);
             visible.add(info);
             topicBySlug.put(t.slug(), info);
