@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">투 포인터 / 슬라이딩 윈도우</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -113,19 +115,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>포인터가 뒤로 가지 않는 이유</strong> — 투 포인터에서 왼쪽 포인터를 한 번 오른쪽으로 옮겼다면, 그 이전 위치로 되돌아갈 필요가 없습니다(정렬되어 있으면 그 쪽 값으로는 더 이상 답을 만들 수 없기 때문입니다). 이 "뒤로 가지 않음"이 O(n)을 보장합니다.</span>
+                            <span><strong>포인터가 뒤로 가지 않는 이유</strong>: 투 포인터에서 왼쪽 포인터를 한 번 오른쪽으로 옮겼다면, 그 이전 위치로 되돌아갈 필요가 없습니다(정렬되어 있으면 그 쪽 값으로는 더 이상 답을 만들 수 없기 때문입니다). 이 "뒤로 가지 않음"이 O(n)을 보장합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>슬라이딩 윈도우의 두 단계</strong> — "늘리기"(오른쪽 확장, 조건을 만족시키기 위해)와 "줄이기"(왼쪽 축소, 더 나은 답을 찾기 위해)를 구분해서 보면 헷갈리지 않습니다.</span>
+                            <span><strong>슬라이딩 윈도우의 두 단계</strong>: "늘리기"(오른쪽 확장, 조건을 만족시키기 위해)와 "줄이기"(왼쪽 축소, 더 나은 답을 찾기 위해)를 구분해서 보면 헷갈리지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>같은 인덱스가 여러 번 등장해도 O(n)인 이유</strong> — 슬라이딩 윈도우에서 왼쪽·오른쪽 포인터 각각은 배열 전체에서 최대 n번만 움직입니다. 안쪽에 while문이 있어도 전체 이동 횟수를 더하면 O(n) + O(n) = O(n)입니다.</span>
+                            <span><strong>같은 인덱스가 여러 번 등장해도 O(n)인 이유</strong>: 슬라이딩 윈도우에서 왼쪽·오른쪽 포인터 각각은 배열 전체에서 최대 n번만 움직입니다. 안쪽에 while문이 있어도 전체 이동 횟수를 더하면 O(n) + O(n) = O(n)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 정렬된 배열의 양 끝에서 시작한다<br>② 두 값의 합에 따라 이동할 포인터를 고른다<br>③ 목표 합을 찾거나 탐색을 끝낸다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 정렬된 배열의 양 끝에서 시작한다<br>② 두 값의 합에 따라 이동할 포인터를 고른다<br>③ 목표 합을 찾거나 탐색을 끝낸다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -139,11 +141,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>n = 100,000일 때 쌍 비교 횟수</strong> — 모든 쌍을 확인하면 n(n − 1) / 2 = 4,999,950,000번(약 50억 번)입니다. 양 끝에서 좁혀 오는 투 포인터는 두 포인터의 이동 횟수를 더해 최대 n − 1 = 99,999번이면 끝납니다.</span>
+                            <span><strong>n = 100,000일 때 쌍 비교 횟수</strong>: 모든 쌍을 확인하면 n(n − 1) / 2 = 4,999,950,000번(약 50억 번)입니다. 양 끝에서 좁혀 오는 투 포인터는 두 포인터의 이동 횟수를 더해 최대 n − 1 = 99,999번이면 끝납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>슬라이딩 윈도우의 이동 횟수</strong> — 오른쪽 포인터가 최대 n번, 왼쪽 포인터가 최대 n번 움직이므로 전체 이동은 최대 2n번입니다. 안쪽에 while이 있어도 합은 O(n)입니다.</span>
+                            <span><strong>슬라이딩 윈도우의 이동 횟수</strong>: 오른쪽 포인터가 최대 n번, 왼쪽 포인터가 최대 n번 움직이므로 전체 이동은 최대 2n번입니다. 안쪽에 while이 있어도 합은 O(n)입니다.</span>
                         </div>
                     </div>
 
@@ -151,19 +153,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>정렬 안 된 배열에도 양 끝 투 포인터를 쓸 수 있다</strong> — '합이 작으면 왼쪽을 옮긴다'는 판단은 정렬을 전제로 합니다. 정렬되지 않았다면 먼저 정렬해야 하고, 그 비용 O(n log n)이 전체 시간에 더해집니다.</span>
+                            <span><strong>정렬 안 된 배열에도 양 끝 투 포인터를 쓸 수 있다</strong>: '합이 작으면 왼쪽을 옮긴다'는 판단은 정렬을 전제로 합니다. 정렬되지 않았다면 먼저 정렬해야 하고, 그 비용 O(n log n)이 전체 시간에 더해집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>슬라이딩 윈도우는 어떤 값에서도 쓸 수 있다</strong> — '합이 S 이상인 가장 짧은 구간'처럼 구간을 늘리면 합이 커지고 줄이면 작아지는 단조성이 필요합니다. 음수가 섞이면 구간을 늘려도 합이 줄 수 있어 '넘으면 왼쪽을 줄인다'는 판단이 깨집니다. 예를 들어 [1, −1, 5]에서 합이 5 이상인 가장 짧은 구간은 [5](길이 1)인데, 같은 방식은 길이 3을 답으로 냅니다.</span>
+                            <span><strong>슬라이딩 윈도우는 어떤 값에서도 쓸 수 있다</strong>: '합이 S 이상인 가장 짧은 구간'처럼 구간을 늘리면 합이 커지고 줄이면 작아지는 단조성이 필요합니다. 음수가 섞이면 구간을 늘려도 합이 줄 수 있어 '넘으면 왼쪽을 줄인다'는 판단이 깨집니다. 예를 들어 [1, −1, 5]에서 합이 5 이상인 가장 짧은 구간은 [5](길이 1)인데, 같은 방식은 길이 3을 답으로 냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>투 포인터는 항상 양 끝에서 마주 보고 움직인다</strong> — 두 포인터가 같은 방향으로 움직이는 경우도 있습니다. 슬라이딩 윈도우와 연결 리스트의 빠른·느린 포인터가 그렇습니다.</span>
+                            <span><strong>투 포인터는 항상 양 끝에서 마주 보고 움직인다</strong>: 두 포인터가 같은 방향으로 움직이는 경우도 있습니다. 슬라이딩 윈도우와 연결 리스트의 빠른·느린 포인터가 그렇습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TCP의 슬라이딩 윈도우와 같은 개념이다</strong> — 시퀀스 번호 구간이 앞으로 밀려 가는 모양은 닮았지만 목적이 다릅니다. TCP의 윈도우는 수신 측이 받을 수 있는 양을 알려 송신량을 제한하는 흐름 제어 장치입니다(송신량은 혼잡 제어의 혼잡 윈도우로도 제한됩니다).</span>
+                            <span><strong>TCP의 슬라이딩 윈도우와 같은 개념이다</strong>: 시퀀스 번호 구간이 앞으로 밀려 가는 모양은 닮았지만 목적이 다릅니다. TCP의 윈도우는 수신 측이 받을 수 있는 양을 알려 송신량을 제한하는 흐름 제어 장치입니다(송신량은 혼잡 제어의 혼잡 윈도우로도 제한됩니다).</span>
                         </div>
                     </div>
 
@@ -173,15 +175,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>병합 정렬의 병합 단계</strong> — 정렬된 두 배열을 합칠 때 각 배열에 포인터를 하나씩 두고 작은 값을 먼저 꺼내는 방식이 투 포인터와 같은 구조입니다.</span>
+                            <span><strong>병합 정렬의 병합 단계</strong>: 정렬된 두 배열을 합칠 때 각 배열에 포인터를 하나씩 두고 작은 값을 먼저 꺼내는 방식이 투 포인터와 같은 구조입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이터베이스의 병합 조인</strong> — PostgreSQL 문서는 병합 조인이 두 입력을 조인 키로 정렬한 뒤 두 입력을 나란히 훑으며 짝을 찾는다고 설명합니다.</span>
+                            <span><strong>데이터베이스의 병합 조인</strong>: PostgreSQL 문서는 병합 조인이 두 입력을 조인 키로 정렬한 뒤 두 입력을 나란히 훑으며 짝을 찾는다고 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TCP 흐름 제어와의 구분</strong> — TCP의 윈도우는 알고리즘 기법이 아니라 프로토콜 규칙이고, 이 토픽의 슬라이딩 윈도우와는 다른 개념입니다.</span>
+                            <span><strong>TCP 흐름 제어와의 구분</strong>: TCP의 윈도우는 알고리즘 기법이 아니라 프로토콜 규칙이고, 이 토픽의 슬라이딩 윈도우와는 다른 개념입니다.</span>
                         </div>
                     </div>
 
@@ -189,23 +191,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a> — 정렬된 배열을 다루는 다른 접근을 비교합니다.</span>
+                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a>: 정렬된 배열을 다루는 다른 접근을 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/complexity}">시간·공간 복잡도</a> — 이중 반복문 O(n²)이 O(n)으로 줄어드는 이유를 복잡도로 봅니다.</span>
+                            <span><a th:href="@{/algo/complexity}">시간·공간 복잡도</a>: 이중 반복문 O(n²)이 O(n)으로 줄어드는 이유를 복잡도로 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/sort-compare}">정렬 비교</a> — 투 포인터 전에 필요한 정렬 알고리즘을 봅니다.</span>
+                            <span><a th:href="@{/algo/sort-compare}">정렬 비교</a>: 투 포인터 전에 필요한 정렬 알고리즘을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/array-linkedlist}">배열과 연결 리스트</a> — 포인터를 인덱스처럼 쓸 수 있는 배열 구조를 봅니다.</span>
+                            <span><a th:href="@{/ds/array-linkedlist}">배열과 연결 리스트</a>: 포인터를 인덱스처럼 쓸 수 있는 배열 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/kmp-string-matching}">KMP 문자열 검색</a> — 이미 맞춰 본 글자를 다시 비교하지 않고 패턴을 찾는 방법을 봅니다.</span>
+                            <span><a th:href="@{/algo/kmp-string-matching}">KMP 문자열 검색</a>: 이미 맞춰 본 글자를 다시 비교하지 않고 패턴을 찾는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -215,11 +217,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>병합 조인</strong> — <a href="https://www.postgresql.org/docs/current/planner-optimizer.html" target="_blank" rel="noopener">Planner/Optimizer — PostgreSQL Documentation</a></span>
+                            <span><strong>병합 조인</strong>: <a href="https://www.postgresql.org/docs/current/planner-optimizer.html" target="_blank" rel="noopener">Planner/Optimizer — PostgreSQL Documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TCP 윈도우</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9293" target="_blank" rel="noopener">RFC 9293 — Transmission Control Protocol (TCP)</a></span>
+                            <span><strong>TCP 윈도우</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9293" target="_blank" rel="noopener">RFC 9293 — Transmission Control Protocol (TCP)</a></span>
                         </div>
                     </div>
                 </div>

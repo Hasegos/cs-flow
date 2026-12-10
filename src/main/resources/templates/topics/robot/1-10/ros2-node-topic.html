@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">ROS2 노드와 토픽(발행·구독)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>노드를 작게 나누는 것이 ROS의 기본 설계입니다</strong> — 기능마다 노드를 분리하면 센서나 알고리즘을 갈아 끼우고 노드 하나만 따로 시험하기 쉽습니다.</span>
+                            <span><strong>노드를 작게 나누는 것이 ROS의 기본 설계입니다</strong>: 기능마다 노드를 분리하면 센서나 알고리즘을 갈아 끼우고 노드 하나만 따로 시험하기 쉽습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>토픽은 발행자와 구독자를 느슨하게 연결합니다</strong> — 서로를 직접 알 필요가 없고 응답도 없어서, 구독자를 추가하거나 빼도 발행자 코드는 바뀌지 않습니다.</span>
+                            <span><strong>토픽은 발행자와 구독자를 느슨하게 연결합니다</strong>: 서로를 직접 알 필요가 없고 응답도 없어서, 구독자를 추가하거나 빼도 발행자 코드는 바뀌지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>연결 조건은 이름과 타입, 그리고 QoS 호환입니다</strong> — 이름이 같아도 메시지 타입이 다르면 연결되지 않습니다. QoS는 다음 토픽(DDS QoS)에서 자세히 봅니다.</span>
+                            <span><strong>연결 조건은 이름과 타입, 그리고 QoS 호환입니다</strong>: 이름이 같아도 메시지 타입이 다르면 연결되지 않습니다. QoS는 다음 토픽(DDS QoS)에서 자세히 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>토픽은 연속 데이터에, 요청과 응답은 서비스와 액션에</strong> — 센서 스트림 같은 흐름은 토픽으로, 한 번 요청하고 결과를 받는 일은 서비스나 액션으로 나눕니다.</span>
+                            <span><strong>토픽은 연속 데이터에, 요청과 응답은 서비스와 액션에</strong>: 센서 스트림 같은 흐름은 토픽으로, 한 번 요청하고 결과를 받는 일은 서비스나 액션으로 나눕니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 같은 이름 · 타입 · QoS 로 만든 발행자와 구독자를 DDS 디스커버리가 잇는 방식<br>② 발행한 메시지가 구독자 콜백으로 전달되는 흐름<br>③ 구독자가 느릴 때 큐가 손실을 정하는 방식<br>④ 한 토픽에 여러 노드가 붙어도 타입이 맞아야 연결된다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 같은 이름 · 타입 · QoS 로 만든 발행자와 구독자를 DDS 디스커버리가 잇는 방식<br>② 발행한 메시지가 구독자 콜백으로 전달되는 흐름<br>③ 구독자가 느릴 때 큐가 손실을 정하는 방식<br>④ 한 토픽에 여러 노드가 붙어도 타입이 맞아야 연결된다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -143,19 +145,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 튜토리얼의 발행 주기</strong> — 기본 발행자 예제는 타이머를 0.5초로 두어 초당 2번 메시지를 발행하고, create_publisher의 큐 크기는 10입니다.</span>
+                            <span><strong>공식 튜토리얼의 발행 주기</strong>: 기본 발행자 예제는 타이머를 0.5초로 두어 초당 2번 메시지를 발행하고, create_publisher의 큐 크기는 10입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기본 설정의 노드가 만드는 토픽</strong> — 기본 설정의 노드는 /parameter_events와 /rosout 토픽을 만들어 ros2 topic list에 보입니다(노드 옵션으로 끌 수 있음). 각각 파라미터 변경 알림과 로그 메시지를 나르는 토픽입니다.</span>
+                            <span><strong>기본 설정의 노드가 만드는 토픽</strong>: 기본 설정의 노드는 /parameter_events와 /rosout 토픽을 만들어 ros2 topic list에 보입니다(노드 옵션으로 끌 수 있음). 각각 파라미터 변경 알림과 로그 메시지를 나르는 토픽입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>도메인 ID</strong> — 같은 네트워크에서 서로 다른 로봇 시스템이 섞이지 않게 ROS_DOMAIN_ID 환경 변수로 구분하며 기본값은 0입니다. 같은 도메인 ID의 노드끼리만 서로를 발견합니다. 공식 문서는 0부터 101까지를 안전한 범위로 안내하며, 이는 Linux 기본 포트 범위 기준이고 macOS와 Windows는 0~166까지입니다.</span>
+                            <span><strong>도메인 ID</strong>: 같은 네트워크에서 서로 다른 로봇 시스템이 섞이지 않게 ROS_DOMAIN_ID 환경 변수로 구분하며 기본값은 0입니다. 같은 도메인 ID의 노드끼리만 서로를 발견합니다. 공식 문서는 0부터 101까지를 안전한 범위로 안내하며, 이는 Linux 기본 포트 범위 기준이고 macOS와 Windows는 0~166까지입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>큐 손실 계산</strong> — 큐 크기가 3인 구독자에 메시지가 5개 연달아 도착하고 콜백이 그동안 하나도 꺼내지 못하면 오래된 2개(1번, 2번)가 버려지고 3, 4, 5번만 남습니다.</span>
+                            <span><strong>큐 손실 계산</strong>: 큐 크기가 3인 구독자에 메시지가 5개 연달아 도착하고 콜백이 그동안 하나도 꺼내지 못하면 오래된 2개(1번, 2번)가 버려지고 3, 4, 5번만 남습니다.</span>
                         </div>
                     </div>
 
@@ -163,19 +165,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ROS는 로봇용 운영체제다</strong> — 리눅스 같은 운영체제 위에서 도는 미들웨어와 라이브러리, 도구의 모음입니다. 이름에 운영체제가 들어 있을 뿐입니다.</span>
+                            <span><strong>ROS는 로봇용 운영체제다</strong>: 리눅스 같은 운영체제 위에서 도는 미들웨어와 라이브러리, 도구의 모음입니다. 이름에 운영체제가 들어 있을 뿐입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>토픽은 요청에 대한 응답을 준다</strong> — 토픽은 한 방향 데이터 흐름이라 응답이 없습니다. 결과가 필요한 호출은 서비스나 액션입니다.</span>
+                            <span><strong>토픽은 요청에 대한 응답을 준다</strong>: 토픽은 한 방향 데이터 흐름이라 응답이 없습니다. 결과가 필요한 호출은 서비스나 액션입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이름만 같으면 반드시 연결된다</strong> — 메시지 타입이 같아야 하고 QoS 설정도 호환돼야 합니다. 맞지 않으면 연결이 만들어지지 않아 데이터가 오지 않습니다. rclcpp는 기본으로 경고 로그를 남기지만 rclpy는 이벤트 콜백을 직접 달기 전에는 아무 표시가 없을 수 있습니다.</span>
+                            <span><strong>이름만 같으면 반드시 연결된다</strong>: 메시지 타입이 같아야 하고 QoS 설정도 호환돼야 합니다. 맞지 않으면 연결이 만들어지지 않아 데이터가 오지 않습니다. rclcpp는 기본으로 경고 로그를 남기지만 rclpy는 이벤트 콜백을 직접 달기 전에는 아무 표시가 없을 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구독을 시작하면 지난 메시지도 받는다</strong> — 기본 설정에서는 구독이 연결된 이후에 발행된 메시지만 받습니다. 지난 값을 받으려면 발행자와 구독자 모두 QoS의 내구성(durability)을 Transient Local로 설정해야 합니다.</span>
+                            <span><strong>구독을 시작하면 지난 메시지도 받는다</strong>: 기본 설정에서는 구독이 연결된 이후에 발행된 메시지만 받습니다. 지난 값을 받으려면 발행자와 구독자 모두 QoS의 내구성(durability)을 Transient Local로 설정해야 합니다.</span>
                         </div>
                     </div>
 
@@ -185,19 +187,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>turtlesim 튜토리얼</strong> — 공식 입문 예제에서 키보드 조종 노드가 /turtle1/cmd_vel 토픽에 geometry_msgs/msg/Twist 메시지를 발행하고, 거북이 노드가 구독해 움직입니다.</span>
+                            <span><strong>turtlesim 튜토리얼</strong>: 공식 입문 예제에서 키보드 조종 노드가 /turtle1/cmd_vel 토픽에 geometry_msgs/msg/Twist 메시지를 발행하고, 거북이 노드가 구독해 움직입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자율주행 스택</strong> — Nav2 같은 내비게이션 프레임워크는 기본 설정에서 /scan(라이다), /odom(주행 거리), /cmd_vel(속도 명령) 같은 토픽으로 센서, 위치 추정, 경로 계획, 모터 제어 노드를 이어 붙입니다.</span>
+                            <span><strong>자율주행 스택</strong>: Nav2 같은 내비게이션 프레임워크는 기본 설정에서 /scan(라이다), /odom(주행 거리), /cmd_vel(속도 명령) 같은 토픽으로 센서, 위치 추정, 경로 계획, 모터 제어 노드를 이어 붙입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>rosbag2</strong> — ros2 bag record로 토픽의 메시지를 파일에 기록하고 나중에 재생해, 실제 로봇 없이 같은 센서 데이터로 알고리즘을 시험합니다.</span>
+                            <span><strong>rosbag2</strong>: ros2 bag record로 토픽의 메시지를 파일에 기록하고 나중에 재생해, 실제 로봇 없이 같은 센서 데이터로 알고리즘을 시험합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ros2 CLI와 rqt</strong> — ros2 node list, ros2 topic list · echo · info · hz로 실행 중인 그래프를 조사하고, rqt_graph로 노드와 토픽의 연결을 그림으로 볼 수 있습니다.</span>
+                            <span><strong>ros2 CLI와 rqt</strong>: ros2 node list, ros2 topic list · echo · info · hz로 실행 중인 그래프를 조사하고, rqt_graph로 노드와 토픽의 연결을 그림으로 볼 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -205,23 +207,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/multicast-broadcast}">멀티캐스트 · 브로드캐스트</a> — 노드가 서로를 찾는 디스커버리가 쓰는 네트워크 전송 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/multicast-broadcast}">멀티캐스트 · 브로드캐스트</a>: 노드가 서로를 찾는 디스커버리가 쓰는 네트워크 전송 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-ip}">TCP/IP 4계층</a> — DDS 통신이 올라가는 인터넷 프로토콜의 구조를 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-ip}">TCP/IP 4계층</a>: DDS 통신이 올라가는 인터넷 프로토콜의 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — 노드는 보통 프로세스로 실행하지만 한 프로세스에 여러 노드를 넣을 수도 있습니다. 그 바탕이 되는 프로세스를 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: 노드는 보통 프로세스로 실행하지만 한 프로세스에 여러 노드를 넣을 수도 있습니다. 그 바탕이 되는 프로세스를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/robot/ros2-service-action}">ROS2 서비스 vs 액션</a> — 토픽과 달리 요청 · 응답으로 동작하는 통신 방식을 봅니다.</span>
+                            <span><a th:href="@{/robot/ros2-service-action}">ROS2 서비스 vs 액션</a>: 토픽과 달리 요청 · 응답으로 동작하는 통신 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/robot/dds-qos}">DDS QoS</a> — 발행자와 구독자의 연결 조건이 되는 통신 품질 설정을 봅니다.</span>
+                            <span><a th:href="@{/robot/dds-qos}">DDS QoS</a>: 발행자와 구독자의 연결 조건이 되는 통신 품질 설정을 봅니다.</span>
                         </div>
                     </div>
 
@@ -231,15 +233,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ROS 2 공식 문서</strong> — <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html" target="_blank" rel="noopener">Nodes</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html" target="_blank" rel="noopener">Topics</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html" target="_blank" rel="noopener">Domain ID</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Discovery.html" target="_blank" rel="noopener">Discovery</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html" target="_blank" rel="noopener">Quality of Service</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html" target="_blank" rel="noopener">Executors</a></span>
+                            <span><strong>ROS 2 공식 문서</strong>: <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Nodes.html" target="_blank" rel="noopener">Nodes</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Topics.html" target="_blank" rel="noopener">Topics</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html" target="_blank" rel="noopener">Domain ID</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Discovery.html" target="_blank" rel="noopener">Discovery</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html" target="_blank" rel="noopener">Quality of Service</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html" target="_blank" rel="noopener">Executors</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>설계 문서</strong> — <a href="https://github.com/ros2/design/blob/gh-pages/articles/010_why_ros2.md" target="_blank" rel="noopener">Why ROS 2?</a>, <a href="https://www.ros.org/reps/rep-2000.html" target="_blank" rel="noopener">REP 2000 (배포판과 LTS)</a></span>
+                            <span><strong>설계 문서</strong>: <a href="https://github.com/ros2/design/blob/gh-pages/articles/010_why_ros2.md" target="_blank" rel="noopener">Why ROS 2?</a>, <a href="https://www.ros.org/reps/rep-2000.html" target="_blank" rel="noopener">REP 2000 (배포판과 LTS)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>튜토리얼</strong> — <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html" target="_blank" rel="noopener">Writing a simple publisher and subscriber (Python)</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html" target="_blank" rel="noopener">Understanding topics</a></span>
+                            <span><strong>튜토리얼</strong>: <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html" target="_blank" rel="noopener">Writing a simple publisher and subscriber (Python)</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html" target="_blank" rel="noopener">Understanding topics</a></span>
                         </div>
                     </div>
                 </div>

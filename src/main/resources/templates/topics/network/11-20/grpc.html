@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">gRPC 통신</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스키마 우선입니다</strong> — 호출과 데이터 구조를 .proto로 먼저 정의하고 코드를 생성하므로, 서버와 클라이언트의 계약이 파일 하나로 고정되고 언어가 달라도 어긋나지 않습니다.</span>
+                            <span><strong>스키마 우선입니다</strong>: 호출과 데이터 구조를 .proto로 먼저 정의하고 코드를 생성하므로, 서버와 클라이언트의 계약이 파일 하나로 고정되고 언어가 달라도 어긋나지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>작고 빠른 이진 메시지입니다</strong> — 필드 이름을 보내지 않고 번호와 가변 길이 정수로 인코딩해, 같은 정보를 JSON보다 훨씬 작게 표현할 수 있습니다.</span>
+                            <span><strong>작고 빠른 이진 메시지입니다</strong>: 필드 이름을 보내지 않고 번호와 가변 길이 정수로 인코딩해, 같은 정보를 JSON보다 훨씬 작게 표현할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스트리밍이 기본 기능입니다</strong> — 요청과 응답이 1:1일 필요가 없어, 시세 구독, 대용량 업로드, 실시간 양방향 통신을 같은 방식으로 다룹니다.</span>
+                            <span><strong>스트리밍이 기본 기능입니다</strong>: 요청과 응답이 1:1일 필요가 없어, 시세 구독, 대용량 업로드, 실시간 양방향 통신을 같은 방식으로 다룹니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>대신 사람이 읽기는 어렵습니다</strong> — 이진 메시지는 브라우저 개발자 도구나 curl로 바로 읽을 수 없고, 같은 .proto 스키마가 있어야 해석됩니다. 디버깅에는 전용 도구가 필요합니다.</span>
+                            <span><strong>대신 사람이 읽기는 어렵습니다</strong>: 이진 메시지는 브라우저 개발자 도구나 curl로 바로 읽을 수 없고, 같은 .proto 스키마가 있어야 해석됩니다. 디버깅에는 전용 도구가 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 원격 함수를 로컬 함수처럼 부르는 RPC 라는 것<br>② 요청과 응답 메시지 수에 따라 갈리는 네 가지 호출 방식<br>③ Protocol Buffers 가 JSON 보다 작은 이유<br>④ HTTP/2 한 연결에서 여러 호출이 동시에 진행되는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 원격 함수를 로컬 함수처럼 부르는 RPC 라는 것<br>② 요청과 응답 메시지 수에 따라 갈리는 네 가지 호출 방식<br>③ Protocol Buffers 가 JSON 보다 작은 이유<br>④ HTTP/2 한 연결에서 여러 호출이 동시에 진행되는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -143,19 +145,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>호출 방식별 메시지 수</strong> — 시각화에서 단항은 요청 1개 · 응답 1개, 서버 스트리밍은 1개 · 3개, 클라이언트 스트리밍은 3개 · 1개, 양방향 스트리밍은 3개 · 3개를 주고받습니다.</span>
+                            <span><strong>호출 방식별 메시지 수</strong>: 시각화에서 단항은 요청 1개 · 응답 1개, 서버 스트리밍은 1개 · 3개, 클라이언트 스트리밍은 3개 · 1개, 양방향 스트리밍은 3개 · 3개를 주고받습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>직렬화 크기</strong> — id 150, name "kim"인 같은 정보가 JSON(공백 없이)으로는 23바이트, Protocol Buffers로는 08 96 01 12 03 6b 69 6d 8바이트입니다. 약 65% 작습니다.</span>
+                            <span><strong>직렬화 크기</strong>: id 150, name "kim"인 같은 정보가 JSON(공백 없이)으로는 23바이트, Protocol Buffers로는 08 96 01 12 03 6b 69 6d 8바이트입니다. 약 65% 작습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>태그 계산</strong> — 필드 태그는 (필드 번호 &lt;&lt; 3) | 와이어 타입입니다. 필드 1의 정수는 (1 &lt;&lt; 3) | 0 = 8(0x08), 필드 2의 문자열은 (2 &lt;&lt; 3) | 2 = 18(0x12)입니다.</span>
+                            <span><strong>태그 계산</strong>: 필드 태그는 (필드 번호 &lt;&lt; 3) | 와이어 타입입니다. 필드 1의 정수는 (1 &lt;&lt; 3) | 0 = 8(0x08), 필드 2의 문자열은 (2 &lt;&lt; 3) | 2 = 18(0x12)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>다중화</strong> — 시각화에서 연결 1개 안에 스트림 3개(번호 1, 3, 5)가 열리고 프레임 9개가 교차해 오갑니다. HTTP/1.1이라면 동시 호출 3개에 연결이 보통 3개 필요합니다.</span>
+                            <span><strong>다중화</strong>: 시각화에서 연결 1개 안에 스트림 3개(번호 1, 3, 5)가 열리고 프레임 9개가 교차해 오갑니다. HTTP/1.1이라면 동시 호출 3개에 연결이 보통 3개 필요합니다.</span>
                         </div>
                     </div>
 
@@ -163,19 +165,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>gRPC는 항상 REST보다 빠르다</strong> — 작은 이진 메시지와 연결 재사용 덕분에 유리한 경우가 많지만, 성능은 메시지 크기, 네트워크, 구현에 따라 달라집니다. 공개 API나 브라우저 직접 호출에서는 REST가 더 편하기도 합니다.</span>
+                            <span><strong>gRPC는 항상 REST보다 빠르다</strong>: 작은 이진 메시지와 연결 재사용 덕분에 유리한 경우가 많지만, 성능은 메시지 크기, 네트워크, 구현에 따라 달라집니다. 공개 API나 브라우저 직접 호출에서는 REST가 더 편하기도 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>gRPC는 Protocol Buffers만 쓴다</strong> — 기본 직렬화가 Protocol Buffers일 뿐, 다른 직렬화 형식을 쓰도록 바꿀 수도 있습니다.</span>
+                            <span><strong>gRPC는 Protocol Buffers만 쓴다</strong>: 기본 직렬화가 Protocol Buffers일 뿐, 다른 직렬화 형식을 쓰도록 바꿀 수도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>브라우저에서 바로 호출된다</strong> — 브라우저의 API로는 gRPC가 필요로 하는 HTTP/2 제어를 다 쓸 수 없어, gRPC-Web과 중간 변환 프록시를 거치는 구성이 일반적입니다.</span>
+                            <span><strong>브라우저에서 바로 호출된다</strong>: 브라우저의 API로는 gRPC가 필요로 하는 HTTP/2 제어를 다 쓸 수 없어, gRPC-Web과 중간 변환 프록시를 거치는 구성이 일반적입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스키마를 바꿔도 호환된다</strong> — 새 필드를 추가하는 것은 대체로 호환되지만, 이미 쓴 필드 번호를 바꾸거나 다른 의미로 재사용하면 오래된 클라이언트가 데이터를 잘못 해석합니다.</span>
+                            <span><strong>스키마를 바꿔도 호환된다</strong>: 새 필드를 추가하는 것은 대체로 호환되지만, 이미 쓴 필드 번호를 바꾸거나 다른 의미로 재사용하면 오래된 클라이언트가 데이터를 잘못 해석합니다.</span>
                         </div>
                     </div>
 
@@ -185,19 +187,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>마이크로서비스</strong> — 서비스 사이의 내부 호출에 gRPC를 쓰고, 외부에는 REST API를 제공하는 구성이 흔합니다. 스프링 부트에서도 gRPC 서버와 클라이언트를 만들 수 있습니다.</span>
+                            <span><strong>마이크로서비스</strong>: 서비스 사이의 내부 호출에 gRPC를 쓰고, 외부에는 REST API를 제공하는 구성이 흔합니다. 스프링 부트에서도 gRPC 서버와 클라이언트를 만들 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>인프라 도구</strong> — etcd, 쿠버네티스의 컨테이너 런타임 인터페이스(CRI) 같은 인프라 구성요소가 gRPC로 통신합니다.</span>
+                            <span><strong>인프라 도구</strong>: etcd, 쿠버네티스의 컨테이너 런타임 인터페이스(CRI) 같은 인프라 구성요소가 gRPC로 통신합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>로드 밸런싱</strong> — gRPC는 긴 연결 하나에 호출을 여럿 싣기 때문에 연결 단위(L4) 분산만으로는 한 서버로 쏠릴 수 있어, 호출 단위로 분산하는 HTTP/2 인식 프록시나 클라이언트 측 분산을 씁니다.</span>
+                            <span><strong>로드 밸런싱</strong>: gRPC는 긴 연결 하나에 호출을 여럿 싣기 때문에 연결 단위(L4) 분산만으로는 한 서버로 쏠릴 수 있어, 호출 단위로 분산하는 HTTP/2 인식 프록시나 클라이언트 측 분산을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>호환성 관리</strong> — .proto의 필드 번호를 바꾸지 않고, 쓰지 않는 필드는 번호를 예약(reserved)해 재사용을 막는 식으로 서버와 클라이언트의 버전을 따로 올립니다.</span>
+                            <span><strong>호환성 관리</strong>: .proto의 필드 번호를 바꾸지 않고, 쓰지 않는 필드는 번호를 예약(reserved)해 재사용을 막는 식으로 서버와 클라이언트의 버전을 따로 올립니다.</span>
                         </div>
                     </div>
 
@@ -205,19 +207,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/http}">HTTP</a> — gRPC가 올라타는 HTTP의 구조를 봅니다.</span>
+                            <span><a th:href="@{/network/http}">HTTP</a>: gRPC가 올라타는 HTTP의 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/websocket}">WebSocket</a> — 양방향 통신을 구현하는 또 다른 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/websocket}">WebSocket</a>: 양방향 통신을 구현하는 또 다른 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a> — 긴 연결 위의 호출을 나누는 방법을 봅니다.</span>
+                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a>: 긴 연결 위의 호출을 나누는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a> — gRPC 연결을 암호화하는 TLS를 봅니다.</span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a>: gRPC 연결을 암호화하는 TLS를 봅니다.</span>
                         </div>
                     </div>
 
@@ -227,15 +229,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>gRPC</strong> — <a href="https://grpc.io/docs/what-is-grpc/core-concepts/" target="_blank" rel="noopener">gRPC Core concepts</a>, <a href="https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md" target="_blank" rel="noopener">gRPC over HTTP2</a></span>
+                            <span><strong>gRPC</strong>: <a href="https://grpc.io/docs/what-is-grpc/core-concepts/" target="_blank" rel="noopener">gRPC Core concepts</a>, <a href="https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md" target="_blank" rel="noopener">gRPC over HTTP2</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Protocol Buffers</strong> — <a href="https://protobuf.dev/programming-guides/encoding/" target="_blank" rel="noopener">Protocol Buffers Encoding</a>, <a href="https://protobuf.dev/programming-guides/proto3/" target="_blank" rel="noopener">Proto3 언어 가이드</a></span>
+                            <span><strong>Protocol Buffers</strong>: <a href="https://protobuf.dev/programming-guides/encoding/" target="_blank" rel="noopener">Protocol Buffers Encoding</a>, <a href="https://protobuf.dev/programming-guides/proto3/" target="_blank" rel="noopener">Proto3 언어 가이드</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9113" target="_blank" rel="noopener">RFC 9113 HTTP/2</a></span>
+                            <span><strong>표준</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9113" target="_blank" rel="noopener">RFC 9113 HTTP/2</a></span>
                         </div>
                     </div>
                 </div>

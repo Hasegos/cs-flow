@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">디스크 스케줄링</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -112,23 +114,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>디스크 구조</strong> — 플래터(원판)가 회전하고 헤드가 방사형으로 움직입니다. 트랙(동심원)→섹터(트랙 분할) 순으로 구성됩니다(클러스터는 보통 파일 시스템의 할당 단위입니다). 7200RPM HDD의 평균 회전 지연은 약 4.17ms입니다(한 바퀴 8.33ms의 절반).</span>
+                            <span><strong>디스크 구조</strong>: 플래터(원판)가 회전하고 헤드가 방사형으로 움직입니다. 트랙(동심원)→섹터(트랙 분할) 순으로 구성됩니다(클러스터는 보통 파일 시스템의 할당 단위입니다). 7200RPM HDD의 평균 회전 지연은 약 4.17ms입니다(한 바퀴 8.33ms의 절반).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>LOOK / C-LOOK</strong> — SCAN/C-SCAN의 최적화 버전입니다. 디스크의 끝(0 또는 최대)까지 이동하지 않고, 마지막 요청 위치까지만 이동합니다. 불필요한 이동이 줄어듭니다.</span>
+                            <span><strong>LOOK / C-LOOK</strong>: SCAN/C-SCAN의 최적화 버전입니다. 디스크의 끝(0 또는 최대)까지 이동하지 않고, 마지막 요청 위치까지만 이동합니다. 불필요한 이동이 줄어듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SSTF vs SCAN</strong> — SSTF는 평균 탐색 시간이 짧지만 기아 가능성이 있습니다. SCAN은 약간 더 이동할 수 있지만 모든 요청이 한 번의 왕복 안에 처리됩니다.</span>
+                            <span><strong>SSTF vs SCAN</strong>: SSTF는 평균 탐색 시간이 짧지만 기아 가능성이 있습니다. SCAN은 약간 더 이동할 수 있지만 모든 요청이 한 번의 왕복 안에 처리됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SSD와 스케줄링</strong> — SSD는 기계적 헤드가 없어 탐색 시간이 없습니다. SSD도 내부 동작에 따라 지연이 달라질 수 있습니다. Linux의 기본 스케줄러는 장치의 하드웨어 큐 수에 따라 정해집니다.</span>
+                            <span><strong>SSD와 스케줄링</strong>: SSD는 기계적 헤드가 없어 탐색 시간이 없습니다. SSD도 내부 동작에 따라 지연이 달라질 수 있습니다. Linux의 기본 스케줄러는 장치의 하드웨어 큐 수에 따라 정해집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 헤드 이동 거리가 곧 디스크 접근 시간을 키운다는 것<br>② FCFS 와 SSTF 가 경로를 고르는 기준의 차이<br>③ SCAN 과 C-SCAN 이 끝까지 가는 이유<br>④ 알고리즘마다 총 이동 거리가 크게 달라진다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 헤드 이동 거리가 곧 디스크 접근 시간을 키운다는 것<br>② FCFS 와 SSTF 가 경로를 고르는 기준의 차이<br>③ SCAN 과 C-SCAN 이 끝까지 가는 이유<br>④ 알고리즘마다 총 이동 거리가 크게 달라진다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -142,19 +144,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>같은 요청, 다른 이동 거리</strong> — 헤드가 53번 실린더에 있고 요청이 98, 183, 37, 122, 14, 124, 65, 67번(0~199번 범위)이라고 합시다. FCFS는 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640칸을 움직입니다. SSTF는 65, 67, 37, 14, 98, 122, 124, 183 순서로 가까운 것부터 처리해 236칸입니다.</span>
+                            <span><strong>같은 요청, 다른 이동 거리</strong>: 헤드가 53번 실린더에 있고 요청이 98, 183, 37, 122, 14, 124, 65, 67번(0~199번 범위)이라고 합시다. FCFS는 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640칸을 움직입니다. SSTF는 65, 67, 37, 14, 98, 122, 124, 183 순서로 가까운 것부터 처리해 236칸입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SCAN과 LOOK</strong> — 헤드가 0번 쪽으로 먼저 가는 SCAN은 53칸을 가서 0번에 닿고 다시 183번까지 183칸을 가서 모두 236칸입니다. 끝까지 가지 않고 요청이 있는 14번에서 되돌아가는 LOOK은 39 + 169 = 208칸입니다. 이 예에서는 SSTF(236)가 LOOK(208)보다 더 많이 움직여서, SSTF가 전체 최적이 아님을 볼 수 있습니다.</span>
+                            <span><strong>SCAN과 LOOK</strong>: 헤드가 0번 쪽으로 먼저 가는 SCAN은 53칸을 가서 0번에 닿고 다시 183번까지 183칸을 가서 모두 236칸입니다. 끝까지 가지 않고 요청이 있는 14번에서 되돌아가는 LOOK은 39 + 169 = 208칸입니다. 이 예에서는 SSTF(236)가 LOOK(208)보다 더 많이 움직여서, SSTF가 전체 최적이 아님을 볼 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>회전 지연 계산</strong> — 7200RPM이면 한 바퀴가 60 ÷ 7200 = 약 8.33ms이고 평균 회전 지연은 절반인 약 4.17ms입니다. 15,000RPM이면 한 바퀴 4ms에 평균 2ms입니다.</span>
+                            <span><strong>회전 지연 계산</strong>: 7200RPM이면 한 바퀴가 60 ÷ 7200 = 약 8.33ms이고 평균 회전 지연은 절반인 약 4.17ms입니다. 15,000RPM이면 한 바퀴 4ms에 평균 2ms입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>랜덤 4KB 읽기의 시간(가정)</strong> — 평균 탐색 9ms, 회전 지연 4.17ms, 150MB/s 전송(4KB에 약 0.03ms)으로 가정하면 약 13.2ms이고 이 중 탐색이 약 68%입니다. 1초에 약 76번밖에 처리하지 못하는 셈이라 순서를 바꿔 탐색을 줄이는 것이 중요합니다.</span>
+                            <span><strong>랜덤 4KB 읽기의 시간(가정)</strong>: 평균 탐색 9ms, 회전 지연 4.17ms, 150MB/s 전송(4KB에 약 0.03ms)으로 가정하면 약 13.2ms이고 이 중 탐색이 약 68%입니다. 1초에 약 76번밖에 처리하지 못하는 셈이라 순서를 바꿔 탐색을 줄이는 것이 중요합니다.</span>
                         </div>
                     </div>
 
@@ -162,19 +164,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SSTF가 가장 좋은 알고리즘이다</strong> — 매번 가까운 것을 고르는 탐욕적 방식이라 전체 이동 거리가 최소임을 보장하지 않고, 위 예에서 LOOK보다 더 움직였습니다. 먼 요청이 계속 밀리는 기아도 생깁니다.</span>
+                            <span><strong>SSTF가 가장 좋은 알고리즘이다</strong>: 매번 가까운 것을 고르는 탐욕적 방식이라 전체 이동 거리가 최소임을 보장하지 않고, 위 예에서 LOOK보다 더 움직였습니다. 먼 요청이 계속 밀리는 기아도 생깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SSD에서도 헤드 이동을 줄이려고 정렬한다</strong> — SSD에는 헤드가 없어서 탐색 시간이 없으므로 헤드 이동을 줄이는 정렬의 이득이 작습니다.</span>
+                            <span><strong>SSD에서도 헤드 이동을 줄이려고 정렬한다</strong>: SSD에는 헤드가 없어서 탐색 시간이 없으므로 헤드 이동을 줄이는 정렬의 이득이 작습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>SCAN은 항상 SSTF보다 이동 거리가 짧다</strong> — 위 예에서는 같은 236칸입니다. 요청의 분포에 따라 달라집니다.</span>
+                            <span><strong>SCAN은 항상 SSTF보다 이동 거리가 짧다</strong>: 위 예에서는 같은 236칸입니다. 요청의 분포에 따라 달라집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>운영체제의 스케줄러가 디스크 접근 순서를 완전히 정한다</strong> — 요청은 페이지 캐시와 미리 읽기 같은 위쪽 계층을 거쳐 만들어집니다.</span>
+                            <span><strong>운영체제의 스케줄러가 디스크 접근 순서를 완전히 정한다</strong>: 요청은 페이지 캐시와 미리 읽기 같은 위쪽 계층을 거쳐 만들어집니다.</span>
                         </div>
                     </div>
 
@@ -184,15 +186,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스케줄러 확인</strong> — 리눅스 커널 문서는 <code>/sys/block/장치/queue/scheduler</code>에서 현재 I/O 스케줄러를 보고 바꿀 수 있다고 설명합니다. <code>lsblk -d -o NAME,ROTA</code>의 ROTA 열은 커널이 보고하는 회전식 여부(<code>queue/rotational</code>)를 보여 줍니다.</span>
+                            <span><strong>스케줄러 확인</strong>: 리눅스 커널 문서는 <code>/sys/block/장치/queue/scheduler</code>에서 현재 I/O 스케줄러를 보고 바꿀 수 있다고 설명합니다. <code>lsblk -d -o NAME,ROTA</code>의 ROTA 열은 커널이 보고하는 회전식 여부(<code>queue/rotational</code>)를 보여 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>mq-deadline</strong> — 커널 문서는 mq-deadline이 요청을 섹터 순서의 묶음으로 처리하되 읽기·쓰기 요청마다 기한(read_expire, write_expire)을 두어 시작 시간을 지키려 하고, 읽기를 우선하되 쓰기가 무한정 밀리지 않게 한다고 설명합니다.</span>
+                            <span><strong>mq-deadline</strong>: 커널 문서는 mq-deadline이 요청을 섹터 순서의 묶음으로 처리하되 읽기·쓰기 요청마다 기한(read_expire, write_expire)을 두어 시작 시간을 지키려 하고, 읽기를 우선하되 쓰기가 무한정 밀리지 않게 한다고 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BFQ</strong> — 커널 문서는 BFQ가 프로세스별 예산(budget)으로 I/O 대역폭을 나누는 스케줄러라고 설명합니다.</span>
+                            <span><strong>BFQ</strong>: 커널 문서는 BFQ가 프로세스별 예산(budget)으로 I/O 대역폭을 나누는 스케줄러라고 설명합니다.</span>
                         </div>
                     </div>
 
@@ -200,19 +202,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/file-system}">파일 시스템</a> — 디스크 요청이 만들어지는 위쪽 계층을 봅니다.</span>
+                            <span><a th:href="@{/os/file-system}">파일 시스템</a>: 디스크 요청이 만들어지는 위쪽 계층을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a> — 페이지 폴트가 디스크 I/O로 이어지는 과정을 봅니다.</span>
+                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a>: 페이지 폴트가 디스크 I/O로 이어지는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — FCFS, 기아 같은 개념을 CPU에서 비교합니다.</span>
+                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a>: FCFS, 기아 같은 개념을 CPU에서 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/greedy}">그리디</a> — SSTF가 그리디 선택인 이유를 봅니다.</span>
+                            <span><a th:href="@{/algo/greedy}">그리디</a>: SSTF가 그리디 선택인 이유를 봅니다.</span>
                         </div>
                     </div>
 
@@ -222,19 +224,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>I/O 스케줄러 전환</strong> — <a href="https://docs.kernel.org/block/switching-sched.html" target="_blank" rel="noopener">Switching Scheduler — The Linux Kernel documentation</a></span>
+                            <span><strong>I/O 스케줄러 전환</strong>: <a href="https://docs.kernel.org/block/switching-sched.html" target="_blank" rel="noopener">Switching Scheduler — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>mq-deadline</strong> — <a href="https://docs.kernel.org/block/deadline-iosched.html" target="_blank" rel="noopener">Deadline IO scheduler tunables — The Linux Kernel documentation</a></span>
+                            <span><strong>mq-deadline</strong>: <a href="https://docs.kernel.org/block/deadline-iosched.html" target="_blank" rel="noopener">Deadline IO scheduler tunables — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BFQ</strong> — <a href="https://docs.kernel.org/block/bfq-iosched.html" target="_blank" rel="noopener">BFQ (Budget Fair Queueing) — The Linux Kernel documentation</a></span>
+                            <span><strong>BFQ</strong>: <a href="https://docs.kernel.org/block/bfq-iosched.html" target="_blank" rel="noopener">BFQ (Budget Fair Queueing) — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Silberschatz, Galvin, Gagne, "Operating System Concepts", 10th Edition, Chapter 11 "Mass-Storage Structure"</span>
+                            <span><strong>교재</strong>: Silberschatz, Galvin, Gagne, "Operating System Concepts", 10th Edition, Chapter 11 "Mass-Storage Structure"</span>
                         </div>
                     </div>
                 </div>

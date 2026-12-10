@@ -5,9 +5,10 @@
   "templateName": "cache-memory",
   "metaDescription": "캐시 메모리(Cache Memory)는 CPU와 주기억장치(RAM) 사이에 위치한 초고속 임시 저장 공간입니다. 캐시 히트·미스, LRU 교체 정책, L1·L2·L3 캐시 계층 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 5,
   "seq": 5,
+  "searchTerms": ["캐쉬"],
   "tags": [
     "성능",
     "캐시",

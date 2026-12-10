@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">정렬 알고리즘</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간복잡도 비교</strong> — 버블 정렬은 평균·최악 모두 O(n²)입니다. 병합 정렬은 최선·평균·최악이 항상 O(n log n)으로 일정합니다. 퀵 정렬은 평균 O(n log n)이지만 피벗 선택이 나쁘면 최악의 경우 O(n²)까지 나빠집니다.</span>
+                            <span><strong>시간복잡도 비교</strong>: 버블 정렬은 평균·최악 모두 O(n²)입니다. 병합 정렬은 최선·평균·최악이 항상 O(n log n)으로 일정합니다. 퀵 정렬은 평균 O(n log n)이지만 피벗 선택이 나쁘면 최악의 경우 O(n²)까지 나빠집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공간복잡도 비교</strong> — 버블·퀵 정렬은 O(1)(퀵 정렬은 재귀 호출 스택으로 평균 O(log n), 파티션이 한쪽으로 치우치면 최악 O(n)) 추가 공간만 필요한 제자리 정렬입니다. 병합 정렬은 병합 단계의 임시 배열 때문에 O(n) 공간이 필요합니다.</span>
+                            <span><strong>공간복잡도 비교</strong>: 버블·퀵 정렬은 O(1)(퀵 정렬은 재귀 호출 스택으로 평균 O(log n), 파티션이 한쪽으로 치우치면 최악 O(n)) 추가 공간만 필요한 제자리 정렬입니다. 병합 정렬은 병합 단계의 임시 배열 때문에 O(n) 공간이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실전 선택 기준</strong> — 데이터가 작거나 거의 정렬되어 있으면 단순한 정렬(삽입 정렬 등)도 충분합니다. 안정성과 예측 가능한 성능이 중요하면 병합 정렬을, 평균적인 속도가 가장 중요하면 퀵 정렬을 선택합니다. 많은 표준 라이브러리는 이들을 혼합한 정렬(Timsort, Introsort 등)을 사용합니다.</span>
+                            <span><strong>실전 선택 기준</strong>: 데이터가 작거나 거의 정렬되어 있으면 단순한 정렬(삽입 정렬 등)도 충분합니다. 안정성과 예측 가능한 성능이 중요하면 병합 정렬을, 평균적인 속도가 가장 중요하면 퀵 정렬을 선택합니다. 많은 표준 라이브러리는 이들을 혼합한 정렬(Timsort, Introsort 등)을 사용합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분할 정복과의 연결</strong> — 병합 정렬과 퀵 정렬은 모두 "나누고(divide) 각각 해결한 뒤(conquer) 합친다"는 분할 정복 패턴을 따릅니다. 이 패턴은 이후 다룰 동적 프로그래밍, 다익스트라 알고리즘 등 다른 알고리즘 설계 기법과도 이어집니다.</span>
+                            <span><strong>분할 정복과의 연결</strong>: 병합 정렬과 퀵 정렬은 모두 "나누고(divide) 각각 해결한 뒤(conquer) 합친다"는 분할 정복 패턴을 따릅니다. 이 패턴은 이후 다룰 동적 프로그래밍, 다익스트라 알고리즘 등 다른 알고리즘 설계 기법과도 이어집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 버블 정렬은 인접한 둘을 비교해 큰 값을 뒤로 보낸다는 것<br>② 병합 정렬은 절반씩 나눠 정렬된 둘을 합친다는 것<br>③ 퀵 정렬은 pivot 을 제자리에 두고 양쪽으로 나눈다는 것<br>④ 세 알고리즘의 시간복잡도 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 버블 정렬은 인접한 둘을 비교해 큰 값을 뒤로 보낸다는 것<br>② 병합 정렬은 절반씩 나눠 정렬된 둘을 합친다는 것<br>③ 퀵 정렬은 pivot 을 제자리에 두고 양쪽으로 나눈다는 것<br>④ 세 알고리즘의 시간복잡도 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -144,19 +146,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>n = 1,000일 때</strong> — n²은 1,000,000이고 n log₂ n은 약 10,000입니다. 약 100배 차이입니다. 버블 정렬은 최악에 n(n − 1) / 2 = 499,500번 비교합니다.</span>
+                            <span><strong>n = 1,000일 때</strong>: n²은 1,000,000이고 n log₂ n은 약 10,000입니다. 약 100배 차이입니다. 버블 정렬은 최악에 n(n − 1) / 2 = 499,500번 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>n = 1,000,000일 때</strong> — n²은 10¹²이고 n log₂ n은 약 2×10⁷입니다. 같은 컴퓨터에서 몇 초와 며칠의 차이가 날 수 있는 규모입니다.</span>
+                            <span><strong>n = 1,000,000일 때</strong>: n²은 10¹²이고 n log₂ n은 약 2×10⁷입니다. 같은 컴퓨터에서 몇 초와 며칠의 차이가 날 수 있는 규모입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>계수 정렬</strong> — 0~150 사이의 나이 1,000,000개를 세면, 값의 범위 k = 151에 대해 O(n + k) ≈ 1,000,151번의 작업으로 끝납니다. 비교를 하지 않아서 n log n 하한이 적용되지 않습니다.</span>
+                            <span><strong>계수 정렬</strong>: 0~150 사이의 나이 1,000,000개를 세면, 값의 범위 k = 151에 대해 O(n + k) ≈ 1,000,151번의 작업으로 끝납니다. 비교를 하지 않아서 n log n 하한이 적용되지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>피벗이 나쁠 때</strong> — 이미 정렬된 n개에서 항상 끝 값을 피벗으로 쓰는 퀵 정렬은 n²/2 수준입니다. 1,000,000개면 약 5×10¹¹입니다.</span>
+                            <span><strong>피벗이 나쁠 때</strong>: 이미 정렬된 n개에서 항상 끝 값을 피벗으로 쓰는 퀵 정렬은 n²/2 수준입니다. 1,000,000개면 약 5×10¹¹입니다.</span>
                         </div>
                     </div>
 
@@ -164,19 +166,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>O(n log n)이면 다 비슷하다</strong> — 점근 표기는 상수와 메모리 접근 패턴을 버립니다. 같은 O(n log n)이어도 캐시 효율과 비교·이동 횟수가 달라 실제 시간이 다릅니다.</span>
+                            <span><strong>O(n log n)이면 다 비슷하다</strong>: 점근 표기는 상수와 메모리 접근 패턴을 버립니다. 같은 O(n log n)이어도 캐시 효율과 비교·이동 횟수가 달라 실제 시간이 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비교 정렬은 O(n log n)보다 빠를 수 없으니 정렬은 그게 한계다</strong> — 원소끼리 비교해서 정렬하는 알고리즘의 최악 하한입니다. 계수 정렬이나 기수 정렬은 비교를 쓰지 않아서 입력 범위 같은 조건이 맞으면 더 빠를 수 있습니다.</span>
+                            <span><strong>비교 정렬은 O(n log n)보다 빠를 수 없으니 정렬은 그게 한계다</strong>: 원소끼리 비교해서 정렬하는 알고리즘의 최악 하한입니다. 계수 정렬이나 기수 정렬은 비교를 쓰지 않아서 입력 범위 같은 조건이 맞으면 더 빠를 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>안정 정렬은 정렬 결과가 더 정확하다</strong> — 결과의 정확성이 아니라 같은 키를 가진 원소들의 원래 순서를 지켜 주느냐의 차이입니다. 다중 키로 여러 번 정렬할 때 중요합니다.</span>
+                            <span><strong>안정 정렬은 정렬 결과가 더 정확하다</strong>: 결과의 정확성이 아니라 같은 키를 가진 원소들의 원래 순서를 지켜 주느냐의 차이입니다. 다중 키로 여러 번 정렬할 때 중요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이미 정렬된 데이터는 어떤 정렬이든 빠르다</strong> — 퀵 정렬은 피벗을 끝 값으로 쓰면 오히려 최악이 되고, 삽입 정렬이나 Timsort 같은 알고리즘은 거의 정렬된 입력에서 빠르게 끝납니다.</span>
+                            <span><strong>이미 정렬된 데이터는 어떤 정렬이든 빠르다</strong>: 퀵 정렬은 피벗을 끝 값으로 쓰면 오히려 최악이 되고, 삽입 정렬이나 Timsort 같은 알고리즘은 거의 정렬된 입력에서 빠르게 끝납니다.</span>
                         </div>
                     </div>
 
@@ -186,15 +188,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Python</strong> — 문서는 <code>sorted()</code>와 <code>list.sort()</code>가 안정 정렬이 보장되고 Timsort를 쓴다고 설명합니다. CPython 구현 노트는 작은 구간을 이진 삽입 정렬로 늘려 병합한다고 설명합니다.</span>
+                            <span><strong>Python</strong>: 문서는 <code>sorted()</code>와 <code>list.sort()</code>가 안정 정렬이 보장되고 Timsort를 쓴다고 설명합니다. CPython 구현 노트는 작은 구간을 이진 삽입 정렬로 늘려 병합한다고 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java</strong> — Java 21 문서 기준으로 <code>Arrays.sort</code>는 기본형 배열에 Dual-Pivot Quicksort, 객체 배열에 안정적인 TimSort 계열 병합 정렬을 쓴다고 문서가 설명합니다.</span>
+                            <span><strong>Java</strong>: Java 21 문서 기준으로 <code>Arrays.sort</code>는 기본형 배열에 Dual-Pivot Quicksort, 객체 배열에 안정적인 TimSort 계열 병합 정렬을 쓴다고 문서가 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이터베이스</strong> — <code>ORDER BY</code>가 인덱스 순서를 그대로 쓰지 못하면 정렬 작업이 필요합니다. 쿼리 실행 계획에서 정렬 노드를 볼 수 있습니다. 자세한 내용은 <a th:href="@{/db/query-plan}">쿼리 실행 계획</a> 토픽에서 봅니다.</span>
+                            <span><strong>데이터베이스</strong>: <code>ORDER BY</code>가 인덱스 순서를 그대로 쓰지 못하면 정렬 작업이 필요합니다. 쿼리 실행 계획에서 정렬 노드를 볼 수 있습니다. 자세한 내용은 <a th:href="@{/db/query-plan}">쿼리 실행 계획</a> 토픽에서 봅니다.</span>
                         </div>
                     </div>
 
@@ -202,23 +204,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/sort-compare}">정렬 비교</a> — 병합·퀵·힙 정렬의 비교 횟수를 숫자로 비교합니다.</span>
+                            <span><a th:href="@{/algo/sort-compare}">정렬 비교</a>: 병합·퀵·힙 정렬의 비교 횟수를 숫자로 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/heap}">힙</a> — 힙 정렬의 바탕이 되는 자료구조를 봅니다.</span>
+                            <span><a th:href="@{/ds/heap}">힙</a>: 힙 정렬의 바탕이 되는 자료구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a> — 정렬된 데이터에서 찾는 방법을 봅니다.</span>
+                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a>: 정렬된 데이터에서 찾는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/complexity}">시간·공간 복잡도</a> — n²과 n log n의 차이를 숫자로 봅니다.</span>
+                            <span><a th:href="@{/algo/complexity}">시간·공간 복잡도</a>: n²과 n log n의 차이를 숫자로 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/two-pointer}">투 포인터 / 슬라이딩 윈도우</a> — 정렬한 뒤 쓰는 대표 기법을 봅니다.</span>
+                            <span><a th:href="@{/algo/two-pointer}">투 포인터 / 슬라이딩 윈도우</a>: 정렬한 뒤 쓰는 대표 기법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -228,19 +230,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Python 정렬</strong> — <a href="https://docs.python.org/3/howto/sorting.html" target="_blank" rel="noopener">Sorting Techniques — Python documentation</a></span>
+                            <span><strong>Python 정렬</strong>: <a href="https://docs.python.org/3/howto/sorting.html" target="_blank" rel="noopener">Sorting Techniques — Python documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>CPython listsort</strong> — <a href="https://raw.githubusercontent.com/python/cpython/main/Objects/listsort.txt" target="_blank" rel="noopener">listsort.txt — CPython source (Tim Peters)</a></span>
+                            <span><strong>CPython listsort</strong>: <a href="https://raw.githubusercontent.com/python/cpython/main/Objects/listsort.txt" target="_blank" rel="noopener">listsort.txt — CPython source (Tim Peters)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java Arrays</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html" target="_blank" rel="noopener">Arrays — Java SE 21 API</a></span>
+                            <span><strong>Java Arrays</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html" target="_blank" rel="noopener">Arrays — Java SE 21 API</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, "Sorting in Linear Time" 장(비교 정렬의 하한, 계수 정렬)</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, "Sorting in Linear Time" 장(비교 정렬의 하한, 계수 정렬)</span>
                         </div>
                     </div>
                 </div>

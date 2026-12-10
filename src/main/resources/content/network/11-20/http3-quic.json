@@ -5,7 +5,7 @@
   "templateName": "http3-quic",
   "metaDescription": "HTTP/3는 TCP 대신 UDP 기반 QUIC 위에서 동작하는 HTTP 버전입니다. 연결 수립 지연 감소와 헤드 오브 라인 블로킹 해소 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 18,
   "seq": 88,
   "tags": [

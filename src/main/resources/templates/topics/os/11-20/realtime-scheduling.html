@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">실시간 스케줄링(RM/EDF)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -116,23 +118,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>빠르다가 아니라 예측 가능하다</strong> — 실시간의 핵심은 최악의 경우에도 마감을 지키는 것이고, 평균 속도는 부차적입니다.</span>
+                            <span><strong>빠르다가 아니라 예측 가능하다</strong>: 실시간의 핵심은 최악의 경우에도 마감을 지키는 것이고, 평균 속도는 부차적입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RM은 고정, EDF는 동적</strong> — RM의 우선순위는 주기로 한 번 정하면 끝이고, EDF는 시점마다 가까운 마감을 따라 바뀝니다.</span>
+                            <span><strong>RM은 고정, EDF는 동적</strong>: RM의 우선순위는 주기로 한 번 정하면 끝이고, EDF는 시점마다 가까운 마감을 따라 바뀝니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>EDF가 더 높은 이용률을 쓴다</strong> — 이론적으로 EDF는 CPU를 100%까지 쓰는 작업 집합도 소화하지만 RM의 보장 한계는 그보다 낮습니다.</span>
+                            <span><strong>EDF가 더 높은 이용률을 쓴다</strong>: 이론적으로 EDF는 CPU를 100%까지 쓰는 작업 집합도 소화하지만 RM의 보장 한계는 그보다 낮습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RM은 단순해서 널리 쓰입니다</strong> — 고정 우선순위만 지원해도 구현할 수 있어, 우선순위 스케줄러만 있는 시스템에서 자주 쓰는 방식입니다.</span>
+                            <span><strong>RM은 단순해서 널리 쓰입니다</strong>: 고정 우선순위만 지원해도 구현할 수 있어, 우선순위 스케줄러만 있는 시스템에서 자주 쓰는 방식입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 주기 작업의 실행 시간 · 주기 · 마감과 RM 의 우선순위<br>② RM 에서 마감을 놓치는 이유와 EDF 의 선택 기준<br>③ EDF 가 마감을 지키는 과정과 두 방식의 가능 조건<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 주기 작업의 실행 시간 · 주기 · 마감과 RM 의 우선순위<br>② RM 에서 마감을 놓치는 이유와 EDF 의 선택 기준<br>③ EDF 가 마감을 지키는 과정과 두 방식의 가능 조건<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -145,19 +147,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>작업 집합 예시</strong> — T1은 실행 시간 2에 주기 5, T2는 실행 시간 4에 주기 7입니다. 이용률은 2/5 + 4/7 ≈ 97.1%이고, 마감은 각 작업의 다음 주기 시작 시점입니다(시간 단위는 예시).</span>
+                            <span><strong>작업 집합 예시</strong>: T1은 실행 시간 2에 주기 5, T2는 실행 시간 4에 주기 7입니다. 이용률은 2/5 + 4/7 ≈ 97.1%이고, 마감은 각 작업의 다음 주기 시작 시점입니다(시간 단위는 예시).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RM으로 실행</strong> — T1이 높은 우선순위라 t=0~2, t=5~7에 실행하고, T2는 t=2~5에 3단위만 끝낸 채 t=7이 마감입니다. 남은 1단위를 t=7~8에 늦게 끝내 t=14까지 마감 실패가 1번 생깁니다. 이용률 97.1%는 RM의 보장 한계인 약 82.8%(작업 2개)를 넘습니다.</span>
+                            <span><strong>RM으로 실행</strong>: T1이 높은 우선순위라 t=0~2, t=5~7에 실행하고, T2는 t=2~5에 3단위만 끝낸 채 t=7이 마감입니다. 남은 1단위를 t=7~8에 늦게 끝내 t=14까지 마감 실패가 1번 생깁니다. 이용률 97.1%는 RM의 보장 한계인 약 82.8%(작업 2개)를 넘습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>EDF로 실행</strong> — t=5에 T1의 두 번째 작업이 도착해도 마감이 10이라 마감 7인 T2가 계속 실행되고, T2는 t=6에 끝나 마감을 지킵니다. t=14까지 마감 실패가 없습니다.</span>
+                            <span><strong>EDF로 실행</strong>: t=5에 T1의 두 번째 작업이 도착해도 마감이 10이라 마감 7인 T2가 계속 실행되고, T2는 t=6에 끝나 마감을 지킵니다. t=14까지 마감 실패가 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RM의 한계 값</strong> — n(2^(1/n) − 1)은 n=1이면 100%, n=2이면 약 82.8%, n=3이면 약 78.0%이고, n이 커지면 ln 2 ≈ 69.3%에 가까워집니다.</span>
+                            <span><strong>RM의 한계 값</strong>: n(2^(1/n) − 1)은 n=1이면 100%, n=2이면 약 82.8%, n=3이면 약 78.0%이고, n이 커지면 ln 2 ≈ 69.3%에 가까워집니다.</span>
                         </div>
                     </div>
 
@@ -165,19 +167,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실시간 시스템은 빠른 시스템이다</strong> — 빠른 것이 아니라 마감을 예측 가능하게 지키는 시스템입니다. 느린 장치라도 마감 안에 끝나면 실시간 요구를 만족합니다.</span>
+                            <span><strong>실시간 시스템은 빠른 시스템이다</strong>: 빠른 것이 아니라 마감을 예측 가능하게 지키는 시스템입니다. 느린 장치라도 마감 안에 끝나면 실시간 요구를 만족합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>EDF가 항상 RM보다 낫다</strong> — 이용률 면에서는 EDF가 유리하지만, 마감 정보를 직접 다뤄야 해서 마감을 지원하지 않는 커널에서는 고정 우선순위만 있으면 되는 RM이 구현하기 쉽습니다. 과부하일 때 RM은 가장 높은 우선순위 작업이 낮은 작업의 초과 실행에 영향받지 않지만, EDF는 초과 실행이 어느 작업의 마감 실패로 이어질지 퍼집니다. 둘 다 과부하 대책이 따로 필요합니다.</span>
+                            <span><strong>EDF가 항상 RM보다 낫다</strong>: 이용률 면에서는 EDF가 유리하지만, 마감 정보를 직접 다뤄야 해서 마감을 지원하지 않는 커널에서는 고정 우선순위만 있으면 되는 RM이 구현하기 쉽습니다. 과부하일 때 RM은 가장 높은 우선순위 작업이 낮은 작업의 초과 실행에 영향받지 않지만, EDF는 초과 실행이 어느 작업의 마감 실패로 이어질지 퍼집니다. 둘 다 과부하 대책이 따로 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RM 이용률 한계를 넘으면 반드시 마감을 놓친다</strong> — 한계는 보장하는 충분 조건이어서 넘어도 마감을 지킬 수 있습니다. 다만 한계를 넘으면 보장이 없어 별도의 분석(응답 시간 분석 등)이 필요합니다.</span>
+                            <span><strong>RM 이용률 한계를 넘으면 반드시 마감을 놓친다</strong>: 한계는 보장하는 충분 조건이어서 넘어도 마감을 지킬 수 있습니다. 다만 한계를 넘으면 보장이 없어 별도의 분석(응답 시간 분석 등)이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>우선순위가 높으면 항상 먼저 끝난다</strong> — 락 같은 공유 자원을 쓰면 높은 작업이 낮은 작업을 기다리는 우선순위 역전이 생겨 이론의 가정이 깨질 수 있습니다.</span>
+                            <span><strong>우선순위가 높으면 항상 먼저 끝난다</strong>: 락 같은 공유 자원을 쓰면 높은 작업이 낮은 작업을 기다리는 우선순위 역전이 생겨 이론의 가정이 깨질 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -187,19 +189,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 실시간 정책</strong> — SCHED_FIFO와 SCHED_RR은 정적 우선순위(1~99)를 쓰는 실시간 정책이어서, 개발자가 작업의 주기에 따라 우선순위를 정하면 RM을 구현할 수 있습니다.</span>
+                            <span><strong>리눅스 실시간 정책</strong>: SCHED_FIFO와 SCHED_RR은 정적 우선순위(1~99)를 쓰는 실시간 정책이어서, 개발자가 작업의 주기에 따라 우선순위를 정하면 RM을 구현할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 SCHED_DEADLINE</strong> — 작업마다 runtime · deadline · period를 지정하면 EDF(전역 EDF)와 CBS(Constant Bandwidth Server)를 기반으로 스케줄링하고, 요청한 대역폭이 수용 가능한지 검사한 뒤 받아들입니다(리눅스 3.14부터).</span>
+                            <span><strong>리눅스 SCHED_DEADLINE</strong>: 작업마다 runtime · deadline · period를 지정하면 EDF(전역 EDF)와 CBS(Constant Bandwidth Server)를 기반으로 스케줄링하고, 요청한 대역폭이 수용 가능한지 검사한 뒤 받아들입니다(리눅스 3.14부터).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실시간 운영체제(RTOS)</strong> — FreeRTOS 같은 RTOS는 고정 우선순위 선점형 스케줄러를 제공합니다. 우선순위를 주기에 따라 정하면 RM 방식으로 쓸 수 있습니다.</span>
+                            <span><strong>실시간 운영체제(RTOS)</strong>: FreeRTOS 같은 RTOS는 고정 우선순위 선점형 스케줄러를 제공합니다. 우선순위를 주기에 따라 정하면 RM 방식으로 쓸 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PREEMPT_RT</strong> — 리눅스 커널 안에서 선점 가능한 구간을 늘려 최악의 지연을 줄이는 패치 계열이며, 리눅스 6.12부터 주류 커널에서 설정으로 켤 수 있습니다(지원 아키텍처 한정).</span>
+                            <span><strong>PREEMPT_RT</strong>: 리눅스 커널 안에서 선점 가능한 구간을 늘려 최악의 지연을 줄이는 패치 계열이며, 리눅스 6.12부터 주류 커널에서 설정으로 켤 수 있습니다(지원 아키텍처 한정).</span>
                         </div>
                     </div>
 
@@ -207,15 +209,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — 선점과 우선순위 스케줄링의 기본을 봅니다.</span>
+                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a>: 선점과 우선순위 스케줄링의 기본을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/priority-inversion}">우선순위 역전</a> — 실시간 시스템에서 락 때문에 마감이 깨지는 문제를 봅니다.</span>
+                            <span><a th:href="@{/os/priority-inversion}">우선순위 역전</a>: 실시간 시스템에서 락 때문에 마감이 깨지는 문제를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/context-switching}">컨텍스트 스위칭</a> — 선점이 일어날 때 드는 전환 비용을 봅니다.</span>
+                            <span><a th:href="@{/os/context-switching}">컨텍스트 스위칭</a>: 선점이 일어날 때 드는 전환 비용을 봅니다.</span>
                         </div>
                     </div>
 
@@ -225,15 +227,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Liu, Layland, "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment", Journal of the ACM 20(1), 1973</span>
+                            <span><strong>논문</strong>: Liu, Layland, "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment", Journal of the ACM 20(1), 1973</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스</strong> — <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener">sched(7)</a>, <a href="https://docs.kernel.org/scheduler/sched-deadline.html" target="_blank" rel="noopener">Deadline Task Scheduling (커널 문서)</a></span>
+                            <span><strong>리눅스</strong>: <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener">sched(7)</a>, <a href="https://docs.kernel.org/scheduler/sched-deadline.html" target="_blank" rel="noopener">Deadline Task Scheduling (커널 문서)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비교 연구</strong> — <a href="https://www.eecs.umich.edu/courses/eecs571/reading/rm-vs-edf.pdf" target="_blank" rel="noopener">Buttazzo, "Rate Monotonic vs. EDF: Judgment Day"</a>, Real-Time Systems 29, 2005</span>
+                            <span><strong>비교 연구</strong>: <a href="https://www.eecs.umich.edu/courses/eecs571/reading/rm-vs-edf.pdf" target="_blank" rel="noopener">Buttazzo, "Rate Monotonic vs. EDF: Judgment Day"</a>, Real-Time Systems 29, 2005</span>
                         </div>
                     </div>
                 </div>

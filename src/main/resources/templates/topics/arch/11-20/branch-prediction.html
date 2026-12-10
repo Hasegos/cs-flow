@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">분기 예측</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -113,19 +115,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이프라인이 깊을수록 실패가 비쌉니다</strong> — 이 시각화는 5단계에서 2사이클을 잃지만, 실제 고성능 CPU는 파이프라인이 훨씬 깊어 예측 실패 한 번에 십수 사이클을 잃습니다.</span>
+                            <span><strong>파이프라인이 깊을수록 실패가 비쌉니다</strong>: 이 시각화는 5단계에서 2사이클을 잃지만, 실제 고성능 CPU는 파이프라인이 훨씬 깊어 예측 실패 한 번에 십수 사이클을 잃습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>1비트가 항상 정적 예측보다 낫지는 않습니다</strong> — 반복문의 루프 분기에서는 종료할 때와 재진입할 때 두 번 틀려서, "항상 taken"으로 고정한 정적 예측보다 적중률이 낮아질 수 있습니다.</span>
+                            <span><strong>1비트가 항상 정적 예측보다 낫지는 않습니다</strong>: 반복문의 루프 분기에서는 종료할 때와 재진입할 때 두 번 틀려서, "항상 taken"으로 고정한 정적 예측보다 적중률이 낮아질 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예측은 보안과도 연결됩니다</strong> — 예측이 틀렸을 때 버려지는 명령어의 흔적이 캐시에 남는 점을 이용한 공격이 Spectre입니다. 성능을 위한 추측 실행이 부작용을 남길 수 있습니다.</span>
+                            <span><strong>예측은 보안과도 연결됩니다</strong>: 예측이 틀렸을 때 버려지는 명령어의 흔적이 캐시에 남는 점을 이용한 공격이 Spectre입니다. 성능을 위한 추측 실행이 부작용을 남길 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 분기 결과가 정해지기 전에 왜 미리 달려야 하는지<br>② 예측이 맞았을 때와 틀렸을 때 무엇이 달라지는지<br>③ 예측 실패로 잃는 사이클이 무엇으로 정해지는지<br>④ 파이프라인이 깊을수록 예측이 중요해지는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 분기 결과가 정해지기 전에 왜 미리 달려야 하는지<br>② 예측이 맞았을 때와 틀렸을 때 무엇이 달라지는지<br>③ 예측 실패로 잃는 사이클이 무엇으로 정해지는지<br>④ 파이프라인이 깊을수록 예측이 중요해지는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -142,15 +144,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>적중률 95%</strong> — 0.2 × 0.05 × 15 = 명령어당 0.15사이클</span>
+                            <span><strong>적중률 95%</strong>: 0.2 × 0.05 × 15 = 명령어당 0.15사이클</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>적중률 99%</strong> — 0.2 × 0.01 × 15 = 명령어당 0.03사이클</span>
+                            <span><strong>적중률 99%</strong>: 0.2 × 0.01 × 15 = 명령어당 0.03사이클</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>읽는 법</strong> — 예측 실패율이 5%에서 1%로 줄면 손실이 5분의 1로 줄어듭니다. 실패 비용이 크고 분기가 자주 나오기 때문에, 적중률의 작은 차이도 성능에 영향을 줍니다.</span>
+                            <span><strong>읽는 법</strong>: 예측 실패율이 5%에서 1%로 줄면 손실이 5분의 1로 줄어듭니다. 실패 비용이 크고 분기가 자주 나오기 때문에, 적중률의 작은 차이도 성능에 영향을 줍니다.</span>
                         </div>
                     </div>
 
@@ -158,19 +160,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예측이 틀리면 프로그램 결과가 틀려진다</strong> — 예측해서 실행한 명령어의 결과는 분기가 확정될 때까지 확정(커밋)되지 않고, 예측이 틀리면 폐기됩니다. 프로그램 결과의 정확성은 유지되고 손해는 낭비된 시간입니다. 다만 캐시 같은 내부 상태에는 흔적이 남을 수 있고, Spectre가 이를 이용합니다.</span>
+                            <span><strong>예측이 틀리면 프로그램 결과가 틀려진다</strong>: 예측해서 실행한 명령어의 결과는 분기가 확정될 때까지 확정(커밋)되지 않고, 예측이 틀리면 폐기됩니다. 프로그램 결과의 정확성은 유지되고 손해는 낭비된 시간입니다. 다만 캐시 같은 내부 상태에는 흔적이 남을 수 있고, Spectre가 이를 이용합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>if 문이 많으면 느리다</strong> — 같은 분기라도 결과가 규칙적이면 적중률이 높습니다. 문제가 되는 것은 예측하기 어려운 분기입니다. 그래서 데이터가 정렬되어 분기 결과에 규칙적인 패턴이 생기면 같은 반복이 빨라지는 경우가 있습니다.</span>
+                            <span><strong>if 문이 많으면 느리다</strong>: 같은 분기라도 결과가 규칙적이면 적중률이 높습니다. 문제가 되는 것은 예측하기 어려운 분기입니다. 그래서 데이터가 정렬되어 분기 결과에 규칙적인 패턴이 생기면 같은 반복이 빨라지는 경우가 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분기 예측은 컴파일러가 하는 일이다</strong> — 실행 중의 결과 기록을 보고 예측하는 것은 하드웨어입니다. 일반 응용 프로그램이 예측 알고리즘 자체를 바꾸지는 못합니다(OS 같은 특권 코드가 일부 예측기를 제어하거나 무효화하는 장치는 있습니다). GCC의 <code>__builtin_expect</code>나 C++20의 <code>&#91;&#91;likely&#93;&#93;</code>, <code>&#91;&#91;unlikely&#93;&#93;</code>로 어느 쪽이 더 자주 일어나는지 컴파일러에 알려 최적화에 참고하게 하거나, 데이터와 코드를 예측하기 쉽게 바꾸는 정도입니다.</span>
+                            <span><strong>분기 예측은 컴파일러가 하는 일이다</strong>: 실행 중의 결과 기록을 보고 예측하는 것은 하드웨어입니다. 일반 응용 프로그램이 예측 알고리즘 자체를 바꾸지는 못합니다(OS 같은 특권 코드가 일부 예측기를 제어하거나 무효화하는 장치는 있습니다). GCC의 <code>__builtin_expect</code>나 C++20의 <code>&#91;&#91;likely&#93;&#93;</code>, <code>&#91;&#91;unlikely&#93;&#93;</code>로 어느 쪽이 더 자주 일어나는지 컴파일러에 알려 최적화에 참고하게 하거나, 데이터와 코드를 예측하기 쉽게 바꾸는 정도입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분기를 없애면 항상 빨라진다</strong> — 조건부 이동 같은 분기 없는 코드는 예측 실패 비용이 없지만, 양쪽 계산을 모두 실행하고 결과 사이에 의존성이 생깁니다. 분기가 잘 예측되는 코드에서는 오히려 느릴 수 있습니다.</span>
+                            <span><strong>분기를 없애면 항상 빨라진다</strong>: 조건부 이동 같은 분기 없는 코드는 예측 실패 비용이 없지만, 양쪽 계산을 모두 실행하고 결과 사이에 의존성이 생깁니다. 분기가 잘 예측되는 코드에서는 오히려 느릴 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -180,19 +182,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 커널의 likely / unlikely</strong> — <code>__builtin_expect</code>를 감싼 매크로로, 참일 가능성이 높거나 낮은 조건을 컴파일러에 알려 줍니다.</span>
+                            <span><strong>리눅스 커널의 likely / unlikely</strong>: <code>__builtin_expect</code>를 감싼 매크로로, 참일 가능성이 높거나 낮은 조건을 컴파일러에 알려 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 perf stat</strong> — <code>-e branches,branch-misses</code> 옵션으로 분기 수와 예측 실패 수를 세어 실패율을 계산할 수 있습니다.</span>
+                            <span><strong>리눅스 perf stat</strong>: <code>-e branches,branch-misses</code> 옵션으로 분기 수와 예측 실패 수를 세어 실패율을 계산할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spectre</strong> — 2018년에 공개된 취약점으로, 변종 1은 경계 검사 분기를 일부러 잘못 예측하게 만들어 범위 밖 읽기를 추측 실행시키고 캐시에 남은 흔적으로 값을 알아냅니다.</span>
+                            <span><strong>Spectre</strong>: 2018년에 공개된 취약점으로, 변종 1은 경계 검사 분기를 일부러 잘못 예측하게 만들어 범위 밖 읽기를 추측 실행시키고 캐시에 남은 흔적으로 값을 알아냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>고성능 CPU의 예측기</strong> — 분기 기록을 함께 보는 방식(gshare, TAGE 계열)이나 퍼셉트론 기반 방식 등이 연구되어 왔고, 제품의 구체적인 구조는 대부분 공개되어 있지 않습니다.</span>
+                            <span><strong>고성능 CPU의 예측기</strong>: 분기 기록을 함께 보는 방식(gshare, TAGE 계열)이나 퍼셉트론 기반 방식 등이 연구되어 왔고, 제품의 구체적인 구조는 대부분 공개되어 있지 않습니다.</span>
                         </div>
                     </div>
 
@@ -200,19 +202,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — 분기 예측이 왜 필요한지, 제어 해저드가 무엇인지 봅니다.</span>
+                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a>: 분기 예측이 왜 필요한지, 제어 해저드가 무엇인지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a> — 예측 실행과 폐기가 비순차 실행과 어떻게 이어지는지 봅니다.</span>
+                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a>: 예측 실행과 폐기가 비순차 실행과 어떻게 이어지는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — 분기 명령어가 PC를 바꾸는 과정을 봅니다.</span>
+                            <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a>: 분기 명령어가 PC를 바꾸는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — Spectre가 이용하는 캐시의 흔적이 어떻게 생기는지 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: Spectre가 이용하는 캐시의 흔적이 어떻게 생기는지 봅니다.</span>
                         </div>
                     </div>
 
@@ -222,23 +224,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spectre 논문(2018 공개, IEEE S&amp;P 2019)</strong> — <a href="https://spectreattack.com/spectre.pdf" target="_blank" rel="noopener">Spectre Attacks: Exploiting Speculative Execution</a></span>
+                            <span><strong>Spectre 논문(2018 공개, IEEE S&amp;P 2019)</strong>: <a href="https://spectreattack.com/spectre.pdf" target="_blank" rel="noopener">Spectre Attacks: Exploiting Speculative Execution</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>__builtin_expect</strong> — <a href="https://gcc.gnu.org/onlinedocs/gcc/Other-Builtins.html" target="_blank" rel="noopener">Other Built-in Functions Provided by GCC — GCC Manual</a></span>
+                            <span><strong>__builtin_expect</strong>: <a href="https://gcc.gnu.org/onlinedocs/gcc/Other-Builtins.html" target="_blank" rel="noopener">Other Built-in Functions Provided by GCC — GCC Manual</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>&#91;&#91;likely&#93;&#93;</strong> — <a href="https://en.cppreference.com/w/cpp/language/attributes/likely" target="_blank" rel="noopener">C++ attribute: likely, unlikely (since C++20) — cppreference</a></span>
+                            <span><strong>&#91;&#91;likely&#93;&#93;</strong>: <a href="https://en.cppreference.com/w/cpp/language/attributes/likely" target="_blank" rel="noopener">C++ attribute: likely, unlikely (since C++20) — cppreference</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>perf stat</strong> — <a href="https://man7.org/linux/man-pages/man1/perf-stat.1.html" target="_blank" rel="noopener">perf-stat(1) — Linux manual page</a></span>
+                            <span><strong>perf stat</strong>: <a href="https://man7.org/linux/man-pages/man1/perf-stat.1.html" target="_blank" rel="noopener">perf-stat(1) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Hennessy, Patterson, "Computer Architecture: A Quantitative Approach" 5판 3장 "Reducing Branch Costs with Advanced Branch Prediction" 절</span>
+                            <span><strong>교재</strong>: Hennessy, Patterson, "Computer Architecture: A Quantitative Approach" 5판 3장 "Reducing Branch Costs with Advanced Branch Prediction" 절</span>
                         </div>
                     </div>
                 </div>

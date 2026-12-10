@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">분리집합(Union-Find)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>최적화 없이는 find가 O(n)입니다</strong> — 합치는 순서에 따라 트리가 한 줄로 이어지면 루트까지 올라가는 데 원소 수만큼 걸립니다.</span>
+                            <span><strong>최적화 없이는 find가 O(n)입니다</strong>: 합치는 순서에 따라 트리가 한 줄로 이어지면 루트까지 올라가는 데 원소 수만큼 걸립니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>두 최적화는 역할이 다릅니다</strong> — 크기 기준 합치기는 트리가 높아지는 것을 미리 막고, 경로 압축은 이미 생긴 긴 경로를 find하면서 펴 줍니다.</span>
+                            <span><strong>두 최적화는 역할이 다릅니다</strong>: 크기 기준 합치기는 트리가 높아지는 것을 미리 막고, 경로 압축은 이미 생긴 긴 경로를 find하면서 펴 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>집합 분리(쪼개기)는 지원하지 않습니다</strong> — 합치기만 가능하고 한 번 합친 집합을 나누는 연산은 없습니다. 간선이 사라지는 문제에는 다른 방법이 필요합니다.</span>
+                            <span><strong>집합 분리(쪼개기)는 지원하지 않습니다</strong>: 합치기만 가능하고 한 번 합친 집합을 나누는 연산은 없습니다. 간선이 사라지는 문제에는 다른 방법이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>사이클 판별에 알맞습니다</strong> — 간선을 하나씩 추가할 때 두 끝점의 루트가 이미 같으면 무방향 그래프에서 그 간선이 사이클을 만듭니다. 크루스칼 알고리즘이 이 성질을 씁니다.</span>
+                            <span><strong>사이클 판별에 알맞습니다</strong>: 간선을 하나씩 추가할 때 두 끝점의 루트가 이미 같으면 무방향 그래프에서 그 간선이 사이클을 만듭니다. 크루스칼 알고리즘이 이 성질을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 부모 포인터가 같은 집합을 잇는 것을 본다<br>② 합칠 때마다 사슬이 한쪽으로 길어지는 것을 본다<br>③ 루트까지 부모를 따라가는 find 가 O(n) 이 되는 것을 읽는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 부모 포인터가 같은 집합을 잇는 것을 본다<br>② 합칠 때마다 사슬이 한쪽으로 길어지는 것을 본다<br>③ 루트까지 부모를 따라가는 find 가 O(n) 이 되는 것을 읽는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -144,19 +146,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기본 합치기</strong> — 원소 6개에서 union(1, 2), union(2, 3), ..., union(5, 6)을 첫 루트를 둘째 루트 밑에 붙이는 방식으로 실행하면 1 → 2 → 3 → 4 → 5 → 6 한 줄이 되어 높이 5입니다. find(1)은 부모를 5번 따라갑니다.</span>
+                            <span><strong>기본 합치기</strong>: 원소 6개에서 union(1, 2), union(2, 3), ..., union(5, 6)을 첫 루트를 둘째 루트 밑에 붙이는 방식으로 실행하면 1 → 2 → 3 → 4 → 5 → 6 한 줄이 되어 높이 5입니다. find(1)은 부모를 5번 따라갑니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>크기 기준</strong> — 같은 연산을 크기가 작은 쪽을 큰 쪽 밑에 붙이는 방식으로 하면 루트 1 아래에 나머지 5개가 붙어 높이 1입니다. 원소 1000개에서도 높이는 999 대 1입니다.</span>
+                            <span><strong>크기 기준</strong>: 같은 연산을 크기가 작은 쪽을 큰 쪽 밑에 붙이는 방식으로 하면 루트 1 아래에 나머지 5개가 붙어 높이 1입니다. 원소 1000개에서도 높이는 999 대 1입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>경로 압축</strong> — 한 줄짜리 트리에서 find(1) 한 번에 노드 1~4의 부모가 모두 루트 6으로 바뀝니다. 같은 find(1)은 5번에서 1번으로 줄어듭니다.</span>
+                            <span><strong>경로 압축</strong>: 한 줄짜리 트리에서 find(1) 한 번에 노드 1~4의 부모가 모두 루트 6으로 바뀝니다. 같은 find(1)은 5번에서 1번으로 줄어듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>크루스칼 예시</strong> — 정점 5개, 간선 7개에서 가중치가 작은 순으로 union이 성공한 간선 4개(2, 3, 4, 5)만 채택되어 합이 14입니다.</span>
+                            <span><strong>크루스칼 예시</strong>: 정점 5개, 간선 7개에서 가중치가 작은 순으로 union이 성공한 간선 4개(2, 3, 4, 5)만 채택되어 합이 14입니다.</span>
                         </div>
                     </div>
 
@@ -164,19 +166,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>find는 항상 O(1)이다</strong> — 최적화가 없으면 O(n)입니다. 거의 상수라는 말은 두 최적화를 함께 쓴 분할 상환 비용을 가리킵니다.</span>
+                            <span><strong>find는 항상 O(1)이다</strong>: 최적화가 없으면 O(n)입니다. 거의 상수라는 말은 두 최적화를 함께 쓴 분할 상환 비용을 가리킵니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>경로 압축만 있으면 충분하다</strong> — 경로 압축만 써도 분할 상환 O(log n)으로 좋아지지만, 크기 기준 합치기와 함께 써야 α(n) 수준이 됩니다.</span>
+                            <span><strong>경로 압축만 있으면 충분하다</strong>: 경로 압축만 써도 분할 상환 O(log n)으로 좋아지지만, 크기 기준 합치기와 함께 써야 α(n) 수준이 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>루트가 항상 가장 작은 번호이다</strong> — 크기 기준에서는 큰 트리의 루트가 대표가 되므로 번호와 무관합니다. 대표 원소가 필요하면 find의 결과를 쓰고, 번호가 중요하면 별도로 관리합니다.</span>
+                            <span><strong>루트가 항상 가장 작은 번호이다</strong>: 크기 기준에서는 큰 트리의 루트가 대표가 되므로 번호와 무관합니다. 대표 원소가 필요하면 find의 결과를 쓰고, 번호가 중요하면 별도로 관리합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>합친 집합을 다시 나눌 수 있다</strong> — 일반 구현에서는 한 번 합친 집합을 임의로 나눌 수 없습니다. 삭제나 분리가 필요한 문제는 롤백이 가능한 Union-Find와 오프라인 처리 같은 기법을 씁니다.</span>
+                            <span><strong>합친 집합을 다시 나눌 수 있다</strong>: 일반 구현에서는 한 번 합친 집합을 임의로 나눌 수 없습니다. 삭제나 분리가 필요한 문제는 롤백이 가능한 Union-Find와 오프라인 처리 같은 기법을 씁니다.</span>
                         </div>
                     </div>
 
@@ -186,19 +188,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>그래프 알고리즘</strong> — 크루스칼 최소 신장 트리, 연결 요소 개수 세기, 사이클 판별에 쓰입니다.</span>
+                            <span><strong>그래프 알고리즘</strong>: 크루스칼 최소 신장 트리, 연결 요소 개수 세기, 사이클 판별에 쓰입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이미지 처리</strong> — 인접한 같은 색 픽셀을 하나의 영역으로 묶는 연결 요소 라벨링에서 영역 합치기에 씁니다.</span>
+                            <span><strong>이미지 처리</strong>: 인접한 같은 색 픽셀을 하나의 영역으로 묶는 연결 요소 라벨링에서 영역 합치기에 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컴파일러</strong> — 타입 추론에서 같다고 판명된 타입 변수들을 하나의 집합으로 묶는 단일화(unification) 구현에 쓰이기도 합니다.</span>
+                            <span><strong>컴파일러</strong>: 타입 추론에서 같다고 판명된 타입 변수들을 하나의 집합으로 묶는 단일화(unification) 구현에 쓰이기도 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>연결 요소 관리</strong> — 간선이 추가될 때 두 정점이 이미 연결됐는지 묻는 문제의 기본 도구입니다. 친구 관계나 장비 연결을 정점과 간선으로 모델링하는 문제가 그 예입니다.</span>
+                            <span><strong>연결 요소 관리</strong>: 간선이 추가될 때 두 정점이 이미 연결됐는지 묻는 문제의 기본 도구입니다. 친구 관계나 장비 연결을 정점과 간선으로 모델링하는 문제가 그 예입니다.</span>
                         </div>
                     </div>
 
@@ -206,19 +208,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/mst}">최소 신장 트리</a> — 크루스칼 알고리즘이 Union-Find를 어떻게 쓰는지 봅니다.</span>
+                            <span><a th:href="@{/algo/mst}">최소 신장 트리</a>: 크루스칼 알고리즘이 Union-Find를 어떻게 쓰는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/graph}">그래프</a> — 연결 요소와 사이클이 나오는 그래프의 기본 개념을 봅니다.</span>
+                            <span><a th:href="@{/ds/graph}">그래프</a>: 연결 요소와 사이클이 나오는 그래프의 기본 개념을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/tree}">트리</a> — 분리집합이 집합을 표현하는 데 쓰는 트리 구조를 봅니다.</span>
+                            <span><a th:href="@{/ds/tree}">트리</a>: 분리집합이 집합을 표현하는 데 쓰는 트리 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/complexity}">시간 복잡도</a> — 분할 상환 분석과 점근 표기를 봅니다.</span>
+                            <span><a th:href="@{/algo/complexity}">시간 복잡도</a>: 분할 상환 분석과 점근 표기를 봅니다.</span>
                         </div>
                     </div>
 
@@ -228,19 +230,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Galler, B. A. and Fischer, M. J., "An improved equivalence algorithm", Communications of the ACM 7(5), 1964</span>
+                            <span><strong>논문</strong>: Galler, B. A. and Fischer, M. J., "An improved equivalence algorithm", Communications of the ACM 7(5), 1964</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Tarjan, R. E., "Efficiency of a good but not linear set union algorithm", Journal of the ACM 22(2), 1975</span>
+                            <span><strong>논문</strong>: Tarjan, R. E., "Efficiency of a good but not linear set union algorithm", Journal of the ACM 22(2), 1975</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — CLRS, Introduction to Algorithms 4판, 19장 Data Structures for Disjoint Sets (3판은 21장)</span>
+                            <span><strong>교재</strong>: CLRS, Introduction to Algorithms 4판, 19장 Data Structures for Disjoint Sets (3판은 21장)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>학습 자료</strong> — <a href="https://cp-algorithms.com/data_structures/disjoint_set_union.html" target="_blank" rel="noopener">cp-algorithms Disjoint Set Union</a></span>
+                            <span><strong>학습 자료</strong>: <a href="https://cp-algorithms.com/data_structures/disjoint_set_union.html" target="_blank" rel="noopener">cp-algorithms Disjoint Set Union</a></span>
                         </div>
                     </div>
                 </div>

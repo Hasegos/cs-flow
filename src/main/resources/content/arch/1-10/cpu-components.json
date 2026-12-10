@@ -5,9 +5,10 @@
   "templateName": "cpu-components",
   "metaDescription": "CPU는 ALU(산술논리연산장치), CU(제어장치), 레지스터로 구성됩니다. 각 구성 요소의 역할과 명령어를 처리할 때 서로 협력하는 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 2,
   "seq": 2,
+  "searchTerms": ["중앙처리장치"],
   "tags": [
     "레지스터",
     "ALU",

@@ -5,9 +5,10 @@
   "templateName": "process-sync",
   "metaDescription": "프로세스 동기화는 여러 프로세스 · 스레드가 공유 자원에 동시에 접근할 때 임계 구역을 보호해 항상 올바른 결과를 보장하는 기법입니다. Race Condition, Mutex, Semaphore 동작을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 4,
   "seq": 14,
+  "searchTerms": ["세마포어", "뮤텍스", "임계 구역"],
   "tags": [
     "OS",
     "동기화",

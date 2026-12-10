@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">KMP 문자열 검색</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간은 O(n + m)입니다</strong> — 실패 함수를 만드는 데 O(m), 검색에 O(n)입니다. i는 앞으로만 가고 j는 늘어난 만큼만 줄어들기 때문에 총 이동 횟수가 선형으로 묶입니다.</span>
+                            <span><strong>시간은 O(n + m)입니다</strong>: 실패 함수를 만드는 데 O(m), 검색에 O(n)입니다. i는 앞으로만 가고 j는 늘어난 만큼만 줄어들기 때문에 총 이동 횟수가 선형으로 묶입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>추가 공간은 O(m)입니다</strong> — 패턴 길이만큼의 π 배열 하나가 필요합니다(일치 위치 출력은 제외). 텍스트는 읽기만 하므로 추가 공간이 없습니다.</span>
+                            <span><strong>추가 공간은 O(m)입니다</strong>: 패턴 길이만큼의 π 배열 하나가 필요합니다(일치 위치 출력은 제외). 텍스트는 읽기만 하므로 추가 공간이 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>같은 패턴은 한 번만 분석합니다</strong> — π 배열을 한 번 만들어 두면 같은 패턴으로 여러 텍스트를 검색할 때 다시 계산하지 않아도 됩니다.</span>
+                            <span><strong>같은 패턴은 한 번만 분석합니다</strong>: π 배열을 한 번 만들어 두면 같은 패턴으로 여러 텍스트를 검색할 때 다시 계산하지 않아도 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>입력 순서대로 읽을 수 있습니다</strong> — 텍스트를 되돌리지 않으므로 한 글자씩 들어오는 스트림에서도 j 하나와 미리 만든 π 배열만 있으면 텍스트를 저장하지 않고 검색할 수 있습니다.</span>
+                            <span><strong>입력 순서대로 읽을 수 있습니다</strong>: 텍스트를 되돌리지 않으므로 한 글자씩 들어오는 스트림에서도 j 하나와 미리 만든 π 배열만 있으면 텍스트를 저장하지 않고 검색할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 패턴의 접두사 정보를 읽는다<br>② 불일치할 때 접두사를 재사용해 이동한다<br>③ 일치를 찾은 뒤에도 π 로 이어 가 다음 일치를 찾는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 패턴의 접두사 정보를 읽는다<br>② 불일치할 때 접두사를 재사용해 이동한다<br>③ 일치를 찾은 뒤에도 π 로 이어 가 다음 일치를 찾는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -144,23 +146,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실패 함수</strong> — 패턴 ABABC의 π는 &#91;0, 0, 1, 2, 0&#93;입니다. ABAB의 끝 AB가 앞 AB와 같아 π[3] = 2이고, C에서는 겹치는 부분이 사라져 π[4] = 0입니다. 같은 글자만 이어지는 AAAA는 &#91;0, 1, 2, 3&#93;입니다.</span>
+                            <span><strong>실패 함수</strong>: 패턴 ABABC의 π는 &#91;0, 0, 1, 2, 0&#93;입니다. ABAB의 끝 AB가 앞 AB와 같아 π[3] = 2이고, C에서는 겹치는 부분이 사라져 π[4] = 0입니다. 같은 글자만 이어지는 AAAA는 &#91;0, 1, 2, 3&#93;입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>검색</strong> — 텍스트 ABABABCABABC에서 ABABC를 찾으면 위치 2와 7에서 일치합니다. 텍스트 위치 4의 A가 패턴의 C와 달라도 j를 4에서 π[3] = 2로 줄이고 i는 그대로 두어, 이미 맞춘 AB는 다시 비교하지 않고 이어서 맞춥니다.</span>
+                            <span><strong>검색</strong>: 텍스트 ABABABCABABC에서 ABABC를 찾으면 위치 2와 7에서 일치합니다. 텍스트 위치 4의 A가 패턴의 C와 달라도 j를 4에서 π[3] = 2로 줄이고 i는 그대로 두어, 이미 맞춘 AB는 다시 비교하지 않고 이어서 맞춥니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비교 횟수</strong> — 이 입력에서 글자 비교는 단순 검색이 22번, KMP가 13번입니다. 입력이 짧아 차이가 작습니다.</span>
+                            <span><strong>비교 횟수</strong>: 이 입력에서 글자 비교는 단순 검색이 22번, KMP가 13번입니다. 입력이 짧아 차이가 작습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>반복이 많은 입력</strong> — A가 100개 뒤에 B가 하나 있는 텍스트에서 A 20개와 B로 이루어진 패턴을 찾으면 단순 검색은 1701번, KMP는 181번 비교합니다.</span>
+                            <span><strong>반복이 많은 입력</strong>: A가 100개 뒤에 B가 하나 있는 텍스트에서 A 20개와 B로 이루어진 패턴을 찾으면 단순 검색은 1701번, KMP는 181번 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>문자열의 주기</strong> — ABABAB의 π는 &#91;0, 0, 1, 2, 3, 4&#93;이고 길이 6에서 마지막 π 값 4를 뺀 2가 가장 짧은 반복 단위의 길이이며, 6이 2로 나누어떨어지므로 AB가 세 번 반복된 문자열입니다.</span>
+                            <span><strong>문자열의 주기</strong>: ABABAB의 π는 &#91;0, 0, 1, 2, 3, 4&#93;이고 길이 6에서 마지막 π 값 4를 뺀 2가 가장 짧은 반복 단위의 길이이며, 6이 2로 나누어떨어지므로 AB가 세 번 반복된 문자열입니다.</span>
                         </div>
                     </div>
 
@@ -168,23 +170,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>접두사와 접미사에 자기 자신도 포함한다</strong> — 자기 자신은 제외합니다. 포함하면 모든 π[i]가 i+1이 되어 아무 정보도 주지 못합니다.</span>
+                            <span><strong>접두사와 접미사에 자기 자신도 포함한다</strong>: 자기 자신은 제외합니다. 포함하면 모든 π[i]가 i+1이 되어 아무 정보도 주지 못합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>텍스트 글자를 한 번만 비교한다</strong> — 텍스트 위치 i는 되돌아가지 않지만, 한 글자가 불일치 때문에 j가 줄어든 패턴 글자와 여러 번 비교될 수 있습니다. 전체 비교 횟수가 선형으로 묶일 뿐입니다.</span>
+                            <span><strong>텍스트 글자를 한 번만 비교한다</strong>: 텍스트 위치 i는 되돌아가지 않지만, 한 글자가 불일치 때문에 j가 줄어든 패턴 글자와 여러 번 비교될 수 있습니다. 전체 비교 횟수가 선형으로 묶일 뿐입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실패하면 j를 0으로 되돌린다</strong> — 그러면 단순 검색과 다를 바 없습니다. 불일치가 나면 π[j-1]로 줄여 접두사의 일부를 그대로 이어 갑니다.</span>
+                            <span><strong>실패하면 j를 0으로 되돌린다</strong>: 그러면 단순 검색과 다를 바 없습니다. 불일치가 나면 π[j-1]로 줄여 접두사의 일부를 그대로 이어 갑니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>KMP가 언제나 가장 빠르다</strong> — KMP는 최악에도 선형을 보장하는 점이 강점입니다. 평균적으로는 글자를 건너뛰는 보이어-무어 같은 방법이 더 빠른 경우가 많습니다.</span>
+                            <span><strong>KMP가 언제나 가장 빠르다</strong>: KMP는 최악에도 선형을 보장하는 점이 강점입니다. 평균적으로는 글자를 건너뛰는 보이어-무어 같은 방법이 더 빠른 경우가 많습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>일치를 찾으면 j를 0으로 되돌려 다시 시작한다</strong> — 그러면 서로 겹치는 일치를 놓칩니다. j를 π[m-1]로 줄여 이어야 합니다. 예를 들어 AAAA에서 AA를 찾을 때 위치 0, 1, 2 세 곳이 모두 나옵니다.</span>
+                            <span><strong>일치를 찾으면 j를 0으로 되돌려 다시 시작한다</strong>: 그러면 서로 겹치는 일치를 놓칩니다. j를 π[m-1]로 줄여 이어야 합니다. 예를 들어 AAAA에서 AA를 찾을 때 위치 0, 1, 2 세 곳이 모두 나옵니다.</span>
                         </div>
                     </div>
 
@@ -194,15 +196,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>다중 패턴 검색</strong> — 아호-코라식 알고리즘은 KMP의 실패 함수 아이디어를 패턴 여러 개를 담은 트라이로 확장해, 사전의 모든 단어를 텍스트에서 한 번에 찾습니다.</span>
+                            <span><strong>다중 패턴 검색</strong>: 아호-코라식 알고리즘은 KMP의 실패 함수 아이디어를 패턴 여러 개를 담은 트라이로 확장해, 사전의 모든 단어를 텍스트에서 한 번에 찾습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스트림 처리</strong> — 텍스트를 되돌리지 않고 j와 π 배열로 상태를 유지하므로, 한 글자씩 들어오는 입력에서 패턴이 나타나는 순간을 찾는 데 알맞습니다.</span>
+                            <span><strong>스트림 처리</strong>: 텍스트를 되돌리지 않고 j와 π 배열로 상태를 유지하므로, 한 글자씩 들어오는 입력에서 패턴이 나타나는 순간을 찾는 데 알맞습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>문자열 문제</strong> — 반복 단위 찾기, 접두사와 접미사가 겹치는 가장 긴 길이 구하기 같은 문제에서 π 배열이 그대로 쓰입니다.</span>
+                            <span><strong>문자열 문제</strong>: 반복 단위 찾기, 접두사와 접미사가 겹치는 가장 긴 길이 구하기 같은 문제에서 π 배열이 그대로 쓰입니다.</span>
                         </div>
                     </div>
 
@@ -210,19 +212,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/trie}">트라이</a> — 여러 문자열을 한 번에 다루는 자료구조와 아호-코라식의 바탕을 봅니다.</span>
+                            <span><a th:href="@{/ds/trie}">트라이</a>: 여러 문자열을 한 번에 다루는 자료구조와 아호-코라식의 바탕을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/suffix-array}">접미사 배열</a> — 접미사를 정렬해 부분 문자열을 검색하는 다른 방법을 봅니다.</span>
+                            <span><a th:href="@{/ds/suffix-array}">접미사 배열</a>: 접미사를 정렬해 부분 문자열을 검색하는 다른 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/two-pointer}">투 포인터</a> — 두 위치를 함께 움직이는 기법을 봅니다.</span>
+                            <span><a th:href="@{/algo/two-pointer}">투 포인터</a>: 두 위치를 함께 움직이는 기법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/complexity}">시간 복잡도</a> — O(n × m)과 O(n + m)의 차이를 봅니다.</span>
+                            <span><a th:href="@{/algo/complexity}">시간 복잡도</a>: O(n × m)과 O(n + m)의 차이를 봅니다.</span>
                         </div>
                     </div>
 
@@ -232,19 +234,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Knuth, D. E., Morris, J. H., Pratt, V. R., "Fast pattern matching in strings", SIAM Journal on Computing 6(2), 1977</span>
+                            <span><strong>논문</strong>: Knuth, D. E., Morris, J. H., Pratt, V. R., "Fast pattern matching in strings", SIAM Journal on Computing 6(2), 1977</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Boyer, R. S. and Moore, J. S., "A fast string searching algorithm", Communications of the ACM 20(10), 1977</span>
+                            <span><strong>논문</strong>: Boyer, R. S. and Moore, J. S., "A fast string searching algorithm", Communications of the ACM 20(10), 1977</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Aho, A. V. and Corasick, M. J., "Efficient string matching: an aid to bibliographic search", Communications of the ACM 18(6), 1975</span>
+                            <span><strong>논문</strong>: Aho, A. V. and Corasick, M. J., "Efficient string matching: an aid to bibliographic search", Communications of the ACM 18(6), 1975</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Chapter 32 String Matching</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Chapter 32 String Matching</span>
                         </div>
                     </div>
                 </div>

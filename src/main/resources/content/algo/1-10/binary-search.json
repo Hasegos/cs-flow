@@ -5,7 +5,7 @@
   "templateName": "binary-search",
   "metaDescription": "이진 탐색은 정렬된 배열에서 탐색 범위를 매번 절반씩 줄여 O(log n)에 값을 찾는 알고리즘입니다. mid 계산과 반복 · 재귀 구현 차이를 단계별 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 2,
   "seq": 42,
   "tags": [

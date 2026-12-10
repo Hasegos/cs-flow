@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">캐시 일관성(MESI)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -120,23 +122,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>일관성은 하드웨어가 자동으로 유지합니다</strong> — 소프트웨어는 캐시가 몇 개인지 신경 쓰지 않고 같은 주소를 읽고 쓸 수 있습니다. 대신 그 비용은 코어 사이에 캐시 라인을 옮기는 지연으로 나타납니다.</span>
+                            <span><strong>일관성은 하드웨어가 자동으로 유지합니다</strong>: 소프트웨어는 캐시가 몇 개인지 신경 쓰지 않고 같은 주소를 읽고 쓸 수 있습니다. 대신 그 비용은 코어 사이에 캐시 라인을 옮기는 지연으로 나타납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>읽기 공유는 저렴하고 쓰기 공유는 비쌉니다</strong> — 읽기만 한다면 여러 코어가 공유(S) 상태로 복사본을 나눠 가지면 됩니다. 한 코어가 쓰면 다른 복사본이 무효화되고, 다른 코어가 다시 읽을 때 라인을 새로 가져와야 합니다.</span>
+                            <span><strong>읽기 공유는 저렴하고 쓰기 공유는 비쌉니다</strong>: 읽기만 한다면 여러 코어가 공유(S) 상태로 복사본을 나눠 가지면 됩니다. 한 코어가 쓰면 다른 복사본이 무효화되고, 다른 코어가 다시 읽을 때 라인을 새로 가져와야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>거짓 공유는 코드에 드러나지 않는 함정입니다</strong> — 소스에는 공유 변수가 없는데 성능이 떨어집니다. 변수 사이에 패딩을 넣거나 정렬해 라인을 분리하고, 스레드마다 지역 값을 모았다가 합치는 방식으로 피합니다.</span>
+                            <span><strong>거짓 공유는 코드에 드러나지 않는 함정입니다</strong>: 소스에는 공유 변수가 없는데 성능이 떨어집니다. 변수 사이에 패딩을 넣거나 정렬해 라인을 분리하고, 스레드마다 지역 값을 모았다가 합치는 방식으로 피합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시 일관성과 메모리 일관성 모델은 다른 이야기입니다</strong> — 캐시 일관성은 같은 주소에 대한 규칙이고, 메모리 모델은 서로 다른 주소에 대한 읽기·쓰기가 다른 코어에 어떤 순서로 보이는지에 대한 규칙입니다. 그래서 일관성 프로토콜이 있어도 동기화가 필요합니다.</span>
+                            <span><strong>캐시 일관성과 메모리 일관성 모델은 다른 이야기입니다</strong>: 캐시 일관성은 같은 주소에 대한 규칙이고, 메모리 모델은 서로 다른 주소에 대한 읽기·쓰기가 다른 코어에 어떤 순서로 보이는지에 대한 규칙입니다. 그래서 일관성 프로토콜이 있어도 동기화가 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 코어마다 캐시를 따로 가지면 무엇이 문제인지<br>② 라인 상태 네 가지가 각각 무엇을 뜻하는지<br>③ 쓰기 전에 무효화 신호를 보내는 이유<br>④ 수정됨 라인이 한 캐시에만 있을 수 있는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 코어마다 캐시를 따로 가지면 무엇이 문제인지<br>② 라인 상태 네 가지가 각각 무엇을 뜻하는지<br>③ 쓰기 전에 무효화 신호를 보내는 이유<br>④ 수정됨 라인이 한 캐시에만 있을 수 있는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -150,15 +152,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>라인 안의 변수 개수</strong> — 캐시 라인이 64바이트이고 배열이 라인 경계에 맞춰져 있다면 long(8바이트) 8개가 한 라인을 채웁니다. 연속된 long 배열에서 두 스레드가 서로 이웃한 원소를 쓰면 같은 라인을 두고 다투게 됩니다.</span>
+                            <span><strong>라인 안의 변수 개수</strong>: 캐시 라인이 64바이트이고 배열이 라인 경계에 맞춰져 있다면 long(8바이트) 8개가 한 라인을 채웁니다. 연속된 long 배열에서 두 스레드가 서로 이웃한 원소를 쓰면 같은 라인을 두고 다투게 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>라인을 분리하는 간격</strong> — 같은 가정에서 배열의 0번과 8번 원소는 64바이트 떨어져 있어 서로 다른 라인에 놓입니다. 간격이 라인 크기 이상이면 서로의 쓰기가 상대 라인을 무효화하지 않습니다.</span>
+                            <span><strong>라인을 분리하는 간격</strong>: 같은 가정에서 배열의 0번과 8번 원소는 64바이트 떨어져 있어 서로 다른 라인에 놓입니다. 간격이 라인 크기 이상이면 서로의 쓰기가 상대 라인을 무효화하지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>거짓 공유 예시</strong> — 코어 0과 1이 번갈아 4번 쓰면 같은 라인에서는 라인 이동이 3회, 라인을 분리하면 0회입니다. 첫 쓰기는 메모리에서 가져오는 것이라 이동으로 세지 않았습니다.</span>
+                            <span><strong>거짓 공유 예시</strong>: 코어 0과 1이 번갈아 4번 쓰면 같은 라인에서는 라인 이동이 3회, 라인을 분리하면 0회입니다. 첫 쓰기는 메모리에서 가져오는 것이라 이동으로 세지 않았습니다.</span>
                         </div>
                     </div>
 
@@ -166,19 +168,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시 일관성이 있으니 락이나 volatile은 필요 없다</strong> — 일관성은 한 주소의 복사본을 맞추는 규칙일 뿐입니다. 여러 단계로 이뤄진 연산의 원자성과, 컴파일러·CPU의 재배치 때문에 생기는 순서 문제는 동기화로 해결해야 합니다.</span>
+                            <span><strong>캐시 일관성이 있으니 락이나 volatile은 필요 없다</strong>: 일관성은 한 주소의 복사본을 맞추는 규칙일 뿐입니다. 여러 단계로 이뤄진 연산의 원자성과, 컴파일러·CPU의 재배치 때문에 생기는 순서 문제는 동기화로 해결해야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>거짓 공유는 같은 변수를 쓸 때만 생긴다</strong> — 반대입니다. 서로 다른 변수가 같은 캐시 라인에 있을 때 생깁니다. 변수를 공유하지 않는다는 점이 오히려 원인을 찾기 어렵게 만듭니다.</span>
+                            <span><strong>거짓 공유는 같은 변수를 쓸 때만 생긴다</strong>: 반대입니다. 서로 다른 변수가 같은 캐시 라인에 있을 때 생깁니다. 변수를 공유하지 않는다는 점이 오히려 원인을 찾기 어렵게 만듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>쓰기는 바로 메모리에 반영된다</strong> — 수정됨(M) 상태의 라인은 메모리보다 최신입니다. 다른 코어가 읽거나 라인이 캐시에서 밀려날 때 비로소 메모리에 반영됩니다.</span>
+                            <span><strong>쓰기는 바로 메모리에 반영된다</strong>: 수정됨(M) 상태의 라인은 메모리보다 최신입니다. 다른 코어가 읽거나 라인이 캐시에서 밀려날 때 비로소 메모리에 반영됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>모든 CPU가 같은 MESI를 쓴다</strong> — MESI는 기본 형태이고, 실제 CPU는 상태를 더하거나 방식을 바꾼 변형을 씁니다. 일관성이 유지된다는 결과는 같지만 상태 전이는 제품마다 다를 수 있습니다.</span>
+                            <span><strong>모든 CPU가 같은 MESI를 쓴다</strong>: MESI는 기본 형태이고, 실제 CPU는 상태를 더하거나 방식을 바꾼 변형을 씁니다. 일관성이 유지된다는 결과는 같지만 상태 전이는 제품마다 다를 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -188,19 +190,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자바 LongAdder</strong> — 자바 문서는 LongAdder가 여러 변수로 합계를 나눠 갖고, 갱신이 여러 스레드에서 경합하면 변수 집합이 늘어나 경합을 줄인다고 설명합니다. 통계 수집처럼 여러 스레드가 공통 합계를 갱신하는 용도에서는 보통 AtomicLong보다 낫다고 하며, sum()은 원자적 스냅샷이 아닙니다. OpenJDK 소스에서 각 변수(Cell)는 거짓 공유를 줄이려고 @Contended로 패딩돼 있습니다.</span>
+                            <span><strong>자바 LongAdder</strong>: 자바 문서는 LongAdder가 여러 변수로 합계를 나눠 갖고, 갱신이 여러 스레드에서 경합하면 변수 집합이 늘어나 경합을 줄인다고 설명합니다. 통계 수집처럼 여러 스레드가 공통 합계를 갱신하는 용도에서는 보통 AtomicLong보다 낫다고 하며, sum()은 원자적 스냅샷이 아닙니다. OpenJDK 소스에서 각 변수(Cell)는 거짓 공유를 줄이려고 @Contended로 패딩돼 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 perf c2c</strong> — 리눅스 perf의 c2c 명령은 캐시 라인 경합을 분석해, 서로 다른 데이터가 같은 라인에서 경합하는 거짓 공유 후보를 찾는 데 쓰입니다.</span>
+                            <span><strong>리눅스 perf c2c</strong>: 리눅스 perf의 c2c 명령은 캐시 라인 경합을 분석해, 서로 다른 데이터가 같은 라인에서 경합하는 거짓 공유 후보를 찾는 데 쓰입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>C++ 표준</strong> — C++17은 거짓 공유를 피하기 위해 객체 사이에 둘 최소 간격의 힌트로 std::hardware_destructive_interference_size라는 이름을 정의하고, 값은 구현이 정합니다.</span>
+                            <span><strong>C++ 표준</strong>: C++17은 거짓 공유를 피하기 위해 객체 사이에 둘 최소 간격의 힌트로 std::hardware_destructive_interference_size라는 이름을 정의하고, 값은 구현이 정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시와의 관계</strong> — 일관성은 <a th:href="@{/arch/cache-memory}">캐시 메모리</a>가 코어마다 따로 있기 때문에 필요한 규칙입니다. 캐시가 무엇이고 라인 단위로 동작하는 이유는 그 토픽에서 봅니다.</span>
+                            <span><strong>캐시와의 관계</strong>: 일관성은 <a th:href="@{/arch/cache-memory}">캐시 메모리</a>가 코어마다 따로 있기 때문에 필요한 규칙입니다. 캐시가 무엇이고 라인 단위로 동작하는 이유는 그 토픽에서 봅니다.</span>
                         </div>
                     </div>
 
@@ -208,23 +210,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 캐시 라인과 적중·미스의 기본을 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: 캐시 라인과 적중·미스의 기본을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층</a> — 캐시가 계층의 어디에 놓이는지 봅니다.</span>
+                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층</a>: 캐시가 계층의 어디에 놓이는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a> — 코어 안에서 메모리 접근 순서가 바뀌는 이유를 봅니다.</span>
+                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a>: 코어 안에서 메모리 접근 순서가 바뀌는 이유를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a> — 일관성 프로토콜 위에서도 동기화가 필요한 이유를 봅니다.</span>
+                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a>: 일관성 프로토콜 위에서도 동기화가 필요한 이유를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/thread}">스레드</a> — 코어마다 스레드가 같은 메모리를 쓰는 모델을 봅니다.</span>
+                            <span><a th:href="@{/os/thread}">스레드</a>: 코어마다 스레드가 같은 메모리를 쓰는 모델을 봅니다.</span>
                         </div>
                     </div>
 
@@ -234,19 +236,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자바</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html" target="_blank" rel="noopener">LongAdder — Java SE 21 API</a></span>
+                            <span><strong>자바</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html" target="_blank" rel="noopener">LongAdder — Java SE 21 API</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스와 C++</strong> — <a href="https://man7.org/linux/man-pages/man1/perf-c2c.1.html" target="_blank" rel="noopener">perf-c2c(1) — Linux manual page</a>, <a href="https://eel.is/c++draft/hardware.interference" target="_blank" rel="noopener">C++ draft standard — Hardware interference size</a></span>
+                            <span><strong>리눅스와 C++</strong>: <a href="https://man7.org/linux/man-pages/man1/perf-c2c.1.html" target="_blank" rel="noopener">perf-c2c(1) — Linux manual page</a>, <a href="https://eel.is/c++draft/hardware.interference" target="_blank" rel="noopener">C++ draft standard — Hardware interference size</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Papamarcos, Patel, "A Low-Overhead Coherence Solution for Multiprocessors with Private Cache Memories", ISCA 1984</span>
+                            <span><strong>논문</strong>: Papamarcos, Patel, "A Low-Overhead Coherence Solution for Multiprocessors with Private Cache Memories", ISCA 1984</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Hennessy, Patterson, "Computer Architecture: A Quantitative Approach", "Thread-Level Parallelism" 장</span>
+                            <span><strong>교재</strong>: Hennessy, Patterson, "Computer Architecture: A Quantitative Approach", "Thread-Level Parallelism" 장</span>
                         </div>
                     </div>
                 </div>

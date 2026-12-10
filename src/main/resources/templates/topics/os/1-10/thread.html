@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">스레드</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,27 +117,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TCB (Thread Control Block)</strong> — 프로세스의 PCB에 대응하는 스레드 단위 자료구조. TID, 스택 포인터, PC, 레지스터 스냅샷, 상태(Running/Ready/Blocked), 우선순위 등을 저장합니다.</span>
+                            <span><strong>TCB (Thread Control Block)</strong>: 프로세스의 PCB에 대응하는 스레드 단위 자료구조. TID, 스택 포인터, PC, 레지스터 스냅샷, 상태(Running/Ready/Blocked), 우선순위 등을 저장합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨텍스트 스위치 비용</strong> — 같은 프로세스 내 스레드 전환은 주소 공간(페이지 테이블)을 교체할 필요가 없어 프로세스 간 전환보다 보통 빠릅니다(TLB 비용은 CPU 지원에 따라 다릅니다). 다만 캐시 오염(Cache Pollution)은 여전히 발생합니다.</span>
+                            <span><strong>컨텍스트 스위치 비용</strong>: 같은 프로세스 내 스레드 전환은 주소 공간(페이지 테이블)을 교체할 필요가 없어 프로세스 간 전환보다 보통 빠릅니다(TLB 비용은 CPU 지원에 따라 다릅니다). 다만 캐시 오염(Cache Pollution)은 여전히 발생합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데몬 스레드(Daemon Thread)</strong> — Java 등에서 백그라운드 작업(로그 정리 등)을 위해 사용. 모든 비데몬 스레드가 종료되면 JVM과 함께 자동 종료됩니다. 중요한 작업에는 사용하면 안 됩니다.</span>
+                            <span><strong>데몬 스레드(Daemon Thread)</strong>: Java 등에서 백그라운드 작업(로그 정리 등)을 위해 사용. 모든 비데몬 스레드가 종료되면 JVM과 함께 자동 종료됩니다. 중요한 작업에는 사용하면 안 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스택 크기와 OOM</strong> — 각 스레드는 독립 스택을 가지므로 스레드 수가 많을수록 메모리 사용이 증가합니다. HotSpot JVM의 기본 스택 크기는 플랫폼마다 다르며(Linux x64는 1MB) -Xss로 조정할 수 있습니다. 스레드를 만들 자원(메모리나 OS 한도)이 모자라면 OutOfMemoryError가 발생할 수 있습니다.</span>
+                            <span><strong>스택 크기와 OOM</strong>: 각 스레드는 독립 스택을 가지므로 스레드 수가 많을수록 메모리 사용이 증가합니다. HotSpot JVM의 기본 스택 크기는 플랫폼마다 다르며(Linux x64는 1MB) -Xss로 조정할 수 있습니다. 스레드를 만들 자원(메모리나 OS 한도)이 모자라면 OutOfMemoryError가 발생할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>인터럽트와 시그널</strong> — 리눅스에서 프로세스 앞으로 보낸 시그널은 그 시그널을 막지 않은 스레드 중 하나에 전달됩니다. Java의 Thread.interrupt()는 스레드를 강제로 멈추지 않고 인터럽트 상태만 세우며, 스레드가 이를 확인해 스스로 종료하는 방식입니다(sleep·wait·join 중이면 InterruptedException으로 전달됩니다).</span>
+                            <span><strong>인터럽트와 시그널</strong>: 리눅스에서 프로세스 앞으로 보낸 시그널은 그 시그널을 막지 않은 스레드 중 하나에 전달됩니다. Java의 Thread.interrupt()는 스레드를 강제로 멈추지 않고 인터럽트 상태만 세우며, 스레드가 이를 확인해 스스로 종료하는 방식입니다(sleep·wait·join 중이면 InterruptedException으로 전달됩니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 스레드가 따로 갖는 것과 함께 쓰는 것<br>② 문맥 교환 때문에 공유 변수의 갱신이 사라지는 과정<br>③ Mutex 로 임계 구역을 보호하는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 스레드가 따로 갖는 것과 함께 쓰는 것<br>② 문맥 교환 때문에 공유 변수의 갱신이 사라지는 과정<br>③ Mutex 로 임계 구역을 보호하는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -149,19 +151,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스택 메모리 예약</strong> — 스레드 스택 크기를 1MB로 잡고 스레드를 1,000개 만들면 약 1,000MB, 곧 약 1GB의 가상 메모리를 스택용으로 예약합니다. 물리 메모리 사용량은 실제로 쓴 스택 크기에 따라 달라집니다.</span>
+                            <span><strong>스택 메모리 예약</strong>: 스레드 스택 크기를 1MB로 잡고 스레드를 1,000개 만들면 약 1,000MB, 곧 약 1GB의 가상 메모리를 스택용으로 예약합니다. 물리 메모리 사용량은 실제로 쓴 스택 크기에 따라 달라집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>경쟁 상태의 계산</strong> — <code>count++</code>는 읽기, 더하기, 쓰기의 세 단계입니다. count가 5일 때 두 스레드가 모두 5를 읽고 각자 6을 쓰면 두 번 증가시켰는데 결과가 7이 아니라 6입니다. 락 없이 각각 100,000번 증가시키면 결과가 200,000보다 작을 수 있습니다.</span>
+                            <span><strong>경쟁 상태의 계산</strong>: <code>count++</code>는 읽기, 더하기, 쓰기의 세 단계입니다. count가 5일 때 두 스레드가 모두 5를 읽고 각자 6을 쓰면 두 번 증가시켰는데 결과가 7이 아니라 6입니다. 락 없이 각각 100,000번 증가시키면 결과가 200,000보다 작을 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>병렬화의 한계(암달의 법칙)</strong> — 작업의 90%를 병렬화할 수 있으면 코어 4개의 속도 향상은 1 / (0.1 + 0.9 / 4) ≈ 3.08배이고, 코어를 무한히 늘려도 최대 10배입니다. 스레드를 코어 수보다 훨씬 많이 만든다고 비례해서 빨라지지 않습니다.</span>
+                            <span><strong>병렬화의 한계(암달의 법칙)</strong>: 작업의 90%를 병렬화할 수 있으면 코어 4개의 속도 향상은 1 / (0.1 + 0.9 / 4) ≈ 3.08배이고, 코어를 무한히 늘려도 최대 10배입니다. 스레드를 코어 수보다 훨씬 많이 만든다고 비례해서 빨라지지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Tomcat의 기본 스레드 수</strong> — Tomcat 문서는 커넥터의 <code>maxThreads</code> 기본값이 200이라고 설명하고, Spring Boot에서는 <code>server.tomcat.threads.max</code>로 조정합니다. 동시에 처리하는 요청 수가 이 값으로 제한됩니다(가상 스레드를 켜면 이 값은 적용되지 않습니다).</span>
+                            <span><strong>Tomcat의 기본 스레드 수</strong>: Tomcat 문서는 커넥터의 <code>maxThreads</code> 기본값이 200이라고 설명하고, Spring Boot에서는 <code>server.tomcat.threads.max</code>로 조정합니다. 동시에 처리하는 요청 수가 이 값으로 제한됩니다(가상 스레드를 켜면 이 값은 적용되지 않습니다).</span>
                         </div>
                     </div>
 
@@ -169,19 +171,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스레드가 많을수록 빨라진다</strong> — 코어 수를 넘으면 컨텍스트 스위칭과 메모리 비용이 늘고, 병렬화하지 못하는 부분이 한계를 정합니다. I/O 대기가 많은 작업만 스레드를 늘리면 이득이 있습니다.</span>
+                            <span><strong>스레드가 많을수록 빨라진다</strong>: 코어 수를 넘으면 컨텍스트 스위칭과 메모리 비용이 늘고, 병렬화하지 못하는 부분이 한계를 정합니다. I/O 대기가 많은 작업만 스레드를 늘리면 이득이 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>지역 변수는 항상 스레드 안전하다</strong> — 지역 변수 자체는 스레드마다 스택에 따로 있어 안전하지만, 그 변수가 가리키는 힙 객체를 여러 스레드가 공유하면 안전하지 않습니다.</span>
+                            <span><strong>지역 변수는 항상 스레드 안전하다</strong>: 지역 변수 자체는 스레드마다 스택에 따로 있어 안전하지만, 그 변수가 가리키는 힙 객체를 여러 스레드가 공유하면 안전하지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java 스레드는 모두 운영체제 스레드와 1:1이다</strong> — JDK 21의 플랫폼 스레드는 운영체제 스레드를 얇게 감싼 것이지만, JDK 21에 정식으로 들어온 가상 스레드(JEP 444)는 JVM이 관리하는 가벼운 스레드라서 1:1이 아닙니다.</span>
+                            <span><strong>Java 스레드는 모두 운영체제 스레드와 1:1이다</strong>: JDK 21의 플랫폼 스레드는 운영체제 스레드를 얇게 감싼 것이지만, JDK 21에 정식으로 들어온 가상 스레드(JEP 444)는 JVM이 관리하는 가벼운 스레드라서 1:1이 아닙니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>한 스레드가 죽으면 프로세스 전체가 죽는다</strong> — C에서 잘못된 메모리 접근처럼 프로세스 수준의 오류는 전체를 종료시키지만, Java에서 처리하지 않은 예외는 해당 스레드만 종료시킵니다.</span>
+                            <span><strong>한 스레드가 죽으면 프로세스 전체가 죽는다</strong>: C에서 잘못된 메모리 접근처럼 프로세스 수준의 오류는 전체를 종료시키지만, Java에서 처리하지 않은 예외는 해당 스레드만 종료시킵니다.</span>
                         </div>
                     </div>
 
@@ -191,15 +193,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스레드 확인</strong> — 리눅스에서 <code>ps -eLf</code>는 스레드를 한 줄씩 보여 주고, <code>top -H</code>는 스레드 단위로 CPU 사용을 보여 줍니다. NPTL 구현은 pthreads(7) 매뉴얼이 설명합니다.</span>
+                            <span><strong>스레드 확인</strong>: 리눅스에서 <code>ps -eLf</code>는 스레드를 한 줄씩 보여 주고, <code>top -H</code>는 스레드 단위로 CPU 사용을 보여 줍니다. NPTL 구현은 pthreads(7) 매뉴얼이 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spring Boot와 가상 스레드</strong> — Spring Boot는 <code>spring.threads.virtual.enabled=true</code> 속성으로 가상 스레드를 켤 수 있다고 문서가 설명합니다(JDK 21 이상).</span>
+                            <span><strong>Spring Boot와 가상 스레드</strong>: Spring Boot는 <code>spring.threads.virtual.enabled=true</code> 속성으로 가상 스레드를 켤 수 있다고 문서가 설명합니다(JDK 21 이상).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시그널과 스레드</strong> — signal(7) 매뉴얼은 프로세스 앞으로 보낸 시그널이 그 시그널을 막지 않은 스레드 중 하나에 전달된다고 설명합니다.</span>
+                            <span><strong>시그널과 스레드</strong>: signal(7) 매뉴얼은 프로세스 앞으로 보낸 시그널이 그 시그널을 막지 않은 스레드 중 하나에 전달된다고 설명합니다.</span>
                         </div>
                     </div>
 
@@ -207,27 +209,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — 스레드의 바탕이 되는 프로세스와 PCB를 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: 스레드의 바탕이 되는 프로세스와 PCB를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a> — 공유 자원을 보호하는 락과 세마포어를 봅니다.</span>
+                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a>: 공유 자원을 보호하는 락과 세마포어를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/deadlock}">교착 상태</a> — 락을 여러 개 잡을 때 생기는 문제를 봅니다.</span>
+                            <span><a th:href="@{/os/deadlock}">교착 상태</a>: 락을 여러 개 잡을 때 생기는 문제를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — 운영체제가 스레드에 CPU를 나누는 방식을 봅니다.</span>
+                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a>: 운영체제가 스레드에 CPU를 나누는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/amdahls-law}">암달의 법칙</a> — 병렬화의 이득이 한계를 갖는 이유를 봅니다.</span>
+                            <span><a th:href="@{/arch/amdahls-law}">암달의 법칙</a>: 병렬화의 이득이 한계를 갖는 이유를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/thread-pool}">스레드 풀</a> — 요청마다 스레드를 만들지 않고 미리 만든 스레드를 재사용하는 방법을 봅니다.</span>
+                            <span><a th:href="@{/os/thread-pool}">스레드 풀</a>: 요청마다 스레드를 만들지 않고 미리 만든 스레드를 재사용하는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -237,27 +239,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>pthreads</strong> — <a href="https://man7.org/linux/man-pages/man7/pthreads.7.html" target="_blank" rel="noopener">pthreads(7) — Linux manual page</a></span>
+                            <span><strong>pthreads</strong>: <a href="https://man7.org/linux/man-pages/man7/pthreads.7.html" target="_blank" rel="noopener">pthreads(7) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>signal</strong> — <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener">signal(7) — Linux manual page</a></span>
+                            <span><strong>signal</strong>: <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener">signal(7) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가상 스레드</strong> — <a href="https://openjdk.org/jeps/444" target="_blank" rel="noopener">JEP 444: Virtual Threads</a></span>
+                            <span><strong>가상 스레드</strong>: <a href="https://openjdk.org/jeps/444" target="_blank" rel="noopener">JEP 444: Virtual Threads</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java Thread</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html" target="_blank" rel="noopener">Thread — Java SE 21 API</a></span>
+                            <span><strong>Java Thread</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html" target="_blank" rel="noopener">Thread — Java SE 21 API</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Tomcat 커넥터</strong> — <a href="https://tomcat.apache.org/tomcat-11.0-doc/config/http.html" target="_blank" rel="noopener">HTTP Connector — Apache Tomcat 11</a></span>
+                            <span><strong>Tomcat 커넥터</strong>: <a href="https://tomcat.apache.org/tomcat-11.0-doc/config/http.html" target="_blank" rel="noopener">HTTP Connector — Apache Tomcat 11</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spring Boot 속성</strong> — <a href="https://docs.spring.io/spring-boot/appendix/application-properties/index.html" target="_blank" rel="noopener">Common Application Properties — Spring Boot Reference</a>, <a href="https://docs.spring.io/spring-boot/reference/features/spring-application.html" target="_blank" rel="noopener">SpringApplication — Spring Boot Reference</a></span>
+                            <span><strong>Spring Boot 속성</strong>: <a href="https://docs.spring.io/spring-boot/appendix/application-properties/index.html" target="_blank" rel="noopener">Common Application Properties — Spring Boot Reference</a>, <a href="https://docs.spring.io/spring-boot/reference/features/spring-application.html" target="_blank" rel="noopener">SpringApplication — Spring Boot Reference</a></span>
                         </div>
                     </div>
                 </div>

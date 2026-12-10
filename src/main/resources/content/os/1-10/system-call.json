@@ -5,9 +5,10 @@
   "templateName": "system-call",
   "metaDescription": "시스템 콜은 사용자 프로그램이 OS 커널의 서비스를 요청하는 표준 통로입니다. 유저 모드·커널 모드 전환, 트랩(Trap) 동작 원리, fork·exec·read·write 시스템 콜을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 10,
   "seq": 20,
+  "searchTerms": ["시스템 호출"],
   "tags": [
     "OS",
     "커널",

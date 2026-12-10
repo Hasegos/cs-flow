@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">VM vs 컨테이너</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -117,23 +119,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>VM은 컴퓨터를, 컨테이너는 프로세스를 격리합니다</strong> — VM은 하드웨어 수준에서 컴퓨터 전체를 가상화하고, 컨테이너는 운영체제 수준에서 프로세스의 시야와 자원을 격리합니다.</span>
+                            <span><strong>VM은 컴퓨터를, 컨테이너는 프로세스를 격리합니다</strong>: VM은 하드웨어 수준에서 컴퓨터 전체를 가상화하고, 컨테이너는 운영체제 수준에서 프로세스의 시야와 자원을 격리합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너가 가벼운 이유는 게스트 OS가 없기 때문입니다</strong> — 운영체제를 부팅하고 상주시키는 비용이 사라져 시작이 빠르고 같은 서버에 더 많이 올릴 수 있습니다.</span>
+                            <span><strong>컨테이너가 가벼운 이유는 게스트 OS가 없기 때문입니다</strong>: 운영체제를 부팅하고 상주시키는 비용이 사라져 시작이 빠르고 같은 서버에 더 많이 올릴 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>격리 경계가 다릅니다</strong> — 컨테이너는 호스트 커널을 공유해 커널 취약점의 영향이 여러 컨테이너에 미칠 수 있고, VM은 게스트마다 커널이 분리됩니다.</span>
+                            <span><strong>격리 경계가 다릅니다</strong>: 컨테이너는 호스트 커널을 공유해 커널 취약점의 영향이 여러 컨테이너에 미칠 수 있고, VM은 게스트마다 커널이 분리됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>어느 쪽이 낫다기보다 용도가 다릅니다</strong> — 다른 운영체제나 강한 격리가 필요하면 VM, 같은 커널 위에서 빠르게 배포하고 확장하려면 컨테이너가 알맞습니다.</span>
+                            <span><strong>어느 쪽이 낫다기보다 용도가 다릅니다</strong>: 다른 운영체제나 강한 격리가 필요하면 VM, 같은 커널 위에서 빠르게 배포하고 확장하려면 컨테이너가 알맞습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① VM 과 컨테이너가 쌓는 층이 어떻게 다른지<br>② 게스트 OS 가 있고 없음이 자원과 시작 시간을 얼마나 바꾸는지<br>③ 커널이 뚫렸을 때 영향이 번지는 범위가 왜 다른지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① VM 과 컨테이너가 쌓는 층이 어떻게 다른지<br>② 게스트 OS 가 있고 없음이 자원과 시작 시간을 얼마나 바꾸는지<br>③ 커널이 뚫렸을 때 영향이 번지는 범위가 왜 다른지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -146,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커널 수</strong> — 앱 3개를 VM으로 격리하면 게스트 커널이 3개 더 생기고, 컨테이너로 격리하면 호스트 커널 하나를 공유해 추가 커널이 0개입니다.</span>
+                            <span><strong>커널 수</strong>: 앱 3개를 VM으로 격리하면 게스트 커널이 3개 더 생기고, 컨테이너로 격리하면 호스트 커널 하나를 공유해 추가 커널이 0개입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자원 비교(가정값)</strong> — 게스트 운영체제를 1,024MB, 앱을 100MB로 가정하면 앱 3개는 VM에서 3 × 1,124 = 3,372MB, 컨테이너에서 3 × 100 = 300MB입니다. 실제 크기는 환경마다 다릅니다.</span>
+                            <span><strong>자원 비교(가정값)</strong>: 게스트 운영체제를 1,024MB, 앱을 100MB로 가정하면 앱 3개는 VM에서 3 × 1,124 = 3,372MB, 컨테이너에서 3 × 100 = 300MB입니다. 실제 크기는 환경마다 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시작 시간(상대 단위, 가정)</strong> — VM은 게스트 운영체제를 부팅해야 해서 30, 컨테이너는 프로세스를 시작하면 되어 1로 가정해 차이를 보입니다.</span>
+                            <span><strong>시작 시간(상대 단위, 가정)</strong>: VM은 게스트 운영체제를 부팅해야 해서 30, 컨테이너는 프로세스를 시작하면 되어 1로 가정해 차이를 보입니다.</span>
                         </div>
                     </div>
 
@@ -162,19 +164,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너는 작은 VM이다</strong> — 컨테이너에는 게스트 운영체제가 없습니다. 호스트 커널 위에서 격리된 프로세스로 실행됩니다.</span>
+                            <span><strong>컨테이너는 작은 VM이다</strong>: 컨테이너에는 게스트 운영체제가 없습니다. 호스트 커널 위에서 격리된 프로세스로 실행됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너는 어떤 운영체제 이미지든 실행한다</strong> — 호스트 커널을 쓰므로 리눅스 컨테이너는 리눅스 커널 위에서 돌아갑니다. 윈도우나 맥에서 리눅스 컨테이너를 쓰는 도구는 내부에 리눅스 VM을 둡니다.</span>
+                            <span><strong>컨테이너는 어떤 운영체제 이미지든 실행한다</strong>: 호스트 커널을 쓰므로 리눅스 컨테이너는 리눅스 커널 위에서 돌아갑니다. 윈도우나 맥에서 리눅스 컨테이너를 쓰는 도구는 내부에 리눅스 VM을 둡니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너는 VM보다 항상 안전하다 또는 위험하다</strong> — 격리 경계가 다를 뿐입니다. 설정과 권한, 커널 업데이트에 따라 안전성이 달라지고, 강한 격리가 필요하면 둘을 함께 쓰는 구성도 있습니다.</span>
+                            <span><strong>컨테이너는 VM보다 항상 안전하다 또는 위험하다</strong>: 격리 경계가 다를 뿐입니다. 설정과 권한, 커널 업데이트에 따라 안전성이 달라지고, 강한 격리가 필요하면 둘을 함께 쓰는 구성도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너를 쓰면 성능 손실이 없다</strong> — 격리 기능의 비용은 작지만 공유 자원 경쟁과 자원 제한 설정에 따라 성능이 달라질 수 있습니다.</span>
+                            <span><strong>컨테이너를 쓰면 성능 손실이 없다</strong>: 격리 기능의 비용은 작지만 공유 자원 경쟁과 자원 제한 설정에 따라 성능이 달라질 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -184,19 +186,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Docker</strong> — Docker 문서는 컨테이너를 격리된 프로세스로 설명하고 모든 컨테이너가 같은 커널을 공유한다고 설명합니다. 윈도우와 맥의 Docker Desktop은 리눅스 컨테이너를 위해 내부에서 리눅스 VM을 사용합니다.</span>
+                            <span><strong>Docker</strong>: Docker 문서는 컨테이너를 격리된 프로세스로 설명하고 모든 컨테이너가 같은 커널을 공유한다고 설명합니다. 윈도우와 맥의 Docker Desktop은 리눅스 컨테이너를 위해 내부에서 리눅스 VM을 사용합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>마이크로 VM</strong> — AWS의 Firecracker는 컨테이너처럼 빠르게 시작하면서 VM의 격리를 얻으려는 마이크로 VM이며, AWS Lambda와 Fargate에 쓰인다고 공개되어 있습니다.</span>
+                            <span><strong>마이크로 VM</strong>: AWS의 Firecracker는 컨테이너처럼 빠르게 시작하면서 VM의 격리를 얻으려는 마이크로 VM이며, AWS Lambda와 Fargate에 쓰인다고 공개되어 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>윈도우 컨테이너</strong> — 마이크로소프트 문서는 윈도우 컨테이너에 호스트 커널을 공유하는 프로세스 격리와, 컨테이너마다 가벼운 VM을 쓰는 Hyper-V 격리를 구분합니다.</span>
+                            <span><strong>윈도우 컨테이너</strong>: 마이크로소프트 문서는 윈도우 컨테이너에 호스트 커널을 공유하는 프로세스 격리와, 컨테이너마다 가벼운 VM을 쓰는 Hyper-V 격리를 구분합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>오케스트레이션</strong> — 쿠버네티스는 여러 서버에 걸쳐 컨테이너를 배치하고 관리합니다.</span>
+                            <span><strong>오케스트레이션</strong>: 쿠버네티스는 여러 서버에 걸쳐 컨테이너를 배치하고 관리합니다.</span>
                         </div>
                     </div>
 
@@ -204,19 +206,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — 컨테이너가 격리하는 대상인 프로세스가 무엇인지 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: 컨테이너가 격리하는 대상인 프로세스가 무엇인지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a> — 하드웨어와 운영체제가 주소 공간을 격리하는 기본 원리를 봅니다.</span>
+                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a>: 하드웨어와 운영체제가 주소 공간을 격리하는 기본 원리를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/system-call}">시스템 콜</a> — 컨테이너 안의 프로세스도 호스트 커널의 시스템 콜을 호출함을 봅니다.</span>
+                            <span><a th:href="@{/os/system-call}">시스템 콜</a>: 컨테이너 안의 프로세스도 호스트 커널의 시스템 콜을 호출함을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/memory-management}">메모리 관리</a> — 컨테이너의 메모리 제한이 걸리는 바탕을 봅니다.</span>
+                            <span><a th:href="@{/os/memory-management}">메모리 관리</a>: 컨테이너의 메모리 제한이 걸리는 바탕을 봅니다.</span>
                         </div>
                     </div>
 
@@ -226,19 +228,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Docker</strong> — <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">What is a container?</a>, <a href="https://docs.docker.com/desktop/features/vmm/" target="_blank" rel="noopener">Docker Desktop virtual machine manager</a></span>
+                            <span><strong>Docker</strong>: <a href="https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/" target="_blank" rel="noopener">What is a container?</a>, <a href="https://docs.docker.com/desktop/features/vmm/" target="_blank" rel="noopener">Docker Desktop virtual machine manager</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준·프로젝트</strong> — <a href="https://opencontainers.org/about/overview/" target="_blank" rel="noopener">Open Container Initiative</a>, <a href="https://firecracker-microvm.github.io/" target="_blank" rel="noopener">Firecracker</a>, <a href="https://aws.amazon.com/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/" target="_blank" rel="noopener">AWS: Firecracker 소개</a></span>
+                            <span><strong>표준·프로젝트</strong>: <a href="https://opencontainers.org/about/overview/" target="_blank" rel="noopener">Open Container Initiative</a>, <a href="https://firecracker-microvm.github.io/" target="_blank" rel="noopener">Firecracker</a>, <a href="https://aws.amazon.com/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/" target="_blank" rel="noopener">AWS: Firecracker 소개</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>마이크로소프트</strong> — <a href="https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/hyperv-container" target="_blank" rel="noopener">Hyper-V isolation for containers</a></span>
+                            <span><strong>마이크로소프트</strong>: <a href="https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/hyperv-container" target="_blank" rel="noopener">Hyper-V isolation for containers</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Silberschatz 외, "Operating System Concepts"의 가상화 장</span>
+                            <span><strong>교재</strong>: Silberschatz 외, "Operating System Concepts"의 가상화 장</span>
                         </div>
                     </div>
                 </div>

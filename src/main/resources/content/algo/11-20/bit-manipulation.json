@@ -5,7 +5,7 @@
   "templateName": "bit-manipulation",
   "metaDescription": "비트 조작은 정수를 이진수 비트의 나열로 보고 AND, OR, XOR, NOT, 시프트 같은 연산으로 비트를 직접 다루는 기법입니다. AND·OR·XOR·시프트 연산과 비트마스크를 활용한 집합 표현과 최적화 기법을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 15,
   "seq": 105,
   "tags": [

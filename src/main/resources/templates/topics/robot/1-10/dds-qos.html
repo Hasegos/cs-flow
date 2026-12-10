@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">DDS QoS(신뢰성·내구성)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>QoS는 연결의 조건이기도 합니다</strong> — 토픽 이름과 타입이 같아도 QoS가 호환되지 않으면 발행자와 구독자는 연결되지 않고 데이터가 오가지 않습니다.</span>
+                            <span><strong>QoS는 연결의 조건이기도 합니다</strong>: 토픽 이름과 타입이 같아도 QoS가 호환되지 않으면 발행자와 구독자는 연결되지 않고 데이터가 오가지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>제공이 요청보다 강하거나 같아야 합니다</strong> — RELIABLE 발행자는 BEST_EFFORT 구독자와 연결되지만 BEST_EFFORT 발행자는 RELIABLE 구독자와 연결되지 않습니다. 호환 조건에는 신뢰성과 내구성 외에 deadline, liveliness, lease duration도 들어가고, history · depth · lifespan은 호환 조건이 아닙니다.</span>
+                            <span><strong>제공이 요청보다 강하거나 같아야 합니다</strong>: RELIABLE 발행자는 BEST_EFFORT 구독자와 연결되지만 BEST_EFFORT 발행자는 RELIABLE 구독자와 연결되지 않습니다. 호환 조건에는 신뢰성과 내구성 외에 deadline, liveliness, lease duration도 들어가고, history · depth · lifespan은 호환 조건이 아닙니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이터의 성격에 맞게 고릅니다</strong> — 최신 값이 중요한 센서는 BEST_EFFORT, 하나도 놓치면 안 되는 명령은 RELIABLE, 한 번 발행하고 유지하는 지도는 TRANSIENT_LOCAL이 어울립니다.</span>
+                            <span><strong>데이터의 성격에 맞게 고릅니다</strong>: 최신 값이 중요한 센서는 BEST_EFFORT, 하나도 놓치면 안 되는 명령은 RELIABLE, 한 번 발행하고 유지하는 지도는 TRANSIENT_LOCAL이 어울립니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실패는 조용히 일어납니다</strong> — 불일치는 프로그램을 멈추지 않고 데이터만 오지 않게 하므로, 경고 로그와 ros2 topic info로 양쪽의 QoS를 비교해야 합니다. Jazzy의 rclcpp와 rclpy는 기본으로 경고 로그를 남기지만 Humble의 rclpy는 기본 로그가 없습니다.</span>
+                            <span><strong>실패는 조용히 일어납니다</strong>: 불일치는 프로그램을 멈추지 않고 데이터만 오지 않게 하므로, 경고 로그와 ros2 topic info로 양쪽의 QoS를 비교해야 합니다. Jazzy의 rclcpp와 rclpy는 기본으로 경고 로그를 남기지만 Humble의 rclpy는 기본 로그가 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① QoS 가 발행자는 제공하고 구독자는 요청하는 약속이라는 것<br>② 요청이 제공으로 충족돼야 연결된다는 규칙<br>③ 맞지 않으면 오류 없이 데이터만 끊긴다는 것<br>④ 내구성이 늦게 온 구독자의 지난 값 수신을 가르는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① QoS 가 발행자는 제공하고 구독자는 요청하는 약속이라는 것<br>② 요청이 제공으로 충족돼야 연결된다는 규칙<br>③ 맞지 않으면 오류 없이 데이터만 끊긴다는 것<br>④ 내구성이 늦게 온 구독자의 지난 값 수신을 가르는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -143,19 +145,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기본 QoS</strong> — 정수 depth만 주고 발행자와 구독자를 만들면 나머지는 기본 프로필이 적용되어 RELIABLE, VOLATILE, KEEP_LAST가 됩니다. 문서의 기본 프로필 depth는 10입니다.</span>
+                            <span><strong>기본 QoS</strong>: 정수 depth만 주고 발행자와 구독자를 만들면 나머지는 기본 프로필이 적용되어 RELIABLE, VOLATILE, KEEP_LAST가 됩니다. 문서의 기본 프로필 depth는 10입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>센서 데이터 프로파일</strong> — BEST_EFFORT, VOLATILE, KEEP_LAST이고 depth는 5입니다. 오래된 센서 값을 다시 보내느라 최신 값이 늦어지는 일을 피하려는 설정입니다.</span>
+                            <span><strong>센서 데이터 프로파일</strong>: BEST_EFFORT, VOLATILE, KEEP_LAST이고 depth는 5입니다. 오래된 센서 값을 다시 보내느라 최신 값이 늦어지는 일을 피하려는 설정입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>신뢰성 호환 4가지</strong> — 발행 RELIABLE · 구독 RELIABLE은 RELIABLE로, 발행 RELIABLE · 구독 BEST_EFFORT는 BEST_EFFORT로, 발행 BEST_EFFORT · 구독 BEST_EFFORT는 BEST_EFFORT로 연결됩니다. 발행 BEST_EFFORT · 구독 RELIABLE만 연결되지 않습니다.</span>
+                            <span><strong>신뢰성 호환 4가지</strong>: 발행 RELIABLE · 구독 RELIABLE은 RELIABLE로, 발행 RELIABLE · 구독 BEST_EFFORT는 BEST_EFFORT로, 발행 BEST_EFFORT · 구독 BEST_EFFORT는 BEST_EFFORT로 연결됩니다. 발행 BEST_EFFORT · 구독 RELIABLE만 연결되지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>내구성 호환 4가지</strong> — 발행 TRANSIENT_LOCAL · 구독 TRANSIENT_LOCAL은 지난 메시지까지 받습니다. 발행 TRANSIENT_LOCAL · 구독 VOLATILE은 연결되지만 지난 메시지는 받지 않고, 발행 VOLATILE · 구독 TRANSIENT_LOCAL만 연결되지 않습니다.</span>
+                            <span><strong>내구성 호환 4가지</strong>: 발행 TRANSIENT_LOCAL · 구독 TRANSIENT_LOCAL은 지난 메시지까지 받습니다. 발행 TRANSIENT_LOCAL · 구독 VOLATILE은 연결되지만 지난 메시지는 받지 않고, 발행 VOLATILE · 구독 TRANSIENT_LOCAL만 연결되지 않습니다.</span>
                         </div>
                     </div>
 
@@ -163,19 +165,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RELIABLE이면 메시지가 절대 안 사라진다</strong> — RELIABLE은 전송 중 유실을 재전송으로 막을 뿐입니다. KEEP_LAST 이력(depth)이 가득 차서 버려지는 메시지까지 막아 주지는 않습니다.</span>
+                            <span><strong>RELIABLE이면 메시지가 절대 안 사라진다</strong>: RELIABLE은 전송 중 유실을 재전송으로 막을 뿐입니다. KEEP_LAST 이력(depth)이 가득 차서 버려지는 메시지까지 막아 주지는 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BEST_EFFORT는 품질이 나쁜 설정이다</strong> — 유실을 허용하는 대신 재전송을 기다리지 않아 지연이 적은 편이므로, 최신 값이 중요한 센서 스트림에는 오히려 알맞은 선택입니다.</span>
+                            <span><strong>BEST_EFFORT는 품질이 나쁜 설정이다</strong>: 유실을 허용하는 대신 재전송을 기다리지 않아 지연이 적은 편이므로, 최신 값이 중요한 센서 스트림에는 오히려 알맞은 선택입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>QoS는 한쪽만 맞추면 된다</strong> — 발행자와 구독자 양쪽이 서로 호환돼야 연결됩니다. 한쪽이 센서용이면 다른 쪽도 그에 맞게 바꿔야 할 수 있습니다.</span>
+                            <span><strong>QoS는 한쪽만 맞추면 된다</strong>: 발행자와 구독자 양쪽이 서로 호환돼야 연결됩니다. 한쪽이 센서용이면 다른 쪽도 그에 맞게 바꿔야 할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TRANSIENT_LOCAL은 데이터를 디스크에 저장한다</strong> — ROS 2의 TRANSIENT_LOCAL은 발행자가 메모리에 보관하는 것이라 발행자가 살아 있는 동안에만 유효합니다. 영속 저장이 필요하면 rosbag2 같은 별도 도구를 씁니다. 또 Fast DDS는 BEST_EFFORT 발행자의 내구성을 VOLATILE처럼 동작시키므로, 늦은 구독자에게 전달하려면 발행자도 RELIABLE로 함께 지정합니다.</span>
+                            <span><strong>TRANSIENT_LOCAL은 데이터를 디스크에 저장한다</strong>: ROS 2의 TRANSIENT_LOCAL은 발행자가 메모리에 보관하는 것이라 발행자가 살아 있는 동안에만 유효합니다. 영속 저장이 필요하면 rosbag2 같은 별도 도구를 씁니다. 또 Fast DDS는 BEST_EFFORT 발행자의 내구성을 VOLATILE처럼 동작시키므로, 늦은 구독자에게 전달하려면 발행자도 RELIABLE로 함께 지정합니다.</span>
                         </div>
                     </div>
 
@@ -185,19 +187,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>센서 드라이버</strong> — 드라이버마다 다릅니다. Ouster 드라이버처럼 센서용 QoS(BEST_EFFORT)로 발행하는 드라이버도 있고 기본 RELIABLE로 발행하는 드라이버도 있습니다. 센서 토픽을 구독하는 코드는 센서용 프로파일(rclpy의 qos_profile_sensor_data, rclcpp의 SensorDataQoS)을 쓰라는 것이 REP 2003의 권장입니다.</span>
+                            <span><strong>센서 드라이버</strong>: 드라이버마다 다릅니다. Ouster 드라이버처럼 센서용 QoS(BEST_EFFORT)로 발행하는 드라이버도 있고 기본 RELIABLE로 발행하는 드라이버도 있습니다. 센서 토픽을 구독하는 코드는 센서용 프로파일(rclpy의 qos_profile_sensor_data, rclcpp의 SensorDataQoS)을 쓰라는 것이 REP 2003의 권장입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>지도와 정적 변환</strong> — 내비게이션 스택의 지도 서버는 지도를 TRANSIENT_LOCAL로 발행해 나중에 시작하는 노드도 현재 지도를 받습니다. 정적 좌표 변환(/tf_static)도 같은 방식입니다.</span>
+                            <span><strong>지도와 정적 변환</strong>: 내비게이션 스택의 지도 서버는 지도를 TRANSIENT_LOCAL로 발행해 나중에 시작하는 노드도 현재 지도를 받습니다. 정적 좌표 변환(/tf_static)도 같은 방식입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>디버깅 도구</strong> — ros2 topic info --verbose가 발행자와 구독자의 QoS를 보여 주고, ros2 topic echo는 현재 발행자의 QoS에 맞춰 자동으로 구독하고, --qos-reliability 같은 옵션으로 echo의 QoS를 직접 지정해 볼 수도 있습니다.</span>
+                            <span><strong>디버깅 도구</strong>: ros2 topic info --verbose가 발행자와 구독자의 QoS를 보여 주고, ros2 topic echo는 현재 발행자의 QoS에 맞춰 자동으로 구독하고, --qos-reliability 같은 옵션으로 echo의 QoS를 직접 지정해 볼 수도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>미들웨어 선택</strong> — DDS 구현체(Fast DDS, Cyclone DDS 등)는 RMW 계층으로 갈아 끼울 수 있고, 환경 변수 RMW_IMPLEMENTATION으로 고릅니다. 구현체마다 기본값이 다를 수 있고, 서로 다른 RMW 사이의 통신은 모든 경우에 보장되지 않으므로 시스템 전체에서 같은 RMW를 쓰는 것이 권장됩니다.</span>
+                            <span><strong>미들웨어 선택</strong>: DDS 구현체(Fast DDS, Cyclone DDS 등)는 RMW 계층으로 갈아 끼울 수 있고, 환경 변수 RMW_IMPLEMENTATION으로 고릅니다. 구현체마다 기본값이 다를 수 있고, 서로 다른 RMW 사이의 통신은 모든 경우에 보장되지 않으므로 시스템 전체에서 같은 RMW를 쓰는 것이 권장됩니다.</span>
                         </div>
                     </div>
 
@@ -205,19 +207,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a> — QoS가 적용되는 발행-구독 통신의 기본 구조를 봅니다.</span>
+                            <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a>: QoS가 적용되는 발행-구독 통신의 기본 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/robot/ros2-service-action}">ROS2 서비스 vs 액션</a> — 서비스와 액션에도 QoS가 쓰이는 요청 · 응답 통신을 봅니다.</span>
+                            <span><a th:href="@{/robot/ros2-service-action}">ROS2 서비스 vs 액션</a>: 서비스와 액션에도 QoS가 쓰이는 요청 · 응답 통신을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-congestion}">TCP 혼잡 제어</a> — 신뢰성 있는 전송이 네트워크 상태에 따라 속도를 조절하는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-congestion}">TCP 혼잡 제어</a>: 신뢰성 있는 전송이 네트워크 상태에 따라 속도를 조절하는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/multicast-broadcast}">멀티캐스트 · 브로드캐스트</a> — DDS의 기본 노드 탐색이 멀티캐스트를 쓰는 방식을 봅니다(설정에 따라 다를 수 있음).</span>
+                            <span><a th:href="@{/network/multicast-broadcast}">멀티캐스트 · 브로드캐스트</a>: DDS의 기본 노드 탐색이 멀티캐스트를 쓰는 방식을 봅니다(설정에 따라 다를 수 있음).</span>
                         </div>
                     </div>
 
@@ -227,11 +229,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ROS 2 공식 문서</strong> — <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html" target="_blank" rel="noopener">Quality of Service settings</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Different-Middleware-Vendors.html" target="_blank" rel="noopener">Different ROS 2 middleware vendors</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html" target="_blank" rel="noopener">ROS_DOMAIN_ID</a>, <a href="https://ros.org/reps/rep-2003.html" target="_blank" rel="noopener">REP 2003 (센서 · 지도 QoS)</a></span>
+                            <span><strong>ROS 2 공식 문서</strong>: <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html" target="_blank" rel="noopener">Quality of Service settings</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Different-Middleware-Vendors.html" target="_blank" rel="noopener">Different ROS 2 middleware vendors</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html" target="_blank" rel="noopener">ROS_DOMAIN_ID</a>, <a href="https://ros.org/reps/rep-2003.html" target="_blank" rel="noopener">REP 2003 (센서 · 지도 QoS)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준</strong> — <a href="https://www.omg.org/spec/DDS/" target="_blank" rel="noopener">OMG Data Distribution Service (DDS)</a></span>
+                            <span><strong>표준</strong>: <a href="https://www.omg.org/spec/DDS/" target="_blank" rel="noopener">OMG Data Distribution Service (DDS)</a></span>
                         </div>
                     </div>
                 </div>

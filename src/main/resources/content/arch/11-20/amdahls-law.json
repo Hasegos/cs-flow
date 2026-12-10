@@ -5,7 +5,7 @@
   "templateName": "amdahls-law",
   "metaDescription": "암달의 법칙은 프로그램의 일부만 빨라졌을 때 전체 속도 향상을 계산하는 법칙으로, 병렬화할 수 없는 부분이 속도 향상의 한계를 정합니다. 공식과 수확 체감을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 11,
   "seq": 61,
   "tags": [

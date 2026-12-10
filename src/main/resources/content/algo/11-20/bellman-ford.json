@@ -5,9 +5,10 @@
   "templateName": "bellman-ford",
   "metaDescription": "벨만-포드(Bellman-Ford) 알고리즘은 한 출발 정점에서 다른 모든 정점까지의 최단 거리를 구하는 알고리즘입니다. 음수 가중치 간선이 있는 그래프의 최단 경로와 음수 사이클 탐지를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 12,
   "seq": 102,
+  "searchTerms": ["벨만 포드"],
   "tags": [
     "그래프",
     "음수가중치",

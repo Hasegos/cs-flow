@@ -5,7 +5,7 @@
   "templateName": "segment-tree",
   "metaDescription": "세그먼트 트리는 배열의 구간 쿼리(구간 합 · 최솟값)와 값 갱신을 모두 O(log n)에 처리하는 자료구조입니다. 트리를 만들고 구간을 나눠 답하는 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 12,
   "seq": 92,
   "tags": [

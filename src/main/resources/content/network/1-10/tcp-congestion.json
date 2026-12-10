@@ -5,7 +5,7 @@
   "templateName": "tcp-congestion",
   "metaDescription": "TCP 혼잡 제어는 네트워크 과부하를 방지하기 위해 송신 속도를 동적으로 조절하는 메커니즘입니다. Slow Start, AIMD, Fast Retransmit, Fast Recovery 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 6,
   "seq": 26,
   "tags": [

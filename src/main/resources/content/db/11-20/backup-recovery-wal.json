@@ -5,7 +5,7 @@
   "templateName": "backup-recovery-wal",
   "metaDescription": "WAL(Write-Ahead Logging)은 데이터 파일의 변경을 디스크에 쓰기 전에 그 변경 내용을 로그에 먼저 기록하는 방식입니다. 쓰기 전 로그(WAL)로 장애 후 복구하고 특정 시점으로 되돌리는 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 18,
   "seq": 118,
   "tags": [

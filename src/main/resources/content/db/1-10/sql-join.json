@@ -5,9 +5,10 @@
   "templateName": "sql-join",
   "metaDescription": "SQL JOIN은 두 개 이상의 테이블을 하나의 결과로 합치는 방법입니다. INNER · LEFT · RIGHT · FULL OUTER JOIN의 차이를 벤 다이어그램과 결과 테이블 예제로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 2,
   "seq": 52,
+  "searchTerms": ["조인"],
   "tags": [
     "DB",
     "SQL",

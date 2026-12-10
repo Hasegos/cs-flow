@@ -5,7 +5,7 @@
   "templateName": "table-partitioning",
   "metaDescription": "테이블 파티셔닝은 논리적으로 하나인 큰 테이블을 파티션 키 기준으로 더 작은 물리 조각(파티션)으로 나누어 저장하는 방법입니다. 하나의 테이블을 Range·List·Hash로 나누는 방식과 파티션 프루닝을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 13,
   "seq": 113,
   "tags": [

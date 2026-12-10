@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">버스 구조</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,27 +117,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>버스 대역폭 (Bandwidth)</strong> — 버스 폭(비트 수) × 클록 주파수 × 클럭당 전송 횟수로 결정됩니다. SDR(Single Data Rate)은 × 1, DDR(Double Data Rate)은 클럭 상승·하강 엣지 양쪽에서 전송해 × 2가 됩니다. 현대 메모리(DDR4/DDR5)는 모두 DDR 방식입니다. 병목이 되면 CPU가 빨라도 전체 성능이 제한될 수 있습니다.</span>
+                            <span><strong>버스 대역폭 (Bandwidth)</strong>: 버스 폭(비트 수) × 클록 주파수 × 클럭당 전송 횟수로 결정됩니다. SDR(Single Data Rate)은 × 1, DDR(Double Data Rate)은 클럭 상승·하강 엣지 양쪽에서 전송해 × 2가 됩니다. 현대 메모리(DDR4/DDR5)는 모두 DDR 방식입니다. 병목이 되면 CPU가 빨라도 전체 성능이 제한될 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>동기식 vs 비동기식 버스</strong> — 동기식은 공통 클록에 맞춰 동작해 단순하지만 느린 장치에 발목이 잡힙니다. 비동기식은 핸드셰이킹으로 각 장치 속도에 맞춥니다.</span>
+                            <span><strong>동기식 vs 비동기식 버스</strong>: 동기식은 공통 클록에 맞춰 동작해 단순하지만 느린 장치에 발목이 잡힙니다. 비동기식은 핸드셰이킹으로 각 장치 속도에 맞춥니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>단일 버스 vs 다중 버스</strong> — 단일 버스는 구조가 단순하지만 동시 전송이 불가합니다. 현대 시스템은 고속(CPU-메모리)과 저속(I/O) 버스를 분리해 병목을 줄입니다.</span>
+                            <span><strong>단일 버스 vs 다중 버스</strong>: 단일 버스는 구조가 단순하지만 동시 전송이 불가합니다. 현대 시스템은 고속(CPU-메모리)과 저속(I/O) 버스를 분리해 병목을 줄입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이지 체인 중재</strong> — Bus Grant 신호를 장치 체인으로 순서대로 전달합니다. 구조는 단순하지만 앞 장치가 우선순위를 독점할 수 있습니다.</span>
+                            <span><strong>데이지 체인 중재</strong>: Bus Grant 신호를 장치 체인으로 순서대로 전달합니다. 구조는 단순하지만 앞 장치가 우선순위를 독점할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PCIe / USB</strong> — PCIe, SATA 같은 현대 연결은 직렬 점대점 방식이고, USB도 직렬 연결입니다. 병렬 공유 버스와 달리 장치마다 전용 경로를 갖는 구조가 많습니다.</span>
+                            <span><strong>PCIe / USB</strong>: PCIe, SATA 같은 현대 연결은 직렬 점대점 방식이고, USB도 직렬 연결입니다. 병렬 공유 버스와 달리 장치마다 전용 경로를 갖는 구조가 많습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 주소 · 데이터 · 제어 버스가 각각 무엇을 나르는지<br>② 한 번의 전송에 세 버스가 함께 쓰인다는 것<br>③ 경로를 나눠 쓰기 때문에 중재가 필요한 이유<br>④ DMA 가 사용권을 받아 직접 옮기는 과정<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 주소 · 데이터 · 제어 버스가 각각 무엇을 나르는지<br>② 한 번의 전송에 세 버스가 함께 쓰인다는 것<br>③ 경로를 나눠 쓰기 때문에 중재가 필요한 이유<br>④ DMA 가 사용권을 받아 직접 옮기는 과정<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -149,15 +151,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주소선 수와 주소 공간</strong> — 주소선이 n개면 2ⁿ개의 주소를 구분합니다. 20개면 1MiB(2²⁰ 바이트), 32개면 4GiB(2³² 바이트)입니다. 바이트 단위로 주소를 매기는 경우의 계산입니다.</span>
+                            <span><strong>주소선 수와 주소 공간</strong>: 주소선이 n개면 2ⁿ개의 주소를 구분합니다. 20개면 1MiB(2²⁰ 바이트), 32개면 4GiB(2³² 바이트)입니다. 바이트 단위로 주소를 매기는 경우의 계산입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DDR4-3200의 이론 대역폭</strong> — 초당 32억 번(3200 MT/s) 전송하고 한 번에 64비트(8바이트)를 보내므로 3200 × 8 = 25,600 MB/s, 즉 채널 하나당 이론상 최대 25.6 GB/s입니다. 실제 지속 대역폭은 이보다 낮습니다.</span>
+                            <span><strong>DDR4-3200의 이론 대역폭</strong>: 초당 32억 번(3200 MT/s) 전송하고 한 번에 64비트(8바이트)를 보내므로 3200 × 8 = 25,600 MB/s, 즉 채널 하나당 이론상 최대 25.6 GB/s입니다. 실제 지속 대역폭은 이보다 낮습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PCIe 3.0 x16의 이론 대역폭</strong> — 레인 하나가 초당 80억 번(8 GT/s) 전송하고 128b/130b 인코딩을 쓰므로 레인당 약 0.985 GB/s, 레인 16개면 한 방향 약 15.75 GB/s입니다.</span>
+                            <span><strong>PCIe 3.0 x16의 이론 대역폭</strong>: 레인 하나가 초당 80억 번(8 GT/s) 전송하고 128b/130b 인코딩을 쓰므로 레인당 약 0.985 GB/s, 레인 16개면 한 방향 약 15.75 GB/s입니다.</span>
                         </div>
                     </div>
 
@@ -165,19 +167,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>64비트 CPU는 주소선이 64개다</strong> — 레지스터와 데이터 처리 폭이 64비트라는 뜻이지, 실제로 연결된 주소선이 64개라는 뜻이 아닙니다. 지원하는 물리 주소 비트 수는 CPU 구현마다 다릅니다.</span>
+                            <span><strong>64비트 CPU는 주소선이 64개다</strong>: 레지스터와 데이터 처리 폭이 64비트라는 뜻이지, 실제로 연결된 주소선이 64개라는 뜻이 아닙니다. 지원하는 물리 주소 비트 수는 CPU 구현마다 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>버스 폭이 넓으면 항상 빠르다</strong> — 대역폭은 폭 × 클록 × 클록당 전송 횟수로 정해지고, 지연(요청에서 응답까지 걸리는 시간)은 별개의 지표입니다. 폭을 늘려도 지연이 줄지는 않습니다.</span>
+                            <span><strong>버스 폭이 넓으면 항상 빠르다</strong>: 대역폭은 폭 × 클록 × 클록당 전송 횟수로 정해지고, 지연(요청에서 응답까지 걸리는 시간)은 별개의 지표입니다. 폭을 늘려도 지연이 줄지는 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DDR은 클록 주파수를 두 배로 올린 것이다</strong> — DDR은 클록의 상승 엣지와 하강 엣지에서 모두 전송해 클록당 전송 횟수를 두 배로 만든 방식입니다. 클록 자체를 두 배로 올린 것과는 다릅니다.</span>
+                            <span><strong>DDR은 클록 주파수를 두 배로 올린 것이다</strong>: DDR은 클록의 상승 엣지와 하강 엣지에서 모두 전송해 클록당 전송 횟수를 두 배로 만든 방식입니다. 클록 자체를 두 배로 올린 것과는 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DMA를 쓰면 버스 중재가 필요 없다</strong> — DMA 컨트롤러도 버스 마스터이므로 CPU와 버스를 두고 경쟁합니다. 중재가 필요한 이유 중 하나가 바로 DMA입니다.</span>
+                            <span><strong>DMA를 쓰면 버스 중재가 필요 없다</strong>: DMA 컨트롤러도 버스 마스터이므로 CPU와 버스를 두고 경쟁합니다. 중재가 필요한 이유 중 하나가 바로 DMA입니다.</span>
                         </div>
                     </div>
 
@@ -187,11 +189,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 PCI 장치 확인</strong> — <code>lspci -t</code>로 버스, 브리지, 장치가 이어진 트리 구조를 볼 수 있습니다. 리눅스 커널 문서에 PCI 서브시스템 설명이 있습니다.</span>
+                            <span><strong>리눅스 PCI 장치 확인</strong>: <code>lspci -t</code>로 버스, 브리지, 장치가 이어진 트리 구조를 볼 수 있습니다. 리눅스 커널 문서에 PCI 서브시스템 설명이 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리 속도 확인</strong> — <code>dmidecode -t memory</code>로 설치된 메모리 모듈의 형식과 속도(MT/s)를 볼 수 있습니다. 읽으려면 관리자 권한이 필요합니다.</span>
+                            <span><strong>메모리 속도 확인</strong>: <code>dmidecode -t memory</code>로 설치된 메모리 모듈의 형식과 속도(MT/s)를 볼 수 있습니다. 읽으려면 관리자 권한이 필요합니다.</span>
                         </div>
                     </div>
 
@@ -199,19 +201,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/io-methods}">I/O 방식</a> — 프로그램 I/O, 인터럽트, DMA가 버스를 어떻게 쓰는지 봅니다.</span>
+                            <span><a th:href="@{/arch/io-methods}">I/O 방식</a>: 프로그램 I/O, 인터럽트, DMA가 버스를 어떻게 쓰는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/interrupt}">인터럽트</a> — 버스의 제어 신호로 전달되는 인터럽트 요청의 처리 과정을 봅니다.</span>
+                            <span><a th:href="@{/arch/interrupt}">인터럽트</a>: 버스의 제어 신호로 전달되는 인터럽트 요청의 처리 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a> — 버스 대역폭과 지연이 메모리 계층에서 어떤 의미인지 봅니다.</span>
+                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a>: 버스 대역폭과 지연이 메모리 계층에서 어떤 의미인지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/von-neumann}">폰 노이만 구조</a> — CPU와 메모리 사이의 병목이 생기는 구조를 봅니다.</span>
+                            <span><a th:href="@{/arch/von-neumann}">폰 노이만 구조</a>: CPU와 메모리 사이의 병목이 생기는 구조를 봅니다.</span>
                         </div>
                     </div>
 
@@ -221,15 +223,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 PCI 서브시스템</strong> — <a href="https://docs.kernel.org/PCI/index.html" target="_blank" rel="noopener">PCI Bus Subsystem — The Linux Kernel documentation</a></span>
+                            <span><strong>리눅스 PCI 서브시스템</strong>: <a href="https://docs.kernel.org/PCI/index.html" target="_blank" rel="noopener">PCI Bus Subsystem — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준</strong> — JEDEC, DDR4 SDRAM Standard (JESD79-4)</span>
+                            <span><strong>표준</strong>: JEDEC, DDR4 SDRAM Standard (JESD79-4)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준</strong> — PCI-SIG, PCI Express Base Specification</span>
+                            <span><strong>표준</strong>: PCI-SIG, PCI Express Base Specification</span>
                         </div>
                     </div>
                 </div>

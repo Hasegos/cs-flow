@@ -5,9 +5,10 @@
   "templateName": "dns",
   "metaDescription": "DNS(Domain Name System)는 사람이 읽을 수 있는 도메인 이름을 IP 주소로 변환하는 인터넷의 전화번호부입니다. 재귀 질의·반복 질의, DNS 캐시, 루트·TLD·권한 네임서버 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 4,
   "seq": 24,
+  "searchTerms": ["도메인 네임 시스템"],
   "tags": [
     "네트워크",
     "DNS",

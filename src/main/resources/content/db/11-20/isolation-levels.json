@@ -5,9 +5,10 @@
   "templateName": "isolation-levels",
   "metaDescription": "트랜잭션 격리 수준은 동시에 실행되는 트랜잭션이 서로의 변경을 얼마나 볼 수 있는지 정하는 설정입니다. Read Uncommitted부터 Serializable까지 Dirty · Non-repeatable · Phantom Read 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 11,
   "seq": 111,
+  "searchTerms": ["더티 리드", "팬텀 리드"],
   "tags": [
     "이상현상",
     "격리수준",

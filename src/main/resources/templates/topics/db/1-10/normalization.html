@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">정규화</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -113,19 +115,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화는 하나의 예시를 계속 이어갑니다</strong> — "주문 + 상품 + 사용자 등급"이 뒤섞인 비정규형 테이블 하나를 1NF, 2NF, 3NF 단계를 차례로 거쳐 정규화합니다. 각 단계의 시작 테이블은 앞 단계의 결과입니다.</span>
+                            <span><strong>이 시각화는 하나의 예시를 계속 이어갑니다</strong>: "주문 + 상품 + 사용자 등급"이 뒤섞인 비정규형 테이블 하나를 1NF, 2NF, 3NF 단계를 차례로 거쳐 정규화합니다. 각 단계의 시작 테이블은 앞 단계의 결과입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>"왜 문제인지"를 먼저 보세요</strong> — 시각화는 위반 단계를 먼저 보여 준 뒤에야 테이블을 분리합니다. 무엇을 고치는지보다 왜 고쳐야 하는지가 더 중요합니다.</span>
+                            <span><strong>"왜 문제인지"를 먼저 보세요</strong>: 시각화는 위반 단계를 먼저 보여 준 뒤에야 테이블을 분리합니다. 무엇을 고치는지보다 왜 고쳐야 하는지가 더 중요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>USERS 테이블이 낯설지 않다면</strong> — 관계형 DB 기초와 SQL JOIN 토픽에서 다룬 USERS/ORDERS와 같은 맥락입니다. 정규화의 결과가 왜 그 구조였는지 거꾸로 이해하는 데 도움이 됩니다.</span>
+                            <span><strong>USERS 테이블이 낯설지 않다면</strong>: 관계형 DB 기초와 SQL JOIN 토픽에서 다룬 USERS/ORDERS와 같은 맥락입니다. 정규화의 결과가 왜 그 구조였는지 거꾸로 이해하는 데 도움이 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 한 칸에는 값이 하나만 들어야 한다는 것(1NF)<br>② 기본키 일부에만 종속되는 열을 떼어 내는 이유(2NF)<br>③ 이행 종속을 끊어 같은 사실을 한 곳에만 두는 것(3NF)<br>④ 정규화의 대가로 조회할 때 JOIN 이 늘어난다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 한 칸에는 값이 하나만 들어야 한다는 것(1NF)<br>② 기본키 일부에만 종속되는 열을 떼어 내는 이유(2NF)<br>③ 이행 종속을 끊어 같은 사실을 한 곳에만 두는 것(3NF)<br>④ 정규화의 대가로 조회할 때 JOIN 이 늘어난다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -137,15 +139,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>갱신 이상</strong> — 상품명을 바꾸려면 그 상품이 들어 있는 모든 주문 행을 고쳐야 합니다. 하나라도 빠뜨리면 같은 상품이 서로 다른 이름을 갖습니다.</span>
+                            <span><strong>갱신 이상</strong>: 상품명을 바꾸려면 그 상품이 들어 있는 모든 주문 행을 고쳐야 합니다. 하나라도 빠뜨리면 같은 상품이 서로 다른 이름을 갖습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>삽입 이상</strong> — 주문 번호가 기본키에 포함된 이 테이블에는, 아직 주문되지 않은 새 상품을 주문 번호 없이 넣을 수 없습니다.</span>
+                            <span><strong>삽입 이상</strong>: 주문 번호가 기본키에 포함된 이 테이블에는, 아직 주문되지 않은 새 상품을 주문 번호 없이 넣을 수 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>삭제 이상</strong> — 어떤 상품의 마지막 주문을 지우면 그 상품 정보까지 함께 사라집니다.</span>
+                            <span><strong>삭제 이상</strong>: 어떤 상품의 마지막 주문을 지우면 그 상품 정보까지 함께 사라집니다.</span>
                         </div>
                     </div>
 
@@ -158,19 +160,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>정규화는 무조건 많이 할수록 좋다</strong> — 정규화는 쓰기 일관성을 지키는 대신 읽을 때 JOIN을 늘립니다. 설계에서는 보통 3NF나 BCNF를 목표로 삼고, 읽기 중심의 분석용 구조는 일부러 중복을 허용하기도 합니다.</span>
+                            <span><strong>정규화는 무조건 많이 할수록 좋다</strong>: 정규화는 쓰기 일관성을 지키는 대신 읽을 때 JOIN을 늘립니다. 설계에서는 보통 3NF나 BCNF를 목표로 삼고, 읽기 중심의 분석용 구조는 일부러 중복을 허용하기도 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>정규화는 테이블을 최대한 잘게 쪼개는 일이다</strong> — 목적은 중복으로 인한 이상 현상을 없애는 것이지 테이블 수를 늘리는 것이 아닙니다.</span>
+                            <span><strong>정규화는 테이블을 최대한 잘게 쪼개는 일이다</strong>: 목적은 중복으로 인한 이상 현상을 없애는 것이지 테이블 수를 늘리는 것이 아닙니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기본키가 컬럼 하나이면 2NF를 항상 만족한다</strong> — 후보키가 모두 컬럼 하나일 때만 그렇습니다. 기본키가 컬럼 하나여도 다른 후보키가 복합키이면, 그 일부에만 의존하는 컬럼이 있을 때 2NF를 위반합니다.</span>
+                            <span><strong>기본키가 컬럼 하나이면 2NF를 항상 만족한다</strong>: 후보키가 모두 컬럼 하나일 때만 그렇습니다. 기본키가 컬럼 하나여도 다른 후보키가 복합키이면, 그 일부에만 의존하는 컬럼이 있을 때 2NF를 위반합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>정규화하면 항상 느려진다</strong> — JOIN이 늘어 읽기가 느려질 수 있지만, 성능은 워크로드에 따라 다르므로 항상 느려진다고 단정할 수 없습니다. 정규화의 주목적은 이상 현상을 막는 것입니다.</span>
+                            <span><strong>정규화하면 항상 느려진다</strong>: JOIN이 늘어 읽기가 느려질 수 있지만, 성능은 워크로드에 따라 다르므로 항상 느려진다고 단정할 수 없습니다. 정규화의 주목적은 이상 현상을 막는 것입니다.</span>
                         </div>
                     </div>
 
@@ -180,11 +182,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 사이트의 태그</strong> — 토픽의 태그를 topic 테이블 한 칸에 쉼표로 이어 붙이지 않고 topic_tag 테이블로 분리해 두었습니다. 한 칸에 여러 값을 두지 않는 제1정규형 원칙을 따른 설계입니다.</span>
+                            <span><strong>이 사이트의 태그</strong>: 토픽의 태그를 topic 테이블 한 칸에 쉼표로 이어 붙이지 않고 topic_tag 테이블로 분리해 두었습니다. 한 칸에 여러 값을 두지 않는 제1정규형 원칙을 따른 설계입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>외래 키 제약</strong> — 정규화로 나눈 테이블 사이의 연결은 외래 키로 선언해 DB가 정합성을 지키게 합니다. 참조되는 행을 지우면 거부하거나 함께 지우는 동작을 지정할 수 있습니다.</span>
+                            <span><strong>외래 키 제약</strong>: 정규화로 나눈 테이블 사이의 연결은 외래 키로 선언해 DB가 정합성을 지키게 합니다. 참조되는 행을 지우면 거부하거나 함께 지우는 동작을 지정할 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -192,19 +194,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/rdbms-basic}">RDBMS 기초</a> — 테이블, 기본키, 외래키 같은 정규화의 바탕이 되는 개념을 봅니다.</span>
+                            <span><a th:href="@{/db/rdbms-basic}">RDBMS 기초</a>: 테이블, 기본키, 외래키 같은 정규화의 바탕이 되는 개념을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/sql-join}">SQL JOIN</a> — 정규화로 나눈 테이블을 다시 합치는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/sql-join}">SQL JOIN</a>: 정규화로 나눈 테이블을 다시 합치는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/index}">인덱스</a> — JOIN이 늘어난 조회를 빠르게 만드는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/index}">인덱스</a>: JOIN이 늘어난 조회를 빠르게 만드는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — 여러 테이블에 걸친 변경을 하나로 묶는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: 여러 테이블에 걸친 변경을 하나로 묶는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -214,19 +216,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>관계형 모델 원 논문</strong> — Codd, "A Relational Model of Data for Large Shared Data Banks", Communications of the ACM, 1970 (제1정규형 개념을 제시한 논문)</span>
+                            <span><strong>관계형 모델 원 논문</strong>: Codd, "A Relational Model of Data for Large Shared Data Banks", Communications of the ACM, 1970 (제1정규형 개념을 제시한 논문)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>외래 키 제약</strong> — <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">Constraints — PostgreSQL Documentation</a></span>
+                            <span><strong>외래 키 제약</strong>: <a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">Constraints — PostgreSQL Documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Silberschatz, Korth, Sudarshan, "Database System Concepts" 7판, "Relational Database Design" 장 (3NF·BCNF 정의의 근거)</span>
+                            <span><strong>교재</strong>: Silberschatz, Korth, Sudarshan, "Database System Concepts" 7판, "Relational Database Design" 장 (3NF·BCNF 정의의 근거)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>2NF·3NF 정의</strong> — Codd, "Further Normalization of the Data Base Relational Model", 1971</span>
+                            <span><strong>2NF·3NF 정의</strong>: Codd, "Further Normalization of the Data Base Relational Model", 1971</span>
                         </div>
                     </div>
                 </div>

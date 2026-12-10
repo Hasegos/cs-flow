@@ -101,7 +101,7 @@ public class SitemapService {
             sb.append("\n## ").append(subject.name()).append("\n\n");
             contentStore.topicsOf(subject.slug()).stream()
                     .filter(t -> t.slug().matches(SLUG_PATTERN))
-                    .forEach(t -> sb.append(link(t.title(),
+                    .forEach(t -> sb.append(link(llmsTitle(t),
                             SiteUrls.BASE + "/" + subject.slug() + "/" + t.slug(),
                             t.metaDescription())));
         }
@@ -113,6 +113,18 @@ public class SitemapService {
         sb.append(link("소개", SiteUrls.BASE + "/about", null));
         sb.append(link("이용 가이드", SiteUrls.BASE + "/guide", null));
         return sb.toString();
+    }
+
+    /**
+     * llms.txt 에 쓸 토픽 이름을 만든다. 다른 표기나 하위 용어가 있으면 괄호로 붙인다.
+     *
+     * @param topic 토픽
+     * @return 토픽 이름
+     */
+    private static String llmsTitle(TopicInfo topic) {
+        return topic.searchTerms().isEmpty()
+                ? topic.title()
+                : topic.title() + " (" + String.join(", ", topic.searchTerms()) + ")";
     }
 
     /**

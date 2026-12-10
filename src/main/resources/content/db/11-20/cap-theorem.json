@@ -5,7 +5,7 @@
   "templateName": "cap-theorem",
   "metaDescription": "CAP 이론은 분산 저장소가 일관성 · 가용성 · 분할 내성을 동시에 모두 보장할 수 없다는 이론입니다. 네트워크가 분할될 때 CP와 AP 중 무엇을 고르는지와 그 트레이드오프를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 14,
   "seq": 114,
   "tags": [

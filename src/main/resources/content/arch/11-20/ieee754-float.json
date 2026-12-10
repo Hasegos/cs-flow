@@ -5,7 +5,7 @@
   "templateName": "ieee754-float",
   "metaDescription": "IEEE 754는 대부분의 컴퓨터가 실수를 저장하는 부동소수점 표준으로, 수를 부호 · 지수 · 가수로 나눠 저장합니다. 비트 구조와 0.1+0.2가 정확히 0.3이 되지 않는 이유를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 17,
   "seq": 67,
   "tags": [

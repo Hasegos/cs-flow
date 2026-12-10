@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">시간/공간 복잡도</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -112,19 +114,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>왜 정확한 초 단위가 아니라 빅오인가</strong> — 컴퓨터 성능이나 사용하는 언어에 따라 실제 걸리는 시간은 달라지지만, "n이 커질 때 얼마나 빠르게 증가하는가"라는 패턴은 알고리즘 고유의 성질이라 비교 기준으로 삼기 좋습니다.</span>
+                            <span><strong>왜 정확한 초 단위가 아니라 빅오인가</strong>: 컴퓨터 성능이나 사용하는 언어에 따라 실제 걸리는 시간은 달라지지만, "n이 커질 때 얼마나 빠르게 증가하는가"라는 패턴은 알고리즘 고유의 성질이라 비교 기준으로 삼기 좋습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>최선 / 평균 / 최악의 경우</strong> — 같은 알고리즘도 입력에 따라 다르게 동작할 수 있습니다(예: 이미 정렬된 배열에서는 버블 정렬도 훨씬 빠르게 끝납니다). 빅오는 보통 가장 나쁜 경우(최악)를 기준으로 표기해 안전하게 성능을 예측합니다.</span>
+                            <span><strong>최선 / 평균 / 최악의 경우</strong>: 같은 알고리즘도 입력에 따라 다르게 동작할 수 있습니다(예: 이미 정렬된 배열에서는 버블 정렬도 훨씬 빠르게 끝납니다). 빅오는 보통 가장 나쁜 경우(최악)를 기준으로 표기해 안전하게 성능을 예측합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실전에서의 의미</strong> — n이 10 정도면 어떤 알고리즘을 써도 체감 차이가 없습니다. 하지만 n이 수백만 단위로 커지면 O(n²) 알고리즘은 멈춘 것처럼 느껴지고, O(n log n)이나 O(n)은 여전히 빠릅니다. 그래서 문제 규모에 맞는 알고리즘 선택이 중요합니다.</span>
+                            <span><strong>실전에서의 의미</strong>: n이 10 정도면 어떤 알고리즘을 써도 체감 차이가 없습니다. 하지만 n이 수백만 단위로 커지면 O(n²) 알고리즘은 멈춘 것처럼 느껴지고, O(n log n)이나 O(n)은 여전히 빠릅니다. 그래서 문제 규모에 맞는 알고리즘 선택이 중요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 입력이 커질 때 연산 횟수가 자라는 속도가 복잡도마다 다르다는 것<br>② O(n²) 과 O(2ⁿ) 이 O(n) 과 갈라지는 지점<br>③ n 이 커질수록 차이가 눈금 밖으로 벌어져 빅오가 필요한 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 입력이 커질 때 연산 횟수가 자라는 속도가 복잡도마다 다르다는 것<br>② O(n²) 과 O(2ⁿ) 이 O(n) 과 갈라지는 지점<br>③ n 이 커질수록 차이가 눈금 밖으로 벌어져 빅오가 필요한 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -138,15 +140,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>상수와 낮은 차수의 항은 버립니다</strong> — <code>3n² + 5n + 7</code>은 n이 커질수록 n² 항이 지배하므로 O(n²)입니다. 상수 3도 증가율을 바꾸지 않아 버립니다.</span>
+                            <span><strong>상수와 낮은 차수의 항은 버립니다</strong>: <code>3n² + 5n + 7</code>은 n이 커질수록 n² 항이 지배하므로 O(n²)입니다. 상수 3도 증가율을 바꾸지 않아 버립니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>순서대로 이어지면 더하고, 중첩되면 곱합니다</strong> — O(n) 반복문 두 개가 차례로 있으면 O(n), 반복문 안에 반복문이 있으면 O(n × n) = O(n²)입니다.</span>
+                            <span><strong>순서대로 이어지면 더하고, 중첩되면 곱합니다</strong>: O(n) 반복문 두 개가 차례로 있으면 O(n), 반복문 안에 반복문이 있으면 O(n × n) = O(n²)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가장 큰 항만 남깁니다</strong> — O(n²)과 O(n)이 더해지면 O(n²)입니다. 입력이 커질수록 작은 항은 영향이 사라집니다.</span>
+                            <span><strong>가장 큰 항만 남깁니다</strong>: O(n²)과 O(n)이 더해지면 O(n²)입니다. 입력이 커질수록 작은 항은 영향이 사라집니다.</span>
                         </div>
                     </div>
 
@@ -154,15 +156,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>n = 1,000,000일 때 연산 횟수</strong> — log₂ n은 약 20, n은 100만, n log₂ n은 약 2천만, n²은 1조입니다. 이진 탐색은 100만 개를 뒤져도 비교가 최대 20번 안팎입니다.</span>
+                            <span><strong>n = 1,000,000일 때 연산 횟수</strong>: log₂ n은 약 20, n은 100만, n log₂ n은 약 2천만, n²은 1조입니다. 이진 탐색은 100만 개를 뒤져도 비교가 최대 20번 안팎입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>초 단위로 바꾸면</strong> — 1초에 단순 연산 1억 번을 한다고 가정하면, n = 100만에서 O(n log n)은 약 0.2초, O(n²)은 약 1만 초(2시간 40분 안팎)입니다. 이 가정은 설명용 값이고 실제 속도는 환경마다 다릅니다.</span>
+                            <span><strong>초 단위로 바꾸면</strong>: 1초에 단순 연산 1억 번을 한다고 가정하면, n = 100만에서 O(n log n)은 약 0.2초, O(n²)은 약 1만 초(2시간 40분 안팎)입니다. 이 가정은 설명용 값이고 실제 속도는 환경마다 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>지수 시간은 작은 n에서도 폭발합니다</strong> — 2ⁿ은 n = 30이면 약 10억(2³⁰ = 1,073,741,824), n = 60이면 약 1.15×10¹⁸입니다. n이 조금만 늘어도 현실적인 시간 안에 끝나지 않게 됩니다.</span>
+                            <span><strong>지수 시간은 작은 n에서도 폭발합니다</strong>: 2ⁿ은 n = 30이면 약 10억(2³⁰ = 1,073,741,824), n = 60이면 약 1.15×10¹⁸입니다. n이 조금만 늘어도 현실적인 시간 안에 끝나지 않게 됩니다.</span>
                         </div>
                     </div>
 
@@ -170,19 +172,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>O(n)이 O(n²)보다 항상 빠르다</strong> — 빅오는 n이 충분히 클 때의 증가율을 비교합니다. n이 작을 때는 상수가 큰 O(n) 알고리즘이 상수가 작은 O(n²) 알고리즘보다 느릴 수 있습니다.</span>
+                            <span><strong>O(n)이 O(n²)보다 항상 빠르다</strong>: 빅오는 n이 충분히 클 때의 증가율을 비교합니다. n이 작을 때는 상수가 큰 O(n) 알고리즘이 상수가 작은 O(n²) 알고리즘보다 느릴 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>빅오는 최악의 경우를 뜻한다</strong> — O는 증가율의 상한을 나타내는 수학적 표기이고, 최선·평균·최악은 입력을 어떤 경우로 보느냐를 가르는 별개의 축입니다. 최악의 경우 실행 시간에도, 평균의 경우에도 O를 쓸 수 있습니다.</span>
+                            <span><strong>빅오는 최악의 경우를 뜻한다</strong>: O는 증가율의 상한을 나타내는 수학적 표기이고, 최선·평균·최악은 입력을 어떤 경우로 보느냐를 가르는 별개의 축입니다. 최악의 경우 실행 시간에도, 평균의 경우에도 O를 쓸 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>반복문이 중첩되면 무조건 O(n²)이다</strong> — 안쪽 반복이 몇 번 도는지를 세어야 합니다. 안쪽이 <code>j = 1</code>부터 <code>j *= 2</code>로 커지면 안쪽은 약 log n번이어서 전체는 O(n log n)입니다. 안쪽이 <code>i</code>번만 돌면 1 + 2 + … + n = n(n+1)/2 이므로 이 경우는 O(n²)입니다.</span>
+                            <span><strong>반복문이 중첩되면 무조건 O(n²)이다</strong>: 안쪽 반복이 몇 번 도는지를 세어야 합니다. 안쪽이 <code>j = 1</code>부터 <code>j *= 2</code>로 커지면 안쪽은 약 log n번이어서 전체는 O(n log n)입니다. 안쪽이 <code>i</code>번만 돌면 1 + 2 + … + n = n(n+1)/2 이므로 이 경우는 O(n²)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공간 복잡도는 입력 크기를 더한 값이다</strong> — 입력 자체가 차지하는 메모리를 포함할지, 알고리즘이 추가로 쓰는 보조 공간만 셀지는 문제와 교재마다 다릅니다. 정의를 확인하고 일관되게 씁니다.</span>
+                            <span><strong>공간 복잡도는 입력 크기를 더한 값이다</strong>: 입력 자체가 차지하는 메모리를 포함할지, 알고리즘이 추가로 쓰는 보조 공간만 셀지는 문제와 교재마다 다릅니다. 정의를 확인하고 일관되게 씁니다.</span>
                         </div>
                     </div>
 
@@ -192,15 +194,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java ArrayList</strong> — 공식 문서에 따르면 <code>get</code>·<code>set</code>은 상수 시간이고, 끝에 추가하는 <code>add</code>는 분할 상환 상수 시간입니다. 맨 앞에 넣으면 뒤의 원소를 모두 밀어야 해서 원소 수에 비례하는 시간이 듭니다.</span>
+                            <span><strong>Java ArrayList</strong>: 공식 문서에 따르면 <code>get</code>·<code>set</code>은 상수 시간이고, 끝에 추가하는 <code>add</code>는 분할 상환 상수 시간입니다. 맨 앞에 넣으면 뒤의 원소를 모두 밀어야 해서 원소 수에 비례하는 시간이 듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java HashMap</strong> — 공식 문서는 해시 함수가 원소를 알맞게 흩뜨린다는 가정 아래 <code>get</code>과 <code>put</code>이 상수 시간 성능을 제공한다고 설명합니다.</span>
+                            <span><strong>Java HashMap</strong>: 공식 문서는 해시 함수가 원소를 알맞게 흩뜨린다는 가정 아래 <code>get</code>과 <code>put</code>이 상수 시간 성능을 제공한다고 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>입력 크기가 정해진 제약</strong> — 알고리즘 문제의 입력 제한(예: n ≤ 10⁵, 시간 제한 1초)은 어떤 복잡도까지 허용되는지 가늠하는 단서가 됩니다. n ≤ 10⁵이면 O(n²)은 약 10¹⁰번이라 보통 부족하고 O(n log n)은 여유가 있습니다.</span>
+                            <span><strong>입력 크기가 정해진 제약</strong>: 알고리즘 문제의 입력 제한(예: n ≤ 10⁵, 시간 제한 1초)은 어떤 복잡도까지 허용되는지 가늠하는 단서가 됩니다. n ≤ 10⁵이면 O(n²)은 약 10¹⁰번이라 보통 부족하고 O(n log n)은 여유가 있습니다.</span>
                         </div>
                     </div>
 
@@ -208,27 +210,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a> — O(log n)이 되는 이유를 단계별로 봅니다.</span>
+                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a>: O(log n)이 되는 이유를 단계별로 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/sort-compare}">정렬 비교</a> — 병합·퀵·힙 정렬의 비교 횟수를 실제로 셉니다.</span>
+                            <span><a th:href="@{/algo/sort-compare}">정렬 비교</a>: 병합·퀵·힙 정렬의 비교 횟수를 실제로 셉니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/dp-basic}">동적 계획법 기초</a> — 지수 시간이던 재귀를 메모이제이션으로 줄이는 과정을 봅니다.</span>
+                            <span><a th:href="@{/algo/dp-basic}">동적 계획법 기초</a>: 지수 시간이던 재귀를 메모이제이션으로 줄이는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/two-pointer}">투 포인터</a> — 이중 반복문을 한 번의 순회로 줄이는 방법을 봅니다.</span>
+                            <span><a th:href="@{/algo/two-pointer}">투 포인터</a>: 이중 반복문을 한 번의 순회로 줄이는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/np-completeness}">P vs NP / NP-완전</a> — 다항 시간에 풀 수 있는 문제와 답의 검증만 다항 시간에 되는 문제를 나누는 방법을 봅니다.</span>
+                            <span><a th:href="@{/algo/np-completeness}">P vs NP / NP-완전</a>: 다항 시간에 풀 수 있는 문제와 답의 검증만 다항 시간에 되는 문제를 나누는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/sieve-of-eratosthenes}">에라토스테네스의 체</a> — 소수의 배수를 지워 n 이하의 소수를 한꺼번에 찾는 방법을 봅니다.</span>
+                            <span><a th:href="@{/algo/sieve-of-eratosthenes}">에라토스테네스의 체</a>: 소수의 배수를 지워 n 이하의 소수를 한꺼번에 찾는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -238,15 +240,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, 3장 "Characterizing Running Times"</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, 3장 "Characterizing Running Times"</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ArrayList</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList — Java SE 21 API</a></span>
+                            <span><strong>ArrayList</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html" target="_blank" rel="noopener">ArrayList — Java SE 21 API</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HashMap</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noopener">HashMap — Java SE 21 API</a></span>
+                            <span><strong>HashMap</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" target="_blank" rel="noopener">HashMap — Java SE 21 API</a></span>
                         </div>
                     </div>
                 </div>

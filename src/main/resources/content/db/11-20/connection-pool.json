@@ -5,7 +5,7 @@
   "templateName": "connection-pool",
   "metaDescription": "커넥션 풀은 데이터베이스 연결을 미리 만들어 두고 요청이 빌려 쓰고 반납하게 하는 기법입니다. 연결을 빌리고 반납하는 흐름과 풀 크기 설정 기준을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 15,
   "seq": 115,
   "tags": [

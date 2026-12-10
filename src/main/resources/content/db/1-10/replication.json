@@ -5,9 +5,10 @@
   "templateName": "replication",
   "metaDescription": "복제(Replication)는 Primary의 데이터를 하나 이상의 Replica에 계속 복사해 장애에 대비하고 읽기 부하를 나누는 방법입니다. 동기 · 비동기 복제와 장애 조치(Failover) 흐름을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 8,
   "seq": 58,
+  "searchTerms": ["레플리케이션"],
   "tags": [
     "DB",
     "복제",

@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">오프셋 vs 커서 페이지네이션</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OFFSET은 구현이 쉽고 페이지 번호 UI에 맞습니다</strong> — 임의의 페이지로 바로 이동할 수 있고 전체 페이지 수도 계산할 수 있어, 데이터가 작거나 깊은 페이지까지 가지 않는 화면에서는 충분합니다.</span>
+                            <span><strong>OFFSET은 구현이 쉽고 페이지 번호 UI에 맞습니다</strong>: 임의의 페이지로 바로 이동할 수 있고 전체 페이지 수도 계산할 수 있어, 데이터가 작거나 깊은 페이지까지 가지 않는 화면에서는 충분합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OFFSET의 약점은 깊은 페이지와 변하는 데이터입니다</strong> — 뒤쪽 페이지일수록 느려지고, 앞쪽 데이터가 추가 · 삭제되면 중복이나 누락이 생깁니다.</span>
+                            <span><strong>OFFSET의 약점은 깊은 페이지와 변하는 데이터입니다</strong>: 뒤쪽 페이지일수록 느려지고, 앞쪽 데이터가 추가 · 삭제되면 중복이나 누락이 생깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커서 방식은 뒤쪽 위치에서도 거치는 행이 늘지 않습니다</strong> — 정렬 기준에 맞는 인덱스가 있으면 기준 행 다음부터 바로 읽기 때문에 건너뛰는 행이 없고, 데이터가 바뀌어도 기준 행 다음으로 이어집니다.</span>
+                            <span><strong>커서 방식은 뒤쪽 위치에서도 거치는 행이 늘지 않습니다</strong>: 정렬 기준에 맞는 인덱스가 있으면 기준 행 다음부터 바로 읽기 때문에 건너뛰는 행이 없고, 데이터가 바뀌어도 기준 행 다음으로 이어집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커서 방식은 순차 이동에만 맞습니다</strong> — "50페이지로 바로 이동"은 할 수 없어, 무한 스크롤이나 다음 · 이전 버튼에 어울립니다.</span>
+                            <span><strong>커서 방식은 순차 이동에만 맞습니다</strong>: "50페이지로 바로 이동"은 할 수 없어, 무한 스크롤이나 다음 · 이전 버튼에 어울립니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 건너뛰는 행의 비용<br>② 인덱스에서 마지막 키 다음 탐색<br>③ 고유 정렬과 커서 전달<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 건너뛰는 행의 비용<br>② 인덱스에서 마지막 키 다음 탐색<br>③ 고유 정렬과 커서 전달<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -143,19 +145,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OFFSET 값</strong> — 페이지 크기 10에서 100,000번째 페이지는 offset이 999,990입니다. DB는 앞의 999,990행을 거쳐 건너뛴 뒤 10행을 돌려주므로 처리하는 행이 약 100만 개입니다.</span>
+                            <span><strong>OFFSET 값</strong>: 페이지 크기 10에서 100,000번째 페이지는 offset이 999,990입니다. DB는 앞의 999,990행을 거쳐 건너뛴 뒤 10행을 돌려주므로 처리하는 행이 약 100만 개입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>처리하는 행 수</strong> — OFFSET 방식은 offset + size, 커서 방식은 인덱스로 위치를 찾으므로 size개입니다. 1페이지는 둘 다 10개이지만 10만 페이지는 약 100만 대 10입니다.</span>
+                            <span><strong>처리하는 행 수</strong>: OFFSET 방식은 offset + size, 커서 방식은 인덱스로 위치를 찾으므로 size개입니다. 1페이지는 둘 다 10개이지만 10만 페이지는 약 100만 대 10입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>변경 시 어긋남</strong> — 최신순 목록에서 1페이지를 본 뒤 새 글이 3개 올라오면 OFFSET 2페이지에 이미 본 글 3개가 다시 나옵니다. 반대로 1페이지의 글이 하나 삭제되면 2페이지가 한 칸 앞으로 당겨져 다음 글 하나가 건너뛰어집니다.</span>
+                            <span><strong>변경 시 어긋남</strong>: 최신순 목록에서 1페이지를 본 뒤 새 글이 3개 올라오면 OFFSET 2페이지에 이미 본 글 3개가 다시 나옵니다. 반대로 1페이지의 글이 하나 삭제되면 2페이지가 한 칸 앞으로 당겨져 다음 글 하나가 건너뛰어집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>검색 엔진의 한계</strong> — Elasticsearch는 from + size를 기본 10,000개까지만 허용하고(index.max_result_window), 그보다 깊은 곳은 마지막 정렬 값으로 이어 가는 search_after를 쓰도록 안내합니다.</span>
+                            <span><strong>검색 엔진의 한계</strong>: Elasticsearch는 from + size를 기본 10,000개까지만 허용하고(index.max_result_window), 그보다 깊은 곳은 마지막 정렬 값으로 이어 가는 search_after를 쓰도록 안내합니다.</span>
                         </div>
                     </div>
 
@@ -163,19 +165,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>인덱스를 걸면 OFFSET도 빨라진다</strong> — 인덱스는 정렬을 생략하게 해 줄 뿐, offset만큼의 행을 거치는 비용은 남아서 큰 offset에서는 인덱스를 써도 느려질 수 있습니다.</span>
+                            <span><strong>인덱스를 걸면 OFFSET도 빨라진다</strong>: 인덱스는 정렬을 생략하게 해 줄 뿐, offset만큼의 행을 거치는 비용은 남아서 큰 offset에서는 인덱스를 써도 느려질 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커서 방식은 항상 OFFSET보다 낫다</strong> — 페이지 번호로 이동하거나 전체 페이지 수를 보여 주는 화면에는 맞지 않습니다. 용도가 순차 탐색인지 임의 이동인지가 선택 기준입니다.</span>
+                            <span><strong>커서 방식은 항상 OFFSET보다 낫다</strong>: 페이지 번호로 이동하거나 전체 페이지 수를 보여 주는 화면에는 맞지 않습니다. 용도가 순차 탐색인지 임의 이동인지가 선택 기준입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ORDER BY 없이 LIMIT만 써도 된다</strong> — 순서가 정해지지 않은 결과에 LIMIT를 걸면 어떤 행이 나올지 예측할 수 없고, 호출마다 다른 행이 나와 중복과 누락이 생깁니다.</span>
+                            <span><strong>ORDER BY 없이 LIMIT만 써도 된다</strong>: 순서가 정해지지 않은 결과에 LIMIT를 걸면 어떤 행이 나올지 예측할 수 없고, 호출마다 다른 행이 나와 중복과 누락이 생깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>작성 시각만 커서로 쓰면 된다</strong> — 같은 시각에 여러 행이 있으면 경계에서 행이 건너뛰어질 수 있습니다. 고유한 id를 함께 넣어 (작성 시각, id)로 비교해야 합니다.</span>
+                            <span><strong>작성 시각만 커서로 쓰면 된다</strong>: 같은 시각에 여러 행이 있으면 경계에서 행이 건너뛰어질 수 있습니다. 고유한 id를 함께 넣어 (작성 시각, id)로 비교해야 합니다.</span>
                         </div>
                     </div>
 
@@ -185,19 +187,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spring Data</strong> — Pageable과 Page는 OFFSET 방식이고 Page는 보통 전체 개수를 위한 count 쿼리를 추가로 실행합니다(결과가 덜 찬 경우 등에는 생략될 수 있음). 개수가 필요 없으면 Slice를 쓰고, 최근 버전의 Spring Data는 키셋 기반 스크롤(ScrollPosition, Window)도 제공합니다.</span>
+                            <span><strong>Spring Data</strong>: Pageable과 Page는 OFFSET 방식이고 Page는 보통 전체 개수를 위한 count 쿼리를 추가로 실행합니다(결과가 덜 찬 경우 등에는 생략될 수 있음). 개수가 필요 없으면 Slice를 쓰고, 최근 버전의 Spring Data는 키셋 기반 스크롤(ScrollPosition, Window)도 제공합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공개 API</strong> — Stripe는 목록 API에서 starting_after, ending_before 커서를 쓰고, GitHub GraphQL API는 first, after 인자와 커서로 이어 가는 커넥션을 씁니다.</span>
+                            <span><strong>공개 API</strong>: Stripe는 목록 API에서 starting_after, ending_before 커서를 쓰고, GitHub GraphQL API는 first, after 인자와 커서로 이어 가는 커넥션을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>검색과 NoSQL</strong> — Elasticsearch는 깊은 페이지에 search_after를, DynamoDB는 LastEvaluatedKey와 ExclusiveStartKey로 이어 읽는 커서형 방식을 씁니다.</span>
+                            <span><strong>검색과 NoSQL</strong>: Elasticsearch는 깊은 페이지에 search_after를, DynamoDB는 LastEvaluatedKey와 ExclusiveStartKey로 이어 읽는 커서형 방식을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>전체 개수 표시</strong> — 페이지 번호 UI는 총 개수를 세는 COUNT가 필요한데, PostgreSQL처럼 MVCC에서 행의 가시성을 확인해야 하는 DB에서는 큰 테이블의 COUNT가 전체 행이나 인덱스를 훑는 일이 되어 비쌀 수 있습니다. 그래서 "다음" 버튼만 두거나 근사값을 쓰기도 합니다.</span>
+                            <span><strong>전체 개수 표시</strong>: 페이지 번호 UI는 총 개수를 세는 COUNT가 필요한데, PostgreSQL처럼 MVCC에서 행의 가시성을 확인해야 하는 DB에서는 큰 테이블의 COUNT가 전체 행이나 인덱스를 훑는 일이 되어 비쌀 수 있습니다. 그래서 "다음" 버튼만 두거나 근사값을 쓰기도 합니다.</span>
                         </div>
                     </div>
 
@@ -205,19 +207,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/index}">인덱스</a> — 커서 조건이 인덱스로 위치를 찾는 원리를 봅니다.</span>
+                            <span><a th:href="@{/db/index}">인덱스</a>: 커서 조건이 인덱스로 위치를 찾는 원리를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/query-plan}">실행 계획</a> — OFFSET 쿼리가 몇 행을 거치는지 실행 계획으로 확인합니다.</span>
+                            <span><a th:href="@{/db/query-plan}">실행 계획</a>: OFFSET 쿼리가 몇 행을 거치는지 실행 계획으로 확인합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/n-plus-one}">N+1 문제</a> — 목록 API에서 쿼리 횟수가 늘어나는 또 하나의 대표 문제를 봅니다.</span>
+                            <span><a th:href="@{/db/n-plus-one}">N+1 문제</a>: 목록 API에서 쿼리 횟수가 늘어나는 또 하나의 대표 문제를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/isolation-levels}">트랜잭션 격리 수준</a> — 읽는 도중 데이터가 바뀔 때 보이는 값이 어떻게 달라지는지 봅니다.</span>
+                            <span><a th:href="@{/db/isolation-levels}">트랜잭션 격리 수준</a>: 읽는 도중 데이터가 바뀔 때 보이는 값이 어떻게 달라지는지 봅니다.</span>
                         </div>
                     </div>
 
@@ -227,15 +229,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PostgreSQL</strong> — <a href="https://www.postgresql.org/docs/current/queries-limit.html" target="_blank" rel="noopener">LIMIT and OFFSET</a>, <a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON" target="_blank" rel="noopener">Row Constructor Comparison</a></span>
+                            <span><strong>PostgreSQL</strong>: <a href="https://www.postgresql.org/docs/current/queries-limit.html" target="_blank" rel="noopener">LIMIT and OFFSET</a>, <a href="https://www.postgresql.org/docs/current/functions-comparisons.html#ROW-WISE-COMPARISON" target="_blank" rel="noopener">Row Constructor Comparison</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구현</strong> — <a href="https://docs.spring.io/spring-data/commons/reference/repositories/scrolling.html" target="_blank" rel="noopener">Spring Data Scrolling</a>, <a href="https://docs.spring.io/spring-data/commons/reference/repositories/query-methods-details.html" target="_blank" rel="noopener">Spring Data Page · Slice</a>, <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/paginate-search-results.html" target="_blank" rel="noopener">Elasticsearch Paginate search results</a></span>
+                            <span><strong>구현</strong>: <a href="https://docs.spring.io/spring-data/commons/reference/repositories/scrolling.html" target="_blank" rel="noopener">Spring Data Scrolling</a>, <a href="https://docs.spring.io/spring-data/commons/reference/repositories/query-methods-details.html" target="_blank" rel="noopener">Spring Data Page · Slice</a>, <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/paginate-search-results.html" target="_blank" rel="noopener">Elasticsearch Paginate search results</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>API 규약</strong> — <a href="https://relay.dev/graphql/connections.htm" target="_blank" rel="noopener">GraphQL Cursor Connections Specification</a>, <a href="https://docs.stripe.com/api/pagination" target="_blank" rel="noopener">Stripe API Pagination</a></span>
+                            <span><strong>API 규약</strong>: <a href="https://relay.dev/graphql/connections.htm" target="_blank" rel="noopener">GraphQL Cursor Connections Specification</a>, <a href="https://docs.stripe.com/api/pagination" target="_blank" rel="noopener">Stripe API Pagination</a></span>
                         </div>
                     </div>
                 </div>

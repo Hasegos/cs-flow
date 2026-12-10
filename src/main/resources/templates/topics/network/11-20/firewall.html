@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">방화벽 패킷 필터링</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>헤더만 봐도 많이 막습니다</strong> — 어느 IP에서 어느 포트로 오는지만 따져도, 열어 둘 필요 없는 포트로 오는 접근을 걸러 낼 수 있습니다.</span>
+                            <span><strong>헤더만 봐도 많이 막습니다</strong>: 어느 IP에서 어느 포트로 오는지만 따져도, 열어 둘 필요 없는 포트로 오는 접근을 걸러 낼 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>순서가 결과를 정합니다</strong> — 순서가 있는 규칙에서는 처음 일치한 규칙에서 판단이 끝나므로, 넓은 허용 규칙이 위에 있으면 아래의 차단 규칙이 소용없어집니다.</span>
+                            <span><strong>순서가 결과를 정합니다</strong>: 순서가 있는 규칙에서는 처음 일치한 규칙에서 판단이 끝나므로, 넓은 허용 규칙이 위에 있으면 아래의 차단 규칙이 소용없어집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>응답은 상태가 돕습니다</strong> — 상태를 추적하면 "안에서 시작한 연결의 응답"을 자동으로 허용해 규칙이 단순해지고 안전해집니다.</span>
+                            <span><strong>응답은 상태가 돕습니다</strong>: 상태를 추적하면 "안에서 시작한 연결의 응답"을 자동으로 허용해 규칙이 단순해지고 안전해집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기본은 거부가 안전합니다</strong> — 필요한 것만 허용하면 빠뜨린 트래픽은 저절로 차단되고, 기본 허용은 차단 규칙 하나를 놓치면 바로 구멍이 됩니다.</span>
+                            <span><strong>기본은 거부가 안전합니다</strong>: 필요한 것만 허용하면 빠뜨린 트래픽은 저절로 차단되고, 기본 허용은 차단 규칙 하나를 놓치면 바로 구멍이 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 규칙을 위에서부터 차례로 견주어 처음 일치하는 것을 적용한다는 것<br>② 일치하는 규칙이 없으면 기본 거부로 막힌다는 것<br>③ 상태 기반 방화벽이 연결 표로 응답만 통과시키는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 규칙을 위에서부터 차례로 견주어 처음 일치하는 것을 적용한다는 것<br>② 일치하는 규칙이 없으면 기본 거부로 막힌다는 것<br>③ 상태 기반 방화벽이 연결 표로 응답만 통과시키는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -144,19 +146,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시각화의 규칙</strong> — 허용 2개(출발지 10.0.0.0/8의 포트 22, 모든 출발지의 포트 443), 차단 1개(포트 23), 마지막에 기본 거부 1개로 규칙이 4개입니다.</span>
+                            <span><strong>시각화의 규칙</strong>: 허용 2개(출발지 10.0.0.0/8의 포트 22, 모든 출발지의 포트 443), 차단 1개(포트 23), 마지막에 기본 거부 1개로 규칙이 4개입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>패킷 5개의 결과</strong> — 내부 SSH(22)와 외부 HTTPS(443)는 허용, 외부 SSH, 텔넷(23), UDP 53은 차단됩니다. 5개 가운데 2개가 허용, 3개가 차단입니다.</span>
+                            <span><strong>패킷 5개의 결과</strong>: 내부 SSH(22)와 외부 HTTPS(443)는 허용, 외부 SSH, 텔넷(23), UDP 53은 차단됩니다. 5개 가운데 2개가 허용, 3개가 차단입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>포트의 범위</strong> — 포트 번호는 16비트로 0~65535입니다. 기본 허용에서는 이 중 막아 둔 포트를 뺀 나머지가 모두 통과하고, 기본 거부에서는 허용한 포트만 통과합니다.</span>
+                            <span><strong>포트의 범위</strong>: 포트 번호는 16비트로 0~65535입니다. 기본 허용에서는 이 중 막아 둔 포트를 뺀 나머지가 모두 통과하고, 기본 거부에서는 허용한 포트만 통과합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>응답 규칙의 차이</strong> — 상태 없는 필터에서는 아웃바운드로 쓰는 서비스마다 그 응답이 돌아올 포트 범위를 허용하는 인바운드 규칙이 따로 필요하지만, 상태 기반에서는 연결 표가 이를 대신합니다.</span>
+                            <span><strong>응답 규칙의 차이</strong>: 상태 없는 필터에서는 아웃바운드로 쓰는 서비스마다 그 응답이 돌아올 포트 범위를 허용하는 인바운드 규칙이 따로 필요하지만, 상태 기반에서는 연결 표가 이를 대신합니다.</span>
                         </div>
                     </div>
 
@@ -164,19 +166,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>방화벽이 있으면 안전하다</strong> — 허용한 포트로 들어오는 공격(예: 웹 서버의 취약점 공격)은 헤더만 보는 방화벽이 막지 못합니다. 방화벽은 여러 방어 수단 가운데 하나입니다.</span>
+                            <span><strong>방화벽이 있으면 안전하다</strong>: 허용한 포트로 들어오는 공격(예: 웹 서버의 취약점 공격)은 헤더만 보는 방화벽이 막지 못합니다. 방화벽은 여러 방어 수단 가운데 하나입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>패킷 필터링은 패킷 내용까지 검사한다</strong> — 기본적인 패킷 필터링은 IP, 포트, 프로토콜 같은 헤더 정보만 봅니다. 내용을 보려면 응용 계층 방화벽이나 침입 방지 시스템이 필요합니다.</span>
+                            <span><strong>패킷 필터링은 패킷 내용까지 검사한다</strong>: 기본적인 패킷 필터링은 IP, 포트, 프로토콜 같은 헤더 정보만 봅니다. 내용을 보려면 응용 계층 방화벽이나 침입 방지 시스템이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기본 허용이 편해서 낫다</strong> — 편하긴 하지만 규칙에서 빠뜨린 트래픽이 그대로 통과합니다. 보안에서는 필요한 것만 허용하는 기본 거부를 권장합니다.</span>
+                            <span><strong>기본 허용이 편해서 낫다</strong>: 편하긴 하지만 규칙에서 빠뜨린 트래픽이 그대로 통과합니다. 보안에서는 필요한 것만 허용하는 기본 거부를 권장합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>방화벽은 경계에만 둔다</strong> — 네트워크 경계의 방화벽 외에 서버마다 호스트 방화벽을 두고 내부 구간도 나누는 구성이 흔합니다. 한 곳이 뚫려도 피해가 번지지 않게 합니다.</span>
+                            <span><strong>방화벽은 경계에만 둔다</strong>: 네트워크 경계의 방화벽 외에 서버마다 호스트 방화벽을 두고 내부 구간도 나누는 구성이 흔합니다. 한 곳이 뚫려도 피해가 번지지 않게 합니다.</span>
                         </div>
                     </div>
 
@@ -186,19 +188,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스</strong> — 커널의 netfilter가 패킷을 걸러 내고, iptables나 nftables로 규칙을 설정합니다. ufw나 firewalld는 이를 쉽게 다루는 도구입니다.</span>
+                            <span><strong>리눅스</strong>: 커널의 netfilter가 패킷을 걸러 내고, iptables나 nftables로 규칙을 설정합니다. ufw나 firewalld는 이를 쉽게 다루는 도구입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>클라우드</strong> — AWS의 보안 그룹은 상태 기반이고 네트워크 ACL은 상태를 추적하지 않는 방식이어서, 응답 트래픽에 대한 규칙이 필요한지가 다릅니다.</span>
+                            <span><strong>클라우드</strong>: AWS의 보안 그룹은 상태 기반이고 네트워크 ACL은 상태를 추적하지 않는 방식이어서, 응답 트래픽에 대한 규칙이 필요한지가 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>호스트 방화벽</strong> — 운영체제 자체에 방화벽이 있어 서버나 PC 단위로 열 포트를 정합니다. 윈도우는 기본으로 켜져 있고, 리눅스는 커널에 netfilter가 포함되어 있으며 켜져 있는지는 배포판과 설정에 따라 다릅니다.</span>
+                            <span><strong>호스트 방화벽</strong>: 운영체제 자체에 방화벽이 있어 서버나 PC 단위로 열 포트를 정합니다. 윈도우는 기본으로 켜져 있고, 리눅스는 커널에 netfilter가 포함되어 있으며 켜져 있는지는 배포판과 설정에 따라 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>웹 애플리케이션 방화벽</strong> — HTTP 요청의 내용을 검사해 SQL 삽입 같은 웹 공격을 막는 응용 계층 방화벽으로, 일반 패킷 필터링과 목적이 다릅니다.</span>
+                            <span><strong>웹 애플리케이션 방화벽</strong>: HTTP 요청의 내용을 검사해 SQL 삽입 같은 웹 공격을 막는 응용 계층 방화벽으로, 일반 패킷 필터링과 목적이 다릅니다.</span>
                         </div>
                     </div>
 
@@ -206,19 +208,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/nat}">NAT</a> — 연결 추적과 변환 표를 함께 쓰는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/nat}">NAT</a>: 연결 추적과 변환 표를 함께 쓰는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — 방화벽이 보는 IP 주소와 포트, 프로토콜을 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a>: 방화벽이 보는 IP 주소와 포트, 프로토콜을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/vpn}">VPN 터널링</a> — 방화벽과 함께 쓰는 접근 보호 방법을 봅니다.</span>
+                            <span><a th:href="@{/network/vpn}">VPN 터널링</a>: 방화벽과 함께 쓰는 접근 보호 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a> — 서버 앞에 놓이는 또 다른 네트워크 장치를 봅니다.</span>
+                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a>: 서버 앞에 놓이는 또 다른 네트워크 장치를 봅니다.</span>
                         </div>
                     </div>
 
@@ -228,15 +230,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가이드</strong> — <a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final" target="_blank" rel="noopener">NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy</a></span>
+                            <span><strong>가이드</strong>: <a href="https://csrc.nist.gov/pubs/sp/800/41/r1/final" target="_blank" rel="noopener">NIST SP 800-41 Rev. 1 Guidelines on Firewalls and Firewall Policy</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스</strong> — <a href="https://man7.org/linux/man-pages/man8/iptables.8.html" target="_blank" rel="noopener">iptables(8)</a>, <a href="https://man7.org/linux/man-pages/man8/iptables-extensions.8.html" target="_blank" rel="noopener">iptables-extensions(8)</a>, <a href="https://wiki.nftables.org/wiki-nftables/index.php/Main_Page" target="_blank" rel="noopener">nftables wiki</a>, <a href="https://www.netfilter.org/projects/nftables/index.html" target="_blank" rel="noopener">netfilter nftables</a></span>
+                            <span><strong>리눅스</strong>: <a href="https://man7.org/linux/man-pages/man8/iptables.8.html" target="_blank" rel="noopener">iptables(8)</a>, <a href="https://man7.org/linux/man-pages/man8/iptables-extensions.8.html" target="_blank" rel="noopener">iptables-extensions(8)</a>, <a href="https://wiki.nftables.org/wiki-nftables/index.php/Main_Page" target="_blank" rel="noopener">nftables wiki</a>, <a href="https://www.netfilter.org/projects/nftables/index.html" target="_blank" rel="noopener">netfilter nftables</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>클라우드</strong> — <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html" target="_blank" rel="noopener">AWS 보안 그룹</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html" target="_blank" rel="noopener">AWS 네트워크 ACL</a></span>
+                            <span><strong>클라우드</strong>: <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html" target="_blank" rel="noopener">AWS 보안 그룹</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html" target="_blank" rel="noopener">AWS 네트워크 ACL</a></span>
                         </div>
                     </div>
                 </div>

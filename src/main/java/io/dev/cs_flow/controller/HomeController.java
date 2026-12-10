@@ -33,7 +33,7 @@ public class HomeController {
         model.addAttribute("subjectCards", subjectService.getSubjectCards());
         model.addAttribute("topicIndexJson", topicService.getTopicIndexJson());
         model.addAttribute("meta",
-                PageMeta.of("/", "CS 정리 | CS 지식 인터랙티브 학습 플랫폼 - CS Flow", null, false));
+                PageMeta.of("/", "CS 정리 | 눌러 보며 이해하는 CS 전공 지식 - CS Flow", null, false));
         return "home";
     }
 }

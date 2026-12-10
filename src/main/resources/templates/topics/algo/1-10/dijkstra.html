@@ -30,6 +30,8 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">다익스트라</span>
                 </nav>
                 <h1 class="topic-hero__title" th:text="${topic.title}">다익스트라</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -111,19 +113,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BFS와의 관계</strong> — BFS / DFS 토픽에서 본 BFS는 모든 간선의 가중치가 1이라고 가정한 다익스트라의 특수한 경우로 볼 수 있습니다. 가중치가 모두 같다면 "가장 적게 거친 노드"와 "가장 짧은 거리"가 같은 의미이기 때문입니다.</span>
+                            <span><strong>BFS와의 관계</strong>: BFS / DFS 토픽에서 본 BFS는 모든 간선의 가중치가 1이라고 가정한 다익스트라의 특수한 경우로 볼 수 있습니다. 가중치가 모두 같다면 "가장 적게 거친 노드"와 "가장 짧은 거리"가 같은 의미이기 때문입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>왜 미확정 노드 중 최솟값을 고르는가</strong> — 만약 더 큰 거리 추정값을 가진 노드를 먼저 확정하면, 나중에 더 작은 추정값을 가진 노드를 거쳐 그 노드로 가는 더 짧은 경로가 나타났을 때 이미 확정한 거리를 뒤집어야 합니다. 항상 최솟값부터 확정해야 이런 모순이 생기지 않습니다.</span>
+                            <span><strong>왜 미확정 노드 중 최솟값을 고르는가</strong>: 만약 더 큰 거리 추정값을 가진 노드를 먼저 확정하면, 나중에 더 작은 추정값을 가진 노드를 거쳐 그 노드로 가는 더 짧은 경로가 나타났을 때 이미 확정한 거리를 뒤집어야 합니다. 항상 최솟값부터 확정해야 이런 모순이 생기지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실제 구현에서는 우선순위 큐</strong> — 이 시각화는 매 단계 전체 노드를 훑어 최솟값을 찾지만(O(V²)), 실제 구현에서는 최소 힙 기반 우선순위 큐를 사용하면 이진 힙 기준 O((V+E) log V)로 더 빠르게 동작합니다.</span>
+                            <span><strong>실제 구현에서는 우선순위 큐</strong>: 이 시각화는 매 단계 전체 노드를 훑어 최솟값을 찾지만(O(V²)), 실제 구현에서는 최소 힙 기반 우선순위 큐를 사용하면 이진 힙 기준 O((V+E) log V)로 더 빠르게 동작합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 아직 확정 안 된 노드 중 거리가 가장 짧은 것을 먼저 확정하는 것<br>② 확정한 노드를 거쳐 가는 것이 더 짧으면 이웃 거리를 갱신하는 것<br>③ 확정된 거리는 다시 바뀌지 않는다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 아직 확정 안 된 노드 중 거리가 가장 짧은 것을 먼저 확정하는 것<br>② 확정한 노드를 거쳐 가는 것이 더 짧으면 이웃 거리를 갱신하는 것<br>③ 확정된 거리는 다시 바뀌지 않는다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -137,15 +139,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화의 그래프</strong> — 노드 6개, 간선 9개로, 노드 0에서 시작하면 최종 거리는 노드 0~5 순서대로 0, 3, 1, 6, 3, 8입니다. 노드 3까지의 최단 경로는 0 → 2 → 4 → 3(1 + 2 + 3 = 6)입니다.</span>
+                            <span><strong>이 시각화의 그래프</strong>: 노드 6개, 간선 9개로, 노드 0에서 시작하면 최종 거리는 노드 0~5 순서대로 0, 3, 1, 6, 3, 8입니다. 노드 3까지의 최단 경로는 0 → 2 → 4 → 3(1 + 2 + 3 = 6)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>갱신 횟수</strong> — 노드 3의 거리 추정값은 ∞ → 9 → 8 → 6으로 세 번 갱신되고, 마지막 값 6이 확정됩니다. 먼저 찾은 경로(0 → 2 → 3, 합 9)가 최단이 아닐 수 있다는 뜻입니다.</span>
+                            <span><strong>갱신 횟수</strong>: 노드 3의 거리 추정값은 ∞ → 9 → 8 → 6으로 세 번 갱신되고, 마지막 값 6이 확정됩니다. 먼저 찾은 경로(0 → 2 → 3, 합 9)가 최단이 아닐 수 있다는 뜻입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>V = 100,000일 때</strong> — 매번 전체 노드를 훑어 최솟값을 찾는 방식은 V² = 10¹⁰번에 가까운 확인이 필요합니다. 간선이 E = 500,000개 정도인 희소한 그래프에서 이진 힙을 쓰면 (V + E) log₂ V ≈ 600,000 × 17 ≈ 10⁷ 정도로 줄어듭니다.</span>
+                            <span><strong>V = 100,000일 때</strong>: 매번 전체 노드를 훑어 최솟값을 찾는 방식은 V² = 10¹⁰번에 가까운 확인이 필요합니다. 간선이 E = 500,000개 정도인 희소한 그래프에서 이진 힙을 쓰면 (V + E) log₂ V ≈ 600,000 × 17 ≈ 10⁷ 정도로 줄어듭니다.</span>
                         </div>
                     </div>
 
@@ -153,19 +155,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>음수 간선이 하나만 있어도 다익스트라로 조금 돌려 쓰면 된다</strong> — 확정한 노드의 거리가 나중에 줄어들 수 있어 알고리즘의 전제가 깨집니다. 음수 간선이 있으면 벨만-포드 알고리즘처럼 다른 알고리즘을 씁니다.</span>
+                            <span><strong>음수 간선이 하나만 있어도 다익스트라로 조금 돌려 쓰면 된다</strong>: 확정한 노드의 거리가 나중에 줄어들 수 있어 알고리즘의 전제가 깨집니다. 음수 간선이 있으면 벨만-포드 알고리즘처럼 다른 알고리즘을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가중치가 0인 간선도 안 된다</strong> — 음수가 아니면 되므로 0은 허용됩니다. 조건은 '음수가 없다'입니다.</span>
+                            <span><strong>가중치가 0인 간선도 안 된다</strong>: 음수가 아니면 되므로 0은 허용됩니다. 조건은 '음수가 없다'입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>다익스트라는 두 노드 사이의 최단 경로만 구한다</strong> — 시작 노드 하나에서 모든 노드까지의 거리를 한 번에 구합니다. 특정 목적지에서 멈추게 할 수도 있지만 기본 형태는 모든 노드를 확정합니다.</span>
+                            <span><strong>다익스트라는 두 노드 사이의 최단 경로만 구한다</strong>: 시작 노드 하나에서 모든 노드까지의 거리를 한 번에 구합니다. 특정 목적지에서 멈추게 할 수도 있지만 기본 형태는 모든 노드를 확정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>우선순위 큐만 쓰면 항상 O((V + E) log V)다</strong> — 이진 힙 기준의 값입니다. 우선순위 큐의 구현에 따라 달라지고, 피보나치 힙을 쓰면 O(E + V log V)가 되는 것으로 알려져 있습니다.</span>
+                            <span><strong>우선순위 큐만 쓰면 항상 O((V + E) log V)다</strong>: 이진 힙 기준의 값입니다. 우선순위 큐의 구현에 따라 달라지고, 피보나치 힙을 쓰면 O(E + V log V)가 되는 것으로 알려져 있습니다.</span>
                         </div>
                     </div>
 
@@ -175,15 +177,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OSPF 라우팅</strong> — RFC 2328은 OSPF의 경로 계산에 다익스트라 알고리즘을 쓴다고 설명합니다. 라우터가 링크 상태 데이터베이스로 그래프를 만들고 자신을 시작점으로 최단 경로 트리를 계산합니다. 자세한 내용은 <a th:href="@{/network/routing}">라우팅</a> 토픽에서 봅니다.</span>
+                            <span><strong>OSPF 라우팅</strong>: RFC 2328은 OSPF의 경로 계산에 다익스트라 알고리즘을 쓴다고 설명합니다. 라우터가 링크 상태 데이터베이스로 그래프를 만들고 자신을 시작점으로 최단 경로 트리를 계산합니다. 자세한 내용은 <a th:href="@{/network/routing}">라우팅</a> 토픽에서 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java</strong> — <code>PriorityQueue</code>는 힙 기반 우선순위 큐로 넣기와 꺼내기가 O(log n)입니다. 이미 들어 있는 항목의 우선순위를 낮추는 연산은 제공하지 않아서, 더 짧은 거리가 나오면 새 항목을 추가하고 뒤늦게 나오는 오래된 항목은 건너뛰는 방식으로 구현하는 것이 일반적입니다.</span>
+                            <span><strong>Java</strong>: <code>PriorityQueue</code>는 힙 기반 우선순위 큐로 넣기와 꺼내기가 O(log n)입니다. 이미 들어 있는 항목의 우선순위를 낮추는 연산은 제공하지 않아서, 더 짧은 거리가 나오면 새 항목을 추가하고 뒤늦게 나오는 오래된 항목은 건너뛰는 방식으로 구현하는 것이 일반적입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Python</strong> — 표준 라이브러리 <code>heapq</code>가 최소 힙을 제공합니다.</span>
+                            <span><strong>Python</strong>: 표준 라이브러리 <code>heapq</code>가 최소 힙을 제공합니다.</span>
                         </div>
                     </div>
 
@@ -191,27 +193,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/bfs-dfs}">BFS와 DFS</a> — 가중치가 없는 그래프의 최단 거리는 BFS로 구합니다.</span>
+                            <span><a th:href="@{/algo/bfs-dfs}">BFS와 DFS</a>: 가중치가 없는 그래프의 최단 거리는 BFS로 구합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/graph}">그래프</a> — 가중치 그래프와 인접 리스트 표현을 봅니다.</span>
+                            <span><a th:href="@{/ds/graph}">그래프</a>: 가중치 그래프와 인접 리스트 표현을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/heap}">힙</a> — 우선순위 큐의 바탕이 되는 힙을 봅니다.</span>
+                            <span><a th:href="@{/ds/heap}">힙</a>: 우선순위 큐의 바탕이 되는 힙을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/routing}">라우팅</a> — 다익스트라가 라우팅에서 쓰이는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/routing}">라우팅</a>: 다익스트라가 라우팅에서 쓰이는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/mst}">최소 신장 트리</a> — 다익스트라와 닮은 그리디 구조의 다른 그래프 알고리즘을 봅니다.</span>
+                            <span><a th:href="@{/algo/mst}">최소 신장 트리</a>: 다익스트라와 닮은 그리디 구조의 다른 그래프 알고리즘을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/floyd-warshall}">플로이드-워셜</a> — 한 출발점이 아니라 모든 정점 쌍의 최단 거리를 한 번에 구하는 방법을 봅니다.</span>
+                            <span><a th:href="@{/algo/floyd-warshall}">플로이드-워셜</a>: 한 출발점이 아니라 모든 정점 쌍의 최단 거리를 한 번에 구하는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -221,27 +223,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OSPF</strong> — <a href="https://www.rfc-editor.org/rfc/rfc2328" target="_blank" rel="noopener">RFC 2328 — OSPF Version 2</a></span>
+                            <span><strong>OSPF</strong>: <a href="https://www.rfc-editor.org/rfc/rfc2328" target="_blank" rel="noopener">RFC 2328 — OSPF Version 2</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java PriorityQueue</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html" target="_blank" rel="noopener">PriorityQueue — Java SE 21 API</a></span>
+                            <span><strong>Java PriorityQueue</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html" target="_blank" rel="noopener">PriorityQueue — Java SE 21 API</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Python heapq</strong> — <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener">heapq — Heap queue algorithm — Python documentation</a></span>
+                            <span><strong>Python heapq</strong>: <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener">heapq — Heap queue algorithm — Python documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>원 논문</strong> — Dijkstra, "A note on two problems in connexion with graphs", Numerische Mathematik 1, 1959</span>
+                            <span><strong>원 논문</strong>: Dijkstra, "A note on two problems in connexion with graphs", Numerische Mathematik 1, 1959</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>원 논문</strong> — Fredman, Tarjan, "Fibonacci heaps and their uses in improved network optimization algorithms", Journal of the ACM 34(3), 1987</span>
+                            <span><strong>원 논문</strong>: Fredman, Tarjan, "Fibonacci heaps and their uses in improved network optimization algorithms", Journal of the ACM 34(3), 1987</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, "Single-Source Shortest Paths" 장</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, "Single-Source Shortest Paths" 장</span>
                         </div>
                     </div>
                 </div>

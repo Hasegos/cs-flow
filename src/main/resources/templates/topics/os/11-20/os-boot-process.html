@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">부팅 과정(BIOS→커널)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -116,23 +118,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>작은 프로그램이 큰 프로그램을 부릅니다</strong> — 펌웨어, 부트로더, 커널 순으로 점점 큰 프로그램이 올라오며 각 단계가 다음 단계에 제어를 넘깁니다.</span>
+                            <span><strong>작은 프로그램이 큰 프로그램을 부릅니다</strong>: 펌웨어, 부트로더, 커널 순으로 점점 큰 프로그램이 올라오며 각 단계가 다음 단계에 제어를 넘깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BIOS와 UEFI는 부트로더를 찾는 방식이 다릅니다</strong> — BIOS는 디스크 첫 섹터의 코드를, UEFI는 ESP 파티션의 파일을 실행합니다.</span>
+                            <span><strong>BIOS와 UEFI는 부트로더를 찾는 방식이 다릅니다</strong>: BIOS는 디스크 첫 섹터의 코드를, UEFI는 ESP 파티션의 파일을 실행합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커널이 시작돼도 부팅은 끝나지 않습니다</strong> — 루트 파일 시스템을 마운트하고 PID 1과 서비스가 올라와야 사용자가 쓸 수 있는 상태가 됩니다. initramfs를 쓰면 처음 PID 1은 initramfs의 /init이고, 실제 루트로 넘어간 뒤 systemd 같은 init이 이어받습니다.</span>
+                            <span><strong>커널이 시작돼도 부팅은 끝나지 않습니다</strong>: 루트 파일 시스템을 마운트하고 PID 1과 서비스가 올라와야 사용자가 쓸 수 있는 상태가 됩니다. initramfs를 쓰면 처음 PID 1은 initramfs의 /init이고, 실제 루트로 넘어간 뒤 systemd 같은 init이 이어받습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PID 1이 프로세스 트리의 뿌리입니다</strong> — 사용자 공간의 모든 프로세스는 PID 1에서 갈라져 나온 자손입니다.</span>
+                            <span><strong>PID 1이 프로세스 트리의 뿌리입니다</strong>: 사용자 공간의 모든 프로세스는 PID 1에서 갈라져 나온 자손입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 펌웨어에서 부트로더를 거쳐 커널이 적재되는 순서<br>② 커널 초기화와 initramfs 에서 실제 루트로 바꾸는 과정<br>③ PID 1 이 서비스를 올리기까지 제어권이 넘어가는 흐름<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 펌웨어에서 부트로더를 거쳐 커널이 적재되는 순서<br>② 커널 초기화와 initramfs 에서 실제 루트로 바꾸는 과정<br>③ PID 1 이 서비스를 올리기까지 제어권이 넘어가는 흐름<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -145,15 +147,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>MBR의 크기</strong> — 첫 섹터 512바이트 가운데 부트 코드가 약 446바이트, 파티션 항목 4개가 64바이트, 끝의 부트 시그니처가 2바이트(0x55 0xAA)입니다. 446 + 64 + 2 = 512입니다.</span>
+                            <span><strong>MBR의 크기</strong>: 첫 섹터 512바이트 가운데 부트 코드가 약 446바이트, 파티션 항목 4개가 64바이트, 끝의 부트 시그니처가 2바이트(0x55 0xAA)입니다. 446 + 64 + 2 = 512입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BIOS 부팅의 단계</strong> — 이 시각화에서는 펌웨어 실행, POST, MBR 읽기, 부트로더 단계, 커널과 initramfs 적재, 커널 실행의 6단계로 나눕니다.</span>
+                            <span><strong>BIOS 부팅의 단계</strong>: 이 시각화에서는 펌웨어 실행, POST, MBR 읽기, 부트로더 단계, 커널과 initramfs 적재, 커널 실행의 6단계로 나눕니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>MBR 파티션의 한계</strong> — 파티션의 시작 위치와 크기를 32비트 섹터 번호로 적으므로, 섹터가 512바이트이면 한 파티션이 최대 2TiB 정도까지입니다. 2^32 × 512바이트 = 2TiB입니다.</span>
+                            <span><strong>MBR 파티션의 한계</strong>: 파티션의 시작 위치와 크기를 32비트 섹터 번호로 적으므로, 섹터가 512바이트이면 한 파티션이 최대 2TiB 정도까지입니다. 2^32 × 512바이트 = 2TiB입니다.</span>
                         </div>
                     </div>
 
@@ -161,19 +163,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>전원을 켜면 운영체제가 가장 먼저 실행된다</strong> — 가장 먼저 실행되는 것은 메인보드의 펌웨어입니다. 운영체제는 펌웨어와 부트로더를 거친 뒤에야 올라옵니다.</span>
+                            <span><strong>전원을 켜면 운영체제가 가장 먼저 실행된다</strong>: 가장 먼저 실행되는 것은 메인보드의 펌웨어입니다. 운영체제는 펌웨어와 부트로더를 거친 뒤에야 올라옵니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BIOS와 UEFI는 이름만 다르다</strong> — 둘 다 펌웨어지만 부트로더를 찾는 방식이 다릅니다. BIOS는 디스크 첫 섹터의 코드를 실행하고, UEFI는 ESP의 .efi 파일을 읽어 실행하며 서명 검증도 지원합니다.</span>
+                            <span><strong>BIOS와 UEFI는 이름만 다르다</strong>: 둘 다 펌웨어지만 부트로더를 찾는 방식이 다릅니다. BIOS는 디스크 첫 섹터의 코드를 실행하고, UEFI는 ESP의 .efi 파일을 읽어 실행하며 서명 검증도 지원합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커널이 PID 1이다</strong> — PID 1은 커널이 사용자 공간에서 실행하는 첫 프로세스(init, systemd)입니다. 커널은 그 프로세스들을 관리하는 쪽입니다.</span>
+                            <span><strong>커널이 PID 1이다</strong>: PID 1은 커널이 사용자 공간에서 실행하는 첫 프로세스(init, systemd)입니다. 커널은 그 프로세스들을 관리하는 쪽입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>부트로더는 운영체제의 일부다</strong> — 부트로더는 운영체제 커널과 별도의 프로그램입니다. 커널을 올려 주는 역할을 하고, 커널이 올라온 뒤에는 그 역할이 끝납니다.</span>
+                            <span><strong>부트로더는 운영체제의 일부다</strong>: 부트로더는 운영체제 커널과 별도의 프로그램입니다. 커널을 올려 주는 역할을 하고, 커널이 올라온 뒤에는 그 역할이 끝납니다.</span>
                         </div>
                     </div>
 
@@ -183,19 +185,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>GRUB</strong> — 리눅스 배포판에서 널리 쓰이는 부트로더로, 설정 파일의 항목에 따라 커널과 initramfs를 고르고 커널 명령줄을 전달합니다.</span>
+                            <span><strong>GRUB</strong>: 리눅스 배포판에서 널리 쓰이는 부트로더로, 설정 파일의 항목에 따라 커널과 initramfs를 고르고 커널 명령줄을 전달합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>UEFI 부팅 확인</strong> — 리눅스에서 /sys/firmware/efi 디렉터리가 있으면 UEFI로 부팅한 것이고, efibootmgr 명령으로 NVRAM의 부트 항목을 볼 수 있습니다.</span>
+                            <span><strong>UEFI 부팅 확인</strong>: 리눅스에서 /sys/firmware/efi 디렉터리가 있으면 UEFI로 부팅한 것이고, efibootmgr 명령으로 NVRAM의 부트 항목을 볼 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>systemd</strong> — 대부분의 리눅스 배포판에서 PID 1로 쓰이고, systemd-analyze 명령으로 부팅 단계별 시간을 확인할 수 있습니다.</span>
+                            <span><strong>systemd</strong>: 대부분의 리눅스 배포판에서 PID 1로 쓰이고, systemd-analyze 명령으로 부팅 단계별 시간을 확인할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가상 머신과 클라우드</strong> — 가상 머신도 가상화된 펌웨어(BIOS 또는 UEFI)로 같은 순서로 부팅합니다. 컨테이너는 부팅 과정이 없고 호스트 커널 위에서 바로 프로세스를 시작합니다.</span>
+                            <span><strong>가상 머신과 클라우드</strong>: 가상 머신도 가상화된 펌웨어(BIOS 또는 UEFI)로 같은 순서로 부팅합니다. 컨테이너는 부팅 과정이 없고 호스트 커널 위에서 바로 프로세스를 시작합니다.</span>
                         </div>
                     </div>
 
@@ -203,19 +205,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/system-call}">시스템 콜과 커널</a> — 부팅 뒤 커널이 맡는 역할을 봅니다.</span>
+                            <span><a th:href="@{/os/system-call}">시스템 콜과 커널</a>: 부팅 뒤 커널이 맡는 역할을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — PID 1을 포함해 프로세스가 만들어지는 과정을 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: PID 1을 포함해 프로세스가 만들어지는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/zombie-orphan-process}">좀비 · 고아 프로세스</a> — PID 1이 고아 프로세스를 거두는 역할을 봅니다.</span>
+                            <span><a th:href="@{/os/zombie-orphan-process}">좀비 · 고아 프로세스</a>: PID 1이 고아 프로세스를 거두는 역할을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/containerization}">VM vs 컨테이너</a> — 가상 머신과 컨테이너의 시작 방식 차이를 봅니다.</span>
+                            <span><a th:href="@{/os/containerization}">VM vs 컨테이너</a>: 가상 머신과 컨테이너의 시작 방식 차이를 봅니다.</span>
                         </div>
                     </div>
 
@@ -225,15 +227,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>UEFI</strong> — <a href="https://uefi.org/specifications" target="_blank" rel="noopener">UEFI Specifications</a></span>
+                            <span><strong>UEFI</strong>: <a href="https://uefi.org/specifications" target="_blank" rel="noopener">UEFI Specifications</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 부팅</strong> — <a href="https://man7.org/linux/man-pages/man7/boot.7.html" target="_blank" rel="noopener">boot(7)</a>, <a href="https://www.gnu.org/software/grub/manual/grub/grub.html" target="_blank" rel="noopener">GNU GRUB Manual</a>, <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.html" target="_blank" rel="noopener">systemd(1)</a></span>
+                            <span><strong>리눅스 부팅</strong>: <a href="https://man7.org/linux/man-pages/man7/boot.7.html" target="_blank" rel="noopener">boot(7)</a>, <a href="https://www.gnu.org/software/grub/manual/grub/grub.html" target="_blank" rel="noopener">GNU GRUB Manual</a>, <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.html" target="_blank" rel="noopener">systemd(1)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>부트 로더 명세</strong> — <a href="https://uapi-group.org/specifications/specs/boot_loader_specification/" target="_blank" rel="noopener">UAPI Boot Loader Specification</a></span>
+                            <span><strong>부트 로더 명세</strong>: <a href="https://uapi-group.org/specifications/specs/boot_loader_specification/" target="_blank" rel="noopener">UAPI Boot Loader Specification</a></span>
                         </div>
                     </div>
                 </div>

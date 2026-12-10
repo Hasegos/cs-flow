@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">엔디언(빅/리틀)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -116,23 +118,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>값은 같고 배치만 다릅니다</strong> — 0x12345678이라는 수 자체는 바뀌지 않습니다. 메모리에서 어느 바이트가 어느 주소에 놓이는지만 다릅니다.</span>
+                            <span><strong>값은 같고 배치만 다릅니다</strong>: 0x12345678이라는 수 자체는 바뀌지 않습니다. 메모리에서 어느 바이트가 어느 주소에 놓이는지만 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주고받는 양쪽이 약속해야 합니다</strong> — 송신자와 수신자가 서로 다른 순서를 가정하면 같은 바이트가 다른 값으로 읽힙니다. 그래서 네트워크 프로토콜은 바이트 순서를 하나로 정해 둡니다.</span>
+                            <span><strong>주고받는 양쪽이 약속해야 합니다</strong>: 송신자와 수신자가 서로 다른 순서를 가정하면 같은 바이트가 다른 값으로 읽힙니다. 그래서 네트워크 프로토콜은 바이트 순서를 하나로 정해 둡니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>한 바이트는 해당 없습니다</strong> — char 한 개나 ASCII 문자열은 순서 문제가 생기지 않습니다. 2바이트 이상의 정수와 부동소수점 값이 대상입니다.</span>
+                            <span><strong>한 바이트는 해당 없습니다</strong>: char 한 개나 ASCII 문자열은 순서 문제가 생기지 않습니다. 2바이트 이상의 정수와 부동소수점 값이 대상입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>어느 쪽이 더 낫지는 않습니다</strong> — 두 방식 모두 값을 올바르게 표현합니다. 어떤 방식이 쓰이는지는 ISA 설계와 역사적 선택의 문제입니다.</span>
+                            <span><strong>어느 쪽이 더 낫지는 않습니다</strong>: 두 방식 모두 값을 올바르게 표현합니다. 어떤 방식이 쓰이는지는 ISA 설계와 역사적 선택의 문제입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 여러 바이트짜리 값이 메모리에 어떻게 놓이는지<br>② 빅 엔디언과 리틀 엔디언이 정확히 무엇이 다른지<br>③ 바뀌는 단위가 바이트이지 비트가 아니라는 것<br>④ 한 바이트짜리 값에는 왜 엔디언이 없는지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 여러 바이트짜리 값이 메모리에 어떻게 놓이는지<br>② 빅 엔디언과 리틀 엔디언이 정확히 무엇이 다른지<br>③ 바뀌는 단위가 바이트이지 비트가 아니라는 것<br>④ 한 바이트짜리 값에는 왜 엔디언이 없는지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -145,15 +147,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>같은 값 0x12345678</strong> — 빅 엔디언은 낮은 주소부터 12 34 56 78, 리틀 엔디언은 78 56 34 12입니다. 4바이트의 순서가 정확히 뒤집힌 모양입니다.</span>
+                            <span><strong>같은 값 0x12345678</strong>: 빅 엔디언은 낮은 주소부터 12 34 56 78, 리틀 엔디언은 78 56 34 12입니다. 4바이트의 순서가 정확히 뒤집힌 모양입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>순서가 어긋나면</strong> — 16비트 값 0x1234(4660)를 리틀 엔디언 메모리 바이트 34 12 그대로 보내 빅 엔디언 수신자가 읽으면 0x3412(13330)가 됩니다. 값이 달라집니다.</span>
+                            <span><strong>순서가 어긋나면</strong>: 16비트 값 0x1234(4660)를 리틀 엔디언 메모리 바이트 34 12 그대로 보내 빅 엔디언 수신자가 읽으면 0x3412(13330)가 됩니다. 값이 달라집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>읽는 크기에 따라</strong> — 메모리 바이트 12 34 56 78을 32비트로 읽으면 빅 엔디언은 0x12345678, 리틀 엔디언은 0x78563412입니다. 1바이트로 읽으면 둘 다 0x12입니다.</span>
+                            <span><strong>읽는 크기에 따라</strong>: 메모리 바이트 12 34 56 78을 32비트로 읽으면 빅 엔디언은 0x12345678, 리틀 엔디언은 0x78563412입니다. 1바이트로 읽으면 둘 다 0x12입니다.</span>
                         </div>
                     </div>
 
@@ -161,19 +163,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>엔디언은 비트 순서를 뒤집는다</strong> — 바이트 단위의 순서입니다. 바이트 안의 비트 모양은 그대로입니다.</span>
+                            <span><strong>엔디언은 비트 순서를 뒤집는다</strong>: 바이트 단위의 순서입니다. 바이트 안의 비트 모양은 그대로입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>정수 연산 결과가 엔디언에 따라 달라진다</strong> — 덧셈이나 비교 같은 연산 결과는 같습니다. 달라지는 것은 메모리 속 바이트 배치이고, 이는 바이트 단위로 다룰 때만 드러납니다.</span>
+                            <span><strong>정수 연산 결과가 엔디언에 따라 달라진다</strong>: 덧셈이나 비교 같은 연산 결과는 같습니다. 달라지는 것은 메모리 속 바이트 배치이고, 이는 바이트 단위로 다룰 때만 드러납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>문자열도 순서가 뒤집힌다</strong> — ASCII 같은 1바이트 문자열은 엔디언과 무관하게 앞 글자가 낮은 주소에 놓입니다. 2바이트 코드 단위를 쓰는 UTF-16(UTF-32는 4바이트)처럼 한 글자가 여러 바이트 단위로 이뤄진 인코딩에서만 순서가 문제입니다.</span>
+                            <span><strong>문자열도 순서가 뒤집힌다</strong>: ASCII 같은 1바이트 문자열은 엔디언과 무관하게 앞 글자가 낮은 주소에 놓입니다. 2바이트 코드 단위를 쓰는 UTF-16(UTF-32는 4바이트)처럼 한 글자가 여러 바이트 단위로 이뤄진 인코딩에서만 순서가 문제입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>네트워크 순서는 항상 변환이 필요하다</strong> — 빅 엔디언 호스트에서는 htons가 값을 바꾸지 않습니다. 이식성을 위해 변환 함수를 항상 호출하는 것이 안전합니다.</span>
+                            <span><strong>네트워크 순서는 항상 변환이 필요하다</strong>: 빅 엔디언 호스트에서는 htons가 값을 바꾸지 않습니다. 이식성을 위해 변환 함수를 항상 호출하는 것이 안전합니다.</span>
                         </div>
                     </div>
 
@@ -183,15 +185,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>인터넷 프로토콜</strong> — IP, TCP, UDP 헤더의 포트 번호와 길이 같은 여러 바이트 필드는 빅 엔디언(네트워크 바이트 순서)으로 전송됩니다. IP 헤더는 RFC 791 부록 B(데이터 전송 순서)가 정하고, TCP와 UDP도 같은 인터넷 관례를 따라 빅 엔디언으로 보냅니다.</span>
+                            <span><strong>인터넷 프로토콜</strong>: IP, TCP, UDP 헤더의 포트 번호와 길이 같은 여러 바이트 필드는 빅 엔디언(네트워크 바이트 순서)으로 전송됩니다. IP 헤더는 RFC 791 부록 B(데이터 전송 순서)가 정하고, TCP와 UDP도 같은 인터넷 관례를 따라 빅 엔디언으로 보냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>소켓 API</strong> — POSIX는 htons, htonl, ntohs, ntohl 함수를 정의합니다. 포트와 IP 주소를 소켓 주소 구조체에 넣을 때 사용합니다.</span>
+                            <span><strong>소켓 API</strong>: POSIX는 htons, htonl, ntohs, ntohl 함수를 정의합니다. 포트와 IP 주소를 소켓 주소 구조체에 넣을 때 사용합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>언어와 도구</strong> — Java의 ByteBuffer는 기본이 빅 엔디언이며 order()로 바꿀 수 있고, Python의 struct 모듈은 형식 문자열 앞의 문자로 바이트 순서를 지정합니다.</span>
+                            <span><strong>언어와 도구</strong>: Java의 ByteBuffer는 기본이 빅 엔디언이며 order()로 바꿀 수 있고, Python의 struct 모듈은 형식 문자열 앞의 문자로 바이트 순서를 지정합니다.</span>
                         </div>
                     </div>
 
@@ -199,11 +201,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/ieee754-float}">IEEE 754 부동소수점</a> — 부동소수점 값의 비트 구조를 봅니다. 이 값을 바이트로 보낼 때도 엔디언이 적용됩니다.</span>
+                            <span><a th:href="@{/arch/ieee754-float}">IEEE 754 부동소수점</a>: 부동소수점 값의 비트 구조를 봅니다. 이 값을 바이트로 보낼 때도 엔디언이 적용됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층</a> — 바이트 주소가 붙는 메모리가 어떤 계층 구조 위에 있는지 봅니다.</span>
+                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층</a>: 바이트 주소가 붙는 메모리가 어떤 계층 구조 위에 있는지 봅니다.</span>
                         </div>
                     </div>
 
@@ -213,15 +215,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준</strong> — <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/htonl.html" target="_blank" rel="noopener">POSIX htonl, htons, ntohl, ntohs</a>, <a href="https://www.rfc-editor.org/rfc/rfc791" target="_blank" rel="noopener">RFC 791 Internet Protocol</a></span>
+                            <span><strong>표준</strong>: <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/htonl.html" target="_blank" rel="noopener">POSIX htonl, htons, ntohl, ntohs</a>, <a href="https://www.rfc-editor.org/rfc/rfc791" target="_blank" rel="noopener">RFC 791 Internet Protocol</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Danny Cohen, "On Holy Wars and a Plea for Peace", 1980 (<a href="https://www.rfc-editor.org/ien/ien137.txt" target="_blank" rel="noopener">IEN 137</a>)</span>
+                            <span><strong>논문</strong>: Danny Cohen, "On Holy Wars and a Plea for Peace", 1980 (<a href="https://www.rfc-editor.org/ien/ien137.txt" target="_blank" rel="noopener">IEN 137</a>)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>문서</strong> — <a href="https://docs.python.org/3/library/struct.html" target="_blank" rel="noopener">Python struct 모듈</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteBuffer.html" target="_blank" rel="noopener">Java ByteBuffer</a></span>
+                            <span><strong>문서</strong>: <a href="https://docs.python.org/3/library/struct.html" target="_blank" rel="noopener">Python struct 모듈</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteBuffer.html" target="_blank" rel="noopener">Java ByteBuffer</a></span>
                         </div>
                     </div>
                 </div>

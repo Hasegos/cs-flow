@@ -5,7 +5,7 @@
   "templateName": "copy-on-write",
   "metaDescription": "Copy-on-Write는 fork 직후 부모와 자식이 메모리 페이지를 공유하다가, 어느 한쪽이 쓰는 순간에만 그 페이지를 복사하는 기법입니다. 메모리를 아끼는 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 13,
   "seq": 73,
   "tags": [

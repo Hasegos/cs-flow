@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">HTTP</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -112,23 +114,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HOL(Head-of-Line) 블로킹</strong> — HTTP/1.1에서 첫 번째 요청이 느리면 뒤의 요청들이 대기해야 합니다. 브라우저는 이를 우회하기 위해 도메인당 여러 개(흔히 6개)의 TCP 연결을 병렬로 열었습니다. HTTP/2의 멀티플렉싱은 TCP 레벨의 HOL은 해결하지 못하고, HTTP/3(QUIC)에서야 완전히 해결됩니다.</span>
+                            <span><strong>HOL(Head-of-Line) 블로킹</strong>: HTTP/1.1에서 첫 번째 요청이 느리면 뒤의 요청들이 대기해야 합니다. 브라우저는 이를 우회하기 위해 도메인당 여러 개(흔히 6개)의 TCP 연결을 병렬로 열었습니다. HTTP/2의 멀티플렉싱은 TCP 레벨의 HOL은 해결하지 못하고, HTTP/3(QUIC)에서야 완전히 해결됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시 제어</strong> — Cache-Control 헤더로 캐싱 동작을 제어합니다. max-age=3600은 1시간 캐싱, no-cache는 매번 서버 검증, no-store는 캐시 금지입니다. ETag와 Last-Modified로 조건부 요청(304 Not Modified)을 구현해 불필요한 데이터 전송을 줄입니다.</span>
+                            <span><strong>캐시 제어</strong>: Cache-Control 헤더로 캐싱 동작을 제어합니다. max-age=3600은 1시간 캐싱, no-cache는 매번 서버 검증, no-store는 캐시 금지입니다. ETag와 Last-Modified로 조건부 요청(304 Not Modified)을 구현해 불필요한 데이터 전송을 줄입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>CORS (Cross-Origin Resource Sharing)</strong> — 브라우저는 보안 정책상 다른 출처의 리소스 접근을 제한합니다. 서버가 Access-Control-Allow-Origin 헤더를 응답에 포함하면 허용됩니다. GET·HEAD·POST가 아닌 메서드나 허용 목록에 없는 헤더(사용자 정의 헤더 등)가 있는 요청처럼 단순하지 않은 요청은 사전 OPTIONS 요청(Preflight)을 먼저 보냅니다.</span>
+                            <span><strong>CORS (Cross-Origin Resource Sharing)</strong>: 브라우저는 보안 정책상 다른 출처의 리소스 접근을 제한합니다. 서버가 Access-Control-Allow-Origin 헤더를 응답에 포함하면 허용됩니다. GET·HEAD·POST가 아닌 메서드나 허용 목록에 없는 헤더(사용자 정의 헤더 등)가 있는 요청처럼 단순하지 않은 요청은 사전 OPTIONS 요청(Preflight)을 먼저 보냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>REST vs GraphQL</strong> — REST는 URL 자원 중심으로 HTTP 메서드를 활용합니다. GraphQL은 단일 엔드포인트에서 클라이언트가 필요한 데이터 형태를 쿼리로 요청합니다. Over-fetching과 Under-fetching 문제를 해결하지만 캐싱이 복잡합니다.</span>
+                            <span><strong>REST vs GraphQL</strong>: REST는 URL 자원 중심으로 HTTP 메서드를 활용합니다. GraphQL은 단일 엔드포인트에서 클라이언트가 필요한 데이터 형태를 쿼리로 요청합니다. Over-fetching과 Under-fetching 문제를 해결하지만 캐싱이 복잡합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① HTTP/1.1 이 요청과 응답을 한 줄로 처리해 생기는 대기<br>② HTTP/2 가 한 연결에서 스트림을 동시에 보내는 방식<br>③ 같은 리소스 세 개가 3 왕복에서 1 왕복으로 줄어드는 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① HTTP/1.1 이 요청과 응답을 한 줄로 처리해 생기는 대기<br>② HTTP/2 가 한 연결에서 스트림을 동시에 보내는 방식<br>③ 같은 리소스 세 개가 3 왕복에서 1 왕복으로 줄어드는 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -142,15 +144,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>새 연결에서 첫 응답까지의 왕복 수(DNS 조회와 패킷 손실은 뺀 단순화)</strong> — TCP 연결에 1 RTT, TLS 1.2 핸드셰이크에 2 RTT(메시지 흐름에서 센 값), 요청과 응답에 1 RTT로 총 4 RTT입니다. TLS 1.3이면 핸드셰이크가 1 RTT라서 3 RTT, HTTP/3은 전송과 TLS 설정을 한 번에 해서 2 RTT입니다. RTT가 100ms이면 400ms, 300ms, 200ms입니다.</span>
+                            <span><strong>새 연결에서 첫 응답까지의 왕복 수(DNS 조회와 패킷 손실은 뺀 단순화)</strong>: TCP 연결에 1 RTT, TLS 1.2 핸드셰이크에 2 RTT(메시지 흐름에서 센 값), 요청과 응답에 1 RTT로 총 4 RTT입니다. TLS 1.3이면 핸드셰이크가 1 RTT라서 3 RTT, HTTP/3은 전송과 TLS 설정을 한 번에 해서 2 RTT입니다. RTT가 100ms이면 400ms, 300ms, 200ms입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>상태 코드 분류</strong> — 첫 숫자로 1xx 정보, 2xx 성공, 3xx 리다이렉션, 4xx 클라이언트 오류, 5xx 서버 오류의 다섯 가지로 나뉩니다.</span>
+                            <span><strong>상태 코드 분류</strong>: 첫 숫자로 1xx 정보, 2xx 성공, 3xx 리다이렉션, 4xx 클라이언트 오류, 5xx 서버 오류의 다섯 가지로 나뉩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/1.1의 병렬성</strong> — 한 연결에서는 응답을 요청 순서대로 받으므로, 브라우저는 호스트당 여러 개의 연결을 병렬로 열어 로딩을 빠르게 하려 했습니다. Chromium 문서는 목적지 호스트당 6개 소켓이라고 설명합니다(RFC는 특정 숫자를 두지 않습니다).</span>
+                            <span><strong>HTTP/1.1의 병렬성</strong>: 한 연결에서는 응답을 요청 순서대로 받으므로, 브라우저는 호스트당 여러 개의 연결을 병렬로 열어 로딩을 빠르게 하려 했습니다. Chromium 문서는 목적지 호스트당 6개 소켓이라고 설명합니다(RFC는 특정 숫자를 두지 않습니다).</span>
                         </div>
                     </div>
 
@@ -158,19 +160,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/2나 HTTP/3이면 항상 더 빠르다</strong> — 요청이 많고 작을 때 이득이 크지만, 요청 수가 적거나 네트워크가 좋으면 차이가 작습니다. 손실이 많은 환경에서는 HTTP/3이 유리한 경우가 많습니다.</span>
+                            <span><strong>HTTP/2나 HTTP/3이면 항상 더 빠르다</strong>: 요청이 많고 작을 때 이득이 크지만, 요청 수가 적거나 네트워크가 좋으면 차이가 작습니다. 손실이 많은 환경에서는 HTTP/3이 유리한 경우가 많습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP가 무상태라서 로그인 상태를 못 쓴다</strong> — 프로토콜은 요청 사이의 상태를 기억하지 않지만, 쿠키나 토큰으로 요청마다 식별 정보를 실어 상태를 만듭니다.</span>
+                            <span><strong>HTTP가 무상태라서 로그인 상태를 못 쓴다</strong>: 프로토콜은 요청 사이의 상태를 기억하지 않지만, 쿠키나 토큰으로 요청마다 식별 정보를 실어 상태를 만듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>401과 403은 같은 뜻이다</strong> — 401은 인증이 필요하거나 인증에 실패했다는 뜻이고, 403은 인증되어도 권한이 없다는 뜻입니다.</span>
+                            <span><strong>401과 403은 같은 뜻이다</strong>: 401은 인증이 필요하거나 인증에 실패했다는 뜻이고, 403은 인증되어도 권한이 없다는 뜻입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>POST와 PUT은 같다</strong> — PUT은 같은 요청을 여러 번 보내도 결과가 같은 멱등(idempotent) 메서드이고, POST는 멱등으로 정의되어 있지 않습니다. GET, HEAD 같은 메서드는 안전(safe)하고 멱등합니다.</span>
+                            <span><strong>POST와 PUT은 같다</strong>: PUT은 같은 요청을 여러 번 보내도 결과가 같은 멱등(idempotent) 메서드이고, POST는 멱등으로 정의되어 있지 않습니다. GET, HEAD 같은 메서드는 안전(safe)하고 멱등합니다.</span>
                         </div>
                     </div>
 
@@ -180,15 +182,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시</strong> — RFC 9111이 HTTP 캐시의 규칙을 정의하고, <code>Cache-Control</code>, <code>ETag</code>, 조건부 요청(<code>If-None-Match</code>)으로 304 응답을 이끌어냅니다.</span>
+                            <span><strong>캐시</strong>: RFC 9111이 HTTP 캐시의 규칙을 정의하고, <code>Cache-Control</code>, <code>ETag</code>, 조건부 요청(<code>If-None-Match</code>)으로 304 응답을 이끌어냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>CORS</strong> — 브라우저가 따르는 CORS 규칙과 사전 요청의 조건은 WHATWG Fetch 표준이 정의합니다.</span>
+                            <span><strong>CORS</strong>: 브라우저가 따르는 CORS 규칙과 사전 요청의 조건은 WHATWG Fetch 표준이 정의합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTPS와 CDN</strong> — 실제 서비스는 보통 TLS 위에서 HTTP를 쓰고 CDN을 거칩니다. <a th:href="@{/network/https-tls}">HTTPS / TLS</a>와 <a th:href="@{/network/cdn}">CDN</a> 토픽에서 이어서 봅니다.</span>
+                            <span><strong>HTTPS와 CDN</strong>: 실제 서비스는 보통 TLS 위에서 HTTP를 쓰고 CDN을 거칩니다. <a th:href="@{/network/https-tls}">HTTPS / TLS</a>와 <a th:href="@{/network/cdn}">CDN</a> 토픽에서 이어서 봅니다.</span>
                         </div>
                     </div>
 
@@ -196,31 +198,31 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — HTTP가 올라타는 연결 설정과 전송 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a>: HTTP가 올라타는 연결 설정과 전송 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a> — HTTP에 암호화를 더하는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a>: HTTP에 암호화를 더하는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/dns}">DNS</a> — 요청 전에 이름을 주소로 바꾸는 과정을 봅니다.</span>
+                            <span><a th:href="@{/network/dns}">DNS</a>: 요청 전에 이름을 주소로 바꾸는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/cdn}">CDN</a> — HTTP 캐시를 이용해 응답을 가까이 두는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/cdn}">CDN</a>: HTTP 캐시를 이용해 응답을 가까이 두는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/websocket}">WebSocket</a> — HTTP 연결에서 양방향 통신으로 넘어가는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/websocket}">WebSocket</a>: HTTP 연결에서 양방향 통신으로 넘어가는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/grpc}">gRPC 통신</a> — 다른 서버의 함수를 내 코드의 함수처럼 부르는 RPC 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/grpc}">gRPC 통신</a>: 다른 서버의 함수를 내 코드의 함수처럼 부르는 RPC 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/http3-quic}">HTTP/3와 QUIC</a> — TCP 대신 UDP 위의 QUIC을 쓰는 HTTP/3의 동작을 봅니다.</span>
+                            <span><a th:href="@{/network/http3-quic}">HTTP/3와 QUIC</a>: TCP 대신 UDP 위의 QUIC을 쓰는 HTTP/3의 동작을 봅니다.</span>
                         </div>
                     </div>
 
@@ -230,27 +232,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP 의미</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 — HTTP Semantics</a></span>
+                            <span><strong>HTTP 의미</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 — HTTP Semantics</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP 캐시</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9111" target="_blank" rel="noopener">RFC 9111 — HTTP Caching</a></span>
+                            <span><strong>HTTP 캐시</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9111" target="_blank" rel="noopener">RFC 9111 — HTTP Caching</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/1.1</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9112" target="_blank" rel="noopener">RFC 9112 — HTTP/1.1</a></span>
+                            <span><strong>HTTP/1.1</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9112" target="_blank" rel="noopener">RFC 9112 — HTTP/1.1</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/2</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9113" target="_blank" rel="noopener">RFC 9113 — HTTP/2</a></span>
+                            <span><strong>HTTP/2</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9113" target="_blank" rel="noopener">RFC 9113 — HTTP/2</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/3</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9114" target="_blank" rel="noopener">RFC 9114 — HTTP/3</a></span>
+                            <span><strong>HTTP/3</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9114" target="_blank" rel="noopener">RFC 9114 — HTTP/3</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Fetch 표준</strong> — <a href="https://fetch.spec.whatwg.org/#cors-protocol" target="_blank" rel="noopener">Fetch Standard — CORS protocol — WHATWG</a></span>
+                            <span><strong>Fetch 표준</strong>: <a href="https://fetch.spec.whatwg.org/#cors-protocol" target="_blank" rel="noopener">Fetch Standard — CORS protocol — WHATWG</a></span>
                         </div>
                     </div>
                 </div>

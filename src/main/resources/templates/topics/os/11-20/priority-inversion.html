@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">우선순위 역전</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -117,23 +119,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>셋이 모여야 생깁니다</strong> — 낮은 작업이 쥔 락, 그 락을 기다리는 높은 작업, 락과 무관하게 실행 가능한 중간 작업이 함께 있어야 합니다.</span>
+                            <span><strong>셋이 모여야 생깁니다</strong>: 낮은 작업이 쥔 락, 그 락을 기다리는 높은 작업, 락과 무관하게 실행 가능한 중간 작업이 함께 있어야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>중간 작업이 지연을 키웁니다</strong> — 높은 작업은 락을 쥔 낮은 작업을 기다리는 것이 원래의 대기이고, 중간 작업이 낮은 작업을 막아 이 대기가 늘어나는 것이 문제입니다.</span>
+                            <span><strong>중간 작업이 지연을 키웁니다</strong>: 높은 작업은 락을 쥔 낮은 작업을 기다리는 것이 원래의 대기이고, 중간 작업이 낮은 작업을 막아 이 대기가 늘어나는 것이 문제입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>상속은 락을 쥔 작업을 서둘러 끝나게 합니다</strong> — 락을 쥔 동안만 우선순위를 올려 높은 작업의 지연을 임계 구역 길이 정도로 줄입니다.</span>
+                            <span><strong>상속은 락을 쥔 작업을 서둘러 끝나게 합니다</strong>: 락을 쥔 동안만 우선순위를 올려 높은 작업의 지연을 임계 구역 길이 정도로 줄입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>실시간 시스템에서 중요합니다</strong> — 마감 시간을 지켜야 하는 시스템에서는 높은 작업의 지연이 정해진 범위 안에 있어야 합니다.</span>
+                            <span><strong>실시간 시스템에서 중요합니다</strong>: 마감 시간을 지켜야 하는 시스템에서는 높은 작업의 지연이 정해진 범위 안에 있어야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① H 가 lock 을 얻지 못해 기다리게 되는 과정<br>② 중간 우선순위 M 이 H 를 막는 우선순위 역전<br>③ 우선순위 상속으로 H 의 대기가 줄어드는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① H 가 lock 을 얻지 못해 기다리게 되는 과정<br>② 중간 우선순위 M 이 H 를 막는 우선순위 역전<br>③ 우선순위 상속으로 H 의 대기가 줄어드는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -146,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간 단위 예시</strong> — 낮은 작업 L이 t=0에 시작해 t=1에 락을 잡고, 높은 작업 H가 t=2에 도착해 t=3에 같은 락을 기다리고, 중간 작업 M이 t=3에 도착합니다(시간 단위는 예시이고, 칸 번호 t에서 실행한 작업은 t+1 시점에 끝납니다).</span>
+                            <span><strong>시간 단위 예시</strong>: 낮은 작업 L이 t=0에 시작해 t=1에 락을 잡고, 높은 작업 H가 t=2에 도착해 t=3에 같은 락을 기다리고, 중간 작업 M이 t=3에 도착합니다(시간 단위는 예시이고, 칸 번호 t에서 실행한 작업은 t+1 시점에 끝납니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>상속이 없을 때</strong> — M이 t=3부터 6까지 4단위 동안 CPU를 차지하고, L이 t=7~8에 락을 풀어 H가 t=9에 락을 얻어 t=11에 끝납니다. H의 응답 시간은 11 − 2 = 9입니다.</span>
+                            <span><strong>상속이 없을 때</strong>: M이 t=3부터 6까지 4단위 동안 CPU를 차지하고, L이 t=7~8에 락을 풀어 H가 t=9에 락을 얻어 t=11에 끝납니다. H의 응답 시간은 11 − 2 = 9입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>상속이 있을 때</strong> — L이 H의 우선순위를 물려받아 t=3~4에 락을 풀고 H가 t=5에 락을 얻어 t=7에 끝납니다. H의 응답 시간은 7 − 2 = 5로 줄어듭니다.</span>
+                            <span><strong>상속이 있을 때</strong>: L이 H의 우선순위를 물려받아 t=3~4에 락을 풀고 H가 t=5에 락을 얻어 t=7에 끝납니다. H의 응답 시간은 7 − 2 = 5로 줄어듭니다.</span>
                         </div>
                     </div>
 
@@ -162,19 +164,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>락만 있으면 우선순위 역전이 생긴다</strong> — 락을 기다리는 동안 낮은 작업 때문에 느려지는 것은 길이가 정해진 대기(제한된 역전)라 피할 수 없고, 중간 작업이 끼어 지연이 제한 없이 늘어날 때 심각한 문제가 됩니다.</span>
+                            <span><strong>락만 있으면 우선순위 역전이 생긴다</strong>: 락을 기다리는 동안 낮은 작업 때문에 느려지는 것은 길이가 정해진 대기(제한된 역전)라 피할 수 없고, 중간 작업이 끼어 지연이 제한 없이 늘어날 때 심각한 문제가 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>우선순위 상속은 영구히 우선순위를 올린다</strong> — 락을 쥔 동안, 더 높은 작업이 기다리는 동안만 임시로 올리고 락을 풀면 원래로 돌아갑니다.</span>
+                            <span><strong>우선순위 상속은 영구히 우선순위를 올린다</strong>: 락을 쥔 동안, 더 높은 작업이 기다리는 동안만 임시로 올리고 락을 풀면 원래로 돌아갑니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>우선순위 역전은 실시간 시스템에서만 생긴다</strong> — 우선순위를 쓰는 스케줄러와 락이 있는 환경이면 일반 운영체제에서도 일어날 수 있습니다. 다만 영향이 가장 크게 드러나는 곳이 실시간 시스템입니다.</span>
+                            <span><strong>우선순위 역전은 실시간 시스템에서만 생긴다</strong>: 우선순위를 쓰는 스케줄러와 락이 있는 환경이면 일반 운영체제에서도 일어날 수 있습니다. 다만 영향이 가장 크게 드러나는 곳이 실시간 시스템입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>우선순위를 더 높이면 해결된다</strong> — 모든 작업의 우선순위를 올리면 상대적인 순서는 그대로여서 역전이 사라지지 않습니다.</span>
+                            <span><strong>우선순위를 더 높이면 해결된다</strong>: 모든 작업의 우선순위를 올리면 상대적인 순서는 그대로여서 역전이 사라지지 않습니다.</span>
                         </div>
                     </div>
 
@@ -184,19 +186,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>POSIX 스레드</strong> — pthread_mutexattr_setprotocol로 뮤텍스의 프로토콜을 PTHREAD_PRIO_INHERIT(우선순위 상속)나 PTHREAD_PRIO_PROTECT(우선순위 상한)로 정할 수 있습니다.</span>
+                            <span><strong>POSIX 스레드</strong>: pthread_mutexattr_setprotocol로 뮤텍스의 프로토콜을 PTHREAD_PRIO_INHERIT(우선순위 상속)나 PTHREAD_PRIO_PROTECT(우선순위 상한)로 정할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스</strong> — 리눅스 커널의 퓨텍스는 우선순위 상속을 지원하는 연산(FUTEX_LOCK_PI)을 제공하고, PTHREAD_PRIO_INHERIT 뮤텍스는 이런 PI 퓨텍스를 기반으로 구현됩니다.</span>
+                            <span><strong>리눅스</strong>: 리눅스 커널의 퓨텍스는 우선순위 상속을 지원하는 연산(FUTEX_LOCK_PI)을 제공하고, PTHREAD_PRIO_INHERIT 뮤텍스는 이런 PI 퓨텍스를 기반으로 구현됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>패스파인더의 VxWorks</strong> — 탐사선의 실시간 운영체제 VxWorks는 뮤텍스 세마포어를 만들 때 우선순위 상속 옵션(SEM_INVERSION_SAFE)을 줄 수 있고, 패스파인더는 이를 켜서 해결했다고 알려져 있으며, 문제의 세마포어는 select 라이브러리 내부의 것이었다고 합니다.</span>
+                            <span><strong>패스파인더의 VxWorks</strong>: 탐사선의 실시간 운영체제 VxWorks는 뮤텍스 세마포어를 만들 때 우선순위 상속 옵션(SEM_INVERSION_SAFE)을 줄 수 있고, 패스파인더는 이를 켜서 해결했다고 알려져 있으며, 문제의 세마포어는 select 라이브러리 내부의 것이었다고 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>일반 운영체제</strong> — 일반적인 시분할 스케줄러(리눅스 SCHED_OTHER)는 우선순위가 낮은 작업에도 CPU 시간을 나눠 주므로 락 소유자가 오래 굶는 상황은 실시간 정책보다 드뭅니다.</span>
+                            <span><strong>일반 운영체제</strong>: 일반적인 시분할 스케줄러(리눅스 SCHED_OTHER)는 우선순위가 낮은 작업에도 CPU 시간을 나눠 주므로 락 소유자가 오래 굶는 상황은 실시간 정책보다 드뭅니다.</span>
                         </div>
                     </div>
 
@@ -204,19 +206,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — 우선순위 스케줄링과 선점의 기본을 봅니다.</span>
+                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a>: 우선순위 스케줄링과 선점의 기본을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a> — 락과 뮤텍스, 임계 구역이 무엇인지 봅니다.</span>
+                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a>: 락과 뮤텍스, 임계 구역이 무엇인지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/deadlock}">교착 상태</a> — 락을 둘러싼 또 다른 문제인 교착 상태와 비교해 봅니다.</span>
+                            <span><a th:href="@{/os/deadlock}">교착 상태</a>: 락을 둘러싼 또 다른 문제인 교착 상태와 비교해 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/thread}">스레드</a> — 락을 공유하는 스레드의 동작을 봅니다.</span>
+                            <span><a th:href="@{/os/thread}">스레드</a>: 락을 공유하는 스레드의 동작을 봅니다.</span>
                         </div>
                     </div>
 
@@ -226,19 +228,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Sha, Rajkumar, Lehoczky, "Priority Inheritance Protocols: An Approach to Real-Time Synchronization", IEEE Transactions on Computers 39(9), 1990</span>
+                            <span><strong>논문</strong>: Sha, Rajkumar, Lehoczky, "Priority Inheritance Protocols: An Approach to Real-Time Synchronization", IEEE Transactions on Computers 39(9), 1990</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>패스파인더</strong> — <a href="https://retis.santannapisa.it/~giorgio/mars/jones.html" target="_blank" rel="noopener">Mike Jones, What really happened on Mars?</a>, <a href="https://catless.ncl.ac.uk/Risks/19.54.html" target="_blank" rel="noopener">Glenn Reeves의 설명 (RISKS Digest 19.54)</a></span>
+                            <span><strong>패스파인더</strong>: <a href="https://retis.santannapisa.it/~giorgio/mars/jones.html" target="_blank" rel="noopener">Mike Jones, What really happened on Mars?</a>, <a href="https://catless.ncl.ac.uk/Risks/19.54.html" target="_blank" rel="noopener">Glenn Reeves의 설명 (RISKS Digest 19.54)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>POSIX·리눅스</strong> — <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutexattr_getprotocol.html" target="_blank" rel="noopener">pthread_mutexattr_setprotocol</a>, <a href="https://man7.org/linux/man-pages/man2/futex.2.html" target="_blank" rel="noopener">futex(2)</a></span>
+                            <span><strong>POSIX·리눅스</strong>: <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_mutexattr_getprotocol.html" target="_blank" rel="noopener">pthread_mutexattr_setprotocol</a>, <a href="https://man7.org/linux/man-pages/man2/futex.2.html" target="_blank" rel="noopener">futex(2)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Silberschatz 외, "Operating System Concepts"의 우선순위 역전 절</span>
+                            <span><strong>교재</strong>: Silberschatz 외, "Operating System Concepts"의 우선순위 역전 절</span>
                         </div>
                     </div>
                 </div>

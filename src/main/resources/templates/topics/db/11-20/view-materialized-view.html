@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">뷰 / 구체화 뷰</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>일반 뷰는 항상 최신입니다</strong> — 조회할 때 원본에 쿼리를 실행하므로 원본의 변경이 다음 조회에 바로 보입니다. 대신 무거운 쿼리는 조회마다 계산 비용이 듭니다.</span>
+                            <span><strong>일반 뷰는 항상 최신입니다</strong>: 조회할 때 원본에 쿼리를 실행하므로 원본의 변경이 다음 조회에 바로 보입니다. 대신 무거운 쿼리는 조회마다 계산 비용이 듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구체화 뷰는 조회가 빠르고 오래될 수 있습니다</strong> — 저장된 결과를 읽을 뿐이라 가볍지만, REFRESH 전까지는 원본과 차이가 날 수 있습니다.</span>
+                            <span><strong>구체화 뷰는 조회가 빠르고 오래될 수 있습니다</strong>: 저장된 결과를 읽을 뿐이라 가볍지만, REFRESH 전까지는 원본과 차이가 날 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>저장 공간을 씁니다</strong> — 구체화 뷰는 결과를 실제 데이터로 저장하므로 저장 공간이 들고, 일반 뷰는 쿼리 정의만 저장합니다.</span>
+                            <span><strong>저장 공간을 씁니다</strong>: 구체화 뷰는 결과를 실제 데이터로 저장하므로 저장 공간이 들고, 일반 뷰는 쿼리 정의만 저장합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>갱신 방식에 따라 조회가 막힐 수 있습니다</strong> — PostgreSQL의 옵션 없는 REFRESH는 갱신 동안 조회를 막을 수 있고, CONCURRENTLY는 막지 않는 대신 컬럼만으로 만든 UNIQUE 인덱스가 필요하고 이미 채워진 구체화 뷰에만 쓸 수 있습니다.</span>
+                            <span><strong>갱신 방식에 따라 조회가 막힐 수 있습니다</strong>: PostgreSQL의 옵션 없는 REFRESH는 갱신 동안 조회를 막을 수 있고, CONCURRENTLY는 막지 않는 대신 컬럼만으로 만든 UNIQUE 인덱스가 필요하고 이미 채워진 구체화 뷰에만 쓸 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 쿼리 정의와 결과 저장 구별<br>② 원본 변경 후 저장본 지연<br>③ REFRESH의 비용과 조회 제약<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 쿼리 정의와 결과 저장 구별<br>② 원본 변경 후 저장본 지연<br>③ REFRESH의 비용과 조회 제약<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -146,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>원본 6행, 결과 3행</strong> — orders 6행을 지역별로 합산하면 KR 350, US 450, JP 80의 3행이 됩니다.</span>
+                            <span><strong>원본 6행, 결과 3행</strong>: orders 6행을 지역별로 합산하면 KR 350, US 450, JP 80의 3행이 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>행 추가 뒤 조회</strong> — KR 150 행을 추가한 뒤 이 예시에서 일반 뷰는 원본 7행을 읽어 KR 500을 돌려주고, 구체화 뷰는 저장된 3행을 읽어 KR 350을 돌려줍니다.</span>
+                            <span><strong>행 추가 뒤 조회</strong>: KR 150 행을 추가한 뒤 이 예시에서 일반 뷰는 원본 7행을 읽어 KR 500을 돌려주고, 구체화 뷰는 저장된 3행을 읽어 KR 350을 돌려줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>REFRESH 뒤</strong> — 쿼리가 원본 7행을 다시 읽어 KR 합계가 500으로 바뀌고, 코드 모델의 읽은 행 누적은 뷰 조회 7행과 REFRESH 7행을 합쳐 14행입니다.</span>
+                            <span><strong>REFRESH 뒤</strong>: 쿼리가 원본 7행을 다시 읽어 KR 합계가 500으로 바뀌고, 코드 모델의 읽은 행 누적은 뷰 조회 7행과 REFRESH 7행을 합쳐 14행입니다.</span>
                         </div>
                     </div>
 
@@ -162,27 +164,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>일반 뷰는 결과를 저장해 빠르다</strong> — 일반 뷰는 쿼리만 저장하고 조회마다 실행하므로, 원본 쿼리보다 빨라지지 않습니다. 빠르게 하려면 구체화 뷰나 인덱스가 필요합니다.</span>
+                            <span><strong>일반 뷰는 결과를 저장해 빠르다</strong>: 일반 뷰는 쿼리만 저장하고 조회마다 실행하므로, 원본 쿼리보다 빨라지지 않습니다. 빠르게 하려면 구체화 뷰나 인덱스가 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구체화 뷰는 원본과 자동으로 동기화된다</strong> — PostgreSQL에서는 REFRESH를 실행해야 갱신됩니다. 데이터베이스마다 자동 갱신 지원이 다릅니다.</span>
+                            <span><strong>구체화 뷰는 원본과 자동으로 동기화된다</strong>: PostgreSQL에서는 REFRESH를 실행해야 갱신됩니다. 데이터베이스마다 자동 갱신 지원이 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구체화 뷰가 항상 일반 뷰보다 빠르다</strong> — 저장된 결과를 읽는 조회는 가볍지만, 갱신할 때 쿼리를 다시 실행하는 비용이 들고 자주 갱신하면 이점이 줄어듭니다.</span>
+                            <span><strong>구체화 뷰가 항상 일반 뷰보다 빠르다</strong>: 저장된 결과를 읽는 조회는 가볍지만, 갱신할 때 쿼리를 다시 실행하는 비용이 들고 자주 갱신하면 이점이 줄어듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>뷰는 데이터를 복사해 둔 것이다</strong> — 일반 뷰는 데이터를 복사하지 않습니다. 복사해 저장하는 것은 구체화 뷰입니다.</span>
+                            <span><strong>뷰는 데이터를 복사해 둔 것이다</strong>: 일반 뷰는 데이터를 복사하지 않습니다. 복사해 저장하는 것은 구체화 뷰입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구체화 뷰는 테이블처럼 수정할 수 있다</strong> — PostgreSQL의 구체화 뷰는 INSERT나 UPDATE로 직접 수정할 수 없고 REFRESH로만 내용이 바뀝니다.</span>
+                            <span><strong>구체화 뷰는 테이블처럼 수정할 수 있다</strong>: PostgreSQL의 구체화 뷰는 INSERT나 UPDATE로 직접 수정할 수 없고 REFRESH로만 내용이 바뀝니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>뷰로 접근을 제한하면 완전히 안전하다</strong> — 뷰는 보여 줄 열과 행을 줄이는 수단이지만, 권한 설정과 함께 써야 하며 쿼리 조건을 통해 정보가 새지 않도록 보안 옵션을 확인해야 합니다.</span>
+                            <span><strong>뷰로 접근을 제한하면 완전히 안전하다</strong>: 뷰는 보여 줄 열과 행을 줄이는 수단이지만, 권한 설정과 함께 써야 하며 쿼리 조건을 통해 정보가 새지 않도록 보안 옵션을 확인해야 합니다.</span>
                         </div>
                     </div>
 
@@ -192,15 +194,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복잡한 쿼리의 재사용</strong> — 여러 테이블을 조인하는 쿼리에 이름을 붙여 애플리케이션과 분석 쿼리가 같은 정의를 쓰게 합니다.</span>
+                            <span><strong>복잡한 쿼리의 재사용</strong>: 여러 테이블을 조인하는 쿼리에 이름을 붙여 애플리케이션과 분석 쿼리가 같은 정의를 쓰게 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>집계 리포트와 대시보드</strong> — 일별, 지역별 합계처럼 무거운 집계를 구체화 뷰로 미리 계산해 두고 정해진 주기로 갱신합니다.</span>
+                            <span><strong>집계 리포트와 대시보드</strong>: 일별, 지역별 합계처럼 무거운 집계를 구체화 뷰로 미리 계산해 두고 정해진 주기로 갱신합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>접근 제어</strong> — 민감한 열을 뺀 뷰를 만들어 일부 사용자에게만 뷰에 대한 권한을 줍니다.</span>
+                            <span><strong>접근 제어</strong>: 민감한 열을 뺀 뷰를 만들어 일부 사용자에게만 뷰에 대한 권한을 줍니다.</span>
                         </div>
                     </div>
 
@@ -208,19 +210,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/index}">인덱스</a> — 구체화 뷰에도 인덱스를 만들어 조회를 더 빠르게 합니다.</span>
+                            <span><a th:href="@{/db/index}">인덱스</a>: 구체화 뷰에도 인덱스를 만들어 조회를 더 빠르게 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/query-plan}">쿼리 실행 계획</a> — 뷰를 조회할 때 실제로 어떻게 실행되는지 확인합니다.</span>
+                            <span><a th:href="@{/db/query-plan}">쿼리 실행 계획</a>: 뷰를 조회할 때 실제로 어떻게 실행되는지 확인합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/sql-join}">SQL 조인</a> — 뷰에 자주 담기는 조인 쿼리의 종류를 봅니다.</span>
+                            <span><a th:href="@{/db/sql-join}">SQL 조인</a>: 뷰에 자주 담기는 조인 쿼리의 종류를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/lock}">락</a> — REFRESH가 잡는 잠금과 조회의 관계를 이어서 봅니다.</span>
+                            <span><a th:href="@{/db/lock}">락</a>: REFRESH가 잡는 잠금과 조회의 관계를 이어서 봅니다.</span>
                         </div>
                     </div>
 
@@ -230,23 +232,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/tutorial-views.html" target="_blank" rel="noopener">PostgreSQL: Views (Tutorial)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/tutorial-views.html" target="_blank" rel="noopener">PostgreSQL: Views (Tutorial)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" target="_blank" rel="noopener">PostgreSQL: Materialized Views</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/rules-materializedviews.html" target="_blank" rel="noopener">PostgreSQL: Materialized Views</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/sql-creatematerializedview.html" target="_blank" rel="noopener">PostgreSQL: CREATE MATERIALIZED VIEW</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/sql-creatematerializedview.html" target="_blank" rel="noopener">PostgreSQL: CREATE MATERIALIZED VIEW</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html" target="_blank" rel="noopener">PostgreSQL: REFRESH MATERIALIZED VIEW</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html" target="_blank" rel="noopener">PostgreSQL: REFRESH MATERIALIZED VIEW</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/sql-createview.html" target="_blank" rel="noopener">PostgreSQL: CREATE VIEW</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/sql-createview.html" target="_blank" rel="noopener">PostgreSQL: CREATE VIEW</a></span>
                         </div>
                     </div>
                 </div>

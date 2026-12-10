@@ -5,9 +5,10 @@
   "templateName": "floyd-warshall",
   "metaDescription": "플로이드-워셜(Floyd-Warshall) 알고리즘은 그래프의 모든 정점 쌍 사이의 최단 거리를 한 번에 구하는 알고리즘입니다. 모든 정점 쌍의 최단 경로를 경유지 기준 DP로 구하는 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 13,
   "seq": 103,
+  "searchTerms": ["플로이드 워셜"],
   "tags": [
     "DP",
     "전체쌍",

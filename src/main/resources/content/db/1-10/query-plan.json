@@ -5,9 +5,10 @@
   "templateName": "query-plan",
   "metaDescription": "쿼리 실행 계획은 DB 옵티마이저가 SQL을 어떤 방법과 순서로 실행할지 정한 결과로, EXPLAIN으로 확인합니다. Full Scan vs Index Scan, Nested Loop · Hash · Merge Join 비용 비교를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 7,
   "seq": 57,
+  "searchTerms": ["EXPLAIN"],
   "tags": [
     "DB",
     "쿼리",

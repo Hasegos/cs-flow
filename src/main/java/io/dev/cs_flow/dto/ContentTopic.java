@@ -18,6 +18,7 @@ import java.util.List;
  * @param order           과목 안 순서 (1부터, 이전 · 다음 토픽과 과목 목록 기본 정렬 기준)
  * @param seq             전체 순서 (1부터, 검색 기본 정렬과 조회수 · 추천수 동점 정렬 기준)
  * @param tags            태그 목록
+ * @param searchTerms     제목 · 태그에 없는 검색어(다른 표기 · 하위 용어), 없으면 null
  * @param roles           관련 직무 목록 (면접 대비 코스용, 지금은 비어 있어도 된다)
  * @param exams           관련 시험 목록 (지금은 비어 있어도 된다)
  * @param visual          시각화 정보(키), 없으면 null
@@ -36,6 +37,7 @@ public record ContentTopic(
         Integer order,
         Integer seq,
         List<String> tags,
+        List<String> searchTerms,
         List<String> roles,
         List<String> exams,
         ContentVisual visual,

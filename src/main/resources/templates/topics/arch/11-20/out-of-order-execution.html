@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">비순차 실행</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -124,23 +126,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가장 큰 이득은 메모리 지연을 숨기는 것입니다</strong> — 캐시 미스 한 번이 수백 사이클에 이를 수 있는데, 그동안 뒤쪽의 독립 명령어와 다른 로드 명령어를 미리 처리합니다. 여러 캐시 미스를 동시에 기다리게 만드는 효과(메모리 수준 병렬성)도 큽니다.</span>
+                            <span><strong>가장 큰 이득은 메모리 지연을 숨기는 것입니다</strong>: 캐시 미스 한 번이 수백 사이클에 이를 수 있는데, 그동안 뒤쪽의 독립 명령어와 다른 로드 명령어를 미리 처리합니다. 여러 캐시 미스를 동시에 기다리게 만드는 효과(메모리 수준 병렬성)도 큽니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분기 예측과 함께 동작합니다</strong> — 분기 결과가 나오기 전에 예측한 방향의 명령어까지 미리 실행합니다(추측 실행). 예측이 틀리면 ROB에서 그 뒤의 명령어를 모두 버리면 되므로, 확정 전의 결과는 프로그램에 영향을 주지 않습니다.</span>
+                            <span><strong>분기 예측과 함께 동작합니다</strong>: 분기 결과가 나오기 전에 예측한 방향의 명령어까지 미리 실행합니다(추측 실행). 예측이 틀리면 ROB에서 그 뒤의 명령어를 모두 버리면 되므로, 확정 전의 결과는 프로그램에 영향을 주지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>의존성 사슬과 창 크기가 한계입니다</strong> — 모든 명령어가 바로 앞 결과를 기다리는 사슬(예: 연결 리스트 따라가기)에서는 앞당길 명령어가 없습니다. 또 ROB와 대기열 크기만큼만 앞을 내다볼 수 있어, 아주 긴 캐시 미스 동안에는 창이 가득 차 결국 멈춥니다.</span>
+                            <span><strong>의존성 사슬과 창 크기가 한계입니다</strong>: 모든 명령어가 바로 앞 결과를 기다리는 사슬(예: 연결 리스트 따라가기)에서는 앞당길 명령어가 없습니다. 또 ROB와 대기열 크기만큼만 앞을 내다볼 수 있어, 아주 긴 캐시 미스 동안에는 창이 가득 차 결국 멈춥니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공짜가 아닙니다</strong> — 의존성 추적, 리네이밍, ROB 하드웨어는 칩 면적과 전력을 많이 씁니다. 그래서 저전력 코어는 순차 실행을 유지하기도 합니다. 또 확정되지 못하고 버려진 일시적 실행(transient execution)이 캐시에 흔적을 남기는 점을 이용한 공격이 Spectre(분기 예측을 악용)와 Meltdown(권한 예외가 확정 시점까지 미뤄지는 점을 악용)입니다.</span>
+                            <span><strong>공짜가 아닙니다</strong>: 의존성 추적, 리네이밍, ROB 하드웨어는 칩 면적과 전력을 많이 씁니다. 그래서 저전력 코어는 순차 실행을 유지하기도 합니다. 또 확정되지 못하고 버려진 일시적 실행(transient execution)이 캐시에 흔적을 남기는 점을 이용한 공격이 Spectre(분기 예측을 악용)와 Meltdown(권한 예외가 확정 시점까지 미뤄지는 점을 악용)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 순차 실행에서 한 명령이 막히면 무슨 일이 생기는지<br>② 비순차 실행이 그 빈 시간을 어떻게 메우는지<br>③ 먼저 실행해도 되는 명령을 무엇으로 가리는지<br>④ 비순차 실행으로도 앞당길 수 없는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 순차 실행에서 한 명령이 막히면 무슨 일이 생기는지<br>② 비순차 실행이 그 빈 시간을 어떻게 메우는지<br>③ 먼저 실행해도 되는 명령을 무엇으로 가리는지<br>④ 비순차 실행으로도 앞당길 수 없는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -154,15 +156,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화의 5개 명령어</strong> — 순차 실행은 12사이클, 비순차 실행은 7사이클에 끝납니다. I1(LOAD)이 6사이클 걸리는 동안 I3(MUL, 3사이클)과 I5(ADD)가 먼저 실행되고, 발행 순서는 I1 → I3 → I5 → I4 → I2입니다.</span>
+                            <span><strong>이 시각화의 5개 명령어</strong>: 순차 실행은 12사이클, 비순차 실행은 7사이클에 끝납니다. I1(LOAD)이 6사이클 걸리는 동안 I3(MUL, 3사이클)과 I5(ADD)가 먼저 실행되고, 발행 순서는 I1 → I3 → I5 → I4 → I2입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>확정은 순서대로</strong> — 같은 예에서 확정(commit)은 I1이 사이클 7, I2와 I3이 사이클 8, I4와 I5가 사이클 9입니다. 한 사이클에 2개까지 확정하는 설정입니다. 실행 순서가 뒤섞여도 결과가 반영되는 순서는 프로그램 순서 그대로입니다.</span>
+                            <span><strong>확정은 순서대로</strong>: 같은 예에서 확정(commit)은 I1이 사이클 7, I2와 I3이 사이클 8, I4와 I5가 사이클 9입니다. 한 사이클에 2개까지 확정하는 설정입니다. 실행 순서가 뒤섞여도 결과가 반영되는 순서는 프로그램 순서 그대로입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>창 크기의 한계(가정한 예)</strong> — ROB가 200개이고 한 사이클에 4개씩 처리한다고 가정하면 창이 채워지기까지 약 50사이클입니다. 메모리 지연이 300사이클이면 그 뒤로는 앞당길 명령어가 없어 멈춥니다.</span>
+                            <span><strong>창 크기의 한계(가정한 예)</strong>: ROB가 200개이고 한 사이클에 4개씩 처리한다고 가정하면 창이 채워지기까지 약 50사이클입니다. 메모리 지연이 300사이클이면 그 뒤로는 앞당길 명령어가 없어 멈춥니다.</span>
                         </div>
                     </div>
 
@@ -170,19 +172,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비순차 실행이면 프로그램 결과가 달라질 수 있다</strong> — 한 스레드가 보기에는 프로그램 순서대로 실행한 것과 같은 결과를 내도록 확정이 순서대로 이뤄집니다. 달라지는 것은 내부 실행 순서입니다.</span>
+                            <span><strong>비순차 실행이면 프로그램 결과가 달라질 수 있다</strong>: 한 스레드가 보기에는 프로그램 순서대로 실행한 것과 같은 결과를 내도록 확정이 순서대로 이뤄집니다. 달라지는 것은 내부 실행 순서입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비순차 실행이면 항상 빠르다</strong> — 모든 명령어가 앞 결과를 기다리는 의존성 사슬(연결 리스트 따라가기)에서는 앞당길 명령어가 없습니다. 이득은 독립 명령어가 있을 때 생깁니다.</span>
+                            <span><strong>비순차 실행이면 항상 빠르다</strong>: 모든 명령어가 앞 결과를 기다리는 의존성 사슬(연결 리스트 따라가기)에서는 앞당길 명령어가 없습니다. 이득은 독립 명령어가 있을 때 생깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>다른 코어도 내 코드를 프로그램 순서로 본다</strong> — 한 코어 안의 결과는 순서대로 보이지만 멀티스레드에서 다른 코어가 메모리 쓰기를 관찰하는 순서는 아키텍처의 메모리 모델에 달려 있습니다. 그래서 동기화나 메모리 배리어가 필요합니다.</span>
+                            <span><strong>다른 코어도 내 코드를 프로그램 순서로 본다</strong>: 한 코어 안의 결과는 순서대로 보이지만 멀티스레드에서 다른 코어가 메모리 쓰기를 관찰하는 순서는 아키텍처의 메모리 모델에 달려 있습니다. 그래서 동기화나 메모리 배리어가 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가짜 의존성은 컴파일러가 모두 해결한다</strong> — 컴파일러도 줄이지만 레지스터 개수가 정해져 있어서, CPU가 물리 레지스터로 이름을 바꿔 주는 리네이밍을 따로 둡니다.</span>
+                            <span><strong>가짜 의존성은 컴파일러가 모두 해결한다</strong>: 컴파일러도 줄이지만 레지스터 개수가 정해져 있어서, CPU가 물리 레지스터로 이름을 바꿔 주는 리네이밍을 따로 둡니다.</span>
                         </div>
                     </div>
 
@@ -192,15 +194,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리 모델</strong> — 인텔 64 및 IA-32 개발자 매뉴얼(Vol.3A)의 Memory Ordering 절은 메모리 접근 순서에 대한 규칙(메모리 순서 모델)을 따로 정의하고, 로드와 저장이 어떤 경우에 다른 프로세서에서 다른 순서로 관찰될 수 있는지 설명합니다. 자바 언어 명세는 이를 언어 수준의 happens-before 규칙으로 감쌉니다.</span>
+                            <span><strong>메모리 모델</strong>: 인텔 64 및 IA-32 개발자 매뉴얼(Vol.3A)의 Memory Ordering 절은 메모리 접근 순서에 대한 규칙(메모리 순서 모델)을 따로 정의하고, 로드와 저장이 어떤 경우에 다른 프로세서에서 다른 순서로 관찰될 수 있는지 설명합니다. 자바 언어 명세는 이를 언어 수준의 happens-before 규칙으로 감쌉니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>추측 실행 취약점</strong> — Spectre와 Meltdown은 확정되지 못한 추측 실행이 남긴 캐시 흔적을 이용한 공격입니다. 리눅스 커널 문서는 Spectre에 대한 완화 방법을, 별도 문서에서 Meltdown에 대한 대응(커널 페이지 테이블 격리)을 설명합니다.</span>
+                            <span><strong>추측 실행 취약점</strong>: Spectre와 Meltdown은 확정되지 못한 추측 실행이 남긴 캐시 흔적을 이용한 공격입니다. 리눅스 커널 문서는 Spectre에 대한 완화 방법을, 별도 문서에서 Meltdown에 대한 대응(커널 페이지 테이블 격리)을 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시와의 관계</strong> — 비순차 실행이 숨기려는 지연의 대표가 캐시 미스입니다. <a th:href="@{/arch/cache-memory}">캐시 메모리</a> 토픽에서 미스가 왜 비싼지 봅니다.</span>
+                            <span><strong>캐시와의 관계</strong>: 비순차 실행이 숨기려는 지연의 대표가 캐시 미스입니다. <a th:href="@{/arch/cache-memory}">캐시 메모리</a> 토픽에서 미스가 왜 비싼지 봅니다.</span>
                         </div>
                     </div>
 
@@ -208,23 +210,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — 비순차 실행의 바탕이 되는 파이프라인과 해저드를 봅니다.</span>
+                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a>: 비순차 실행의 바탕이 되는 파이프라인과 해저드를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/branch-prediction}">분기 예측</a> — 추측 실행과 예측 실패 복구를 봅니다.</span>
+                            <span><a th:href="@{/arch/branch-prediction}">분기 예측</a>: 추측 실행과 예측 실패 복구를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 비순차 실행이 숨기는 메모리 지연을 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: 비순차 실행이 숨기는 메모리 지연을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — 한 명령어가 처리되는 기본 단계를 봅니다.</span>
+                            <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a>: 한 명령어가 처리되는 기본 단계를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a> — 메모리 순서가 동기화에서 중요한 이유를 봅니다.</span>
+                            <span><a th:href="@{/os/process-sync}">프로세스 동기화</a>: 메모리 순서가 동기화에서 중요한 이유를 봅니다.</span>
                         </div>
                     </div>
 
@@ -234,23 +236,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Linux Spectre</strong> — <a href="https://docs.kernel.org/admin-guide/hw-vuln/spectre.html" target="_blank" rel="noopener">Spectre Side Channels — The Linux Kernel documentation</a>, <a href="https://docs.kernel.org/arch/x86/pti.html" target="_blank" rel="noopener">Page Table Isolation (PTI) — The Linux Kernel documentation</a></span>
+                            <span><strong>Linux Spectre</strong>: <a href="https://docs.kernel.org/admin-guide/hw-vuln/spectre.html" target="_blank" rel="noopener">Spectre Side Channels — The Linux Kernel documentation</a>, <a href="https://docs.kernel.org/arch/x86/pti.html" target="_blank" rel="noopener">Page Table Isolation (PTI) — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자바 메모리 모델</strong> — <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html" target="_blank" rel="noopener">Java Language Specification — Chapter 17. Threads and Locks</a></span>
+                            <span><strong>자바 메모리 모델</strong>: <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html" target="_blank" rel="noopener">Java Language Specification — Chapter 17. Threads and Locks</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>원 논문</strong> — Tomasulo, "An Efficient Algorithm for Exploiting Multiple Arithmetic Units", IBM Journal of Research and Development 11(1), 1967</span>
+                            <span><strong>원 논문</strong>: Tomasulo, "An Efficient Algorithm for Exploiting Multiple Arithmetic Units", IBM Journal of Research and Development 11(1), 1967</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Kocher 외, "Spectre Attacks: Exploiting Speculative Execution", 2018 / Lipp 외, "Meltdown: Reading Kernel Memory from User Space", USENIX Security Symposium, 2018</span>
+                            <span><strong>논문</strong>: Kocher 외, "Spectre Attacks: Exploiting Speculative Execution", 2018 / Lipp 외, "Meltdown: Reading Kernel Memory from User Space", USENIX Security Symposium, 2018</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Hennessy, Patterson, "Computer Architecture: A Quantitative Approach", "Instruction-Level Parallelism and Its Exploitation" 장</span>
+                            <span><strong>교재</strong>: Hennessy, Patterson, "Computer Architecture: A Quantitative Approach", "Instruction-Level Parallelism and Its Exploitation" 장</span>
                         </div>
                     </div>
                 </div>

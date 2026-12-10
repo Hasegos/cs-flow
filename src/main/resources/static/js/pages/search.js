@@ -191,8 +191,8 @@
         return loadIndex().then(function (items) {
             var hits = items.filter(function (t) {
                 return contains(t.title, query) || slugContains(t.slug, query)
-                    || t.tags.some(function (tag) {
-                        return contains(tag, query);
+                    || t.tags.concat(t.searchTerms || []).some(function (word) {
+                        return contains(word, query);
                     });
             });
             doc.getElementById('topic-results').innerHTML = hits.length
@@ -233,8 +233,9 @@
         if (tag && tags.indexOf(tag) < 0) return false;
         var slug = (card.getAttribute('href') || '').split('/').pop();
         if (!query || contains(title, query) || slugContains(slug, query)) return true;
-        return tags.some(function (t) {
-            return contains(t, query);
+        var terms = (card.getAttribute('data-terms') || '').split('|');
+        return tags.concat(terms).some(function (word) {
+            return contains(word, query);
         });
     }
 
