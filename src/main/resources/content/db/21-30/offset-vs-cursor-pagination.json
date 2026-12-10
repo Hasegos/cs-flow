@@ -5,7 +5,7 @@
   "templateName": "offset-vs-cursor-pagination",
   "metaDescription": "페이지네이션은 목록을 여러 페이지로 나누어 가져오는 방식입니다. OFFSET의 거치는 행 증가, 커서(keyset) 방식의 일정한 비용, 데이터가 바뀔 때 중복·누락 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 22,
   "seq": 125,
   "tags": [

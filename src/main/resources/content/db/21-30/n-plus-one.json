@@ -5,7 +5,7 @@
   "templateName": "n-plus-one",
   "metaDescription": "N+1 문제는 목록을 가져오는 쿼리 1번 뒤에 각 항목의 연관 데이터를 가져오는 쿼리가 N번 따로 실행되는 현상입니다. 지연 로딩이 만드는 원인과 조인 페치 · 배치 페치로 줄이는 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 21,
   "seq": 124,
   "tags": [
