@@ -175,8 +175,23 @@
   text-align: center;
 }
 
+/* 홈 데모만 사이트 초록을 쓴다. 정렬 완료(ok)는 현재 칸과 구분되게 청록으로 둔다. */
 .hero__viz .viz {
   padding: 0;
+  --t-accent: #1f4a30;
+  --s-accent: #6fc87f;
+  --t-ok:     #17403d;
+  --s-ok:     #4fc0b0;
+  --v-grid:   rgba(111, 200, 127, 0.08);
+}
+
+[data-theme="light"] .hero__viz .viz {
+  --t-accent: #cfe9d6;
+  --s-accent: #1b6e43;
+  --t-ok:     #cdeae6;
+  --s-ok:     #0f766e;
+  --deep:     #2f4a38;
+  --v-grid:   rgba(27, 110, 67, 0.10);
 }
 
 .hero__viz .viz__cols {
