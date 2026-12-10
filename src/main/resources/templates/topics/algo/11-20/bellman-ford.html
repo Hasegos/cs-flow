@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">벨만-포드</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간은 O(VE)입니다</strong> — 간선 E개를 확인하는 라운드를 V-1번 돌립니다. 간선이 정점 수의 제곱에 가까운 조밀한 그래프에서는 O(V³)에 가까워집니다.</span>
+                            <span><strong>시간은 O(VE)입니다</strong>: 간선 E개를 확인하는 라운드를 V-1번 돌립니다. 간선이 정점 수의 제곱에 가까운 조밀한 그래프에서는 O(V³)에 가까워집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공간은 O(V)입니다</strong> — 입력 그래프를 빼면 추가 공간은 거리 배열 하나뿐입니다. 실제 경로까지 복원하려면 이전 정점을 기록하는 배열이 하나 더 필요합니다.</span>
+                            <span><strong>공간은 O(V)입니다</strong>: 입력 그래프를 빼면 추가 공간은 거리 배열 하나뿐입니다. 실제 경로까지 복원하려면 이전 정점을 기록하는 배열이 하나 더 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>다익스트라보다 느립니다</strong> — 이진 힙을 쓰는 다익스트라는 O((V + E) log V)입니다. 음수 간선이 없다면 다익스트라가 보통 더 빠르고, 음수 간선이 있거나 음수 사이클을 찾을 때 벨만-포드를 씁니다.</span>
+                            <span><strong>다익스트라보다 느립니다</strong>: 이진 힙을 쓰는 다익스트라는 O((V + E) log V)입니다. 음수 간선이 없다면 다익스트라가 보통 더 빠르고, 음수 간선이 있거나 음수 사이클을 찾을 때 벨만-포드를 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>간선 순서에 민감합니다</strong> — 같은 라운드 안에서 먼저 갱신된 값이 뒤쪽 간선에 바로 쓰입니다. 순서가 좋으면 적은 라운드에 끝나고, 나쁘면 V-1번이 모두 필요하지만 결과는 같습니다.</span>
+                            <span><strong>간선 순서에 민감합니다</strong>: 같은 라운드 안에서 먼저 갱신된 값이 뒤쪽 간선에 바로 쓰입니다. 순서가 좋으면 적은 라운드에 끝나고, 나쁘면 V-1번이 모두 필요하지만 결과는 같습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 완화(relax)가 거리를 줄이는 방식<br>② 한 번에 안 끝나서 라운드를 반복하는 이유<br>③ 음수 가중치 간선이 있어도 최단 거리가 나오는 것<br>④ 한 번 더 확인해 음수 사이클을 알아내는 법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 완화(relax)가 거리를 줄이는 방식<br>② 한 번에 안 끝나서 라운드를 반복하는 이유<br>③ 음수 가중치 간선이 있어도 최단 거리가 나오는 것<br>④ 한 번 더 확인해 음수 사이클을 알아내는 법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -144,23 +146,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예시 그래프</strong> — 정점 S, A, B, C, D 5개와 간선 7개(S → A 4, S → B 5, A → B -3, A → C 8, B → C 4, B → D 7, C → D 2)입니다. 출발은 S이고 A → B가 음수 간선입니다. 간선은 C → D, B → C, A → B, S → A, S → B, A → C, B → D 순서로 확인합니다.</span>
+                            <span><strong>예시 그래프</strong>: 정점 S, A, B, C, D 5개와 간선 7개(S → A 4, S → B 5, A → B -3, A → C 8, B → C 4, B → D 7, C → D 2)입니다. 출발은 S이고 A → B가 음수 간선입니다. 간선은 C → D, B → C, A → B, S → A, S → B, A → C, B → D 순서로 확인합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>라운드 1~2</strong> — 라운드 1에서 A가 4, B가 5, C가 12, D가 12가 됩니다. 라운드 2에서는 C가 9, B가 1, D가 8로 줄어듭니다. 앞에서 확인한 B → C는 아직 d[B] = 5를 썼기 때문에 C를 9까지만 줄였습니다.</span>
+                            <span><strong>라운드 1~2</strong>: 라운드 1에서 A가 4, B가 5, C가 12, D가 12가 됩니다. 라운드 2에서는 C가 9, B가 1, D가 8로 줄어듭니다. 앞에서 확인한 B → C는 아직 d[B] = 5를 썼기 때문에 C를 9까지만 줄였습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>라운드 3~5</strong> — 라운드 3에서 C가 5, 라운드 4에서 D가 7이 되고, 5번째 확인 라운드에서는 갱신이 없습니다. 최단 거리는 S 0, A 4, B 1, C 5, D 7입니다. 최단 경로 S → A → B → C → D의 간선 4개가 경로 반대 순서로 놓여 있어 라운드마다 간선 하나씩만 진행하므로 V-1 = 4라운드가 모두 필요했습니다.</span>
+                            <span><strong>라운드 3~5</strong>: 라운드 3에서 C가 5, 라운드 4에서 D가 7이 되고, 5번째 확인 라운드에서는 갱신이 없습니다. 최단 거리는 S 0, A 4, B 1, C 5, D 7입니다. 최단 경로 S → A → B → C → D의 간선 4개가 경로 반대 순서로 놓여 있어 라운드마다 간선 하나씩만 진행하므로 V-1 = 4라운드가 모두 필요했습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>간선 순서</strong> — 같은 간선을 S → A, A → B, S → B, B → C, A → C, B → D, C → D 순서로 확인하면 2라운드(두 번째 라운드는 갱신 없음)에 끝납니다.</span>
+                            <span><strong>간선 순서</strong>: 같은 간선을 S → A, A → B, S → B, B → C, A → C, B → D, C → D 순서로 확인하면 2라운드(두 번째 라운드는 갱신 없음)에 끝납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>음수 사이클</strong> — B → A(1) 간선을 더하면 A → B → A의 합이 -3 + 1 = -2입니다. 5번째 확인 라운드에서도 거리가 줄어들어 음수 사이클이 있다고 판단합니다.</span>
+                            <span><strong>음수 사이클</strong>: B → A(1) 간선을 더하면 A → B → A의 합이 -3 + 1 = -2입니다. 5번째 확인 라운드에서도 거리가 줄어들어 음수 사이클이 있다고 판단합니다.</span>
                         </div>
                     </div>
 
@@ -168,23 +170,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>음수 간선이 있으면 최단 경로가 없다</strong> — 문제가 되는 것은 음수 간선이 아니라 음수 사이클입니다. 음수 간선만 있고 음수 사이클이 없으면 최단 경로가 정해지고 벨만-포드가 구합니다.</span>
+                            <span><strong>음수 간선이 있으면 최단 경로가 없다</strong>: 문제가 되는 것은 음수 간선이 아니라 음수 사이클입니다. 음수 간선만 있고 음수 사이클이 없으면 최단 경로가 정해지고 벨만-포드가 구합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>다익스트라에서 음수 간선만 조심하면 된다</strong> — 일반적인 다익스트라 구현은 거리를 한 번 확정하면 고치지 않기 때문에 음수 간선이 있으면 틀린 값을 낼 수 있습니다. 음수 간선이 있으면 벨만-포드 같은 알고리즘을 씁니다.</span>
+                            <span><strong>다익스트라에서 음수 간선만 조심하면 된다</strong>: 일반적인 다익스트라 구현은 거리를 한 번 확정하면 고치지 않기 때문에 음수 간선이 있으면 틀린 값을 낼 수 있습니다. 음수 간선이 있으면 벨만-포드 같은 알고리즘을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>무방향 그래프에서도 음수 간선을 쓸 수 있다</strong> — 벨만-포드는 무방향 간선을 양방향 간선 둘로 바꿔 다루므로 음수 간선 하나가 u → v → u의 음수 사이클이 됩니다. 그래서 음수 간선은 방향 그래프에서 다룹니다.</span>
+                            <span><strong>무방향 그래프에서도 음수 간선을 쓸 수 있다</strong>: 벨만-포드는 무방향 간선을 양방향 간선 둘로 바꿔 다루므로 음수 간선 하나가 u → v → u의 음수 사이클이 됩니다. 그래서 음수 간선은 방향 그래프에서 다룹니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>V-1번 뒤 확인은 필요 없다</strong> — 음수 사이클이 없다는 보장이 있을 때만 생략할 수 있습니다. 음수 사이클이 있으면 V-1번을 돌려도 값은 끝없이 줄 수 있어서, 확인 라운드가 있어야 알 수 있습니다.</span>
+                            <span><strong>V-1번 뒤 확인은 필요 없다</strong>: 음수 사이클이 없다는 보장이 있을 때만 생략할 수 있습니다. 음수 사이클이 있으면 V-1번을 돌려도 값은 끝없이 줄 수 있어서, 확인 라운드가 있어야 알 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>모든 라운드가 꼭 필요하다</strong> — 간선 순서가 좋으면 갱신이 일찍 멈춥니다. 한 라운드에서 갱신이 없으면 바로 끝내도 되지만, 최악의 경우는 여전히 V-1번입니다.</span>
+                            <span><strong>모든 라운드가 꼭 필요하다</strong>: 간선 순서가 좋으면 갱신이 일찍 멈춥니다. 한 라운드에서 갱신이 없으면 바로 끝내도 되지만, 최악의 경우는 여전히 V-1번입니다.</span>
                         </div>
                     </div>
 
@@ -194,15 +196,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>거리 벡터 라우팅</strong> — RIP(Routing Information Protocol)는 벨만-포드(거리 벡터) 알고리즘에 기반한 라우팅 프로토콜로, 라우터가 이웃과 거리 정보를 주고받으며 각자 경로를 갱신합니다.</span>
+                            <span><strong>거리 벡터 라우팅</strong>: RIP(Routing Information Protocol)는 벨만-포드(거리 벡터) 알고리즘에 기반한 라우팅 프로토콜로, 라우터가 이웃과 거리 정보를 주고받으며 각자 경로를 갱신합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>차익거래 탐지</strong> — 통화 사이의 환율을 그래프로 보고 음수 사이클을 찾는 문제가 알고리즘 교재의 문제로 나옵니다.</span>
+                            <span><strong>차익거래 탐지</strong>: 통화 사이의 환율을 그래프로 보고 음수 사이클을 찾는 문제가 알고리즘 교재의 문제로 나옵니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>존슨 알고리즘</strong> — 음수 간선이 있는 그래프에서 모든 쌍의 최단 거리를 구할 때, 먼저 벨만-포드로 정점 가중치(포텐셜)를 구해 간선 가중치를 음수가 없도록 바꾼 뒤 다익스트라를 돌립니다.</span>
+                            <span><strong>존슨 알고리즘</strong>: 음수 간선이 있는 그래프에서 모든 쌍의 최단 거리를 구할 때, 먼저 벨만-포드로 정점 가중치(포텐셜)를 구해 간선 가중치를 음수가 없도록 바꾼 뒤 다익스트라를 돌립니다.</span>
                         </div>
                     </div>
 
@@ -210,19 +212,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/dijkstra}">다익스트라</a> — 음수 간선이 없을 때 쓰는 더 빠른 최단 경로 알고리즘을 봅니다.</span>
+                            <span><a th:href="@{/algo/dijkstra}">다익스트라</a>: 음수 간선이 없을 때 쓰는 더 빠른 최단 경로 알고리즘을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/graph}">그래프</a> — 방향 그래프와 가중치 간선의 표현을 봅니다.</span>
+                            <span><a th:href="@{/ds/graph}">그래프</a>: 방향 그래프와 가중치 간선의 표현을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/dp-basic}">DP 기초</a> — 작은 부분 문제의 결과를 쌓아 가는 방식을 봅니다.</span>
+                            <span><a th:href="@{/algo/dp-basic}">DP 기초</a>: 작은 부분 문제의 결과를 쌓아 가는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/routing}">라우팅</a> — 거리 벡터 방식 라우팅을 봅니다.</span>
+                            <span><a th:href="@{/network/routing}">라우팅</a>: 거리 벡터 방식 라우팅을 봅니다.</span>
                         </div>
                     </div>
 
@@ -232,19 +234,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Bellman, R., "On a routing problem", Quarterly of Applied Mathematics 16(1), 1958</span>
+                            <span><strong>논문</strong>: Bellman, R., "On a routing problem", Quarterly of Applied Mathematics 16(1), 1958</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Ford, L. R., Jr., "Network flow theory", RAND Corporation Paper P-923, 1956</span>
+                            <span><strong>논문</strong>: Ford, L. R., Jr., "Network flow theory", RAND Corporation Paper P-923, 1956</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Section 24.1 The Bellman-Ford algorithm</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Section 24.1 The Bellman-Ford algorithm</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준 문서</strong> — <a href="https://www.rfc-editor.org/rfc/rfc2453" target="_blank" rel="noopener">RFC 2453 RIP Version 2</a></span>
+                            <span><strong>표준 문서</strong>: <a href="https://www.rfc-editor.org/rfc/rfc2453" target="_blank" rel="noopener">RFC 2453 RIP Version 2</a></span>
                         </div>
                     </div>
                 </div>
