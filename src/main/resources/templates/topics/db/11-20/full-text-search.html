@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">전문 검색(역색인)</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 20</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">전문 검색(역색인)</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">역색인</h3>
                             <p class="overview-card__desc">단어를 키로, 그 단어가 나오는 문서의 목록을 값으로 저장한 구조입니다. 책 뒤의 찾아보기와 비슷합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">토큰과 불용어</h3>
                             <p class="overview-card__desc">문장을 단어(토큰)로 나누고, a, on, it처럼 검색에 도움이 되지 않는 흔한 단어(불용어)는 검색 설정에 따라 색인에서 뺄 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">어간 추출</h3>
                             <p class="overview-card__desc">rats를 rat으로 바꾸듯 단어를 기본형에 가깝게 맞춥니다. 사전이 인식하는 단어라면 형태가 달라도 같은 단어로 검색할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">tsvector</h3>
                             <p class="overview-card__desc">PostgreSQL에서 문서를 정규화한 단어와 그 위치의 목록으로 저장하는 타입입니다. to_tsvector 함수가 만듭니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">tsquery와 @@</h3>
                             <p class="overview-card__desc">검색어를 정규화한 질의 타입입니다. tsvector @@ tsquery가 일치 여부를 판단하고, &amp;는 두 단어가 모두 있어야 한다는 뜻입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">GIN 인덱스</h3>
                             <p class="overview-card__desc">tsvector 열에 만드는 역색인 형태의 인덱스입니다. PostgreSQL 문서는 전문 검색에 GIN 인덱스를 우선 권장합니다.</p>
                         </div>
@@ -279,7 +270,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

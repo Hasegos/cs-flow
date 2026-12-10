@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">샤딩</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 09</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">샤딩</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">수평 분할 (Horizontal Partitioning)</h3>
                             <p class="overview-card__desc">같은 구조의 테이블을 행(row) 단위로 여러 샤드에 나눠 저장합니다. 각 샤드는 전체 데이터의 일부만 가집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">샤드 키 (Shard Key)</h3>
                             <p class="overview-card__desc">어떤 값을 기준으로 행을 어느 샤드에 보낼지 정하는 기준 컬럼입니다. 선택을 잘못하면 특정 샤드로 쏠릴 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">해시 샤딩 (Hash Sharding)</h3>
                             <p class="overview-card__desc">샤드 키를 해시한 값으로 샤드를 결정합니다. 가장 단순한 방식은 해시값을 샤드 개수로 나눈 나머지를 쓰는 것이고, MongoDB나 Citus는 해시값의 범위를 샤드에 배정합니다. 데이터가 고르게 퍼지지만 범위 조회가 어렵습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">레인지 샤딩 (Range Sharding)</h3>
                             <p class="overview-card__desc">샤드 키의 값 범위로 샤드를 결정합니다. 범위 조회는 쉽지만 특정 구간에 쓰기가 몰리는 핫스팟이 생길 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">크로스 샤드 쿼리</h3>
                             <p class="overview-card__desc">여러 샤드에 걸친 JOIN이나 집계는 비용이 크고, 애플리케이션이 직접 샤딩하는 구조에서는 각 샤드 결과를 따로 모아 합쳐야 합니다. MongoDB의 mongos처럼 라우터가 대신 모아 주는 제품도 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">리샤딩 (Resharding)</h3>
                             <p class="overview-card__desc">샤드 개수를 늘리거나 줄일 때 기존 데이터를 재분배해야 합니다. 서비스 규모가 커질수록 이 작업 비용도 커집니다.</p>
                         </div>
@@ -272,7 +263,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

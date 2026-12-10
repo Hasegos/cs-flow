@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">관계형 DB 기초</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 01</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">관계형 DB 기초</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">테이블(Table)</h3>
                             <p class="overview-card__desc">하나의 주제(예: 사용자, 주문)에 대한 데이터를 모아두는 표입니다. 컬럼(열)과 레코드(행)로 이루어져 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">컬럼(Column)</h3>
                             <p class="overview-card__desc">테이블의 세로줄이며, 하나의 속성(attribute)을 의미합니다. id, name, email처럼 어떤 값을 저장할지 미리 정해집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">레코드(Row)</h3>
                             <p class="overview-card__desc">테이블의 가로줄이며, 실제 데이터 한 건입니다. 모든 컬럼에 대응하는 값을 하나씩 가지고 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">기본키(Primary Key)</h3>
                             <p class="overview-card__desc">각 레코드를 유일하게 식별하는 컬럼입니다. 값이 중복될 수 없고(UNIQUE), 비어있을 수도 없습니다(NOT NULL).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">외래키(Foreign Key)</h3>
                             <p class="overview-card__desc">다른 테이블의 기본키를 그대로 저장해 두 테이블을 연결하는 컬럼입니다. 존재하지 않는 값은 참조할 수 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">관계(Relationship)</h3>
                             <p class="overview-card__desc">외래키 덕분에 한 사용자가 여러 주문을 가지는 것처럼(1:N), 서로 다른 테이블의 데이터를 자연스럽게 이어 볼 수 있습니다.</p>
                         </div>
@@ -289,7 +280,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

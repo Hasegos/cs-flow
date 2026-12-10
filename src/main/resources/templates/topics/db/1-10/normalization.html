@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">정규화</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 06</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">정규화</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">제1정규형 (1NF)</h3>
                             <p class="overview-card__desc">모든 컬럼이 원자값(하나의 값)만 가져야 합니다. 한 칸에 "노트북, 마우스"처럼 여러 값이 들어있으면 위반입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">부분 함수 종속</h3>
                             <p class="overview-card__desc">기본키가 복합키(A, B)일 때, 키에 속하지 않는 컬럼이 A나 B 중 하나에만 의존하면 부분 함수 종속입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">제2정규형 (2NF)</h3>
                             <p class="overview-card__desc">1NF를 만족하면서, 부분 함수 종속이 없어야 합니다(후보키가 하나인 경우를 기준으로 한 설명입니다). 부분 종속되는 컬럼을 별도 테이블로 분리해서 해결합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">이행 종속</h3>
                             <p class="overview-card__desc">키 A가 B를 결정하고, 키가 아닌 B가 다시 키가 아닌 C를 결정할 때(B는 A를 결정하지 못함) C는 A에 이행 종속입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">제3정규형 (3NF)</h3>
                             <p class="overview-card__desc">2NF를 만족하면서, 이행 종속이 없어야 합니다. 키에 속하지 않는 모든 컬럼은 키에 "직접" 의존해야 합니다(후보키가 하나인 경우를 기준으로 한 설명입니다).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">정규화의 대가</h3>
                             <p class="overview-card__desc">테이블을 나눌수록 중복은 줄지만, 데이터를 한 번에 보려면 JOIN이 필요해집니다. 그래서 조회 성능을 위해 일부러 중복을 허용하는 반정규화를 쓰기도 합니다.</p>
                         </div>
@@ -259,7 +250,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

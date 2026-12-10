@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">N+1 문제</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 21</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">N+1 문제</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">N+1 문제</h3>
                             <p class="overview-card__desc">목록 조회 쿼리 1번과 목록의 각 항목마다 연관 데이터를 가져오는 쿼리 N번이 따로 실행되는 현상입니다. 항목이 늘면 쿼리 수도 비례해서 늘어납니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">지연 로딩(LAZY)</h3>
                             <p class="overview-card__desc">연관된 엔티티나 컬렉션을 처음 사용하는 순간에 쿼리를 실행하는 방식입니다. 필요 없는 데이터를 미리 읽지 않는 장점이 있지만, 반복문 안에서 쓰면 N+1의 원인이 됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">즉시 로딩(EAGER)</h3>
                             <p class="overview-card__desc">엔티티를 읽을 때 연관 엔티티도 함께 로딩하는 방식입니다. 즉시 로딩으로 바꾼다고 N+1이 사라지지는 않습니다. JPQL 쿼리에는 즉시 로딩 설정이 조인으로 적용되지 않아, 먼저 쿼리를 실행한 뒤 연관 데이터를 추가 쿼리로 가져오기 때문입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">조인 페치(join fetch)</h3>
                             <p class="overview-card__desc">JPQL에서 연관 데이터를 같은 쿼리에서 조인해 가져오라고 지시하는 방식입니다. 쿼리가 1번으로 줄지만 컬렉션을 조인하면 결과 행이 부모보다 많아집니다. 같은 부모가 자식 수만큼 반복되기 때문입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">엔티티 그래프(@EntityGraph)</h3>
                             <p class="overview-card__desc">Spring Data JPA의 쿼리 메서드에 붙여 어떤 연관을 함께 로딩할지 선언하는 방법입니다. 내부 동작은 join fetch와 비슷하게 연관 데이터를 한 번에 가져옵니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">배치 페치(batch fetch)</h3>
                             <p class="overview-card__desc">지연 로딩은 그대로 두고, 초기화가 필요한 컬렉션들을 모아 IN 조건 쿼리 하나로 가져오는 방식입니다. Hibernate의 default_batch_fetch_size나 @BatchSize로 켭니다.</p>
                         </div>
@@ -268,7 +259,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

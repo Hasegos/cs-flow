@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">트랜잭션</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">트랜잭션</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">원자성 (Atomicity)</h3>
                             <p class="overview-card__desc">트랜잭션 안의 문장은 전부 성공하거나 전부 실패합니다. "반만 적용"되는 상태는 존재하지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">일관성 (Consistency)</h3>
                             <p class="overview-card__desc">트랜잭션 전후로 데이터는 정해진 규칙(제약조건과 업무 규칙)을 만족해야 합니다. 예: 두 계좌 잔액의 합은 이체 전후로 같아야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">고립성 (Isolation)</h3>
                             <p class="overview-card__desc">동시에 여러 트랜잭션이 실행돼도 서로의 영향을 받지 않게 합니다. 커밋되지 않은 중간 상태가 얼마나 보이는지는 격리 수준에 따라 다릅니다(아래 격리 수준 참고).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">지속성 (Durability)</h3>
                             <p class="overview-card__desc">기본 설정에서 COMMIT이 끝나면 그 결과는 디스크(로그)에 남습니다. 이후 시스템이 다운되어도 사라지지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">COMMIT</h3>
                             <p class="overview-card__desc">트랜잭션 안의 모든 문장이 성공했을 때, 임시 반영된 변경을 영구적으로 확정합니다. COMMIT 이후에는 되돌릴 수 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ROLLBACK</h3>
                             <p class="overview-card__desc">문장 중 하나라도 실패해 ROLLBACK하면(또는 DB가 트랜잭션을 중단하면), 이미 실행됐던 것까지 포함해 트랜잭션 시작 시점 상태로 되돌립니다.</p>
                         </div>
@@ -288,7 +279,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
