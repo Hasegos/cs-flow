@@ -45,7 +45,7 @@ public class SubjectController {
      *
      * @param subjectSlug 과목 영문 식별자
      * @param sort        정렬 기준 (default / view / like)
-     * @param q           제목·태그 검색어 (선택)
+     * @param q           제목·태그·영문 이름 검색어 (선택)
      * @param tag         태그 필터 (선택)
      * @param model       뷰에 전달할 데이터 모델
      * @return 과목 홈 페이지 뷰 이름
@@ -85,7 +85,7 @@ public class SubjectController {
      * 전체 과목 검색 페이지를 렌더링한다.
      * 검색어가 없으면 결과 없이 검색창만 보여준다. 검색 결과 페이지는 색인에서 제외(noindex)한다.
      *
-     * @param q     제목·태그 검색어
+     * @param q     제목·태그·영문 이름 검색어
      * @param page  페이지 번호 (0-based, 기본값 0)
      * @param model 뷰에 전달할 데이터 모델
      * @return 검색 페이지 뷰 이름

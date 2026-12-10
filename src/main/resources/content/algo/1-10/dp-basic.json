@@ -5,9 +5,10 @@
   "templateName": "dp-basic",
   "metaDescription": "동적 프로그래밍(DP)은 큰 문제를 작은 부분 문제로 나누고 그 답을 저장해 다시 쓰는 기법입니다. 0/1 배낭 문제로 메모이제이션과 타뷸레이션, 최적 부분 구조를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 6,
   "seq": 46,
+  "searchTerms": ["동적 계획법", "다이나믹 프로그래밍"],
   "tags": [
     "알고리즘",
     "DP",

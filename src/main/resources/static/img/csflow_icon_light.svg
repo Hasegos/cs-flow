@@ -1,73 +1,21 @@
 <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="0" width="200" height="200" rx="40" fill="#f0e8da"/>
+  <rect width="200" height="200" rx="40" fill="#e2ebe3"/>
 
-  <!-- 그리드 라인 -->
-  <line x1="20" y1="65" x2="47" y2="65" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-  <line x1="153" y1="65" x2="180" y2="65" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-  <line x1="20" y1="135" x2="47" y2="135" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-  <line x1="153" y1="135" x2="180" y2="135" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-  <line x1="65" y1="20" x2="65" y2="47" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-  <line x1="135" y1="20" x2="135" y2="47" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-  <line x1="65" y1="153" x2="65" y2="180" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
-  <line x1="135" y1="153" x2="135" y2="180" stroke="#8a5a0a" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+  <!-- 핀 -->
+  <g fill="#1b6e43">
+    <path d="M68 30h10v22H68zM87 30h10v22H87zM103 30h10v22h-10zM122 30h10v22h-10z"/>
+    <path d="M68 148h10v22H68zM87 148h10v22H87zM103 148h10v22h-10zM122 148h10v22h-10z"/>
+    <path d="M30 68h22v10H30zM30 87h22v10H30zM30 103h22v10H30zM30 122h22v10H30z"/>
+    <path d="M148 68h22v10h-22zM148 87h22v10h-22zM148 103h22v10h-22zM148 122h22v10h-22z"/>
+  </g>
 
-  <!-- 코너 점 -->
-  <circle cx="65" cy="65" r="2.5" fill="#8a5a0a" opacity="0.5"/>
-  <circle cx="135" cy="65" r="2.5" fill="#8a5a0a" opacity="0.5"/>
-  <circle cx="65" cy="135" r="2.5" fill="#8a5a0a" opacity="0.5"/>
-  <circle cx="135" cy="135" r="2.5" fill="#8a5a0a" opacity="0.5"/>
+  <!-- 칩 -->
+  <rect x="50" y="50" width="100" height="100" rx="14" fill="#ffffff" stroke="#1b6e43" stroke-width="5"/>
+  <circle cx="65" cy="65" r="4" fill="#1b6e43"/>
 
-  <!-- 상단 흐름 (teal) -->
-  <path d="M 28 90 L 60 90 Q 70 90 70 80 L 70 68 Q 70 58 80 58 L 120 58 Q 130 58 130 68 L 130 80 Q 130 90 140 90 L 172 90"
-        fill="none" stroke="#2a6f38" stroke-width="1.8" stroke-linecap="round"/>
-
-  <!-- 하단 흐름 (purple) -->
-  <path d="M 28 110 L 60 110 Q 70 110 70 120 L 70 132 Q 70 142 80 142 L 120 142 Q 130 142 130 132 L 130 120 Q 130 110 140 110 L 172 110"
-        fill="none" stroke="#8a5a0a" stroke-width="1.8" stroke-linecap="round"/>
-
-  <!-- 수직 연결 -->
-  <line x1="100" y1="68" x2="100" y2="83" stroke="#2a6f38" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-  <line x1="100" y1="117" x2="100" y2="132" stroke="#8a5a0a" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-
-  <!-- 중앙 칩 -->
-  <rect x="83" y="83" width="34" height="34" rx="5" fill="none" stroke="#8a5a0a" stroke-width="1.8"/>
-  <rect x="86" y="86" width="28" height="28" rx="3" fill="#8a5a0a" opacity="0.1"/>
-
-  <!-- 핀 (왼쪽) -->
-  <line x1="83" y1="91" x2="77" y2="91" stroke="#8a5a0a" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="83" y1="100" x2="77" y2="100" stroke="#8a5a0a" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="83" y1="109" x2="77" y2="109" stroke="#8a5a0a" stroke-width="1.5" stroke-linecap="round"/>
-
-  <!-- 핀 (오른쪽) -->
-  <line x1="117" y1="91" x2="123" y2="91" stroke="#2a6f38" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="117" y1="100" x2="123" y2="100" stroke="#2a6f38" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="117" y1="109" x2="123" y2="109" stroke="#2a6f38" stroke-width="1.5" stroke-linecap="round"/>
-
-  <!-- 화살표 심볼 -->
-  <line x1="91" y1="100" x2="107" y2="100" stroke="#1b1510" stroke-width="1.8" stroke-linecap="round"/>
-  <polyline points="103,96 107,100 103,104" fill="none" stroke="#1b1510" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- 엔드포인트 점 -->
-  <circle cx="28" cy="90" r="2.5" fill="#2a6f38"/>
-  <circle cx="28" cy="110" r="2.5" fill="#8a5a0a"/>
-  <circle cx="172" cy="90" r="2.5" fill="#2a6f38"/>
-  <circle cx="172" cy="110" r="2.5" fill="#8a5a0a"/>
-  <circle cx="100" cy="58" r="2.5" fill="#2a6f38"/>
-  <circle cx="100" cy="142" r="2.5" fill="#8a5a0a"/>
-
-  <!-- 코너 장식 (좌상) -->
-  <polyline points="22,46 22,22 46,22" fill="none" stroke="#8a5a0a" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-  <circle cx="22" cy="46" r="2" fill="#8a5a0a" opacity="0.6"/>
-
-  <!-- 코너 장식 (우상) -->
-  <polyline points="178,46 178,22 154,22" fill="none" stroke="#2a6f38" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-  <circle cx="178" cy="46" r="2" fill="#2a6f38" opacity="0.6"/>
-
-  <!-- 코너 장식 (좌하) -->
-  <polyline points="22,154 22,178 46,178" fill="none" stroke="#8a5a0a" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-  <circle cx="22" cy="154" r="2" fill="#8a5a0a" opacity="0.6"/>
-
-  <!-- 코너 장식 (우하) -->
-  <polyline points="178,154 178,178 154,178" fill="none" stroke="#2a6f38" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-  <circle cx="178" cy="154" r="2" fill="#2a6f38" opacity="0.6"/>
+  <!-- CS -->
+  <g fill="none" stroke="#161a16" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M94 82H78Q70 82 70 90V110Q70 118 78 118H94"/>
+    <path d="M130 82H114Q106 82 106 91Q106 100 114 100H122Q130 100 130 109Q130 118 122 118H106"/>
+  </g>
 </svg>

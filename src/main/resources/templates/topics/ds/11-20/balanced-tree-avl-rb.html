@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">균형 이진트리 AVL과 레드-블랙</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">균형 이진트리 AVL과 레드-블랙</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -90,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">균형 인수</h3>
                             <p class="overview-card__desc">노드의 왼쪽 서브트리 높이에서 오른쪽 서브트리 높이를 뺀 값입니다. AVL 트리는 모든 노드의 균형 인수가 -1, 0, 1 중 하나가 되도록 유지합니다. 이 토픽은 왼쪽 - 오른쪽으로 정의하며, 교재에 따라 부호가 반대일 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">회전</h3>
                             <p class="overview-card__desc">노드 몇 개의 부모-자식 관계를 바꿔 트리 모양을 고치는 O(1) 연산입니다. 회전해도 중위 순회 순서(키의 정렬 순서)는 그대로여서 이진 탐색 트리의 성질이 유지됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">LL · RR · LR · RL</h3>
                             <p class="overview-card__desc">불균형이 생긴 방향입니다. LL과 RR은 단일 회전(오른쪽, 왼쪽) 한 번으로, LR과 RL은 안쪽 자식을 먼저 회전한 뒤 반대쪽으로 한 번 더 도는 이중 회전으로 해결합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">레드-블랙 규칙</h3>
                             <p class="overview-card__desc">모든 노드는 빨강 또는 검정이고, 루트는 검정이며, NIL 리프는 검정이고, 빨강 노드의 자식은 모두 검정이며, 어떤 노드에서 자손 NIL 리프까지 가는 모든 경로의 검정 노드 수가 같습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">삼촌의 색</h3>
                             <p class="overview-card__desc">레드-블랙 삽입에서 부모와 새 노드가 모두 빨강일 때 삼촌(부모의 형제)의 색이 처리 방법을 정합니다. 빨강이면 색만 바꾸고, 검정이면 회전과 색 바꾸기로 해결합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">높이의 상한</h3>
                             <p class="overview-card__desc">노드가 n개일 때 AVL 트리의 높이는 약 1.44 log2(n + 2) 이하이고, 레드-블랙 트리의 높이는 2 log2(n + 1) 이하입니다. 둘 다 O(log n)입니다.</p>
                         </div>
@@ -124,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>순서가 나빠도 느려지지 않습니다</strong> — 정렬된 입력처럼 일반 이진 탐색 트리에 가장 나쁜 입력도, 균형 트리는 회전으로 높이를 O(log n)에 묶어 둡니다.</span>
+                            <span><strong>순서가 나빠도 느려지지 않습니다</strong>: 정렬된 입력처럼 일반 이진 탐색 트리에 가장 나쁜 입력도, 균형 트리는 회전으로 높이를 O(log n)에 묶어 둡니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>AVL은 탐색에, 레드-블랙은 변경에 유리한 경향이 있습니다</strong> — AVL은 더 엄격하게 균형을 맞춰 트리가 낮은 경향이 있어 탐색에 유리하고, 레드-블랙은 느슨해서 삽입과 삭제에 필요한 재균형이 적은 경향이 있습니다(워크로드에 따라 다름).</span>
+                            <span><strong>AVL은 탐색에, 레드-블랙은 변경에 유리한 경향이 있습니다</strong>: AVL은 더 엄격하게 균형을 맞춰 트리가 낮은 경향이 있어 탐색에 유리하고, 레드-블랙은 느슨해서 삽입과 삭제에 필요한 재균형이 적은 경향이 있습니다(워크로드에 따라 다름).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>삽입 한 번의 회전은 최대 두 번입니다</strong> — AVL 삽입은 이중 회전까지 해서 최대 두 번의 회전으로 끝나고, 레드-블랙 삽입도 회전은 최대 두 번이며 색 바꾸기가 위로 올라갈 수 있습니다.</span>
+                            <span><strong>삽입 한 번의 회전은 최대 두 번입니다</strong>: AVL 삽입은 이중 회전까지 해서 최대 두 번의 회전으로 끝나고, 레드-블랙 삽입도 회전은 최대 두 번이며 색 바꾸기가 위로 올라갈 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>균형 정보를 저장합니다</strong> — AVL 노드는 높이(또는 균형 인수)를, 레드-블랙 노드는 색 1비트를 추가로 저장합니다.</span>
+                            <span><strong>균형 정보를 저장합니다</strong>: AVL 노드는 높이(또는 균형 인수)를, 레드-블랙 노드는 색 1비트를 추가로 저장합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 균형 인수가 깨지는 순간과 회전으로 고치는 방법<br>② 레드-블랙이 색 바꾸기와 회전으로 균형을 맞추는 방법<br>③ 두 트리 모두 높이가 O(log n) 으로 묶이는 이유<br>④ AVL 과 레드-블랙을 어떻게 골라 쓰는지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 균형 인수가 깨지는 순간과 회전으로 고치는 방법<br>② 레드-블랙이 색 바꾸기와 회전으로 균형을 맞추는 방법<br>③ 두 트리 모두 높이가 O(log n) 으로 묶이는 이유<br>④ AVL 과 레드-블랙을 어떻게 골라 쓰는지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -153,19 +146,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>AVL 삽입 시나리오</strong> — 키 10, 20, 30, 40, 50, 25를 넣으면 RR 두 번(30 삽입 때와 50 삽입 때)과 RL 한 번(25 삽입 때)이 일어나 회전은 모두 4번(RL은 이중 회전이라 2번)이고, 최종 높이는 3입니다.</span>
+                            <span><strong>AVL 삽입 시나리오</strong>: 키 10, 20, 30, 40, 50, 25를 넣으면 RR 두 번(30 삽입 때와 50 삽입 때)과 RL 한 번(25 삽입 때)이 일어나 회전은 모두 4번(RL은 이중 회전이라 2번)이고, 최종 높이는 3입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>레드-블랙 삽입 시나리오</strong> — 키 10, 18, 7, 15, 16, 30, 25를 넣으면 색 바꾸기(삼촌이 빨강)가 두 번, 회전을 쓰는 해결(삼촌이 검정)이 두 번 일어나고 회전은 모두 4번(LR, RL의 첫 회전 포함), 최종 높이는 4입니다.</span>
+                            <span><strong>레드-블랙 삽입 시나리오</strong>: 키 10, 18, 7, 15, 16, 30, 25를 넣으면 색 바꾸기(삼촌이 빨강)가 두 번, 회전을 쓰는 해결(삼촌이 검정)이 두 번 일어나고 회전은 모두 4번(LR, RL의 첫 회전 포함), 최종 높이는 4입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>정렬된 입력 1~15</strong> — 일반 이진 탐색 트리는 높이가 15, AVL 트리는 4, 레드-블랙 트리는 6입니다. 회전은 AVL 11번, 레드-블랙 9번입니다.</span>
+                            <span><strong>정렬된 입력 1~15</strong>: 일반 이진 탐색 트리는 높이가 15, AVL 트리는 4, 레드-블랙 트리는 6입니다. 회전은 AVL 11번, 레드-블랙 9번입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>높이 상한</strong> — n = 15이면 레드-블랙 높이 상한 2 log2(16) = 8이고, 실제 높이 6은 이 안에 들어옵니다. 키가 100만 개여도 AVL의 높이는 30 이하입니다.</span>
+                            <span><strong>높이 상한</strong>: n = 15이면 레드-블랙 높이 상한 2 log2(16) = 8이고, 실제 높이 6은 이 안에 들어옵니다. 키가 100만 개여도 AVL의 높이는 30 이하입니다.</span>
                         </div>
                     </div>
 
@@ -173,19 +166,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>레드-블랙 트리는 AVL보다 항상 빠르다</strong> — 삽입과 삭제가 많을 때 회전이 적어 유리하다고 평가되지만, 탐색이 많으면 더 낮은 AVL이 유리할 수 있습니다. 워크로드에 따라 다릅니다.</span>
+                            <span><strong>레드-블랙 트리는 AVL보다 항상 빠르다</strong>: 삽입과 삭제가 많을 때 회전이 적어 유리하다고 평가되지만, 탐색이 많으면 더 낮은 AVL이 유리할 수 있습니다. 워크로드에 따라 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>균형 트리는 완전히 균형잡힌 트리다</strong> — 완전한 균형이 아니라 높이를 O(log n)으로 묶어 두는 느슨한 조건입니다. 레드-블랙 트리는 가장 긴 경로가 가장 짧은 경로의 최대 2배입니다.</span>
+                            <span><strong>균형 트리는 완전히 균형잡힌 트리다</strong>: 완전한 균형이 아니라 높이를 O(log n)으로 묶어 두는 느슨한 조건입니다. 레드-블랙 트리는 가장 긴 경로가 가장 짧은 경로의 최대 2배입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>회전하면 키의 순서가 바뀐다</strong> — 회전은 부모-자식 관계만 바꾸고 중위 순회 순서는 보존합니다. 그래서 회전 뒤에도 이진 탐색 트리의 성질이 유지됩니다.</span>
+                            <span><strong>회전하면 키의 순서가 바뀐다</strong>: 회전은 부모-자식 관계만 바꾸고 중위 순회 순서는 보존합니다. 그래서 회전 뒤에도 이진 탐색 트리의 성질이 유지됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>빨강과 검정은 노드의 우선순위를 뜻한다</strong> — 색은 균형을 계산하기 위한 표시일 뿐 데이터의 의미와 무관합니다. 규칙으로 높이를 제한하기 위해 쓰는 1비트 정보입니다.</span>
+                            <span><strong>빨강과 검정은 노드의 우선순위를 뜻한다</strong>: 색은 균형을 계산하기 위한 표시일 뿐 데이터의 의미와 무관합니다. 규칙으로 높이를 제한하기 위해 쓰는 1비트 정보입니다.</span>
                         </div>
                     </div>
 
@@ -195,19 +188,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자바 컬렉션</strong> — TreeMap과 TreeSet이 레드-블랙 트리를 쓰고, HashMap은 한 버킷에 충돌이 많이 쌓이면(기본 8개 이상, 테이블 용량 64 이상) 그 버킷을 레드-블랙 트리로 바꿔 최악의 경우를 완화합니다.</span>
+                            <span><strong>자바 컬렉션</strong>: TreeMap과 TreeSet이 레드-블랙 트리를 쓰고, HashMap은 한 버킷에 충돌이 많이 쌓이면(기본 8개 이상, 테이블 용량 64 이상) 그 버킷을 레드-블랙 트리로 바꿔 최악의 경우를 완화합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>C++ 표준 라이브러리</strong> — std::map과 std::set은 정렬된 키와 O(log n) 연산을 보장하며, 주요 구현체는 레드-블랙 트리로 만듭니다.</span>
+                            <span><strong>C++ 표준 라이브러리</strong>: std::map과 std::set은 정렬된 키와 O(log n) 연산을 보장하며, 주요 구현체는 레드-블랙 트리로 만듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 커널</strong> — 완전 공정 스케줄러(CFS, Linux 6.6부터는 EEVDF)가 실행 가능한 태스크를 레드-블랙 트리 기반 구조로 관리합니다. 메모리 영역(VMA)은 Linux 6.0까지 레드-블랙 트리로, 6.1부터는 B-트리 계열의 maple tree로 관리합니다.</span>
+                            <span><strong>리눅스 커널</strong>: 완전 공정 스케줄러(CFS, Linux 6.6부터는 EEVDF)가 실행 가능한 태스크를 레드-블랙 트리 기반 구조로 관리합니다. 메모리 영역(VMA)은 Linux 6.0까지 레드-블랙 트리로, 6.1부터는 B-트리 계열의 maple tree로 관리합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이터베이스 인덱스</strong> — 디스크 기반 인덱스는 B-트리 계열을 기본으로 씁니다. B-트리는 한 노드에 키를 여러 개 담아 디스크 접근 횟수를 줄이도록 설계된 균형 탐색 트리입니다.</span>
+                            <span><strong>데이터베이스 인덱스</strong>: 디스크 기반 인덱스는 B-트리 계열을 기본으로 씁니다. B-트리는 한 노드에 키를 여러 개 담아 디스크 접근 횟수를 줄이도록 설계된 균형 탐색 트리입니다.</span>
                         </div>
                     </div>
 
@@ -215,19 +208,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/bst}">이진 탐색 트리</a> — 균형 트리가 고치려는 기본 구조와 한쪽으로 치우치는 문제를 봅니다.</span>
+                            <span><a th:href="@{/ds/bst}">이진 탐색 트리</a>: 균형 트리가 고치려는 기본 구조와 한쪽으로 치우치는 문제를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/tree}">트리</a> — 높이, 깊이, 순회 같은 트리의 기본 용어를 봅니다.</span>
+                            <span><a th:href="@{/ds/tree}">트리</a>: 높이, 깊이, 순회 같은 트리의 기본 용어를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a> — 정렬 순서가 필요 없을 때 쓰는 평균 O(1) 구조를 비교합니다.</span>
+                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a>: 정렬 순서가 필요 없을 때 쓰는 평균 O(1) 구조를 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/heap}">힙</a> — 또 다른 O(log n) 트리 구조인 우선순위 큐를 봅니다.</span>
+                            <span><a th:href="@{/ds/heap}">힙</a>: 또 다른 O(log n) 트리 구조인 우선순위 큐를 봅니다.</span>
                         </div>
                     </div>
 
@@ -237,15 +230,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen 외, Introduction to Algorithms(CLRS, 3판 · 4판)의 레드-블랙 트리 장, Sedgewick과 Wayne의 Algorithms 4판 3.3절 균형 탐색 트리(왼쪽 기울기 레드-블랙)</span>
+                            <span><strong>교재</strong>: Cormen 외, Introduction to Algorithms(CLRS, 3판 · 4판)의 레드-블랙 트리 장, Sedgewick과 Wayne의 Algorithms 4판 3.3절 균형 탐색 트리(왼쪽 기울기 레드-블랙)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener">Java TreeMap</a>, <a href="https://docs.kernel.org/core-api/rbtree.html" target="_blank" rel="noopener">리눅스 커널 레드-블랙 트리 문서</a>, <a href="https://docs.kernel.org/scheduler/sched-design-CFS.html" target="_blank" rel="noopener">리눅스 CFS 스케줄러 문서</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener">Java TreeMap</a>, <a href="https://docs.kernel.org/core-api/rbtree.html" target="_blank" rel="noopener">리눅스 커널 레드-블랙 트리 문서</a>, <a href="https://docs.kernel.org/scheduler/sched-design-CFS.html" target="_blank" rel="noopener">리눅스 CFS 스케줄러 문서</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Adelson-Velsky, Landis, "An algorithm for the organization of information" (Doklady Akademii Nauk SSSR 146, 1962), Guibas, Sedgewick, "A Dichromatic Framework for Balanced Trees" (FOCS 1978)</span>
+                            <span><strong>논문</strong>: Adelson-Velsky, Landis, "An algorithm for the organization of information" (Doklady Akademii Nauk SSSR 146, 1962), Guibas, Sedgewick, "A Dichromatic Framework for Balanced Trees" (FOCS 1978)</span>
                         </div>
                     </div>
                 </div>
@@ -269,7 +262,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

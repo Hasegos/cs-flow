@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">DHCP</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 12</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">DHCP</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -91,32 +90,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DHCP 서버와 주소 풀</h3>
                             <p class="overview-card__desc">서버가 나눠 줄 수 있는 주소의 범위(풀)를 관리합니다. 클라이언트의 요청에 풀에서 주소를 골라 설정과 함께 제안하고, 누구에게 빌려 줬는지를 기록합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DORA 4단계</h3>
                             <p class="overview-card__desc">클라이언트가 서버를 찾는 Discover, 서버의 제안인 Offer, 클라이언트가 제안을 받아들이는 Request, 서버가 확정하는 Acknowledge로 이루어집니다. 이 네 단계가 끝나면 주소를 쓸 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">브로드캐스트로 시작</h3>
                             <p class="overview-card__desc">처음에는 클라이언트의 IP가 0.0.0.0이고 서버 위치도 몰라서, Discover를 목적지 255.255.255.255로 브로드캐스트합니다. DHCP는 UDP를 쓰며 서버는 포트 67, 클라이언트는 포트 68을 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">임대(lease)</h3>
                             <p class="overview-card__desc">주소는 영구 할당이 아니라 정해진 시간 동안 빌려 주는 것입니다. 쓰지 않는 장치의 주소는 임대가 끝나면 다시 풀로 돌아가 다른 장치가 쓸 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">갱신(T1)과 재바인딩(T2)</h3>
                             <p class="overview-card__desc">기본값으로 임대 시간의 50%가 지나면 원래 서버에게 연장을 요청하고(T1), 응답이 없으면 87.5%에서 아무 서버에게나 브로드캐스트로 요청합니다(T2). 끝까지 연장하지 못하면 주소를 포기합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DHCP 옵션</h3>
                             <p class="overview-card__desc">IP 주소 외의 설정은 메시지의 옵션 필드에 담깁니다. 서브넷 마스크(옵션 1), 게이트웨이(옵션 3), DNS 서버(옵션 6), 임대 시간(옵션 51), 서버 식별자(옵션 54) 같은 것들입니다.</p>
                         </div>
@@ -125,23 +118,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>설정을 자동으로 받습니다</strong> — IP 주소뿐 아니라 게이트웨이와 DNS까지 한 번에 받아 곧바로 통신할 수 있습니다.</span>
+                            <span><strong>설정을 자동으로 받습니다</strong>: IP 주소뿐 아니라 게이트웨이와 DNS까지 한 번에 받아 곧바로 통신할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>첫 요청은 브로드캐스트입니다</strong> — IP도 서버 위치도 모르는 상태에서 서버를 찾아야 하므로 Discover는 같은 LAN 전체에 보냅니다.</span>
+                            <span><strong>첫 요청은 브로드캐스트입니다</strong>: IP도 서버 위치도 모르는 상태에서 서버를 찾아야 하므로 Discover는 같은 LAN 전체에 보냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>처음 받을 때 Request도 브로드캐스트입니다</strong> — 서버가 여러 대일 수 있어, 어느 서버의 제안을 골랐는지 모든 서버가 알게 합니다. 갱신 요청은 원래 서버에 유니캐스트로 보냅니다.</span>
+                            <span><strong>처음 받을 때 Request도 브로드캐스트입니다</strong>: 서버가 여러 대일 수 있어, 어느 서버의 제안을 골랐는지 모든 서버가 알게 합니다. 갱신 요청은 원래 서버에 유니캐스트로 보냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주소는 빌려 쓰는 것입니다</strong> — 임대 시간 안에 연장하지 않으면 주소를 잃고 처음부터 다시 받습니다.</span>
+                            <span><strong>주소는 빌려 쓰는 것입니다</strong>: 임대 시간 안에 연장하지 않으면 주소를 잃고 처음부터 다시 받습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① IP 가 없는 클라이언트가 서버를 찾는 방법<br>② Discover · Offer · Request · Acknowledge 네 단계<br>③ 주소와 함께 받는 네트워크 설정<br>④ 임대 시간과 갱신(T1)의 동작<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① IP 가 없는 클라이언트가 서버를 찾는 방법<br>② Discover · Offer · Request · Acknowledge 네 단계<br>③ 주소와 함께 받는 네트워크 설정<br>④ 임대 시간과 갱신(T1)의 동작<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -154,19 +147,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>포트와 목적지</strong> — 서버는 UDP 포트 67, 클라이언트는 UDP 포트 68을 씁니다. 첫 Discover는 출발지 0.0.0.0:68에서 목적지 255.255.255.255:67로 갑니다.</span>
+                            <span><strong>포트와 목적지</strong>: 서버는 UDP 포트 67, 클라이언트는 UDP 포트 68을 씁니다. 첫 Discover는 출발지 0.0.0.0:68에서 목적지 255.255.255.255:67로 갑니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메시지 수</strong> — 처음 주소를 받는 데는 Discover, Offer, Request, Acknowledge 4개의 메시지가 오갑니다.</span>
+                            <span><strong>메시지 수</strong>: 처음 주소를 받는 데는 Discover, Offer, Request, Acknowledge 4개의 메시지가 오갑니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>임대 시간 예시</strong> — 임대 시간이 8시간(28,800초)이면 기본 T1은 8 × 0.5 = 4시간, 기본 T2는 8 × 0.875 = 7시간입니다. 서버가 같은 임대 시간으로 응답하면 4시간 시점부터 새 8시간이 시작됩니다(길이는 서버 정책에 따름).</span>
+                            <span><strong>임대 시간 예시</strong>: 임대 시간이 8시간(28,800초)이면 기본 T1은 8 × 0.5 = 4시간, 기본 T2는 8 × 0.875 = 7시간입니다. 서버가 같은 임대 시간으로 응답하면 4시간 시점부터 새 8시간이 시작됩니다(길이는 서버 정책에 따름).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예시 설정</strong> — 이 시각화에서는 주소 풀에서 192.168.0.105를 받고, 서브넷 마스크 255.255.255.0, 게이트웨이 192.168.0.1, DNS 8.8.8.8을 함께 받습니다.</span>
+                            <span><strong>예시 설정</strong>: 이 시각화에서는 주소 풀에서 192.168.0.105를 받고, 서브넷 마스크 255.255.255.0, 게이트웨이 192.168.0.1, DNS 8.8.8.8을 함께 받습니다.</span>
                         </div>
                     </div>
 
@@ -174,19 +167,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DHCP는 IP 주소만 준다</strong> — 서브넷 마스크, 기본 게이트웨이, DNS 서버 주소, 임대 시간 같은 설정도 함께 알려 줍니다.</span>
+                            <span><strong>DHCP는 IP 주소만 준다</strong>: 서브넷 마스크, 기본 게이트웨이, DNS 서버 주소, 임대 시간 같은 설정도 함께 알려 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>한 번 받은 IP는 계속 내 것이다</strong> — 임대 시간 동안만 빌려 쓰는 주소입니다. 연장하지 못하면 사용을 멈춰야 합니다. 서버가 같은 클라이언트에 같은 주소를 다시 주는 경우가 많지만 보장은 아닙니다.</span>
+                            <span><strong>한 번 받은 IP는 계속 내 것이다</strong>: 임대 시간 동안만 빌려 쓰는 주소입니다. 연장하지 못하면 사용을 멈춰야 합니다. 서버가 같은 클라이언트에 같은 주소를 다시 주는 경우가 많지만 보장은 아닙니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DHCP 서버는 라우터를 건널 수 없다</strong> — 브로드캐스트는 라우터를 넘지 않지만, 라우터가 DHCP 릴레이 에이전트 기능으로 요청을 서버에 전달하면 다른 네트워크의 서버도 쓸 수 있습니다.</span>
+                            <span><strong>DHCP 서버는 라우터를 건널 수 없다</strong>: 브로드캐스트는 라우터를 넘지 않지만, 라우터가 DHCP 릴레이 에이전트 기능으로 요청을 서버에 전달하면 다른 네트워크의 서버도 쓸 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DHCP와 DNS는 같은 일을 한다</strong> — DHCP는 장치에 IP 주소와 설정을 나눠 주고, DNS는 이름을 IP 주소로 바꿉니다. DHCP가 DNS 서버의 주소를 알려 주는 관계입니다.</span>
+                            <span><strong>DHCP와 DNS는 같은 일을 한다</strong>: DHCP는 장치에 IP 주소와 설정을 나눠 주고, DNS는 이름을 IP 주소로 바꿉니다. DHCP가 DNS 서버의 주소를 알려 주는 관계입니다.</span>
                         </div>
                     </div>
 
@@ -196,19 +189,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가정용 공유기</strong> — 대부분의 공유기에 DHCP 서버가 들어 있어 연결한 장치에 사설 주소를 나눠 줍니다.</span>
+                            <span><strong>가정용 공유기</strong>: 대부분의 공유기에 DHCP 서버가 들어 있어 연결한 장치에 사설 주소를 나눠 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>고정 할당(예약)</strong> — 특정 MAC 주소에는 항상 같은 IP를 주도록 서버에 예약해 두면, 프린터나 서버처럼 주소가 바뀌면 곤란한 장치도 DHCP로 관리할 수 있습니다.</span>
+                            <span><strong>고정 할당(예약)</strong>: 특정 MAC 주소에는 항상 같은 IP를 주도록 서버에 예약해 두면, 프린터나 서버처럼 주소가 바뀌면 곤란한 장치도 DHCP로 관리할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DHCP 릴레이</strong> — 여러 서브넷이 있는 환경에서는 각 서브넷의 라우터가 DHCP 요청을 중앙 서버로 전달해, 서버 한 대로 여러 네트워크를 관리합니다.</span>
+                            <span><strong>DHCP 릴레이</strong>: 여러 서브넷이 있는 환경에서는 각 서브넷의 라우터가 DHCP 요청을 중앙 서버로 전달해, 서버 한 대로 여러 네트워크를 관리합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>클라우드와 가상 머신</strong> — 가상 네트워크도 DHCP로 가상 머신에 주소를 나눠 주는 경우가 많습니다.</span>
+                            <span><strong>클라우드와 가상 머신</strong>: 가상 네트워크도 DHCP로 가상 머신에 주소를 나눠 주는 경우가 많습니다.</span>
                         </div>
                     </div>
 
@@ -216,19 +209,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/arp}">ARP</a> — IP 주소를 받은 뒤 같은 LAN에서 MAC 주소를 알아내는 방법을 봅니다.</span>
+                            <span><a th:href="@{/network/arp}">ARP</a>: IP 주소를 받은 뒤 같은 LAN에서 MAC 주소를 알아내는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/dns}">DNS</a> — DHCP가 알려 주는 DNS 서버가 하는 일을 봅니다.</span>
+                            <span><a th:href="@{/network/dns}">DNS</a>: DHCP가 알려 주는 DNS 서버가 하는 일을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — UDP와 IP 위에서 메시지가 오가는 구조를 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a>: UDP와 IP 위에서 메시지가 오가는 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/routing}">라우팅</a> — DHCP가 알려 주는 게이트웨이가 하는 일을 봅니다.</span>
+                            <span><a th:href="@{/network/routing}">라우팅</a>: DHCP가 알려 주는 게이트웨이가 하는 일을 봅니다.</span>
                         </div>
                     </div>
 
@@ -238,15 +231,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RFC</strong> — <a href="https://www.rfc-editor.org/rfc/rfc2131" target="_blank" rel="noopener">RFC 2131 Dynamic Host Configuration Protocol</a>, <a href="https://www.rfc-editor.org/rfc/rfc2132" target="_blank" rel="noopener">RFC 2132 DHCP Options and BOOTP Vendor Extensions</a></span>
+                            <span><strong>RFC</strong>: <a href="https://www.rfc-editor.org/rfc/rfc2131" target="_blank" rel="noopener">RFC 2131 Dynamic Host Configuration Protocol</a>, <a href="https://www.rfc-editor.org/rfc/rfc2132" target="_blank" rel="noopener">RFC 2132 DHCP Options and BOOTP Vendor Extensions</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>IPv6</strong> — <a href="https://www.rfc-editor.org/rfc/rfc8415" target="_blank" rel="noopener">RFC 8415 Dynamic Host Configuration Protocol for IPv6 (DHCPv6)</a></span>
+                            <span><strong>IPv6</strong>: <a href="https://www.rfc-editor.org/rfc/rfc8415" target="_blank" rel="noopener">RFC 8415 Dynamic Host Configuration Protocol for IPv6 (DHCPv6)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서버 설정</strong> — <a href="https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html" target="_blank" rel="noopener">dnsmasq man page</a></span>
+                            <span><strong>서버 설정</strong>: <a href="https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html" target="_blank" rel="noopener">dnsmasq man page</a></span>
                         </div>
                     </div>
                 </div>
@@ -270,7 +263,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

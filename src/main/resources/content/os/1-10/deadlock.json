@@ -6,9 +6,10 @@
   "templateName": "deadlock",
   "metaDescription": "교착 상태(Deadlock)는 두 개 이상의 프로세스가 서로 상대방이 보유한 자원을 기다리며 영원히 진행되지 못하는 상태입니다. Deadlock 발생 4조건(상호 배제·점유 대기·비선점·환형 대기), 자원 할당 그래프, 회피·탐지 전략을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 5,
   "seq": 15,
+  "searchTerms": ["데드락", "Deadlock"],
   "tags": [
     "OS",
     "교착상태",

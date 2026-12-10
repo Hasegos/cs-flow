@@ -5,7 +5,7 @@
   "templateName": "backtracking",
   "metaDescription": "백트래킹(Backtracking)은 가능한 선택을 하나씩 시도하다가, 막다른 길임이 확인되면 즉시 되돌아가 다른 선택을 시도하는 탐색 기법입니다. N-Queens 문제로 탐색 트리 가지치기(Pruning) 과정을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 8,
   "seq": 48,
   "tags": [

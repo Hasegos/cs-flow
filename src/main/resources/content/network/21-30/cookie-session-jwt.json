@@ -5,7 +5,7 @@
   "templateName": "cookie-session-jwt",
   "metaDescription": "세션 방식은 서버가 로그인 상태를 저장하고 쿠키의 세션 ID로 사용자를 알아보며, JWT 방식은 서버가 서명한 토큰을 클라이언트가 들고 다닙니다. 로그인 유지 원리와 로그아웃 · 폐기 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 21,
   "seq": 126,
   "tags": [

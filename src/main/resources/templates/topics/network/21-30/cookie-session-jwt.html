@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">쿠키 · 세션 · JWT</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 21</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">쿠키 · 세션 · JWT</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -90,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">쿠키</h3>
                             <p class="overview-card__desc">서버가 Set-Cookie 응답 헤더로 보낸 작은 데이터를 브라우저가 저장했다가, 이후 조건이 맞는 요청의 Cookie 헤더에 실어 돌려보내는 장치입니다. 쿠키 자체가 로그인 상태는 아니고, 값을 나르는 수단입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">세션</h3>
                             <p class="overview-card__desc">서버가 사용자별 상태(로그인한 사용자, 장바구니 등)를 서버 쪽 저장소에 보관하고 세션 ID로 찾아 쓰는 방식입니다. 상태는 서버에 있고 클라이언트는 번호표만 갖습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">세션 ID</h3>
                             <p class="overview-card__desc">저장소에서 세션을 찾는 키입니다. 다른 사람이 추측할 수 없도록 예측 불가능한 난수여야 하고, 알아내면 그 세션을 그대로 쓸 수 있으므로 비밀번호처럼 다뤄야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">JWT</h3>
                             <p class="overview-card__desc">사용자 정보(클레임)를 JSON으로 담아 헤더.페이로드.서명 세 부분을 점으로 이은 토큰 문자열입니다. 서버는 저장소를 조회하는 대신 서명이 맞는지 검증해 토큰을 믿습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">서명과 클레임</h3>
                             <p class="overview-card__desc">서명은 헤더와 페이로드를 비밀키로 계산한 값이라 내용이 바뀌면 맞지 않습니다. 하지만 페이로드는 암호화가 아니라 인코딩이어서 누구나 읽을 수 있습니다. sub(주체), exp(만료 시각) 같은 이름이 정해진 클레임이 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">쿠키 보안 속성</h3>
                             <p class="overview-card__desc">HttpOnly는 자바스크립트가 쿠키를 읽지 못하게 하고, Secure는 HTTPS 같은 보안 연결에서만 쿠키를 보내게 하며, SameSite는 다른 사이트에서 시작된 요청에 쿠키를 붙일지를 정합니다.</p>
                         </div>
@@ -124,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>상태가 어디에 있는가가 핵심입니다</strong> — 세션 방식은 사용자 정보가 서버에 있고, JWT 방식은 사용자 정보가 토큰에 담겨 클라이언트가 들고 다닙니다.</span>
+                            <span><strong>상태가 어디에 있는가가 핵심입니다</strong>: 세션 방식은 사용자 정보가 서버에 있고, JWT 방식은 사용자 정보가 토큰에 담겨 클라이언트가 들고 다닙니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>쿠키는 수단이고 세션은 구조입니다</strong> — 세션 ID를 쿠키로 나르는 것이 일반적이지만, 쿠키에 JWT를 담을 수도 있고 JWT를 Authorization 헤더로 보낼 수도 있습니다.</span>
+                            <span><strong>쿠키는 수단이고 세션은 구조입니다</strong>: 세션 ID를 쿠키로 나르는 것이 일반적이지만, 쿠키에 JWT를 담을 수도 있고 JWT를 Authorization 헤더로 보낼 수도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>요청마다 하는 일이 다릅니다</strong> — 세션은 요청마다 저장소를 조회하고, JWT는 저장소 없이 서명과 만료 시각만 검증합니다.</span>
+                            <span><strong>요청마다 하는 일이 다릅니다</strong>: 세션은 요청마다 저장소를 조회하고, JWT는 저장소 없이 서명과 만료 시각만 검증합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>무효화의 통제권이 다릅니다</strong> — 세션은 서버가 저장소에서 지우면 즉시 끝나고, JWT는 서버가 기억하지 않으므로 만료되기 전까지 유효합니다.</span>
+                            <span><strong>무효화의 통제권이 다릅니다</strong>: 세션은 서버가 저장소에서 지우면 즉시 끝나고, JWT는 서버가 기억하지 않으므로 만료되기 전까지 유효합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 서버가 세션을 저장하고 번호표를 쿠키로 보내는 과정<br>② 세션 조회 방식과 서명된 토큰(JWT) 발급의 차이<br>③ JWT 를 검증하는 항목과 쿠키 · 세션 · JWT 의 구분<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 서버가 세션을 저장하고 번호표를 쿠키로 보내는 과정<br>② 세션 조회 방식과 서명된 토큰(JWT) 발급의 차이<br>③ JWT 를 검증하는 항목과 쿠키 · 세션 · JWT 의 구분<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -153,19 +146,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>세션 ID의 크기</strong> — 128비트 난수는 16바이트이고, 16진수로 쓰면 한 자리가 4비트이므로 32글자입니다.</span>
+                            <span><strong>세션 ID의 크기</strong>: 128비트 난수는 16바이트이고, 16진수로 쓰면 한 자리가 4비트이므로 32글자입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예시 토큰의 구성</strong> — 예를 들어 헤더 JSON이 27바이트이면 Base64url로 인코딩하면 36글자, 페이로드 JSON은 30바이트에 40글자, HMAC-SHA256 서명은 32바이트에 43글자(끝 패딩 제외)입니다. 점 2개를 더하면 토큰 전체가 121글자입니다.</span>
+                            <span><strong>예시 토큰의 구성</strong>: 예를 들어 헤더 JSON이 27바이트이면 Base64url로 인코딩하면 36글자, 페이로드 JSON은 30바이트에 40글자, HMAC-SHA256 서명은 32바이트에 43글자(끝 패딩 제외)입니다. 점 2개를 더하면 토큰 전체가 121글자입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Base64url의 부피</strong> — 3바이트를 4글자로 바꾸므로 원래 크기보다 약 33% 커집니다. 클레임을 많이 담을수록 요청마다 보내는 헤더가 커집니다.</span>
+                            <span><strong>Base64url의 부피</strong>: 3바이트를 4글자로 바꾸므로 원래 크기보다 약 33% 커집니다. 클레임을 많이 담을수록 요청마다 보내는 헤더가 커집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>쿠키 개수와 크기</strong> — RFC 6265는 브라우저가 최소한 쿠키 하나(이름 · 값 · 속성의 길이 합)당 4096바이트, 도메인당 50개, 전체 3000개를 지원하라고 권고합니다. 실제 한도는 브라우저마다 다릅니다.</span>
+                            <span><strong>쿠키 개수와 크기</strong>: RFC 6265는 브라우저가 최소한 쿠키 하나(이름 · 값 · 속성의 길이 합)당 4096바이트, 도메인당 50개, 전체 3000개를 지원하라고 권고합니다. 실제 한도는 브라우저마다 다릅니다.</span>
                         </div>
                     </div>
 
@@ -173,19 +166,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>쿠키가 곧 세션이다</strong> — 쿠키는 브라우저가 저장하고 보내는 작은 데이터이고, 세션은 서버가 보관하는 사용자 상태입니다. 세션 ID를 쿠키에 담아 나르는 경우가 많아 같은 것처럼 보일 뿐입니다.</span>
+                            <span><strong>쿠키가 곧 세션이다</strong>: 쿠키는 브라우저가 저장하고 보내는 작은 데이터이고, 세션은 서버가 보관하는 사용자 상태입니다. 세션 ID를 쿠키에 담아 나르는 경우가 많아 같은 것처럼 보일 뿐입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>JWT는 암호화돼 있어 비밀 정보를 넣어도 된다</strong> — 일반적인 서명 JWT의 페이로드는 Base64url로 인코딩됐을 뿐이라 누구나 풀어 읽을 수 있습니다. 서명은 변조를 막을 뿐 내용을 숨기지 않으므로 비밀번호 같은 값을 넣으면 안 됩니다.</span>
+                            <span><strong>JWT는 암호화돼 있어 비밀 정보를 넣어도 된다</strong>: 일반적인 서명 JWT의 페이로드는 Base64url로 인코딩됐을 뿐이라 누구나 풀어 읽을 수 있습니다. 서명은 변조를 막을 뿐 내용을 숨기지 않으므로 비밀번호 같은 값을 넣으면 안 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>JWT가 세션보다 항상 낫다</strong> — 서버가 상태를 저장하지 않아도 되는 장점이 있는 대신, 발급한 토큰을 즉시 무효화하기 어렵고 요청마다 토큰 크기만큼 더 보내야 합니다. 상황에 따라 장단점이 갈립니다.</span>
+                            <span><strong>JWT가 세션보다 항상 낫다</strong>: 서버가 상태를 저장하지 않아도 되는 장점이 있는 대신, 발급한 토큰을 즉시 무효화하기 어렵고 요청마다 토큰 크기만큼 더 보내야 합니다. 상황에 따라 장단점이 갈립니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HttpOnly 쿠키면 공격이 모두 막힌다</strong> — HttpOnly는 스크립트가 쿠키 값을 읽지 못하게 할 뿐입니다. 쿠키가 요청에 자동으로 붙는 성질을 악용하는 CSRF는 SameSite 속성이나 CSRF 토큰 같은 별도 대책이 필요합니다.</span>
+                            <span><strong>HttpOnly 쿠키면 공격이 모두 막힌다</strong>: HttpOnly는 스크립트가 쿠키 값을 읽지 못하게 할 뿐입니다. 쿠키가 요청에 자동으로 붙는 성질을 악용하는 CSRF는 SameSite 속성이나 CSRF 토큰 같은 별도 대책이 필요합니다.</span>
                         </div>
                     </div>
 
@@ -195,19 +188,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자바 서블릿 컨테이너</strong> — 서블릿 명세에서 세션 추적 쿠키의 이름은 JSESSIONID이고, Tomcat도 기본으로 이 이름의 쿠키로 세션 ID를 주고받습니다. Spring Boot에서는 server.servlet.session.cookie.* 설정으로 HttpOnly, Secure, SameSite를 조정하며, 지정하지 않으면 서블릿 컨테이너의 기본을 따릅니다.</span>
+                            <span><strong>자바 서블릿 컨테이너</strong>: 서블릿 명세에서 세션 추적 쿠키의 이름은 JSESSIONID이고, Tomcat도 기본으로 이 이름의 쿠키로 세션 ID를 주고받습니다. Spring Boot에서는 server.servlet.session.cookie.* 설정으로 HttpOnly, Secure, SameSite를 조정하며, 지정하지 않으면 서블릿 컨테이너의 기본을 따릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>세션 저장소 분리</strong> — 서버가 여러 대이면 세션을 서버마다 따로 두지 않고 Redis 같은 외부 저장소에 모아 공유하는 구성을 씁니다. Spring Session이 이런 구성을 위한 모듈입니다.</span>
+                            <span><strong>세션 저장소 분리</strong>: 서버가 여러 대이면 세션을 서버마다 따로 두지 않고 Redis 같은 외부 저장소에 모아 공유하는 구성을 씁니다. Spring Session이 이런 구성을 위한 모듈입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Django</strong> — 세션 프레임워크가 기본으로 세션 데이터를 데이터베이스에 저장하고, 브라우저에는 sessionid 쿠키로 세션 키만 보냅니다.</span>
+                            <span><strong>Django</strong>: 세션 프레임워크가 기본으로 세션 데이터를 데이터베이스에 저장하고, 브라우저에는 sessionid 쿠키로 세션 키만 보냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OpenID Connect</strong> — 로그인 결과로 받는 ID 토큰이 JWT 형식입니다. OAuth 2.0 액세스 토큰을 JWT로 발급하는 방법은 RFC 9068이 따로 정의합니다.</span>
+                            <span><strong>OpenID Connect</strong>: 로그인 결과로 받는 ID 토큰이 JWT 형식입니다. OAuth 2.0 액세스 토큰을 JWT로 발급하는 방법은 RFC 9068이 따로 정의합니다.</span>
                         </div>
                     </div>
 
@@ -215,19 +208,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/http}">HTTP</a> — 요청과 응답의 구조, 그리고 상태가 없다는 성질의 출발점을 봅니다.</span>
+                            <span><a th:href="@{/network/http}">HTTP</a>: 요청과 응답의 구조, 그리고 상태가 없다는 성질의 출발점을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a> — 쿠키와 토큰이 평문으로 새지 않게 하는 보안 연결을 봅니다.</span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a>: 쿠키와 토큰이 평문으로 새지 않게 하는 보안 연결을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a> — 서버가 여러 대일 때 요청이 나뉘며 세션 공유가 필요해지는 이유를 봅니다.</span>
+                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a>: 서버가 여러 대일 때 요청이 나뉘며 세션 공유가 필요해지는 이유를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a> — 세션 저장소가 키로 값을 찾는 방식과 같은 구조를 봅니다.</span>
+                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a>: 세션 저장소가 키로 값을 찾는 방식과 같은 구조를 봅니다.</span>
                         </div>
                     </div>
 
@@ -237,19 +230,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>RFC</strong> — <a href="https://www.rfc-editor.org/rfc/rfc6265" target="_blank" rel="noopener">RFC 6265 HTTP State Management Mechanism</a>, <a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">RFC 7519 JSON Web Token (JWT)</a>, <a href="https://www.rfc-editor.org/rfc/rfc8725" target="_blank" rel="noopener">RFC 8725 JSON Web Token Best Current Practices</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 HTTP Semantics</a></span>
+                            <span><strong>RFC</strong>: <a href="https://www.rfc-editor.org/rfc/rfc6265" target="_blank" rel="noopener">RFC 6265 HTTP State Management Mechanism</a>, <a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">RFC 7519 JSON Web Token (JWT)</a>, <a href="https://www.rfc-editor.org/rfc/rfc8725" target="_blank" rel="noopener">RFC 8725 JSON Web Token Best Current Practices</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 HTTP Semantics</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OWASP</strong> — <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">Session Management Cheat Sheet</a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">HTML5 Security Cheat Sheet</a></span>
+                            <span><strong>OWASP</strong>: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">Session Management Cheat Sheet</a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener">HTML5 Security Cheat Sheet</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OpenID Connect</strong> — <a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0</a></span>
+                            <span><strong>OpenID Connect</strong>: <a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구현</strong> — <a href="https://docs.spring.io/spring-boot/appendix/application-properties/index.html" target="_blank" rel="noopener">Spring Boot Common Application Properties</a>, <a href="https://pyjwt.readthedocs.io/en/stable/usage.html" target="_blank" rel="noopener">PyJWT Usage Examples</a></span>
+                            <span><strong>구현</strong>: <a href="https://docs.spring.io/spring-boot/appendix/application-properties/index.html" target="_blank" rel="noopener">Spring Boot Common Application Properties</a>, <a href="https://pyjwt.readthedocs.io/en/stable/usage.html" target="_blank" rel="noopener">PyJWT Usage Examples</a></span>
                         </div>
                     </div>
                 </div>
@@ -273,7 +266,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

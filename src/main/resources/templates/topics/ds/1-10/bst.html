@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">이진 탐색 트리</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 05</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">이진 탐색 트리</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -88,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">BST 조건</h3>
                             <p class="overview-card__desc">모든 노드 N에 대해 N의 왼쪽 서브트리에 있는 모든 값은 N보다 작고, 오른쪽 서브트리에 있는 모든 값은 N보다 큽니다. 이 조건이 재귀적으로 모든 서브트리에도 성립해야 합니다. 중복 값을 허용하지 않는 것이 일반적입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">삽입 (Insert)</h3>
                             <p class="overview-card__desc">루트부터 시작해 삽입 값과 현재 노드를 비교합니다. 작으면 왼쪽, 크면 오른쪽으로 이동하며, null을 만나는 위치에 새 노드를 추가합니다. 비교는 트리 높이만큼만 수행하므로 키가 고르게 들어오는 평균적인 경우 O(log n)입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">탐색 (Search)</h3>
                             <p class="overview-card__desc">삽입과 동일한 경로로 타깃 값을 찾습니다. 현재 노드보다 작으면 왼쪽, 크면 오른쪽으로 이동합니다. 값을 찾거나 null에 도달하면 종료합니다. 이진 탐색과 동일한 원리로 평균 O(log n)입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">삭제 3케이스</h3>
                             <p class="overview-card__desc">① 리프 노드: 단순 제거. ② 자식이 1개: 삭제 노드의 부모와 자식을 직접 연결. ③ 자식이 2개: 중위 후계자(Inorder Successor — 오른쪽 서브트리의 최솟값)로 삭제 노드의 값을 대체한 뒤 후계자를 삭제합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">불균형과 편향 트리</h3>
                             <p class="overview-card__desc">정렬된 순서(1→2→3→…)로 삽입하면 모든 노드가 한쪽 방향으로만 추가되어 연결 리스트와 같은 편향 트리(Skewed Tree)가 됩니다. 이 경우 높이가 n이 되어 탐색이 O(n)으로 저하됩니다. 이를 해결하기 위해 AVL 트리, Red-Black 트리 같은 자가 균형 BST가 사용됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">중위 순회와 정렬</h3>
                             <p class="overview-card__desc">BST를 중위 순회(Left → Root → Right)하면 저장된 값이 오름차순으로 정렬되어 나옵니다. 이 성질을 이용해 BST는 정렬된 데이터의 동적 유지, 범위 탐색(특정 범위의 모든 값 조회)에 활용됩니다.</p>
                         </div>
@@ -122,23 +115,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간복잡도</strong> — 평균 O(log n) 탐색·삽입·삭제. 균형 잡힌 트리에서는 높이 h = log n이므로 각 연산이 O(log n)입니다. 최악(편향 트리)은 O(n). Java의 TreeMap은 내부적으로 Red-Black Tree를 사용하고 문서가 log(n) 시간을 보장한다고 설명합니다.</span>
+                            <span><strong>시간복잡도</strong>: 평균 O(log n) 탐색·삽입·삭제. 균형 잡힌 트리에서는 높이 h = log n이므로 각 연산이 O(log n)입니다. 최악(편향 트리)은 O(n). Java의 TreeMap은 내부적으로 Red-Black Tree를 사용하고 문서가 log(n) 시간을 보장한다고 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BST vs 해시 테이블</strong> — 해시 테이블은 평균 O(1) 탐색이지만 순서를 보장하지 않습니다. BST는 O(log n)이지만 중위 순회로 정렬된 순서 접근, 범위 탐색, 최솟값/최댓값 조회가 가능합니다. 순서가 필요하면 BST, 빠른 단순 탐색만 필요하면 해시 테이블이 적합합니다.</span>
+                            <span><strong>BST vs 해시 테이블</strong>: 해시 테이블은 평균 O(1) 탐색이지만 순서를 보장하지 않습니다. BST는 O(log n)이지만 중위 순회로 정렬된 순서 접근, 범위 탐색, 최솟값/최댓값 조회가 가능합니다. 순서가 필요하면 BST, 빠른 단순 탐색만 필요하면 해시 테이블이 적합합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자가 균형 BST</strong> — AVL 트리는 모든 노드에서 왼쪽/오른쪽 서브트리 높이 차이가 1 이하로 엄격하게 균형을 유지합니다. Red-Black 트리는 색 규칙으로 높이를 2log(n+1) 이하로 제한합니다. Java TreeMap/TreeSet과, libstdc++ 같은 대표적인 C++ 구현의 std::set/std::map이 보통 Red-Black Tree를 사용합니다(C++ 표준이 구조를 정한 것은 아닙니다).</span>
+                            <span><strong>자가 균형 BST</strong>: AVL 트리는 모든 노드에서 왼쪽/오른쪽 서브트리 높이 차이가 1 이하로 엄격하게 균형을 유지합니다. Red-Black 트리는 색 규칙으로 높이를 2log(n+1) 이하로 제한합니다. Java TreeMap/TreeSet과, libstdc++ 같은 대표적인 C++ 구현의 std::set/std::map이 보통 Red-Black Tree를 사용합니다(C++ 표준이 구조를 정한 것은 아닙니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>언제 BST를 쓰나</strong> — 정렬 순서 유지가 필요하면서도 삽입·삭제가 빈번한 경우. 범위 탐색(예: 100~200 사이의 모든 키), 전임자/후임자 조회가 필요한 경우. Java의 TreeMap/TreeSet, C++의 std::map/std::set이 대표적인 정렬 컬렉션이고 주로 BST로 구현됩니다.</span>
+                            <span><strong>언제 BST를 쓰나</strong>: 정렬 순서 유지가 필요하면서도 삽입·삭제가 빈번한 경우. 범위 탐색(예: 100~200 사이의 모든 키), 전임자/후임자 조회가 필요한 경우. Java의 TreeMap/TreeSet, C++의 std::map/std::set이 대표적인 정렬 컬렉션이고 주로 BST로 구현됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 왼쪽 &lt; 부모 &lt; 오른쪽 규칙과 탐색에서 비교마다 절반을 버리는 것<br>② 삽입이 탐색으로 빈 자리를 찾아 잎으로 붙는 것<br>③ 정렬된 순서로 넣으면 트리가 한 줄이 되어 O(n) 이 되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 왼쪽 &lt; 부모 &lt; 오른쪽 규칙과 탐색에서 비교마다 절반을 버리는 것<br>② 삽입이 탐색으로 빈 자리를 찾아 잎으로 붙는 것<br>③ 정렬된 순서로 넣으면 트리가 한 줄이 되어 O(n) 이 되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -152,15 +145,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>균형이 잡혔을 때</strong> — 키가 1,000,000개일 때 이상적으로 균형 잡힌 BST의 높이(간선 기준)는 약 19이고 비교는 최대 20번 안팎입니다.</span>
+                            <span><strong>균형이 잡혔을 때</strong>: 키가 1,000,000개일 때 이상적으로 균형 잡힌 BST의 높이(간선 기준)는 약 19이고 비교는 최대 20번 안팎입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>편향되었을 때</strong> — 같은 키를 1, 2, 3, … 순서로 넣으면 한쪽으로만 이어져 높이가 999,999가 되고, 마지막 키를 찾는 데 1,000,000번 비교합니다. 이렇게 n개를 모두 넣는 비용의 합은 1 + 2 + … + n = n(n + 1) / 2로 10⁶개일 때 약 5×10¹¹입니다.</span>
+                            <span><strong>편향되었을 때</strong>: 같은 키를 1, 2, 3, … 순서로 넣으면 한쪽으로만 이어져 높이가 999,999가 되고, 마지막 키를 찾는 데 1,000,000번 비교합니다. 이렇게 n개를 모두 넣는 비용의 합은 1 + 2 + … + n = n(n + 1) / 2로 10⁶개일 때 약 5×10¹¹입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Red-Black 트리의 높이 상한</strong> — 노드가 n개이면 높이가 2 log₂(n + 1) 이하입니다. n = 10⁶이면 최대 약 40입니다.</span>
+                            <span><strong>Red-Black 트리의 높이 상한</strong>: 노드가 n개이면 높이가 2 log₂(n + 1) 이하입니다. n = 10⁶이면 최대 약 40입니다.</span>
                         </div>
                     </div>
 
@@ -168,19 +161,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>BST는 항상 O(log n)이다</strong> — 높이에 비례하므로 균형이 깨지면 O(n)입니다. 정렬된 순서로 넣으면 연결 리스트처럼 됩니다. 평균 O(log n)은 키가 무작위로 들어올 때 이야기입니다.</span>
+                            <span><strong>BST는 항상 O(log n)이다</strong>: 높이에 비례하므로 균형이 깨지면 O(n)입니다. 정렬된 순서로 넣으면 연결 리스트처럼 됩니다. 평균 O(log n)은 키가 무작위로 들어올 때 이야기입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>각 노드를 자식과만 비교하면 BST인지 알 수 있다</strong> — 왼쪽 서브트리의 모든 값이 현재 노드보다 작아야 합니다. 자식과만 비교하면 손자 이하에서 위반된 경우를 놓칩니다. 검증할 때는 허용 범위(최솟값과 최댓값)를 내려보내야 합니다.</span>
+                            <span><strong>각 노드를 자식과만 비교하면 BST인지 알 수 있다</strong>: 왼쪽 서브트리의 모든 값이 현재 노드보다 작아야 합니다. 자식과만 비교하면 손자 이하에서 위반된 경우를 놓칩니다. 검증할 때는 허용 범위(최솟값과 최댓값)를 내려보내야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>삭제 때는 후계자만 쓸 수 있다</strong> — 자식이 둘이면 오른쪽 서브트리의 최솟값(중위 후계자)이나 왼쪽 서브트리의 최댓값(중위 전임자) 둘 중 하나로 대체할 수 있습니다.</span>
+                            <span><strong>삭제 때는 후계자만 쓸 수 있다</strong>: 자식이 둘이면 오른쪽 서브트리의 최솟값(중위 후계자)이나 왼쪽 서브트리의 최댓값(중위 전임자) 둘 중 하나로 대체할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>C++ std::map은 해시 테이블이다</strong> — std::map과 std::set은 정렬된 컨테이너이고, 해시 기반 컨테이너는 std::unordered_map과 std::unordered_set입니다.</span>
+                            <span><strong>C++ std::map은 해시 테이블이다</strong>: std::map과 std::set은 정렬된 컨테이너이고, 해시 기반 컨테이너는 std::unordered_map과 std::unordered_set입니다.</span>
                         </div>
                     </div>
 
@@ -190,15 +183,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java</strong> — <code>TreeMap</code> 문서는 Red-Black 트리 기반의 NavigableMap 구현이며 containsKey, get, put, remove에 log(n) 시간을 보장한다고 설명합니다.</span>
+                            <span><strong>Java</strong>: <code>TreeMap</code> 문서는 Red-Black 트리 기반의 NavigableMap 구현이며 containsKey, get, put, remove에 log(n) 시간을 보장한다고 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>C++</strong> — 표준은 std::map의 주요 연산을 로그 시간으로 요구하고, libstdc++ 같은 대표적인 구현은 보통 Red-Black 트리를 씁니다(표준이 구조를 정한 것은 아닙니다).</span>
+                            <span><strong>C++</strong>: 표준은 std::map의 주요 연산을 로그 시간으로 요구하고, libstdc++ 같은 대표적인 구현은 보통 Red-Black 트리를 씁니다(표준이 구조를 정한 것은 아닙니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Linux 커널</strong> — 커널 문서는 Red-Black 트리(rbtree)를 정렬 가능한 키/값 쌍을 저장하는 자체 균형 이진 탐색 트리로 설명하며 커널 곳곳에서 쓰인다고 합니다. 스케줄러 문서는 CFS가 실행 시각 순의 rbtree로 작업의 타임라인을 만든다고 설명하는데, 최근 커널은 EEVDF로 전환 중이라고 덧붙입니다. <a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> 토픽에서 스케줄링을 봅니다.</span>
+                            <span><strong>Linux 커널</strong>: 커널 문서는 Red-Black 트리(rbtree)를 정렬 가능한 키/값 쌍을 저장하는 자체 균형 이진 탐색 트리로 설명하며 커널 곳곳에서 쓰인다고 합니다. 스케줄러 문서는 CFS가 실행 시각 순의 rbtree로 작업의 타임라인을 만든다고 설명하는데, 최근 커널은 EEVDF로 전환 중이라고 덧붙입니다. <a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> 토픽에서 스케줄링을 봅니다.</span>
                         </div>
                     </div>
 
@@ -206,23 +199,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/tree}">트리</a> — 이진 트리와 순회를 먼저 봅니다.</span>
+                            <span><a th:href="@{/ds/tree}">트리</a>: 이진 트리와 순회를 먼저 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a> — 순서가 없는 대신 평균 O(1)인 대안을 봅니다.</span>
+                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a>: 순서가 없는 대신 평균 O(1)인 대안을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/heap}">힙</a> — 트리 기반이지만 규칙이 다른 구조를 비교합니다.</span>
+                            <span><a th:href="@{/ds/heap}">힙</a>: 트리 기반이지만 규칙이 다른 구조를 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a> — BST 탐색의 바탕 원리를 봅니다.</span>
+                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a>: BST 탐색의 바탕 원리를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/index}">인덱스</a> — 디스크 기반 균형 트리인 B-Tree 인덱스를 봅니다.</span>
+                            <span><a th:href="@{/db/index}">인덱스</a>: 디스크 기반 균형 트리인 B-Tree 인덱스를 봅니다.</span>
                         </div>
                     </div>
 
@@ -232,23 +225,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java TreeMap</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener">TreeMap — Java SE 21 API</a></span>
+                            <span><strong>Java TreeMap</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener">TreeMap — Java SE 21 API</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Linux rbtree</strong> — <a href="https://docs.kernel.org/core-api/rbtree.html" target="_blank" rel="noopener">Red-black Trees (rbtree) in Linux — The Linux Kernel documentation</a></span>
+                            <span><strong>Linux rbtree</strong>: <a href="https://docs.kernel.org/core-api/rbtree.html" target="_blank" rel="noopener">Red-black Trees (rbtree) in Linux — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Linux CFS</strong> — <a href="https://docs.kernel.org/scheduler/sched-design-CFS.html" target="_blank" rel="noopener">CFS Scheduler — The Linux Kernel documentation</a></span>
+                            <span><strong>Linux CFS</strong>: <a href="https://docs.kernel.org/scheduler/sched-design-CFS.html" target="_blank" rel="noopener">CFS Scheduler — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>C++ std::map</strong> — <a href="https://en.cppreference.com/w/cpp/container/map" target="_blank" rel="noopener">std::map — cppreference.com</a></span>
+                            <span><strong>C++ std::map</strong>: <a href="https://en.cppreference.com/w/cpp/container/map" target="_blank" rel="noopener">std::map — cppreference.com</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, "Binary Search Trees", "Red-Black Trees" 장</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms" 4판, "Binary Search Trees", "Red-Black Trees" 장</span>
                         </div>
                     </div>
                 </div>
@@ -272,7 +265,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

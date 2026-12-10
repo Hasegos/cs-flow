@@ -8,39 +8,6 @@
   overflow: hidden;
 }
 
-/* === 배경 그리드 === */
-.subject-hero__bg-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--color-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
-  background-size: 60px 60px;
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.subject-hero__bg-grid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 80% at 50% 100%, transparent 40%, var(--color-bg) 100%);
-}
-
-/* === 과목 색상 글로우 === */
-.subject-hero__glow {
-  position: absolute;
-  top: -80px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 300px;
-  background: radial-gradient(ellipse at center, var(--subject-accent, var(--color-purple)) 0%, transparent 70%);
-  opacity: 0.08;
-  pointer-events: none;
-  filter: blur(40px);
-}
-
 /* === 히어로 콘텐츠 === */
 .subject-hero__inner {
   position: relative;
@@ -91,15 +58,6 @@
   margin-bottom: 0.75rem;
 }
 
-.subject-hero__slug {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--subject-accent, var(--color-purple));
-  opacity: 0.9;
-}
-
 /* === 과목명 === */
 .subject-hero__title {
   font-size: clamp(2rem, 4vw, 3rem);
@@ -113,7 +71,6 @@
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--color-text-muted);
-  letter-spacing: 0.05em;
 }
 
 .subject-hero__count span {
@@ -141,7 +98,6 @@
 .topic-list__sort-btn {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -243,7 +199,6 @@
 .topic-card__tag {
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  letter-spacing: 0.05em;
   color: var(--color-text-muted);
   background: var(--color-bg);
   border: 1px solid var(--color-border);
@@ -261,7 +216,6 @@
 .topic-card__stat {
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  letter-spacing: 0.02em;
   color: var(--color-text-sub);
 }
 
@@ -312,7 +266,7 @@
 .topic-empty__sub {
   font-size: 0.875rem;
   color: var(--color-text-muted);
-  font-weight: 300;
+  font-weight: 400;
   margin-bottom: 1.25rem;
 }
 
@@ -375,7 +329,6 @@
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--color-text-muted);
-  letter-spacing: 0.05em;
   user-select: none;
 }
 
@@ -436,7 +389,6 @@
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  letter-spacing: 0.04em;
   color: var(--subject-accent, var(--color-purple));
   background: transparent;
   border: 1px solid var(--subject-accent, var(--color-purple));
@@ -482,6 +434,34 @@
   color: var(--subject-accent, var(--color-purple));
 }
 
+/* 토픽이 하나뿐인 태그는 접어 둔다. 고른 태그는 접지 않는다 */
+.topic-filter__tags:not(:has(.topic-filter__more-input:checked)) .topic-filter__tag--rare:not(.is-active) {
+  display: none;
+}
+
+.topic-filter__tags:not(:has(.topic-filter__tag--rare)) .topic-filter__more {
+  display: none;
+}
+
+.topic-filter__more {
+  position: relative;
+  cursor: pointer;
+}
+
+.topic-filter__more-input {
+  position: absolute;
+  opacity: 0;
+}
+
+.topic-filter__more:has(:checked) .topic-filter__more-open,
+.topic-filter__more:not(:has(:checked)) .topic-filter__more-close {
+  display: none;
+}
+
+.topic-filter__more:focus-within {
+  border-color: var(--subject-accent, var(--color-purple));
+}
+
 .topic-filter__tag-count {
   font-size: 0.65rem;
   opacity: 0.6;
@@ -514,14 +494,12 @@
 .topic-card__subject {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.06em;
   color: var(--subject-accent, var(--color-purple));
   margin-bottom: 0.25rem;
 }
 
 .topic-card__number--slug {
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
   min-width: 56px;
 }
 

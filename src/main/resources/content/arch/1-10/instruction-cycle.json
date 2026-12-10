@@ -5,7 +5,7 @@
   "templateName": "instruction-cycle",
   "metaDescription": "명령어 사이클은 CPU가 명령어 하나를 처리하려고 반복하는 인출(Fetch) · 해독(Decode) · 실행(Execute) 단계입니다. PC · IR · MAR · MDR 레지스터가 각 단계에서 하는 일을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 3,
   "seq": 3,
   "tags": [

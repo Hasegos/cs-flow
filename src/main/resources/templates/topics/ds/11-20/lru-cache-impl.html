@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">LRU 캐시 구현</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 16</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">LRU 캐시 구현</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -90,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">LRU 정책</h3>
                             <p class="overview-card__desc">용량이 가득 찼을 때 가장 오래 사용되지 않은 항목을 제거합니다. 기준은 삽입 순서가 아니라 마지막으로 사용한 시점입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">해시맵</h3>
                             <p class="overview-card__desc">키에서 리스트 노드로 가는 길을 만들어, 항목을 찾는 데 리스트를 훑지 않아도 되게 합니다. 평균 O(1)로 조회합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">이중 연결 리스트</h3>
                             <p class="overview-card__desc">앞쪽이 가장 최근, 뒤쪽이 가장 오래된 항목인 순서를 유지합니다. 노드가 앞뒤 포인터를 모두 가져 중간 노드도 O(1)에 떼어 낼 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">조회 = 맨 앞으로 이동</h3>
                             <p class="overview-card__desc">get으로 항목을 쓰면 그 노드를 떼어 리스트 맨 앞으로 옮깁니다. 값을 갱신하는 put도 사용으로 보고 같은 방식으로 처리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">용량 초과 시 맨 뒤 제거</h3>
                             <p class="overview-card__desc">새 키를 넣을 때 가득 차 있으면 리스트 맨 뒤 노드를 제거하고 해시맵에서도 그 키를 지웁니다. 둘 중 하나만 지우면 불일치가 생깁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">더미 노드</h3>
                             <p class="overview-card__desc">값이 없는 head와 tail 노드를 양 끝에 두면, 리스트가 비었거나 노드가 하나일 때의 예외 처리 없이 같은 코드로 삽입과 삭제를 합니다.</p>
                         </div>
@@ -124,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>get과 put이 모두 평균 O(1)입니다</strong> — 해시맵 조회, 리스트에서 노드 떼기, 맨 앞 삽입, 맨 뒤 제거가 각각 O(1)이기 때문입니다. 해시 충돌이 심하면 해시맵 쪽이 느려질 수 있어 "평균"입니다.</span>
+                            <span><strong>get과 put이 모두 평균 O(1)입니다</strong>: 해시맵 조회, 리스트에서 노드 떼기, 맨 앞 삽입, 맨 뒤 제거가 각각 O(1)이기 때문입니다. 해시 충돌이 심하면 해시맵 쪽이 느려질 수 있어 "평균"입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>단일 구조로는 O(1)이 안 됩니다</strong> — 배열이나 단일 연결 리스트만으로는 찾기나 순서 변경 중 하나가 O(n)입니다. 일반적인 해시맵은 사용 순서를 알지 못하고 리스트는 찾기가 느려서 둘을 합칩니다.</span>
+                            <span><strong>단일 구조로는 O(1)이 안 됩니다</strong>: 배열이나 단일 연결 리스트만으로는 찾기나 순서 변경 중 하나가 O(n)입니다. 일반적인 해시맵은 사용 순서를 알지 못하고 리스트는 찾기가 느려서 둘을 합칩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공간은 O(용량)입니다</strong> — 항목마다 노드 하나와 해시맵 항목 하나만 가지며, 용량을 넘기지 않으므로 메모리가 일정하게 유지됩니다.</span>
+                            <span><strong>공간은 O(용량)입니다</strong>: 항목마다 노드 하나와 해시맵 항목 하나만 가지며, 용량을 넘기지 않으므로 메모리가 일정하게 유지됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>FIFO와 다릅니다</strong> — FIFO는 먼저 들어온 항목을 버리지만 LRU는 오래 쓰지 않은 항목을 버립니다. 자주 조회되는 오래된 항목은 LRU에서 살아남습니다.</span>
+                            <span><strong>FIFO와 다릅니다</strong>: FIFO는 먼저 들어온 항목을 버리지만 LRU는 오래 쓰지 않은 항목을 버립니다. 자주 조회되는 오래된 항목은 LRU에서 살아남습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 해시맵과 이중 연결 리스트의 역할을 구분한다<br>② 읽은 항목이 MRU 쪽으로 이동하는 것을 본다<br>③ MRU와 LRU의 위치를 읽는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 해시맵과 이중 연결 리스트의 역할을 구분한다<br>② 읽은 항목이 MRU 쪽으로 이동하는 것을 본다<br>③ MRU와 LRU의 위치를 읽는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -153,19 +146,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>조회</strong> — 용량 3인 캐시에 키 1, 2, 3을 넣으면 리스트는 3, 2, 1 순서입니다. get(1)을 하면 노드 1이 맨 앞으로 이동해 순서가 1, 3, 2가 됩니다. 노드 하나를 떼어 붙이는 일이라 항목 수와 무관하게 O(1)입니다.</span>
+                            <span><strong>조회</strong>: 용량 3인 캐시에 키 1, 2, 3을 넣으면 리스트는 3, 2, 1 순서입니다. get(1)을 하면 노드 1이 맨 앞으로 이동해 순서가 1, 3, 2가 됩니다. 노드 하나를 떼어 붙이는 일이라 항목 수와 무관하게 O(1)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>제거</strong> — 그 상태에서 put(4, D)를 하면 맨 뒤인 키 2가 제거되고 순서가 4, 1, 3이 됩니다. 삽입 순서(FIFO)였다면 먼저 들어온 키 1이 제거됐을 것입니다.</span>
+                            <span><strong>제거</strong>: 그 상태에서 put(4, D)를 하면 맨 뒤인 키 2가 제거되고 순서가 4, 1, 3이 됩니다. 삽입 순서(FIFO)였다면 먼저 들어온 키 1이 제거됐을 것입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이썬 확인</strong> — maxsize=2인 lru_cache로 sq(1), sq(2), sq(1), sq(3)을 호출하면 적중 1번, 미스 3번이고 항목은 2개만 남습니다.</span>
+                            <span><strong>파이썬 확인</strong>: maxsize=2인 lru_cache로 sq(1), sq(2), sq(1), sq(3)을 호출하면 적중 1번, 미스 3번이고 항목은 2개만 남습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자바 확인</strong> — 접근 순서 LinkedHashMap에 용량 3으로 1, 2, 3을 넣고 1을 조회한 뒤 4를 넣으면 키 순서가 3, 1, 4이고 2는 사라집니다.</span>
+                            <span><strong>자바 확인</strong>: 접근 순서 LinkedHashMap에 용량 3으로 1, 2, 3을 넣고 1을 조회한 뒤 4를 넣으면 키 순서가 3, 1, 4이고 2는 사라집니다.</span>
                         </div>
                     </div>
 
@@ -173,19 +166,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>조회만 하면 순서가 안 바뀐다</strong> — LRU에서는 조회도 사용입니다. get할 때 노드를 맨 앞으로 옮기지 않으면 자주 조회되는 항목이 먼저 제거되는 버그가 생깁니다.</span>
+                            <span><strong>조회만 하면 순서가 안 바뀐다</strong>: LRU에서는 조회도 사용입니다. get할 때 노드를 맨 앞으로 옮기지 않으면 자주 조회되는 항목이 먼저 제거되는 버그가 생깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>해시맵만으로 충분하다</strong> — 해시맵은 가장 오래된 항목이 무엇인지 모릅니다. 순서를 유지하는 이중 연결 리스트가 있어야 제거 대상을 O(1)에 찾습니다.</span>
+                            <span><strong>해시맵만으로 충분하다</strong>: 해시맵은 가장 오래된 항목이 무엇인지 모릅니다. 순서를 유지하는 이중 연결 리스트가 있어야 제거 대상을 O(1)에 찾습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>단일 연결 리스트로도 된다</strong> — 해시맵으로 중간 노드를 찾아도 단일 연결 리스트는 이전 노드를 몰라서 떼어 내려면 앞에서부터 찾아야 합니다. 이전 노드를 따로 기록하는 우회도 있지만, 이전 포인터가 있는 이중 연결 리스트가 가장 단순합니다.</span>
+                            <span><strong>단일 연결 리스트로도 된다</strong>: 해시맵으로 중간 노드를 찾아도 단일 연결 리스트는 이전 노드를 몰라서 떼어 내려면 앞에서부터 찾아야 합니다. 이전 노드를 따로 기록하는 우회도 있지만, 이전 포인터가 있는 이중 연결 리스트가 가장 단순합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>LRU가 항상 최적이다</strong> — 한 번 훑고 지나가는 대량 스캔 같은 접근 패턴에서는 오히려 쓸모 있는 항목을 밀어낼 수 있습니다. 그래서 실제 시스템은 LRU를 변형하거나 근사해서 씁니다.</span>
+                            <span><strong>LRU가 항상 최적이다</strong>: 한 번 훑고 지나가는 대량 스캔 같은 접근 패턴에서는 오히려 쓸모 있는 항목을 밀어낼 수 있습니다. 그래서 실제 시스템은 LRU를 변형하거나 근사해서 씁니다.</span>
                         </div>
                     </div>
 
@@ -195,19 +188,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>운영체제 페이지 교체</strong> — 메모리가 부족할 때 쫓아낼 페이지를 고르는 정책으로 LRU와 그 근사가 쓰입니다. 하드웨어가 페이지 접근 때 켜 주는 접근 비트(참조 비트)를 이용해 LRU를 근사하는 방식(예: 클럭 알고리즘)을 많은 시스템이 씁니다.</span>
+                            <span><strong>운영체제 페이지 교체</strong>: 메모리가 부족할 때 쫓아낼 페이지를 고르는 정책으로 LRU와 그 근사가 쓰입니다. 하드웨어가 페이지 접근 때 켜 주는 접근 비트(참조 비트)를 이용해 LRU를 근사하는 방식(예: 클럭 알고리즘)을 많은 시스템이 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Redis</strong> — maxmemory 정책에 allkeys-lru, volatile-lru가 있으며, 정확한 LRU 대신 표본을 뽑아 근사하는 방식으로 구현됩니다.</span>
+                            <span><strong>Redis</strong>: maxmemory 정책에 allkeys-lru, volatile-lru가 있으며, 정확한 LRU 대신 표본을 뽑아 근사하는 방식으로 구현됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이터베이스 버퍼 풀</strong> — MySQL InnoDB의 버퍼 풀은 LRU 리스트를 변형해 쓰며, 한 번 읽고 마는 스캔이 캐시를 덜 밀어내도록 새 페이지를 리스트 중간 지점에 삽입합니다.</span>
+                            <span><strong>데이터베이스 버퍼 풀</strong>: MySQL InnoDB의 버퍼 풀은 LRU 리스트를 변형해 쓰며, 한 번 읽고 마는 스캔이 캐시를 덜 밀어내도록 새 페이지를 리스트 중간 지점에 삽입합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>언어 표준 라이브러리</strong> — 파이썬의 functools.lru_cache, 자바의 LinkedHashMap 접근 순서 모드가 LRU를 쉽게 쓰게 해 줍니다.</span>
+                            <span><strong>언어 표준 라이브러리</strong>: 파이썬의 functools.lru_cache, 자바의 LinkedHashMap 접근 순서 모드가 LRU를 쉽게 쓰게 해 줍니다.</span>
                         </div>
                     </div>
 
@@ -215,19 +208,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a> — LRU가 키 조회에 쓰는 해시맵의 원리를 봅니다.</span>
+                            <span><a th:href="@{/ds/hash-table}">해시 테이블</a>: LRU가 키 조회에 쓰는 해시맵의 원리를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/array-linkedlist}">배열과 연결 리스트</a> — 이중 연결 리스트의 삽입과 삭제를 봅니다.</span>
+                            <span><a th:href="@{/ds/array-linkedlist}">배열과 연결 리스트</a>: 이중 연결 리스트의 삽입과 삭제를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a> — LRU가 페이지 교체 정책으로 쓰이는 곳을 봅니다.</span>
+                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a>: LRU가 페이지 교체 정책으로 쓰이는 곳을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — 시간 지역성과 캐시 교체를 하드웨어 관점에서 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: 시간 지역성과 캐시 교체를 하드웨어 관점에서 봅니다.</span>
                         </div>
                     </div>
 
@@ -237,23 +230,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Belady, L. A., "A study of replacement algorithms for a virtual-storage computer", IBM Systems Journal 5(2), 1966</span>
+                            <span><strong>논문</strong>: Belady, L. A., "A study of replacement algorithms for a virtual-storage computer", IBM Systems Journal 5(2), 1966</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://redis.io/docs/latest/develop/reference/eviction/" target="_blank" rel="noopener">Redis Key eviction</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://redis.io/docs/latest/develop/reference/eviction/" target="_blank" rel="noopener">Redis Key eviction</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html" target="_blank" rel="noopener">MySQL InnoDB Buffer Pool</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html" target="_blank" rel="noopener">MySQL InnoDB Buffer Pool</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.python.org/3/library/functools.html#functools.lru_cache" target="_blank" rel="noopener">Python functools.lru_cache</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.python.org/3/library/functools.html#functools.lru_cache" target="_blank" rel="noopener">Python functools.lru_cache</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html" target="_blank" rel="noopener">Java LinkedHashMap</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html" target="_blank" rel="noopener">Java LinkedHashMap</a></span>
                         </div>
                     </div>
                 </div>
@@ -277,7 +270,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

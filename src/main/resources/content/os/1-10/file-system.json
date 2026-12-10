@@ -5,7 +5,7 @@
   "templateName": "file-system",
   "metaDescription": "파일 시스템은 데이터를 파일 단위로 저장하고 디렉토리로 계층 구조를 만들어 관리하는 OS의 핵심 기능입니다. 디렉토리 구조, inode, FAT, 파일 할당 방식(연속·연결·인덱스)을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 8,
   "seq": 18,
   "tags": [

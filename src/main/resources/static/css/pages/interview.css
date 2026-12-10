@@ -346,8 +346,8 @@
 }
 
 .interview-legend__item--review::before {
-  background: var(--color-teal-dim);
-  border-color: var(--color-teal);
+  background: var(--color-surface-2);
+  border-color: var(--color-text-muted);
 }
 
 .interview-legend__item--mock::before {
@@ -413,8 +413,8 @@
 }
 
 .interview-day--review {
-  background: var(--color-teal-dim);
-  border-color: var(--color-teal);
+  background: var(--color-surface-2);
+  border-color: var(--color-text-muted);
 }
 
 .interview-day--mock,
@@ -461,4 +461,11 @@
   .interview-actions--end .interview-btn {
     flex: 1 1 100%;
   }
+}
+
+/* 설명이 한글 문장이라 숫자용 글꼴을 쓰지 않는다 */
+.subject-hero__count {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  letter-spacing: 0;
 }

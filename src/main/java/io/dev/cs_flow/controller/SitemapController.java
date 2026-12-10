@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import java.nio.charset.StandardCharsets;
 
 /**
- * 사이트맵 · llms.txt 요청을 처리하는 컨트롤러.
+ * 사이트맵 · RSS · llms.txt 요청을 처리하는 컨트롤러.
  * <p>
- * Google Search Console 등 검색 엔진에 제출할 sitemap.xml과 AI 검색 · 답변 엔진용 llms.txt를 동적으로 생성한다.
+ * 검색 엔진에 제출할 sitemap.xml · rss.xml 과 AI 검색 · 답변 엔진용 llms.txt 를 동적으로 생성한다.
  * 본문은 {@link SitemapService}가 만들고 컨트롤러는 응답만 맡는다.
  * </p>
  */
@@ -32,6 +32,18 @@ public class SitemapController {
     @ResponseBody
     public String sitemap() {
         return sitemapService.buildXml();
+    }
+
+    /**
+     * rss.xml 을 생성하여 반환한다.
+     *
+     * @return RSS 2.0 응답
+     */
+    @GetMapping("/rss.xml")
+    public ResponseEntity<String> rss() {
+        return ResponseEntity.ok()
+                .contentType(new MediaType(MediaType.APPLICATION_RSS_XML, StandardCharsets.UTF_8))
+                .body(sitemapService.buildRss());
     }
 
     /**

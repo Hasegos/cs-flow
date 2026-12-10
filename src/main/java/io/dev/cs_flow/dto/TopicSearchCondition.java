@@ -10,7 +10,7 @@ import java.nio.charset.StandardCharsets;
  * 따라서 이 record를 받는 쪽은 이미 정리된 값만 다룬다.
  * </p>
  *
- * @param query 제목·태그 검색어, 없으면 null
+ * @param query 제목·태그·영문 이름 검색어, 없으면 null
  * @param tag   태그 필터, 없으면 null
  */
 public record TopicSearchCondition(String query, String tag) {

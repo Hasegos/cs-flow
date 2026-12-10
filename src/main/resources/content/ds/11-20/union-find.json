@@ -5,9 +5,10 @@
   "templateName": "union-find",
   "metaDescription": "Union-Find(서로소 집합)는 \"두 원소가 같은 그룹인가\"를 답하고 두 그룹을 합치는 연산을 빠르게 처리하는 자료구조입니다. find · union 연산과 경로 압축 · 랭크 최적화를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 14,
   "seq": 94,
+  "searchTerms": ["유니온 파인드", "서로소 집합"],
   "tags": [
     "Union-Find",
     "그래프",

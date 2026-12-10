@@ -25,11 +25,12 @@ OUT = Path(ARGS[0] if ARGS else "src/main/resources/static/img/og")
 FONT_DIR = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
 
 W, H = 1200, 630
-BG = (20, 16, 12)
-TEXT = (242, 233, 219)
-SUB = (184, 168, 144)
-LINE = (92, 74, 50)
+BG = (15, 18, 16)
+TEXT = (232, 237, 233)
+SUB = (169, 179, 170)
+LINE = (58, 70, 61)
 GREEN = (111, 200, 127)
+LOGO = Path(__file__).resolve().parents[1] / "src/main/resources/static/img/csflow_icon.png"
 SUBJECTS = ("arch", "os", "network", "ds", "algo", "db", "robot")
 TABS = ("큰 그림", "작동 원리", "퀴즈")
 CATEGORIES = {"algorithm": "알고리즘", "network": "네트워크", "web": "웹", "ros2": "ROS 2", "spring": "Spring Boot",
@@ -134,8 +135,9 @@ def render(kind: str, label: str, title: str, accent: tuple[int, int, int], mess
     img = background(accent)
     draw = ImageDraw.Draw(img)
 
-    draw.ellipse((64, 62, 90, 88), fill=accent)
-    draw.text((104, 52), "CS Flow", font=font("malgunbd.ttf", 38), fill=TEXT)
+    logo = Image.open(LOGO).convert("RGBA").resize((72, 72), Image.Resampling.LANCZOS)
+    img.paste(logo, (56, 41), logo)
+    draw.text((140, 52), "CS Flow", font=font("malgunbd.ttf", 38), fill=TEXT)
     label_font = font("malgunbd.ttf", 28)
     label_w = int(draw.textlength(label, font=label_font)) + 36
     chip(draw, (W - 64 - label_w, 50), label, label_font, accent, True)
@@ -161,7 +163,7 @@ def render(kind: str, label: str, title: str, accent: tuple[int, int, int], mess
         msg_lines = wrap(draw, message, mono, W - 128 - 56, 2)
         top = max(y + 14, 380)
         height = 40 + 42 * len(msg_lines)
-        draw.rounded_rectangle((64, top, W - 64, top + height), radius=16, fill=(30, 24, 19), outline=LINE, width=2)
+        draw.rounded_rectangle((64, top, W - 64, top + height), radius=16, fill=(23, 27, 24), outline=LINE, width=2)
         for i, line in enumerate(msg_lines):
             draw.text((92, top + 22 + 42 * i), line, font=mono, fill=(240, 170, 100))
 
@@ -260,7 +262,7 @@ def main() -> int:
             title = first(r'<h1 class="topic-hero__title">(.*?)</h1>', page)
             if is_error:
                 message = first(r'<pre class="errdict__message">(.*?)</pre>', page).splitlines()[0]
-                category = first(r'topic-hero__slug">errors · ([^<]*)', page)
+                category = first(r'topic-hero__slug">에러 사전 · ([^<]*)', page)
                 img = render("error", "에러 사전 · " + CATEGORIES.get(category, category), title, GREEN, message)
             else:
                 img = render("topic", names[group], title, accents[group])

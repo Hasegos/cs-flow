@@ -10,7 +10,7 @@
   max-width: 640px;
   margin-bottom: 1rem;
   font-size: 0.95rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--color-text-sub);
 }
@@ -18,7 +18,7 @@
 /* === .errdict-card__message — 목록 카드의 에러 메시지 한 줄 === */
 .errdict-card__message {
   margin: 0.4rem 0 0.6rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.8rem;
   line-height: 1.5;
   color: var(--color-text-muted);
@@ -38,7 +38,6 @@
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
 }
 
 .errdict-badge--ok {
@@ -76,7 +75,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.82rem;
   line-height: 1.8;
   color: var(--color-text-sub);
@@ -87,7 +86,7 @@
 /* === .errdict__text — 원인 · 해결 · 재현 본문 === */
 .errdict__text {
   font-size: 0.95rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.9;
   color: var(--color-text-sub);
   white-space: pre-wrap;

@@ -1,14 +1,11 @@
 /**
- * 홈 "이어서 학습하기" · "처음이신가요?"
+ * 홈 "이어서 학습하기" 와 첫 화면 시각화 자동 재생
  */
 (function () {
     'use strict';
 
     var learning = window.CsFlow && window.CsFlow.learning;
-    var storage  = window.CsFlow && window.CsFlow.storage;
     var box      = document.getElementById('continue-learning');
-    var welcome  = document.getElementById('first-visit');
-    var SEEN_KEY = 'csflow-welcome-seen';
 
     /**
      * 과목 카드에서 과목 이름을 찾는다.
@@ -17,14 +14,9 @@
      * @returns 과목 이름. 카드에 없으면 슬러그 그대로
      */
     function subjectName(slug) {
-        var cards = document.querySelectorAll('.subject-card');
-        for (var i = 0; i < cards.length; i++) {
-            var slugEl = cards[i].querySelector('.subject-card__slug');
-            var nameEl = cards[i].querySelector('.subject-card__name');
-            if (slugEl && nameEl
-                && slugEl.textContent.trim() === slug) return nameEl.textContent.trim();
-        }
-        return slug;
+        var selector = '.subject-card[data-slug="' + slug + '"] .subject-card__name';
+        var el = document.querySelector(selector);
+        return el ? el.textContent.trim() : slug;
     }
 
     /**
@@ -67,23 +59,9 @@
         return true;
     }
 
-    /**
-     * 아직 아무 토픽도 안 본 사람에게 이용 가이드를 알린다. 한 번 닫으면 기억한다.
-     */
-    function showWelcome() {
-        if (!welcome) return;
-        if (storage && storage.get(SEEN_KEY)) return;
+    showContinue();
 
-        welcome.hidden = false;
-
-        var closeBtn = document.getElementById('first-visit-close');
-        if (closeBtn) {
-            closeBtn.addEventListener('click', function () {
-                welcome.hidden = true;
-                if (storage) storage.set(SEEN_KEY, '1');
-            });
-        }
-    }
-
-    if (!showContinue()) showWelcome();
+    var heroPlay = document.querySelector('.hero__viz [aria-label="재생"]');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroPlay && !still) heroPlay.click();
 })();

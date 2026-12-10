@@ -13,6 +13,7 @@ import java.util.List;
  * @param metaDescription 검색 · 공유용 설명, 없으면 null
  * @param subject         소속 과목
  * @param tags            태그 목록
+ * @param searchTerms     제목 · 태그에 없는 검색어, 없으면 빈 목록
  * @param visual          시각화 정보, 없으면 null
  * @param updatedOn       콘텐츠를 마지막으로 고친 날
  * @param order           과목 안 순서
@@ -28,6 +29,7 @@ public record TopicInfo(
         String metaDescription,
         SubjectView subject,
         List<TopicTagView> tags,
+        List<String> searchTerms,
         ContentVisual visual,
         LocalDate updatedOn,
         int order,
@@ -44,7 +46,8 @@ public record TopicInfo(
      * @return 숫자가 채워진 사본
      */
     public TopicInfo withCounts(long view, long like) {
-        return new TopicInfo(slug, title, seoTitle, templateName, metaDescription, subject, tags, visual, updatedOn,
+        return new TopicInfo(slug, title, seoTitle, templateName, metaDescription, subject, tags, searchTerms, visual,
+                updatedOn,
                 order, seq, view, like);
     }
 

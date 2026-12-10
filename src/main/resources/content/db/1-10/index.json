@@ -5,9 +5,10 @@
   "templateName": "index",
   "metaDescription": "인덱스는 데이터를 정렬된 B-Tree로 따로 관리해, 테이블 전체를 뒤지지 않고 트리를 몇 단계만 내려가 값을 찾게 해 주는 자료구조입니다. Clustered vs Non-Clustered, 인덱스 스캔 vs 풀 스캔을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 3,
   "seq": 53,
+  "searchTerms": ["B-Tree 인덱스"],
   "tags": [
     "DB",
     "인덱스",

@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">컨텍스트 스위칭</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 12</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">컨텍스트 스위칭</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -92,32 +91,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">컨텍스트</h3>
                             <p class="overview-card__desc">작업을 나중에 이어서 실행하는 데 필요한 정보입니다. 프로그램 카운터, 스택 포인터를 포함한 CPU 레지스터 값과 프로세스 상태, 메모리 관리 정보 등이 PCB에 담깁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">저장과 복원</h3>
                             <p class="overview-card__desc">전환할 때 운영체제는 지금 실행하던 작업의 레지스터 값을 그 작업의 PCB에 저장하고, 다음에 실행할 작업의 PCB에서 값을 꺼내 CPU에 채웁니다. 그러면 CPU는 그 작업이 멈췄던 곳부터 이어서 실행합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">전환이 일어나는 때</h3>
                             <p class="overview-card__desc">할당된 시간이 끝났을 때, 입출력 같은 이벤트를 기다리며 스스로 CPU를 내놓을 때, 더 높은 우선순위의 작업이 준비되었을 때 일어납니다. 입출력 대기로 스스로 내놓는 경우는 비선점 스케줄링에서도 일어나고, 시간 만료와 우선순위 선점은 선점 스케줄링에서만 일어납니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">직접 비용과 간접 비용</h3>
                             <p class="overview-card__desc">직접 비용은 상태를 저장하고 복원하는 시간과 다음 작업을 고르는 스케줄러 시간입니다. 간접 비용은 전환 뒤 캐시와 TLB가 새 작업에 맞지 않아 생기는 성능 저하입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">주소 공간 전환</h3>
                             <p class="overview-card__desc">다른 프로세스로 바꾸면 그 프로세스의 가상 주소 공간으로 바꿔야 해서 페이지 테이블 전환이 필요합니다. 같은 프로세스의 스레드는 주소 공간을 공유하므로 이 일이 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">자발적 전환과 비자발적 전환</h3>
                             <p class="overview-card__desc">작업이 입출력 등 자원을 기다리며 CPU를 내놓은 전환이 자발적, 시간 조각이 끝나거나 더 높은 우선순위 작업에 밀려난 전환이 비자발적입니다. 리눅스는 이 둘의 횟수를 따로 세어 보여 줍니다.</p>
                         </div>
@@ -126,23 +119,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>전환 자체는 일을 하지 않습니다</strong> — 저장과 복원, 스케줄링에 쓰는 시간은 사용자에게 유용한 계산을 하지 않는 시간입니다.</span>
+                            <span><strong>전환 자체는 일을 하지 않습니다</strong>: 저장과 복원, 스케줄링에 쓰는 시간은 사용자에게 유용한 계산을 하지 않는 시간입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간 조각은 응답성과 비용의 균형입니다</strong> — 짧으면 여러 작업이 빨리 번갈아 응답하지만 전환이 잦아 비용의 비율이 커지고, 길면 비용은 줄지만 다른 작업이 기다립니다.</span>
+                            <span><strong>시간 조각은 응답성과 비용의 균형입니다</strong>: 짧으면 여러 작업이 빨리 번갈아 응답하지만 전환이 잦아 비용의 비율이 커지고, 길면 비용은 줄지만 다른 작업이 기다립니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스레드 전환이 보통 더 가볍습니다</strong> — 같은 프로세스의 스레드끼리 바꾸면 주소 공간을 바꿀 필요가 없습니다.</span>
+                            <span><strong>스레드 전환이 보통 더 가볍습니다</strong>: 같은 프로세스의 스레드끼리 바꾸면 주소 공간을 바꿀 필요가 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스레드를 무작정 늘리면 전환만 늘어납니다</strong> — 코어보다 실행 가능한 스레드가 훨씬 많으면 전환이 잦아지고 실제 일하는 시간이 줄 수 있습니다.</span>
+                            <span><strong>스레드를 무작정 늘리면 전환만 늘어납니다</strong>: 코어보다 실행 가능한 스레드가 훨씬 많으면 전환이 잦아지고 실제 일하는 시간이 줄 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 전환할 때 무엇을 저장하고 복원하는지<br>② 시간 조각이 짧으면 전환 비용이 왜 커지는지<br>③ 프로세스 전환이 스레드 전환보다 무거운 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 전환할 때 무엇을 저장하고 복원하는지<br>② 시간 조각이 짧으면 전환 비용이 왜 커지는지<br>③ 프로세스 전환이 스레드 전환보다 무거운 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>저장과 복원</strong> — 프로세스 A의 PC가 0x4010, B의 PC가 0x8200이라면 전환 뒤 CPU의 PC는 0x8200이 되어 B가 멈춘 곳부터 이어집니다. 값은 예시입니다.</span>
+                            <span><strong>저장과 복원</strong>: 프로세스 A의 PC가 0x4010, B의 PC가 0x8200이라면 전환 뒤 CPU의 PC는 0x8200이 되어 B가 멈춘 곳부터 이어집니다. 값은 예시입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>전환 비용의 비율(가정값)</strong> — 전환 한 번에 1의 시간이 든다고 하고 시간 33 동안 시간 조각을 2로 하면 사용자 작업은 22/33(66.7%), 5로 하면 28/33(84.8%), 10으로 하면 30/33(90.9%)입니다. 조각이 짧을수록 전환 비율이 커집니다(마지막 조각은 남은 시간만큼만 실행합니다).</span>
+                            <span><strong>전환 비용의 비율(가정값)</strong>: 전환 한 번에 1의 시간이 든다고 하고 시간 33 동안 시간 조각을 2로 하면 사용자 작업은 22/33(66.7%), 5로 하면 28/33(84.8%), 10으로 하면 30/33(90.9%)입니다. 조각이 짧을수록 전환 비율이 커집니다(마지막 조각은 남은 시간만큼만 실행합니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>해야 할 일의 수</strong> — 이 토픽의 예에서 프로세스 전환은 항목 4개(상태 저장·복원, 커널 개입, 주소 공간 전환, TLB 처리), 같은 프로세스 안의 스레드 전환은 2개입니다.</span>
+                            <span><strong>해야 할 일의 수</strong>: 이 토픽의 예에서 프로세스 전환은 항목 4개(상태 저장·복원, 커널 개입, 주소 공간 전환, TLB 처리), 같은 프로세스 안의 스레드 전환은 2개입니다.</span>
                         </div>
                     </div>
 
@@ -171,19 +164,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>전환은 공짜다</strong> — 전환 중에는 사용자 작업이 실행되지 못하고, 이후 캐시와 TLB 효율도 떨어집니다. 잦은 전환은 처리량을 깎습니다.</span>
+                            <span><strong>전환은 공짜다</strong>: 전환 중에는 사용자 작업이 실행되지 못하고, 이후 캐시와 TLB 효율도 떨어집니다. 잦은 전환은 처리량을 깎습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간 조각은 짧을수록 좋다</strong> — 응답은 빨라지지만 전환 횟수가 늘어 비용의 비율이 커집니다.</span>
+                            <span><strong>시간 조각은 짧을수록 좋다</strong>: 응답은 빨라지지만 전환 횟수가 늘어 비용의 비율이 커집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>스레드 전환은 비용이 없다</strong> — 주소 공간 전환이 없어 가벼울 뿐, 레지스터 저장과 복원, 스케줄링, 캐시 영향은 여전히 있습니다.</span>
+                            <span><strong>스레드 전환은 비용이 없다</strong>: 주소 공간 전환이 없어 가벼울 뿐, 레지스터 저장과 복원, 스케줄링, 캐시 영향은 여전히 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨텍스트 스위칭은 멀티코어에서만 의미가 있다</strong> — 코어가 하나여도 여러 작업이 번갈아 실행되려면 필요합니다. 코어가 여러 개여도 코어보다 작업이 많으면 각 코어에서 계속 일어납니다.</span>
+                            <span><strong>컨텍스트 스위칭은 멀티코어에서만 의미가 있다</strong>: 코어가 하나여도 여러 작업이 번갈아 실행되려면 필요합니다. 코어가 여러 개여도 코어보다 작업이 많으면 각 코어에서 계속 일어납니다.</span>
                         </div>
                     </div>
 
@@ -193,15 +186,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스의 관찰</strong> — proc 파일 시스템의 /proc/PID/status는 voluntary_ctxt_switches와 nonvoluntary_ctxt_switches를 보여 주고, vmstat의 cs 열은 초당 컨텍스트 스위치 수를 보여 줍니다.</span>
+                            <span><strong>리눅스의 관찰</strong>: proc 파일 시스템의 /proc/PID/status는 voluntary_ctxt_switches와 nonvoluntary_ctxt_switches를 보여 주고, vmstat의 cs 열은 초당 컨텍스트 스위치 수를 보여 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주소 공간 식별자</strong> — 일부 CPU는 TLB 항목에 주소 공간 식별자를 붙여, 주소 공간이 바뀌어도 TLB를 통째로 비우지 않게 합니다. x86의 PCID와 Arm의 ASID가 그런 장치입니다.</span>
+                            <span><strong>주소 공간 식별자</strong>: 일부 CPU는 TLB 항목에 주소 공간 식별자를 붙여, 주소 공간이 바뀌어도 TLB를 통째로 비우지 않게 합니다. x86의 PCID와 Arm의 ASID가 그런 장치입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>사용자 수준 스레드</strong> — 코루틴이나 그린 스레드처럼 런타임이 사용자 공간에서 실행 흐름을 바꾸는 방식은 커널 개입 없이 전환해 비용이 더 작을 수 있습니다.</span>
+                            <span><strong>사용자 수준 스레드</strong>: 코루틴이나 그린 스레드처럼 런타임이 사용자 공간에서 실행 흐름을 바꾸는 방식은 커널 개입 없이 전환해 비용이 더 작을 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -209,23 +202,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — 상태가 저장되는 PCB와 프로세스 상태를 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: 상태가 저장되는 PCB와 프로세스 상태를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/thread}">스레드</a> — 주소 공간을 공유하는 실행 흐름이 어떻게 다른지 봅니다.</span>
+                            <span><a th:href="@{/os/thread}">스레드</a>: 주소 공간을 공유하는 실행 흐름이 어떻게 다른지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — 언제 어떤 작업으로 전환할지 정하는 방식을 봅니다.</span>
+                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a>: 언제 어떤 작업으로 전환할지 정하는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a> — 주소 공간과 TLB가 무엇인지 봅니다.</span>
+                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a>: 주소 공간과 TLB가 무엇인지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/system-call}">시스템 콜</a> — 사용자 모드와 커널 모드 사이의 전환을 봅니다.</span>
+                            <span><a th:href="@{/os/system-call}">시스템 콜</a>: 사용자 모드와 커널 모드 사이의 전환을 봅니다.</span>
                         </div>
                     </div>
 
@@ -235,15 +228,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Silberschatz 외, "Operating System Concepts"의 프로세스 스케줄링과 컨텍스트 스위치 절, Tanenbaum, Bos, "Modern Operating Systems"</span>
+                            <span><strong>교재</strong>: Silberschatz 외, "Operating System Concepts"의 프로세스 스케줄링과 컨텍스트 스위치 절, Tanenbaum, Bos, "Modern Operating Systems"</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스</strong> — <a href="https://man7.org/linux/man-pages/man5/proc_pid_status.5.html" target="_blank" rel="noopener">proc_pid_status(5)</a>, <a href="https://man7.org/linux/man-pages/man8/vmstat.8.html" target="_blank" rel="noopener">vmstat(8)</a>, <a href="https://man7.org/linux/man-pages/man2/getrusage.2.html" target="_blank" rel="noopener">getrusage(2)</a></span>
+                            <span><strong>리눅스</strong>: <a href="https://man7.org/linux/man-pages/man5/proc_pid_status.5.html" target="_blank" rel="noopener">proc_pid_status(5)</a>, <a href="https://man7.org/linux/man-pages/man8/vmstat.8.html" target="_blank" rel="noopener">vmstat(8)</a>, <a href="https://man7.org/linux/man-pages/man2/getrusage.2.html" target="_blank" rel="noopener">getrusage(2)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이썬</strong> — <a href="https://docs.python.org/3/library/resource.html" target="_blank" rel="noopener">resource 모듈</a></span>
+                            <span><strong>파이썬</strong>: <a href="https://docs.python.org/3/library/resource.html" target="_blank" rel="noopener">resource 모듈</a></span>
                         </div>
                     </div>
                 </div>
@@ -267,7 +260,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

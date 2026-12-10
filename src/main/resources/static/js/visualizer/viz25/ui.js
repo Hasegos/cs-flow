@@ -123,12 +123,6 @@
         ]);
         leftCol.appendChild(rail);
 
-        var ctl = h('div', 'viz__ctl', [
-            marked('button', null, 'data-play', '▶ 재생'),
-            marked('button', null, 'data-reset', '↺ 처음으로')
-        ]);
-        leftCol.appendChild(ctl);
-
         var keys = h('div', 'viz__keys', [
             h('kbd', null, '←'), h('kbd', null, '→'), document.createTextNode(' 단계 · '),
             h('kbd', null, 'Space'), document.createTextNode(' 재생 · '), h('kbd', null, 'R'),
@@ -142,9 +136,6 @@
             marked('div', null, 'data-callout'),
             marked('div', 'viz__deltas', 'data-deltas-wrap', [
                 h('h4', null, '달라진 점'), marked('ul', null, 'data-deltas')
-            ]),
-            h('div', 'viz__nav', [
-                marked('button', null, 'data-prev', '← 이전'), marked('button', 'is-go', 'data-next')
             ]),
             keys
         ]);

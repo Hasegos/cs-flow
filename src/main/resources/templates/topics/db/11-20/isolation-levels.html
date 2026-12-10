@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">트랜잭션 격리 수준</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">트랜잭션 격리 수준</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Dirty Read</h3>
                             <p class="overview-card__desc">다른 트랜잭션이 아직 커밋하지 않은 변경을 읽는 현상입니다. 그 트랜잭션이 롤백되면 읽은 값은 존재한 적 없는 값이 됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Non-repeatable Read</h3>
                             <p class="overview-card__desc">한 트랜잭션이 같은 행을 두 번 읽는 사이 다른 트랜잭션이 그 행을 수정하고 커밋해서 두 번째 값이 달라지는 현상입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Phantom Read</h3>
                             <p class="overview-card__desc">같은 조건으로 두 번 조회하는 사이 다른 트랜잭션이 조건에 맞는 행을 추가하거나 삭제해 결과의 행 집합이 달라지는 현상입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Read Committed</h3>
                             <p class="overview-card__desc">커밋된 데이터만 읽고, 각 문장이 실행되는 시점의 최신 커밋 상태를 봅니다. PostgreSQL의 기본 격리 수준입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Repeatable Read</h3>
                             <p class="overview-card__desc">트랜잭션의 첫 쿼리 시점에 잡은 스냅샷을 트랜잭션 내내 봅니다. 같은 행을 다시 읽어도 값이 같고, 충돌하는 수정은 직렬화 실패로 중단될 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Serializable</h3>
                             <p class="overview-card__desc">트랜잭션들을 한 번에 하나씩 순서대로 실행한 것과 같은 결과를 보장하는 가장 높은 수준입니다. PostgreSQL에서는 충돌이 감지되면 재시도가 필요합니다.</p>
                         </div>
@@ -123,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>수준이 높을수록 이상 현상을 더 막습니다</strong> — 표준 기준으로 Read Uncommitted는 세 현상이 모두 가능하고, Read Committed는 Dirty Read를, Repeatable Read는 Non-repeatable Read까지, Serializable은 Phantom Read까지 막습니다.</span>
+                            <span><strong>수준이 높을수록 이상 현상을 더 막습니다</strong>: 표준 기준으로 Read Uncommitted는 세 현상이 모두 가능하고, Read Committed는 Dirty Read를, Repeatable Read는 Non-repeatable Read까지, Serializable은 Phantom Read까지 막습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이터베이스마다 구현이 다릅니다</strong> — PostgreSQL은 Read Uncommitted를 Read Committed처럼 처리하고 Repeatable Read에서도 팬텀을 막습니다. MySQL InnoDB의 기본 격리 수준은 Repeatable Read입니다.</span>
+                            <span><strong>데이터베이스마다 구현이 다릅니다</strong>: PostgreSQL은 Read Uncommitted를 Read Committed처럼 처리하고 Repeatable Read에서도 팬텀을 막습니다. MySQL InnoDB의 기본 격리 수준은 Repeatable Read입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비용은 충돌 처리에서 나옵니다</strong> — 높은 수준에서는 대기가 늘거나, PostgreSQL처럼 직렬화 실패(SQLSTATE 40001)가 나서 트랜잭션을 처음부터 재시도해야 합니다.</span>
+                            <span><strong>비용은 충돌 처리에서 나옵니다</strong>: 높은 수준에서는 대기가 늘거나, PostgreSQL처럼 직렬화 실패(SQLSTATE 40001)가 나서 트랜잭션을 처음부터 재시도해야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표에 없는 이상 현상도 있습니다</strong> — 갱신 손실(lost update)이나 쓰기 비대칭(write skew)처럼 세 가지 이상 현상만으로는 설명되지 않는 문제가 있어, 필요하면 행 잠금이나 Serializable을 함께 고려합니다.</span>
+                            <span><strong>표에 없는 이상 현상도 있습니다</strong>: 갱신 손실(lost update)이나 쓰기 비대칭(write skew)처럼 세 가지 이상 현상만으로는 설명되지 않는 문제가 있어, 필요하면 행 잠금이나 Serializable을 함께 고려합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 미커밋과 커밋 상태 구분<br>② RC와 RR의 두 번째 읽기<br>③ 직렬화 충돌과 재시도<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 미커밋과 커밋 상태 구분<br>② RC와 RR의 두 번째 읽기<br>③ 직렬화 충돌과 재시도<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,23 +148,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Dirty Read</strong> — 잔액 1000을 T2가 500으로 바꾸고 커밋 전에 T1이 읽으면 표준 기준 Read Uncommitted에서는 500, Read Committed 이상에서는 1000입니다(PostgreSQL은 Read Uncommitted도 1000). T2가 롤백하면 500은 확정된 적 없는 값입니다.</span>
+                            <span><strong>Dirty Read</strong>: 잔액 1000을 T2가 500으로 바꾸고 커밋 전에 T1이 읽으면 표준 기준 Read Uncommitted에서는 500, Read Committed 이상에서는 1000입니다(PostgreSQL은 Read Uncommitted도 1000). T2가 롤백하면 500은 확정된 적 없는 값입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Non-repeatable Read</strong> — T1이 잔액을 두 번 읽는 사이 T2가 500으로 바꾸고 커밋하면 Read Committed에서는 (1000, 500), Repeatable Read 이상에서는 (1000, 1000)입니다.</span>
+                            <span><strong>Non-repeatable Read</strong>: T1이 잔액을 두 번 읽는 사이 T2가 500으로 바꾸고 커밋하면 Read Committed에서는 (1000, 500), Repeatable Read 이상에서는 (1000, 1000)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Phantom Read</strong> — 금액이 100을 넘는 행이 2개일 때 T2가 200인 행을 추가하고 커밋하면 Read Committed의 두 번째 조회는 3, PostgreSQL의 Repeatable Read는 2입니다.</span>
+                            <span><strong>Phantom Read</strong>: 금액이 100을 넘는 행이 2개일 때 T2가 200인 행을 추가하고 커밋하면 Read Committed의 두 번째 조회는 3, PostgreSQL의 Repeatable Read는 2입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준 표</strong> — 4단계 × 3현상 12칸 중 발생 가능한 칸은 Read Uncommitted 3개, Read Committed 2개, Repeatable Read 1개, Serializable 0개로 모두 6개입니다.</span>
+                            <span><strong>표준 표</strong>: 4단계 × 3현상 12칸 중 발생 가능한 칸은 Read Uncommitted 3개, Read Committed 2개, Repeatable Read 1개, Serializable 0개로 모두 6개입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>JDBC 상수</strong> — Connection.TRANSACTION_READ_UNCOMMITTED, READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE의 값은 1, 2, 4, 8입니다.</span>
+                            <span><strong>JDBC 상수</strong>: Connection.TRANSACTION_READ_UNCOMMITTED, READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE의 값은 1, 2, 4, 8입니다.</span>
                         </div>
                     </div>
 
@@ -179,23 +172,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PostgreSQL에서 Read Uncommitted를 쓰면 Dirty Read가 난다</strong> — PostgreSQL은 Read Uncommitted를 Read Committed처럼 처리하므로 Dirty Read가 일어나지 않습니다.</span>
+                            <span><strong>PostgreSQL에서 Read Uncommitted를 쓰면 Dirty Read가 난다</strong>: PostgreSQL은 Read Uncommitted를 Read Committed처럼 처리하므로 Dirty Read가 일어나지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Repeatable Read는 팬텀을 항상 허용한다</strong> — SQL 표준에서는 허용될 수 있다는 것이고, PostgreSQL의 Repeatable Read는 스냅샷을 쓰므로 팬텀도 보이지 않습니다.</span>
+                            <span><strong>Repeatable Read는 팬텀을 항상 허용한다</strong>: SQL 표준에서는 허용될 수 있다는 것이고, PostgreSQL의 Repeatable Read는 스냅샷을 쓰므로 팬텀도 보이지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Serializable은 트랜잭션을 한 줄로 세워 실행한다</strong> — 동시에 실행하되 결과가 순서대로 실행한 것과 같도록 보장하는 것이고, PostgreSQL은 충돌을 감지해 일부 트랜잭션을 중단시키는 방식으로 구현합니다.</span>
+                            <span><strong>Serializable은 트랜잭션을 한 줄로 세워 실행한다</strong>: 동시에 실행하되 결과가 순서대로 실행한 것과 같도록 보장하는 것이고, PostgreSQL은 충돌을 감지해 일부 트랜잭션을 중단시키는 방식으로 구현합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>높은 격리 수준이 항상 낫다</strong> — 이상 현상은 줄지만 재시도와 대기 비용이 늘고, 업무가 견딜 수 있는 현상까지 막을 필요는 없을 수 있습니다.</span>
+                            <span><strong>높은 격리 수준이 항상 낫다</strong>: 이상 현상은 줄지만 재시도와 대기 비용이 늘고, 업무가 견딜 수 있는 현상까지 막을 필요는 없을 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Dirty Read만 막으면 안전하다</strong> — 갱신 손실이나 쓰기 비대칭 같은 현상은 Read Committed에서 남을 수 있어, 읽은 값을 근거로 쓰는 로직에는 행 잠금(SELECT ... FOR UPDATE)이나 더 높은 수준이 필요할 수 있습니다.</span>
+                            <span><strong>Dirty Read만 막으면 안전하다</strong>: 갱신 손실이나 쓰기 비대칭 같은 현상은 Read Committed에서 남을 수 있어, 읽은 값을 근거로 쓰는 로직에는 행 잠금(SELECT ... FOR UPDATE)이나 더 높은 수준이 필요할 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -205,15 +198,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>일반 웹 업무 처리</strong> — PostgreSQL 문서는 Read Committed가 많은 애플리케이션에 충분하지만 모든 경우에 충분하지는 않다고 설명합니다. 이체나 재고 차감처럼 읽은 값을 근거로 쓰는 구간에는 행 잠금이나 높은 수준이 필요할 수 있습니다.</span>
+                            <span><strong>일반 웹 업무 처리</strong>: PostgreSQL 문서는 Read Committed가 많은 애플리케이션에 충분하지만 모든 경우에 충분하지는 않다고 설명합니다. 이체나 재고 차감처럼 읽은 값을 근거로 쓰는 구간에는 행 잠금이나 높은 수준이 필요할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>긴 읽기 작업</strong> — 여러 쿼리가 같은 시점의 데이터를 봐야 하면 Repeatable Read 이상의 일관된 스냅샷이 필요합니다.</span>
+                            <span><strong>긴 읽기 작업</strong>: 여러 쿼리가 같은 시점의 데이터를 봐야 하면 Repeatable Read 이상의 일관된 스냅샷이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>충돌이 잦은 쓰기</strong> — 높은 수준을 쓸 때는 직렬화 실패를 잡아 재시도하는 로직이 애플리케이션에 필요합니다.</span>
+                            <span><strong>충돌이 잦은 쓰기</strong>: 높은 수준을 쓸 때는 직렬화 실패를 잡아 재시도하는 로직이 애플리케이션에 필요합니다.</span>
                         </div>
                     </div>
 
@@ -221,19 +214,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — ACID와 커밋, 롤백을 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: ACID와 커밋, 롤백을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/lock}">락</a> — 잠금으로 동시 접근을 제어하는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/lock}">락</a>: 잠금으로 동시 접근을 제어하는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/mvcc}">MVCC</a> — 스냅샷 읽기를 가능하게 하는 다중 버전 관리를 봅니다.</span>
+                            <span><a th:href="@{/db/mvcc}">MVCC</a>: 스냅샷 읽기를 가능하게 하는 다중 버전 관리를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/replication}">복제</a> — 여러 노드가 같은 데이터를 유지할 때의 일관성 문제와 이어집니다.</span>
+                            <span><a th:href="@{/db/replication}">복제</a>: 여러 노드가 같은 데이터를 유지할 때의 일관성 문제와 이어집니다.</span>
                         </div>
                     </div>
 
@@ -243,23 +236,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener">PostgreSQL: Transaction Isolation</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener">PostgreSQL: Transaction Isolation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html" target="_blank" rel="noopener">MySQL InnoDB: Transaction Isolation Levels</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html" target="_blank" rel="noopener">MySQL InnoDB: Transaction Isolation Levels</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html" target="_blank" rel="noopener">Java Connection</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html" target="_blank" rel="noopener">Java Connection</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Berenson, H., Bernstein, P., Gray, J., Melton, J., O'Neil, E., O'Neil, P., "A Critique of ANSI SQL Isolation Levels", ACM SIGMOD, 1995</span>
+                            <span><strong>논문</strong>: Berenson, H., Bernstein, P., Gray, J., Melton, J., O'Neil, E., O'Neil, P., "A Critique of ANSI SQL Isolation Levels", ACM SIGMOD, 1995</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Ports, D. R. K., Grittner, K., "Serializable Snapshot Isolation in PostgreSQL", Proceedings of the VLDB Endowment 5(12), 2012</span>
+                            <span><strong>논문</strong>: Ports, D. R. K., Grittner, K., "Serializable Snapshot Isolation in PostgreSQL", Proceedings of the VLDB Endowment 5(12), 2012</span>
                         </div>
                     </div>
                 </div>
@@ -283,7 +276,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -5,7 +5,7 @@
   "templateName": "cgroups-namespaces",
   "metaDescription": "cgroups는 프로세스 묶음의 CPU · 메모리 사용량을 제한하고, namespace는 프로세스가 보는 PID · 네트워크 · 파일 시스템을 격리하는 리눅스 커널 기능입니다. 컨테이너가 만들어지는 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 16,
   "seq": 76,
   "tags": [

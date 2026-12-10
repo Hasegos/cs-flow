@@ -5,9 +5,10 @@
   "templateName": "dijkstra",
   "metaDescription": "다익스트라(Dijkstra) 알고리즘은 가중치가 있는 그래프에서 시작 노드로부터 모든 노드까지의 최단 거리를 구합니다. 최단 경로 거리 갱신 과정과 우선순위 큐 활용 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 5,
   "seq": 45,
+  "searchTerms": ["데이크스트라"],
   "tags": [
     "알고리즘",
     "최단 경로",

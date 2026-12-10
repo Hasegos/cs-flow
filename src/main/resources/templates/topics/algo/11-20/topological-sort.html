@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">위상 정렬</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">위상 정렬</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -90,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">위상 순서</h3>
                             <p class="overview-card__desc">모든 간선 u → v에서 u가 v보다 앞에 오는 정점의 나열입니다. 선후 관계가 없는 정점 쌍은 어느 쪽이 먼저 와도 되므로 올바른 순서가 여러 개일 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DAG</h3>
                             <p class="overview-card__desc">방향이 있고 사이클이 없는 그래프(Directed Acyclic Graph)입니다. 위상 순서가 존재하는 것과 DAG라는 것은 서로 필요충분조건입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">진입 차수</h3>
                             <p class="overview-card__desc">정점으로 들어오는 간선의 수입니다. 진입 차수가 0이면 먼저 끝내야 할 선행 정점이 없다는 뜻이라 지금 바로 처리할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Kahn 알고리즘</h3>
                             <p class="overview-card__desc">진입 차수가 0인 정점을 큐에서 꺼내 결과에 넣고, 나가는 간선을 지워 이웃의 진입 차수를 줄입니다. 0이 된 이웃을 큐에 넣는 일을 큐가 빌 때까지 반복합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DFS 방식</h3>
                             <p class="overview-card__desc">깊이 우선 탐색에서 정점의 탐색이 끝나는 순서를 기록하고 마지막에 뒤집습니다. DAG에서는 간선 u → v에서 v가 u보다 먼저 끝나기 때문에 뒤집으면 u가 앞에 옵니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">사이클 탐지</h3>
                             <p class="overview-card__desc">Kahn 알고리즘은 결과의 정점 수가 전체보다 적으면, DFS 방식은 탐색 중인 정점으로 되돌아오는 간선을 만나면 사이클이 있다고 판단합니다.</p>
                         </div>
@@ -124,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간은 O(V + E)입니다</strong> — 두 방법 모두 정점마다 한 번, 간선마다 한 번씩만 처리합니다. 인접 리스트로 그래프를 저장했을 때의 값입니다.</span>
+                            <span><strong>시간은 O(V + E)입니다</strong>: 두 방법 모두 정점마다 한 번, 간선마다 한 번씩만 처리합니다. 인접 리스트로 그래프를 저장했을 때의 값입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공간은 O(V)입니다</strong> — Kahn 알고리즘은 진입 차수 배열과 큐, DFS 방식은 방문 상태와 종료 목록이 필요합니다. 그래프 자체를 저장하는 공간은 별도입니다.</span>
+                            <span><strong>공간은 O(V)입니다</strong>: Kahn 알고리즘은 진입 차수 배열과 큐, DFS 방식은 방문 상태와 종료 목록이 필요합니다. 그래프 자체를 저장하는 공간은 별도입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>결과가 하나로 정해지지 않습니다</strong> — 큐에서 꺼내는 순서, DFS에서 이웃을 보는 순서가 달라지면 다른 올바른 순서가 나옵니다. 모든 정점을 한 번씩 지나는 방향 경로가 있는 경우에만 순서가 하나뿐입니다.</span>
+                            <span><strong>결과가 하나로 정해지지 않습니다</strong>: 큐에서 꺼내는 순서, DFS에서 이웃을 보는 순서가 달라지면 다른 올바른 순서가 나옵니다. 모든 정점을 한 번씩 지나는 방향 경로가 있는 경우에만 순서가 하나뿐입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>같은 시점에 큐에 있는 정점은 서로 독립입니다</strong> — 선행 조건이 모두 끝난 상태이므로 병렬로 처리할 수 있습니다. 병렬로 실행할 수 있는 작업을 찾는 데 쓸 수 있습니다.</span>
+                            <span><strong>같은 시점에 큐에 있는 정점은 서로 독립입니다</strong>: 선행 조건이 모두 끝난 상태이므로 병렬로 처리할 수 있습니다. 병렬로 실행할 수 있는 작업을 찾는 데 쓸 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 진입 차수가 0인 정점을 큐에 넣는다<br>② 꺼낸 정점의 간선을 없애며 진입 차수를 줄인다<br>③ 새로 0이 된 정점을 이어 처리해 순서를 만든다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 진입 차수가 0인 정점을 큐에 넣는다<br>② 꺼낸 정점의 간선을 없애며 진입 차수를 줄인다<br>③ 새로 0이 된 정점을 이어 처리해 순서를 만든다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -156,27 +149,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>예시 그래프</strong> — 정점 A부터 F까지 6개와 간선 6개(A → C, B → C, B → D, C → E, D → E, D → F)입니다. 진입 차수는 A 0, B 0, C 2, D 1, E 2, F 1입니다.</span>
+                            <span><strong>예시 그래프</strong>: 정점 A부터 F까지 6개와 간선 6개(A → C, B → C, B → D, C → E, D → E, D → F)입니다. 진입 차수는 A 0, B 0, C 2, D 1, E 2, F 1입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Kahn 알고리즘</strong> — 진입 차수 0인 A, B를 큐에 넣고 시작합니다. A를 꺼내면 C가 2에서 1이 되고, B를 꺼내면 C와 D가 0이 되어 큐에 들어갑니다. 이렇게 A, B, C, D, E, F 순서가 나옵니다.</span>
+                            <span><strong>Kahn 알고리즘</strong>: 진입 차수 0인 A, B를 큐에 넣고 시작합니다. A를 꺼내면 C가 2에서 1이 되고, B를 꺼내면 C와 D가 0이 되어 큐에 들어갑니다. 이렇게 A, B, C, D, E, F 순서가 나옵니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DFS 방식</strong> — A에서 시작하면 A, C, E 순으로 깊이 들어가 E, C, A 순서로 끝납니다. 이어 B에서 D, F로 들어가 F, D, B 순서로 끝납니다. 끝난 순서 E, C, A, F, D, B를 뒤집으면 B, D, F, A, C, E입니다.</span>
+                            <span><strong>DFS 방식</strong>: A에서 시작하면 A, C, E 순으로 깊이 들어가 E, C, A 순서로 끝납니다. 이어 B에서 D, F로 들어가 F, D, B 순서로 끝납니다. 끝난 순서 E, C, A, F, D, B를 뒤집으면 B, D, F, A, C, E입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>순서는 여러 개</strong> — 두 방법의 결과가 서로 다르지만 모든 간선이 앞에서 뒤로 향하므로 둘 다 올바릅니다. 이 그래프의 올바른 위상 순서는 모두 14가지입니다.</span>
+                            <span><strong>순서는 여러 개</strong>: 두 방법의 결과가 서로 다르지만 모든 간선이 앞에서 뒤로 향하므로 둘 다 올바릅니다. 이 그래프의 올바른 위상 순서는 모두 14가지입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>사이클 탐지</strong> — E에서 A로 가는 간선을 더하면 A, C, E가 사이클이 됩니다. Kahn 알고리즘은 B, D, F 3개만 처리하고 멈추며 3은 전체 6보다 작습니다. 남은 A, C, E의 진입 차수는 끝내 0이 되지 않습니다.</span>
+                            <span><strong>사이클 탐지</strong>: E에서 A로 가는 간선을 더하면 A, C, E가 사이클이 됩니다. Kahn 알고리즘은 B, D, F 3개만 처리하고 멈추며 3은 전체 6보다 작습니다. 남은 A, C, E의 진입 차수는 끝내 0이 되지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이썬 확인</strong> — graphlib.TopologicalSorter로 같은 의존 관계를 정렬하면 A, B, C, D, E, F가 나오고(문서상 순서는 입력을 넣은 순서에 따라 달라질 수 있습니다), A가 E를 기다리게 하면 CycleError가 발생합니다.</span>
+                            <span><strong>파이썬 확인</strong>: graphlib.TopologicalSorter로 같은 의존 관계를 정렬하면 A, B, C, D, E, F가 나오고(문서상 순서는 입력을 넣은 순서에 따라 달라질 수 있습니다), A가 E를 기다리게 하면 CycleError가 발생합니다.</span>
                         </div>
                     </div>
 
@@ -184,23 +177,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>위상 순서는 하나뿐이다</strong> — 선후 관계가 없는 정점 쌍이 있으면 순서가 여러 개입니다. 간선이 하나도 없는 정점 3개는 3! = 6가지 순서가 모두 올바릅니다.</span>
+                            <span><strong>위상 순서는 하나뿐이다</strong>: 선후 관계가 없는 정점 쌍이 있으면 순서가 여러 개입니다. 간선이 하나도 없는 정점 3개는 3! = 6가지 순서가 모두 올바릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>무방향 그래프에도 쓸 수 있다</strong> — 위상 정렬은 간선의 방향이 선후를 뜻하는 방향 그래프에서 정의됩니다. 무방향 간선은 어느 쪽이 먼저인지 알려 주지 않습니다.</span>
+                            <span><strong>무방향 그래프에도 쓸 수 있다</strong>: 위상 정렬은 간선의 방향이 선후를 뜻하는 방향 그래프에서 정의됩니다. 무방향 간선은 어느 쪽이 먼저인지 알려 주지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>사이클이 있어도 일부는 정렬된다</strong> — Kahn 알고리즘이 사이클 밖의 정점 일부를 처리하긴 하지만, 그 결과는 전체의 위상 순서가 아닙니다. 사이클이 있으면 위상 순서는 존재하지 않습니다.</span>
+                            <span><strong>사이클이 있어도 일부는 정렬된다</strong>: Kahn 알고리즘이 사이클 밖의 정점 일부를 처리하긴 하지만, 그 결과는 전체의 위상 순서가 아닙니다. 사이클이 있으면 위상 순서는 존재하지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DFS 방식은 종료 순서 그대로 쓰면 된다</strong> — 끝나는 순서는 선행 정점이 뒤에 오는 역순입니다. 반드시 뒤집어야 모든 간선이 앞에서 뒤로 향합니다.</span>
+                            <span><strong>DFS 방식은 종료 순서 그대로 쓰면 된다</strong>: 끝나는 순서는 선행 정점이 뒤에 오는 역순입니다. 반드시 뒤집어야 모든 간선이 앞에서 뒤로 향합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Kahn 알고리즘의 큐는 FIFO여야 한다</strong> — 진입 차수가 0인 정점은 어느 것을 먼저 꺼내도 결과가 올바릅니다. 스택이나 우선순위 큐를 써도 되고, 올바름은 그대로이고 결과 순서(힙이면 시간 복잡도도)가 달라집니다.</span>
+                            <span><strong>Kahn 알고리즘의 큐는 FIFO여야 한다</strong>: 진입 차수가 0인 정점은 어느 것을 먼저 꺼내도 결과가 올바릅니다. 스택이나 우선순위 큐를 써도 되고, 올바름은 그대로이고 결과 순서(힙이면 시간 복잡도도)가 달라집니다.</span>
                         </div>
                     </div>
 
@@ -210,19 +203,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>빌드 도구</strong> — Gradle은 태스크 사이의 의존 관계로 방향 비순환 그래프를 만들고, 그 그래프에 따라 실행 순서를 정합니다.</span>
+                            <span><strong>빌드 도구</strong>: Gradle은 태스크 사이의 의존 관계로 방향 비순환 그래프를 만들고, 그 그래프에 따라 실행 순서를 정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>워크플로 스케줄러</strong> — Apache Airflow는 작업과 그 의존 관계를 DAG로 정의하며, 기본적으로 선행 작업이 성공한 뒤에 실행합니다(trigger rule로 바꿀 수 있습니다).</span>
+                            <span><strong>워크플로 스케줄러</strong>: Apache Airflow는 작업과 그 의존 관계를 DAG로 정의하며, 기본적으로 선행 작업이 성공한 뒤에 실행합니다(trigger rule로 바꿀 수 있습니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>선수 과목과 패키지 의존</strong> — 과목의 선수 관계나 라이브러리의 의존 관계를 간선으로 보면 수강·설치 순서가 위상 순서입니다. 의존 관계가 순환하면 위상 순서가 존재하지 않습니다. 이를 오류로 알리는지, 허용하고 끊는지는 도구마다 다릅니다.</span>
+                            <span><strong>선수 과목과 패키지 의존</strong>: 과목의 선수 관계나 라이브러리의 의존 관계를 간선으로 보면 수강·설치 순서가 위상 순서입니다. 의존 관계가 순환하면 위상 순서가 존재하지 않습니다. 이를 오류로 알리는지, 허용하고 끊는지는 도구마다 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>언어 표준 라이브러리</strong> — 파이썬 3.9부터 graphlib.TopologicalSorter가 위상 정렬을 제공하고 사이클이 있으면 CycleError를 일으킵니다.</span>
+                            <span><strong>언어 표준 라이브러리</strong>: 파이썬 3.9부터 graphlib.TopologicalSorter가 위상 정렬을 제공하고 사이클이 있으면 CycleError를 일으킵니다.</span>
                         </div>
                     </div>
 
@@ -230,19 +223,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/graph}">그래프</a> — 방향 그래프와 진입 차수, 인접 리스트를 봅니다.</span>
+                            <span><a th:href="@{/ds/graph}">그래프</a>: 방향 그래프와 진입 차수, 인접 리스트를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/bfs-dfs}">BFS와 DFS</a> — DFS 방식의 바탕인 깊이 우선 탐색과, 큐를 쓰는 너비 우선 탐색을 봅니다.</span>
+                            <span><a th:href="@{/algo/bfs-dfs}">BFS와 DFS</a>: DFS 방식의 바탕인 깊이 우선 탐색과, 큐를 쓰는 너비 우선 탐색을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/stack-queue}">스택과 큐</a> — Kahn 알고리즘의 큐와 DFS의 스택을 봅니다.</span>
+                            <span><a th:href="@{/ds/stack-queue}">스택과 큐</a>: Kahn 알고리즘의 큐와 DFS의 스택을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/deadlock}">교착 상태</a> — 서로를 기다리는 사이클이 만드는 문제를 봅니다.</span>
+                            <span><a th:href="@{/os/deadlock}">교착 상태</a>: 서로를 기다리는 사이클이 만드는 문제를 봅니다.</span>
                         </div>
                     </div>
 
@@ -252,23 +245,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Kahn, A. B., "Topological sorting of large networks", Communications of the ACM 5(11), 1962</span>
+                            <span><strong>논문</strong>: Kahn, A. B., "Topological sorting of large networks", Communications of the ACM 5(11), 1962</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Section 22.4 Topological sort</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Section 22.4 Topological sort</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.python.org/3/library/graphlib.html" target="_blank" rel="noopener">Python graphlib</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.python.org/3/library/graphlib.html" target="_blank" rel="noopener">Python graphlib</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.gradle.org/current/userguide/build_lifecycle.html" target="_blank" rel="noopener">Gradle Build Lifecycle</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.gradle.org/current/userguide/build_lifecycle.html" target="_blank" rel="noopener">Gradle Build Lifecycle</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html" target="_blank" rel="noopener">Apache Airflow DAGs</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html" target="_blank" rel="noopener">Apache Airflow DAGs</a></span>
                         </div>
                     </div>
                 </div>
@@ -292,7 +285,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">ROS2 서비스 vs 액션</span>
                 </nav>
 
-                <span class="topic-hero__slug">robot · 02</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">ROS2 서비스 vs 액션</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">서비스(service)</h3>
                             <p class="overview-card__desc">클라이언트가 요청을 보내면 서버가 처리해 응답 하나를 돌려주는 통신입니다. .srv 파일에서 요청과 응답 필드를 --- 로 나누어 정의합니다. 짧게 끝나는 작업에 맞습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">액션(action)</h3>
                             <p class="overview-card__desc">오래 걸리는 작업을 위한 통신입니다. 클라이언트가 목표(goal)를 보내면 서버가 피드백으로 진행 상황을 알리고 끝나면 결과(result)를 돌려주며, 도중에 취소도 할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">목표 · 피드백 · 결과</h3>
                             <p class="overview-card__desc">.action 파일은 목표, 결과, 피드백 세 부분을 --- 로 나누어 정의합니다. 수락된 목표 기준으로 목표는 한 번, 피드백은 여러 번, 결과는 마지막에 한 번 전달됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">서비스 서버와 클라이언트</h3>
                             <p class="overview-card__desc">서비스 이름 하나에는 서버를 하나만 두어야 하고(여러 개면 어느 서버가 요청을 받을지 정해져 있지 않음) 클라이언트는 여러 개가 같은 서비스를 호출할 수 있습니다. 클라이언트는 요청 전에 서버가 준비됐는지 먼저 확인합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">비동기 호출과 future</h3>
                             <p class="overview-card__desc">클라이언트가 요청을 보내고 응답을 기다리는 동안 다른 일도 할 수 있도록 call_async 같은 비동기 호출은 결과를 나중에 받을 수 있는 future 객체를 돌려줍니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">목표의 상태</h3>
                             <p class="overview-card__desc">수락된 목표는 ACCEPTED에서 EXECUTING으로 가고, 취소 요청이 수락되면 CANCELING을 거칩니다. 끝날 때는 SUCCEEDED, CANCELED, ABORTED 중 하나가 됩니다.</p>
                         </div>
@@ -123,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>토픽은 흐름, 서비스는 질문과 대답, 액션은 긴 심부름입니다</strong> — 센서 값처럼 계속 오가면 토픽, 한 번 묻고 답하면 서비스, 오래 걸리고 진행과 취소가 필요하면 액션을 고릅니다.</span>
+                            <span><strong>토픽은 흐름, 서비스는 질문과 대답, 액션은 긴 심부름입니다</strong>: 센서 값처럼 계속 오가면 토픽, 한 번 묻고 답하면 서비스, 오래 걸리고 진행과 취소가 필요하면 액션을 고릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서비스는 짧은 작업에만 씁니다</strong> — 서비스에는 진행 상황을 알리거나 서버의 작업을 취소하라고 요청하는 규약이 없어서, 결과는 응답이 와야 알 수 있습니다. 공식 문서도 서비스를 오래 걸리는 작업에 쓰지 말라고 안내합니다.</span>
+                            <span><strong>서비스는 짧은 작업에만 씁니다</strong>: 서비스에는 진행 상황을 알리거나 서버의 작업을 취소하라고 요청하는 규약이 없어서, 결과는 응답이 와야 알 수 있습니다. 공식 문서도 서비스를 오래 걸리는 작업에 쓰지 말라고 안내합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>액션은 토픽과 서비스로 만들어집니다</strong> — 목표, 결과, 취소는 서비스 방식으로, 피드백과 상태는 토픽 방식으로 오가서 확실한 요청 · 응답과 진행 상황의 스트리밍을 함께 가집니다.</span>
+                            <span><strong>액션은 토픽과 서비스로 만들어집니다</strong>: 목표, 결과, 취소는 서비스 방식으로, 피드백과 상태는 토픽 방식으로 오가서 확실한 요청 · 응답과 진행 상황의 스트리밍을 함께 가집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서버가 없거나 취소를 거절할 수 있습니다</strong> — 호출 전에 서버의 존재를 확인하고, 액션 서버가 취소를 허용하도록 구현해야 취소가 동작합니다.</span>
+                            <span><strong>서버가 없거나 취소를 거절할 수 있습니다</strong>: 호출 전에 서버의 존재를 확인하고, 액션 서버가 취소를 허용하도록 구현해야 취소가 동작합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 요청과 응답으로 완료되는 서비스<br>② 목표 수락과 진행 피드백<br>③ 취소 요청과 최종 액션 상태<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 요청과 응답으로 완료되는 서비스<br>② 목표 수락과 진행 피드백<br>③ 취소 요청과 최종 액션 상태<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -152,19 +145,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서비스</strong> — 요청 1번에 응답 1번입니다. AddTwoInts 서비스는 요청의 a, b 두 정수를 받아 합 sum 하나를 응답합니다.</span>
+                            <span><strong>서비스</strong>: 요청 1번에 응답 1번입니다. AddTwoInts 서비스는 요청의 a, b 두 정수를 받아 합 sum 하나를 응답합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>액션</strong> — 수락된 목표 1번에 피드백 0번 이상, 결과 1번입니다. 공식 Fibonacci 예제에서 order가 5이면 결과 수열은 [0, 1, 1, 2, 3, 5]이고, 서버가 1초마다 피드백으로 지금까지의 수열을 보냅니다.</span>
+                            <span><strong>액션</strong>: 수락된 목표 1번에 피드백 0번 이상, 결과 1번입니다. 공식 Fibonacci 예제에서 order가 5이면 결과 수열은 [0, 1, 1, 2, 3, 5]이고, 서버가 1초마다 피드백으로 지금까지의 수열을 보냅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>액션의 구성</strong> — 서비스 3개(목표 전송, 결과 요청, 취소)와 토픽 2개(피드백, 상태)로 이루어져 있어, 액션 하나가 내부에서는 5개의 통신 통로를 씁니다.</span>
+                            <span><strong>액션의 구성</strong>: 서비스 3개(목표 전송, 결과 요청, 취소)와 토픽 2개(피드백, 상태)로 이루어져 있어, 액션 하나가 내부에서는 5개의 통신 통로를 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>목표의 종료 상태</strong> — 성공(SUCCEEDED), 취소(CANCELED), 외부 요청 없이 서버가 중단한 ABORTED 세 가지 중 하나로 끝납니다.</span>
+                            <span><strong>목표의 종료 상태</strong>: 성공(SUCCEEDED), 취소(CANCELED), 외부 요청 없이 서버가 중단한 ABORTED 세 가지 중 하나로 끝납니다.</span>
                         </div>
                     </div>
 
@@ -172,19 +165,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서비스를 부르면 호출이 끝날 때까지 프로그램이 멈춘다</strong> — call_async로 부르면 바로 돌아오고, 응답은 future로 나중에 받을 수 있습니다. 동기 호출 call()은 응답이 올 때까지 막으며 공식 문서는 이를 권장하지 않습니다.</span>
+                            <span><strong>서비스를 부르면 호출이 끝날 때까지 프로그램이 멈춘다</strong>: call_async로 부르면 바로 돌아오고, 응답은 future로 나중에 받을 수 있습니다. 동기 호출 call()은 응답이 올 때까지 막으며 공식 문서는 이를 권장하지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>액션이 수락되면 작업이 끝난 것이다</strong> — 수락은 서버가 목표를 받아들였다는 응답일 뿐이고, 작업의 끝은 결과가 도착해야 알 수 있습니다.</span>
+                            <span><strong>액션이 수락되면 작업이 끝난 것이다</strong>: 수락은 서버가 목표를 받아들였다는 응답일 뿐이고, 작업의 끝은 결과가 도착해야 알 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>취소 요청을 보내면 무조건 취소된다</strong> — 취소 요청도 서버가 수락해야 합니다. rclpy의 기본 취소 콜백은 요청을 거절하므로 서버를 구현할 때 취소를 허용하도록 직접 작성해야 합니다.</span>
+                            <span><strong>취소 요청을 보내면 무조건 취소된다</strong>: 취소 요청도 서버가 수락해야 합니다. rclpy의 기본 취소 콜백은 요청을 거절하므로 서버를 구현할 때 취소를 허용하도록 직접 작성해야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>오래 걸려도 서비스로 만들면 간단하다</strong> — 진행 상황도 취소도 없어서 오래 걸리는 일에는 공식 문서가 서비스를 권하지 않습니다. 오래 걸리면 액션이 맞습니다.</span>
+                            <span><strong>오래 걸려도 서비스로 만들면 간단하다</strong>: 진행 상황도 취소도 없어서 오래 걸리는 일에는 공식 문서가 서비스를 권하지 않습니다. 오래 걸리면 액션이 맞습니다.</span>
                         </div>
                     </div>
 
@@ -194,19 +187,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>turtlesim</strong> — 공식 튜토리얼에서 /spawn 서비스로 거북이를 새로 만들고, /turtle1/rotate_absolute 액션으로 거북이를 목표 각도까지 돌리며 피드백으로 남은 각도를 받습니다.</span>
+                            <span><strong>turtlesim</strong>: 공식 튜토리얼에서 /spawn 서비스로 거북이를 새로 만들고, /turtle1/rotate_absolute 액션으로 거북이를 목표 각도까지 돌리며 피드백으로 남은 각도를 받습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Nav2</strong> — 내비게이션의 이동 요청인 NavigateToPose가 액션입니다. 목표 지점을 보내면 진행 중 현재 위치와 남은 거리를 피드백으로 받고, 중간에 취소할 수 있습니다.</span>
+                            <span><strong>Nav2</strong>: 내비게이션의 이동 요청인 NavigateToPose가 액션입니다. 목표 지점을 보내면 진행 중 현재 위치와 남은 거리를 피드백으로 받고, 중간에 취소할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파라미터 서비스</strong> — 노드의 파라미터를 읽고 바꾸는 기능도 서비스로 제공됩니다. ros2 param 명령이 이 서비스를 호출합니다.</span>
+                            <span><strong>파라미터 서비스</strong>: 노드의 파라미터를 읽고 바꾸는 기능도 서비스로 제공됩니다. ros2 param 명령이 이 서비스를 호출합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ros2 CLI</strong> — ros2 service call과 ros2 action send_goal 명령으로 코드 없이 서비스와 액션을 직접 호출해 볼 수 있고, --feedback 옵션으로 피드백도 출력합니다.</span>
+                            <span><strong>ros2 CLI</strong>: ros2 service call과 ros2 action send_goal 명령으로 코드 없이 서비스와 액션을 직접 호출해 볼 수 있고, --feedback 옵션으로 피드백도 출력합니다.</span>
                         </div>
                     </div>
 
@@ -214,19 +207,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a> — 서비스와 액션의 바탕이 되는 발행-구독 통신을 봅니다.</span>
+                            <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a>: 서비스와 액션의 바탕이 되는 발행-구독 통신을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/robot/dds-qos}">DDS QoS</a> — 통신 품질 설정이 서비스와 액션에도 적용되는 방식을 봅니다.</span>
+                            <span><a th:href="@{/robot/dds-qos}">DDS QoS</a>: 통신 품질 설정이 서비스와 액션에도 적용되는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/http}">HTTP</a> — 서비스의 요청 · 응답과 닮은 웹의 요청 · 응답 모델을 봅니다.</span>
+                            <span><a th:href="@{/network/http}">HTTP</a>: 서비스의 요청 · 응답과 닮은 웹의 요청 · 응답 모델을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/thread}">스레드</a> — 오래 걸리는 작업을 기다리지 않고 다른 일을 하는 동시성의 바탕을 봅니다.</span>
+                            <span><a th:href="@{/os/thread}">스레드</a>: 오래 걸리는 작업을 기다리지 않고 다른 일을 하는 동시성의 바탕을 봅니다.</span>
                         </div>
                     </div>
 
@@ -236,11 +229,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ROS 2 공식 문서</strong> — <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html" target="_blank" rel="noopener">Services</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html" target="_blank" rel="noopener">Actions</a>, <a href="https://design.ros2.org/articles/actions.html" target="_blank" rel="noopener">Actions 설계 문서</a></span>
+                            <span><strong>ROS 2 공식 문서</strong>: <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Services.html" target="_blank" rel="noopener">Services</a>, <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Actions.html" target="_blank" rel="noopener">Actions</a>, <a href="https://design.ros2.org/articles/actions.html" target="_blank" rel="noopener">Actions 설계 문서</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>튜토리얼</strong> — <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html" target="_blank" rel="noopener">Writing a simple service and client (Python)</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html" target="_blank" rel="noopener">Writing an action server and client (Python)</a></span>
+                            <span><strong>튜토리얼</strong>: <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html" target="_blank" rel="noopener">Writing a simple service and client (Python)</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Writing-an-Action-Server-Client/Py.html" target="_blank" rel="noopener">Writing an action server and client (Python)</a></span>
                         </div>
                     </div>
                 </div>
@@ -264,7 +257,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

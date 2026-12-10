@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">분할정복</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 16</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">분할정복</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -90,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">분할 · 정복 · 결합</h3>
                             <p class="overview-card__desc">문제를 작게 나누고, 각 부분 문제를 재귀로 풀고, 부분 해를 합쳐 전체 해를 만듭니다. 세 단계 중 무엇이 어려운지는 문제마다 다릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">기저 사례</h3>
                             <p class="overview-card__desc">더 나눌 수 없을 만큼 작은 문제는 바로 답을 냅니다. 병합 정렬에서는 원소가 하나뿐인 조각이 이미 정렬된 상태라는 점이 기저 사례입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">병합 정렬</h3>
                             <p class="overview-card__desc">배열을 절반으로 나누어 각각 정렬한 뒤, 정렬된 두 조각을 앞에서부터 비교하며 하나로 합칩니다. 나누기는 쉽고 합치기에 일이 몰려 있는 형태입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">점화식</h3>
                             <p class="overview-card__desc">T(n) = 2T(n/2) + n처럼 문제 크기 n의 시간을 더 작은 크기의 시간과 나누고 합치는 비용으로 적은 식입니다. 병합 정렬의 시간이 이 식에서 나옵니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">재귀 트리</h3>
                             <p class="overview-card__desc">점화식을 호출 구조로 펼친 트리입니다. 단계마다 비용을 구해 모두 더하면 전체 시간이 나옵니다. 병합 정렬은 단계마다 n이고 단계가 log n개입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">마스터 정리</h3>
                             <p class="overview-card__desc">T(n) = aT(n/b) + f(n) 꼴의 점화식을 풀어 (a ≥ 1, b > 1이고 f(n)이 세 경우 중 하나에 맞으면) 시간을 바로 알려 주는 정리입니다. 병합 정렬은 a = 2, b = 2, f(n) = n이라 Θ(n log n)이 됩니다.</p>
                         </div>
@@ -124,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>병합 정렬은 O(n log n)입니다</strong> — 배열을 절반씩 나누면 단계가 log n개이고, 단계마다 전체 원소를 한 번씩 합치므로 n입니다. 기본 병합 정렬은 입력과 상관없이 소요 시간의 차수가 같아서 최선·평균·최악이 모두 O(n log n)입니다.</span>
+                            <span><strong>병합 정렬은 O(n log n)입니다</strong>: 배열을 절반씩 나누면 단계가 log n개이고, 단계마다 전체 원소를 한 번씩 합치므로 n입니다. 기본 병합 정렬은 입력과 상관없이 소요 시간의 차수가 같아서 최선·평균·최악이 모두 O(n log n)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>추가 공간이 필요합니다</strong> — 배열 병합 정렬은 합칠 때 임시 공간 O(n)이 필요합니다. 재귀 깊이는 log n입니다.</span>
+                            <span><strong>추가 공간이 필요합니다</strong>: 배열 병합 정렬은 합칠 때 임시 공간 O(n)이 필요합니다. 재귀 깊이는 log n입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>거듭제곱은 O(log n)입니다</strong> — 지수를 절반으로 줄이면 부분 문제가 하나뿐이라 T(n) = T(n/2) + O(1)이 되고, 호출이 log n 단계만 쌓입니다.</span>
+                            <span><strong>거듭제곱은 O(log n)입니다</strong>: 지수를 절반으로 줄이면 부분 문제가 하나뿐이라 T(n) = T(n/2) + O(1)이 되고, 호출이 log n 단계만 쌓입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>나누는 것이 어려운지 합치는 것이 어려운지가 갈립니다</strong> — 병합 정렬은 나누기가 쉽고 합치기가 일이고, 퀵 정렬은 나누기(분할)에 일이 몰려 있고 합치기가 필요 없습니다.</span>
+                            <span><strong>나누는 것이 어려운지 합치는 것이 어려운지가 갈립니다</strong>: 병합 정렬은 나누기가 쉽고 합치기가 일이고, 퀵 정렬은 나누기(분할)에 일이 몰려 있고 합치기가 필요 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 큰 문제를 같은 모양의 작은 문제로 나누는 것<br>② 더 나눌 수 없는 기저 사례에서 멈추는 것<br>③ 정렬된 두 조각을 합쳐 올라오는 결합<br>④ 층 수 × 층마다 드는 비용으로 O(n log n) 이 나오는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 큰 문제를 같은 모양의 작은 문제로 나누는 것<br>② 더 나눌 수 없는 기저 사례에서 멈추는 것<br>③ 정렬된 두 조각을 합쳐 올라오는 결합<br>④ 층 수 × 층마다 드는 비용으로 O(n log n) 이 나오는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -153,19 +146,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분할</strong> — 배열 &#91;38, 27, 43, 3, 9, 82, 10, 5&#93;를 크기 4, 2, 1로 세 번 절반씩 나누면 한 개짜리 조각 8개가 됩니다. log2 8 = 3단계입니다.</span>
+                            <span><strong>분할</strong>: 배열 &#91;38, 27, 43, 3, 9, 82, 10, 5&#93;를 크기 4, 2, 1로 세 번 절반씩 나누면 한 개짜리 조각 8개가 됩니다. log2 8 = 3단계입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>결합</strong> — 한 개짜리 8개를 합치면 &#91;27, 38&#93;, &#91;3, 43&#93;, &#91;9, 82&#93;, &#91;5, 10&#93;이 되고(비교 4번), 다음에 &#91;3, 27, 38, 43&#93;과 &#91;5, 9, 10, 82&#93;가 되며(비교 6번), 마지막에 &#91;3, 5, 9, 10, 27, 38, 43, 82&#93;가 됩니다(비교 7번). 비교는 모두 17번입니다.</span>
+                            <span><strong>결합</strong>: 한 개짜리 8개를 합치면 &#91;27, 38&#93;, &#91;3, 43&#93;, &#91;9, 82&#93;, &#91;5, 10&#93;이 되고(비교 4번), 다음에 &#91;3, 27, 38, 43&#93;과 &#91;5, 9, 10, 82&#93;가 되며(비교 6번), 마지막에 &#91;3, 5, 9, 10, 27, 38, 43, 82&#93;가 됩니다(비교 7번). 비교는 모두 17번입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>거듭제곱</strong> — 2^13은 지수가 13, 6, 3, 1, 0으로 줄며 호출이 5단계 쌓이고 곱셈 7번으로 8192가 됩니다. 단순하게 곱하면 12번입니다.</span>
+                            <span><strong>거듭제곱</strong>: 2^13은 지수가 13, 6, 3, 1, 0으로 줄며 호출이 5단계 쌓이고 곱셈 7번으로 8192가 됩니다. 단순하게 곱하면 12번입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비용 트리</strong> — n = 8, T(1) = 1이고 합치는 비용을 n으로 두면 합치기 단계 3개가 각각 8이라 24이고 기저 사례 8을 더해 T(8) = 32입니다. 이는 n log2 n + n = 8 × 3 + 8과 같고, 실제 비교는 한쪽이 먼저 비면 n보다 적어 17번이었습니다.</span>
+                            <span><strong>비용 트리</strong>: n = 8, T(1) = 1이고 합치는 비용을 n으로 두면 합치기 단계 3개가 각각 8이라 24이고 기저 사례 8을 더해 T(8) = 32입니다. 이는 n log2 n + n = 8 × 3 + 8과 같고, 실제 비교는 한쪽이 먼저 비면 n보다 적어 17번이었습니다.</span>
                         </div>
                     </div>
 
@@ -173,23 +166,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>나누기만 하면 빨라진다</strong> — 나누고 합치는 비용이 있고, 합치기가 비싸면 이득이 줄어듭니다. 예를 들어 합치는 비용이 n²이면 병합 정렬의 이점이 없습니다.</span>
+                            <span><strong>나누기만 하면 빨라진다</strong>: 나누고 합치는 비용이 있고, 합치기가 비싸면 이득이 줄어듭니다. 예를 들어 합치는 비용이 n²이면 병합 정렬의 이점이 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분할정복은 반드시 재귀로 구현한다</strong> — 재귀가 자연스럽지만 반복문으로도 구현합니다. 작은 조각부터 크기를 두 배씩 키워 합치는 상향식 병합 정렬이 그 예입니다.</span>
+                            <span><strong>분할정복은 반드시 재귀로 구현한다</strong>: 재귀가 자연스럽지만 반복문으로도 구현합니다. 작은 조각부터 크기를 두 배씩 키워 합치는 상향식 병합 정렬이 그 예입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>병합 정렬은 제자리 정렬이다</strong> — 배열 병합 정렬은 합치는 동안 임시 공간 O(n)이 필요합니다. 제자리로 만드는 방법은 있지만 복잡해서 일반 구현은 임시 공간을 씁니다.</span>
+                            <span><strong>병합 정렬은 제자리 정렬이다</strong>: 배열 병합 정렬은 합치는 동안 임시 공간 O(n)이 필요합니다. 제자리로 만드는 방법은 있지만 복잡해서 일반 구현은 임시 공간을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>병합 정렬도 입력에 따라 최악이 느려진다</strong> — 퀵 정렬은 분할이 한쪽으로 치우치면 최악에 O(n²)이 되지만, 병합 정렬은 항상 거의 절반(크기 차이 1 이내)으로 나누므로 모든 입력에서 O(n log n)입니다.</span>
+                            <span><strong>병합 정렬도 입력에 따라 최악이 느려진다</strong>: 퀵 정렬은 분할이 한쪽으로 치우치면 최악에 O(n²)이 되지만, 병합 정렬은 항상 거의 절반(크기 차이 1 이내)으로 나누므로 모든 입력에서 O(n log n)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분할정복과 동적 계획법은 같다</strong> — 둘 다 부분 문제로 나누지만, 분할정복은 부분 문제가 서로 겹치지 않고 동적 계획법은 겹치는 부분 문제의 결과를 저장해 재사용합니다.</span>
+                            <span><strong>분할정복과 동적 계획법은 같다</strong>: 둘 다 부분 문제로 나누지만, 분할정복은 부분 문제가 서로 겹치지 않고 동적 계획법은 겹치는 부분 문제의 결과를 저장해 재사용합니다.</span>
                         </div>
                     </div>
 
@@ -199,15 +192,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준 라이브러리 정렬</strong> — 파이썬의 sort는 병합 정렬에 삽입 정렬을 섞은 Timsort를 쓰고, 자바의 객체 배열 정렬도 병합 정렬 계열의 안정 정렬을 씁니다.</span>
+                            <span><strong>표준 라이브러리 정렬</strong>: 파이썬의 sort는 병합 정렬에 삽입 정렬을 섞은 Timsort를 쓰고, 자바의 객체 배열 정렬도 병합 정렬 계열의 안정 정렬을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이진 탐색</strong> — 정렬된 범위를 절반으로 줄여 한쪽만 푸는 분할정복이라 T(n) = T(n/2) + 1, 곧 O(log n)입니다.</span>
+                            <span><strong>이진 탐색</strong>: 정렬된 범위를 절반으로 줄여 한쪽만 푸는 분할정복이라 T(n) = T(n/2) + 1, 곧 O(log n)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>빠른 푸리에 변환</strong> — 쿨리(Cooley)와 튜키(Tukey)가 1965년 발표한 FFT는 크기 n의 변환을 더 작은 변환들로 나누어 푸는 분할정복이고, 기수-2(n이 2의 거듭제곱)에서는 짝수·홀수 번째 입력으로 나누어 O(n log n)에 계산합니다.</span>
+                            <span><strong>빠른 푸리에 변환</strong>: 쿨리(Cooley)와 튜키(Tukey)가 1965년 발표한 FFT는 크기 n의 변환을 더 작은 변환들로 나누어 푸는 분할정복이고, 기수-2(n이 2의 거듭제곱)에서는 짝수·홀수 번째 입력으로 나누어 O(n log n)에 계산합니다.</span>
                         </div>
                     </div>
 
@@ -215,19 +208,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/sort-compare}">정렬 알고리즘 비교</a> — 병합 정렬과 퀵 정렬 등의 성능과 특징을 봅니다.</span>
+                            <span><a th:href="@{/algo/sort-compare}">정렬 알고리즘 비교</a>: 병합 정렬과 퀵 정렬 등의 성능과 특징을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a> — 한쪽만 푸는 분할정복의 대표 예를 봅니다.</span>
+                            <span><a th:href="@{/algo/binary-search}">이진 탐색</a>: 한쪽만 푸는 분할정복의 대표 예를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/dp-basic}">DP 기초</a> — 겹치는 부분 문제를 저장해 푸는 방식과 비교합니다.</span>
+                            <span><a th:href="@{/algo/dp-basic}">DP 기초</a>: 겹치는 부분 문제를 저장해 푸는 방식과 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/complexity}">시간 복잡도</a> — O(n log n)과 O(log n)의 의미를 봅니다.</span>
+                            <span><a th:href="@{/algo/complexity}">시간 복잡도</a>: O(n log n)과 O(log n)의 의미를 봅니다.</span>
                         </div>
                     </div>
 
@@ -237,35 +230,35 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Chapter 2.3 Designing algorithms, Chapter 4 Divide-and-Conquer</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Chapter 2.3 Designing algorithms, Chapter 4 Divide-and-Conquer</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Knuth, D. E., "The Art of Computer Programming, Volume 3: Sorting and Searching", 2nd ed., Section 5.2.4</span>
+                            <span><strong>교재</strong>: Knuth, D. E., "The Art of Computer Programming, Volume 3: Sorting and Searching", 2nd ed., Section 5.2.4</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Cooley, J. W. and Tukey, J. W., "An algorithm for the machine calculation of complex Fourier series", Mathematics of Computation 19(90), 1965</span>
+                            <span><strong>논문</strong>: Cooley, J. W. and Tukey, J. W., "An algorithm for the machine calculation of complex Fourier series", Mathematics of Computation 19(90), 1965</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Strassen, V., "Gaussian elimination is not optimal", Numerische Mathematik 13, 1969</span>
+                            <span><strong>논문</strong>: Strassen, V., "Gaussian elimination is not optimal", Numerische Mathematik 13, 1969</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Knuth, D. E., "Von Neumann's first computer program", ACM Computing Surveys 2(4), 1970</span>
+                            <span><strong>논문</strong>: Knuth, D. E., "Von Neumann's first computer program", ACM Computing Surveys 2(4), 1970</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.python.org/3/howto/sorting.html" target="_blank" rel="noopener">Python Sorting Techniques</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.python.org/3/howto/sorting.html" target="_blank" rel="noopener">Python Sorting Techniques</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>소스 문서</strong> — <a href="https://github.com/python/cpython/blob/main/Objects/listsort.txt" target="_blank" rel="noopener">CPython listsort.txt (Timsort 설명)</a></span>
+                            <span><strong>소스 문서</strong>: <a href="https://github.com/python/cpython/blob/main/Objects/listsort.txt" target="_blank" rel="noopener">CPython listsort.txt (Timsort 설명)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html" target="_blank" rel="noopener">Java Arrays</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html" target="_blank" rel="noopener">Java Arrays</a></span>
                         </div>
                     </div>
                 </div>
@@ -289,7 +282,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

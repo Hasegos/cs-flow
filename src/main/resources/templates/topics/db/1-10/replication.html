@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">복제</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 08</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">복제</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -88,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Primary-Replica 구조</h3>
                             <p class="overview-card__desc">Primary가 모든 쓰기를 전담하고, Replica는 Primary의 변경사항을 복사해 읽기 전용으로 서비스합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">동기 복제 (Synchronous)</h3>
                             <p class="overview-card__desc">Primary가 Replica의 쓰기 확인(ack)까지 기다린 뒤에야 클라이언트에 커밋을 알립니다. 유실 위험은 낮지만 느립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">비동기 복제 (Asynchronous)</h3>
                             <p class="overview-card__desc">Primary가 Replica의 확인을 기다리지 않고 바로 커밋을 알립니다. 빠르지만 장애 시 최근 데이터가 유실될 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">복제 지연 (Replication Lag)</h3>
                             <p class="overview-card__desc">Replica가 Primary를 따라잡는 데 걸리는 시간차입니다. 비동기 복제에서 특히 커질 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">읽기 확장 (Read Scaling)</h3>
                             <p class="overview-card__desc">읽기 쿼리를 여러 Replica로 분산시켜 Primary의 부하를 줄이는 전략입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">장애 조치 (Failover)</h3>
                             <p class="overview-card__desc">Primary에 장애가 발생하면 Replica 중 하나를 새 Primary로 승격시켜 서비스를 이어갑니다.</p>
                         </div>
@@ -122,19 +115,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>동기 vs 비동기, 결국 트레이드오프</strong> — 동기는 일관성을 얻는 대신 지연시간을 감수하고, 비동기는 빠른 대신 유실 위험을 감수합니다. 둘 다 "정답"은 아니고 서비스 요구사항에 달려 있습니다.</span>
+                            <span><strong>동기 vs 비동기, 결국 트레이드오프</strong>: 동기는 일관성을 얻는 대신 지연시간을 감수하고, 비동기는 빠른 대신 유실 위험을 감수합니다. 둘 다 "정답"은 아니고 서비스 요구사항에 달려 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복제 지연이 문제되는 순간</strong> — "방금 쓴 데이터를 바로 조회했는데 안 보인다"는 현상은 Replica가 아직 Primary를 따라잡지 못했을 때 생길 수 있습니다(read-your-writes 문제).</span>
+                            <span><strong>복제 지연이 문제되는 순간</strong>: "방금 쓴 데이터를 바로 조회했는데 안 보인다"는 현상은 Replica가 아직 Primary를 따라잡지 못했을 때 생길 수 있습니다(read-your-writes 문제).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Failover의 숨은 비용</strong> — 비동기 복제 중이던 Replica를 새 Primary로 승격하면, 아직 복제되지 않았던 최근 쓰기 몇 건은 유실될 수 있습니다.</span>
+                            <span><strong>Failover의 숨은 비용</strong>: 비동기 복제 중이던 Replica를 새 Primary로 승격하면, 아직 복제되지 않았던 최근 쓰기 몇 건은 유실될 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 원본과 복제 로그의 차이<br>② 커밋 응답과 복제 ACK 순서<br>③ 장애 시 데이터 손실 위험<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 원본과 복제 로그의 차이<br>② 커밋 응답과 복제 ACK 순서<br>③ 장애 시 데이터 손실 위험<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -148,23 +141,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복제를 해 두었으니 백업은 필요 없다</strong> — 복제는 변경을 그대로 따라 하므로 실수로 지운 데이터나 잘못된 UPDATE도 Replica에 똑같이 반영됩니다. 복제는 장애 대비이고 백업은 과거 시점으로 되돌리는 별도의 수단입니다.</span>
+                            <span><strong>복제를 해 두었으니 백업은 필요 없다</strong>: 복제는 변경을 그대로 따라 하므로 실수로 지운 데이터나 잘못된 UPDATE도 Replica에 똑같이 반영됩니다. 복제는 장애 대비이고 백업은 과거 시점으로 되돌리는 별도의 수단입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Replica를 늘리면 쓰기도 빨라진다</strong> — 단일 리더 구성에서는 쓰기를 모두 Primary가 받으므로 Replica는 읽기 부하만 나눕니다. 쓰기를 늘리려면 샤딩 같은 다른 방법이 필요합니다.</span>
+                            <span><strong>Replica를 늘리면 쓰기도 빨라진다</strong>: 단일 리더 구성에서는 쓰기를 모두 Primary가 받으므로 Replica는 읽기 부하만 나눕니다. 쓰기를 늘리려면 샤딩 같은 다른 방법이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>동기 복제면 아무 문제가 없다</strong> — PostgreSQL처럼 동기 복제를 쓰는 DB에서는 동기 Replica가 응답하지 않으면 Primary의 커밋이 기다리게 되어 쓰기가 멈출 수 있습니다(읽기는 영향이 없습니다). 가용성과 유실 방지 사이의 선택입니다.</span>
+                            <span><strong>동기 복제면 아무 문제가 없다</strong>: PostgreSQL처럼 동기 복제를 쓰는 DB에서는 동기 Replica가 응답하지 않으면 Primary의 커밋이 기다리게 되어 쓰기가 멈출 수 있습니다(읽기는 영향이 없습니다). 가용성과 유실 방지 사이의 선택입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>비동기 Replica도 항상 최신이다</strong> — 복제 지연 때문에 Replica는 Primary보다 과거의 상태일 수 있습니다. 방금 쓴 값을 Replica에서 바로 읽으면 안 보일 수 있습니다.</span>
+                            <span><strong>비동기 Replica도 항상 최신이다</strong>: 복제 지연 때문에 Replica는 Primary보다 과거의 상태일 수 있습니다. 방금 쓴 값을 Replica에서 바로 읽으면 안 보일 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자동 장애 조치는 켜 두면 안전하다</strong> — 네트워크 문제로 Primary가 죽었다고 오판하면 Primary가 두 개가 되는 스플릿 브레인(split-brain)이 생길 수 있어, 장애 판단 방식을 신중히 설계해야 합니다.</span>
+                            <span><strong>자동 장애 조치는 켜 두면 안전하다</strong>: 네트워크 문제로 Primary가 죽었다고 오판하면 Primary가 두 개가 되는 스플릿 브레인(split-brain)이 생길 수 있어, 장애 판단 방식을 신중히 설계해야 합니다.</span>
                         </div>
                     </div>
 
@@ -174,15 +167,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PostgreSQL</strong> — 스트리밍 복제를 지원하고, 동기 복제는 synchronous_standby_names로 지정합니다. Primary에서 pg_stat_replication 뷰로 Replica의 상태와 복제 지연을 볼 수 있습니다.</span>
+                            <span><strong>PostgreSQL</strong>: 스트리밍 복제를 지원하고, 동기 복제는 synchronous_standby_names로 지정합니다. Primary에서 pg_stat_replication 뷰로 Replica의 상태와 복제 지연을 볼 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>MongoDB</strong> — 데이터가 복제된 노드 묶음을 레플리카 셋이라 하고, Primary가 장애가 나면 나머지 노드 중 선거 자격이 있는 노드가 선거를 열고, 과반수 표를 얻은 노드가 새 Primary가 됩니다.</span>
+                            <span><strong>MongoDB</strong>: 데이터가 복제된 노드 묶음을 레플리카 셋이라 하고, Primary가 장애가 나면 나머지 노드 중 선거 자격이 있는 노드가 선거를 열고, 과반수 표를 얻은 노드가 새 Primary가 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spring</strong> — AbstractRoutingDataSource로 쓰기용과 읽기용 DataSource 중 하나를 고르도록 구성하고, LazyConnectionDataSourceProxy를 함께 쓰면 읽기 전용 트랜잭션 여부를 기준으로 읽기용(예: Replica) DataSource로 보내는 구성도 만들 수 있습니다.</span>
+                            <span><strong>Spring</strong>: AbstractRoutingDataSource로 쓰기용과 읽기용 DataSource 중 하나를 고르도록 구성하고, LazyConnectionDataSourceProxy를 함께 쓰면 읽기 전용 트랜잭션 여부를 기준으로 읽기용(예: Replica) DataSource로 보내는 구성도 만들 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -190,19 +183,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/sharding}">샤딩</a> — 데이터를 나눠 쓰기까지 확장하는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/sharding}">샤딩</a>: 데이터를 나눠 쓰기까지 확장하는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — 커밋이 언제 확정되는지와 복제 확인의 관계를 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: 커밋이 언제 확정되는지와 복제 확인의 관계를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/nosql}">NoSQL</a> — 최종 일관성을 택하는 저장소가 많은 NoSQL을 봅니다.</span>
+                            <span><a th:href="@{/db/nosql}">NoSQL</a>: 최종 일관성을 택하는 저장소가 많은 NoSQL을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/rdbms-basic}">RDBMS 기초</a> — 복제의 대상이 되는 관계형 DB의 기본을 봅니다.</span>
+                            <span><a th:href="@{/db/rdbms-basic}">RDBMS 기초</a>: 복제의 대상이 되는 관계형 DB의 기본을 봅니다.</span>
                         </div>
                     </div>
 
@@ -212,23 +205,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PostgreSQL 고가용성</strong> — <a href="https://www.postgresql.org/docs/current/high-availability.html" target="_blank" rel="noopener">High Availability, Load Balancing, and Replication — PostgreSQL Documentation</a></span>
+                            <span><strong>PostgreSQL 고가용성</strong>: <a href="https://www.postgresql.org/docs/current/high-availability.html" target="_blank" rel="noopener">High Availability, Load Balancing, and Replication — PostgreSQL Documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PostgreSQL 대기 서버</strong> — <a href="https://www.postgresql.org/docs/current/warm-standby.html" target="_blank" rel="noopener">Log-Shipping Standby Servers — PostgreSQL Documentation</a></span>
+                            <span><strong>PostgreSQL 대기 서버</strong>: <a href="https://www.postgresql.org/docs/current/warm-standby.html" target="_blank" rel="noopener">Log-Shipping Standby Servers — PostgreSQL Documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>MongoDB 복제</strong> — <a href="https://www.mongodb.com/docs/manual/replication/" target="_blank" rel="noopener">Replication — MongoDB Docs</a></span>
+                            <span><strong>MongoDB 복제</strong>: <a href="https://www.mongodb.com/docs/manual/replication/" target="_blank" rel="noopener">Replication — MongoDB Docs</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spring 라우팅</strong> — <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/lookup/AbstractRoutingDataSource.html" target="_blank" rel="noopener">AbstractRoutingDataSource — Spring Framework API</a>, <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html" target="_blank" rel="noopener">LazyConnectionDataSourceProxy — Spring Framework API</a></span>
+                            <span><strong>Spring 라우팅</strong>: <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/lookup/AbstractRoutingDataSource.html" target="_blank" rel="noopener">AbstractRoutingDataSource — Spring Framework API</a>, <a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html" target="_blank" rel="noopener">LazyConnectionDataSourceProxy — Spring Framework API</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Kleppmann, "Designing Data-Intensive Applications" (O'Reilly, 1판) 5장 "Replication"</span>
+                            <span><strong>교재</strong>: Kleppmann, "Designing Data-Intensive Applications" (O'Reilly, 1판) 5장 "Replication"</span>
                         </div>
                     </div>
                 </div>
@@ -252,7 +245,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

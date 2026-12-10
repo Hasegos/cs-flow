@@ -5,9 +5,10 @@
   "templateName": "virtual-memory",
   "metaDescription": "가상 메모리(Virtual Memory)는 프로그램이 실제 물리 메모리보다 훨씬 큰 주소 공간을 사용할 수 있게 해주는 기법입니다. 페이지 테이블, TLB, 페이지 폴트, 스와핑 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 7,
   "seq": 7,
+  "searchTerms": ["TLB", "페이지 테이블"],
   "tags": [
     "페이징",
     "OS",

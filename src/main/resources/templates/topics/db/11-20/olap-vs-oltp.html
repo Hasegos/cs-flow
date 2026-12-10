@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">OLAP vs OLTP</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 19</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">OLAP vs OLTP</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OLTP</h3>
                             <p class="overview-card__desc">짧은 읽기·쓰기 트랜잭션을 많은 사용자가 동시에 실행합니다. 행 단위 접근이 많고 일관성과 동시성이 중요합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OLAP</h3>
                             <p class="overview-card__desc">대량의 이력 데이터를 집계하고 분석합니다. 복잡한 읽기 쿼리가 중심이고 한 쿼리가 많은 행을 훑습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">데이터 웨어하우스</h3>
                             <p class="overview-card__desc">여러 업무 시스템의 데이터를 모아 분석용으로 저장하는 저장소입니다. OLAP 분석이 주로 여기서 이루어집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">행 지향 저장</h3>
                             <p class="overview-card__desc">한 행의 값을 이어 붙여 저장합니다. 행 하나를 읽고 쓰기에 좋아 OLTP에 어울립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">컬럼 지향 저장</h3>
                             <p class="overview-card__desc">한 열의 값을 모아 저장합니다. 필요한 열만 읽고 같은 열끼리 압축이 잘 되어 OLAP에 유리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ETL</h3>
                             <p class="overview-card__desc">업무 시스템의 데이터를 추출(Extract)하고 변환(Transform)해 웨어하우스에 적재(Load)하는 과정입니다. 분석 부하를 업무 DB와 분리합니다.</p>
                         </div>
@@ -123,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>쿼리의 모양이 다릅니다</strong> — OLTP는 소수의 행을 인덱스로 찾아 읽고 쓰고, OLAP은 많은 행을 훑어 소수의 요약 행을 만듭니다.</span>
+                            <span><strong>쿼리의 모양이 다릅니다</strong>: OLTP는 소수의 행을 인덱스로 찾아 읽고 쓰고, OLAP은 많은 행을 훑어 소수의 요약 행을 만듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분석이 업무를 방해할 수 있습니다</strong> — 오래 걸리는 집계 쿼리를 업무용 DB에서 돌리면 자원을 차지해 주문과 결제의 응답에 영향을 줄 수 있어, 분석을 따로 분리합니다.</span>
+                            <span><strong>분석이 업무를 방해할 수 있습니다</strong>: 오래 걸리는 집계 쿼리를 업무용 DB에서 돌리면 자원을 차지해 주문과 결제의 응답에 영향을 줄 수 있어, 분석을 따로 분리합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>저장 방식이 읽는 양을 바꿉니다</strong> — 필요한 열이 일부일 때 컬럼 지향은 그 열만 읽어 I/O를 줄이고, 행 하나만 다룰 때는 행 지향이 유리합니다.</span>
+                            <span><strong>저장 방식이 읽는 양을 바꿉니다</strong>: 필요한 열이 일부일 때 컬럼 지향은 그 열만 읽어 I/O를 줄이고, 행 하나만 다룰 때는 행 지향이 유리합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>정답은 둘 중 하나가 아닙니다</strong> — 실제 시스템은 업무 DB와 분석 저장소를 함께 두거나, 한 제품이 두 부하를 모두 다루도록 만들기도 합니다.</span>
+                            <span><strong>정답은 둘 중 하나가 아닙니다</strong>: 실제 시스템은 업무 DB와 분석 저장소를 함께 두거나, 한 제품이 두 부하를 모두 다루도록 만들기도 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 행 단위 거래 처리<br>② 여러 행을 읽는 집계<br>③ 원본 변경과 집계 결과 비교<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 행 단위 거래 처리<br>② 여러 행을 읽는 집계<br>③ 원본 변경과 집계 결과 비교<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OLTP는 행 1개</strong> — 주문 6건이 든 표에서 INSERT, UPDATE, SELECT가 각각 건드리는 행은 6행 중 1행입니다.</span>
+                            <span><strong>OLTP는 행 1개</strong>: 주문 6건이 든 표에서 INSERT, UPDATE, SELECT가 각각 건드리는 행은 6행 중 1행입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OLAP은 전체 행</strong> — 지역별 합계는 6행 모두에서 region과 amount 2개 열을 읽어 KR 350, US 450, JP 80의 3행을 만듭니다.</span>
+                            <span><strong>OLAP은 전체 행</strong>: 지역별 합계는 6행 모두에서 region과 amount 2개 열을 읽어 KR 350, US 450, JP 80의 3행을 만듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>읽는 칸 30 대 12</strong> — 행 지향 저장은 행 전체인 6 × 5 = 30칸을 읽고 컬럼 지향은 필요한 2개 열의 6 × 2 = 12칸을 읽습니다. 실제 엔진은 칸이 아닌 블록 단위로 읽으므로 이 비율은 장난감 표의 수치입니다.</span>
+                            <span><strong>읽는 칸 30 대 12</strong>: 행 지향 저장은 행 전체인 6 × 5 = 30칸을 읽고 컬럼 지향은 필요한 2개 열의 6 × 2 = 12칸을 읽습니다. 실제 엔진은 칸이 아닌 블록 단위로 읽으므로 이 비율은 장난감 표의 수치입니다.</span>
                         </div>
                     </div>
 
@@ -171,23 +164,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OLAP은 쓰기를 전혀 하지 않는다</strong> — 읽기가 중심일 뿐이고, 웨어하우스에는 ETL(또는 ELT)이 보통 배치로 대량의 데이터를 적재합니다. 스트리밍으로 적재하는 시스템도 있습니다.</span>
+                            <span><strong>OLAP은 쓰기를 전혀 하지 않는다</strong>: 읽기가 중심일 뿐이고, 웨어하우스에는 ETL(또는 ELT)이 보통 배치로 대량의 데이터를 적재합니다. 스트리밍으로 적재하는 시스템도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OLAP에는 인덱스가 필요 없다</strong> — 컬럼 지향과 파티셔닝 같은 방식이 중심이어도 쿼리에 따라 인덱스나 요약 구조를 쓸 수 있습니다.</span>
+                            <span><strong>OLAP에는 인덱스가 필요 없다</strong>: 컬럼 지향과 파티셔닝 같은 방식이 중심이어도 쿼리에 따라 인덱스나 요약 구조를 쓸 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컬럼 지향이 항상 더 좋다</strong> — 필요한 열이 일부이고 많은 행을 읽을 때 유리합니다. 행 하나를 읽고 쓰는 OLTP에서는 열마다 따로 접근해야 해서 불리합니다.</span>
+                            <span><strong>컬럼 지향이 항상 더 좋다</strong>: 필요한 열이 일부이고 많은 행을 읽을 때 유리합니다. 행 하나를 읽고 쓰는 OLTP에서는 열마다 따로 접근해야 해서 불리합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OLTP 데이터베이스로 분석까지 해도 된다</strong> — 작은 규모에서는 가능하지만 무거운 집계가 업무 쿼리와 자원을 다투면 응답이 느려질 수 있어 분리를 검토합니다.</span>
+                            <span><strong>OLTP 데이터베이스로 분석까지 해도 된다</strong>: 작은 규모에서는 가능하지만 무거운 집계가 업무 쿼리와 자원을 다투면 응답이 느려질 수 있어 분리를 검토합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>OLAP은 정규화된 스키마를 쓴다</strong> — OLTP는 중복을 줄이려 정규화하지만 분석용 스키마는 조회와 집계를 쉽게 하려고 의도적으로 비정규화하는 경우가 많습니다.</span>
+                            <span><strong>OLAP은 정규화된 스키마를 쓴다</strong>: OLTP는 중복을 줄이려 정규화하지만 분석용 스키마는 조회와 집계를 쉽게 하려고 의도적으로 비정규화하는 경우가 많습니다.</span>
                         </div>
                     </div>
 
@@ -197,15 +190,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>업무 시스템</strong> — 쇼핑몰의 주문, 결제, 재고, 은행의 이체처럼 정확성과 동시성이 중요한 서비스는 OLTP입니다.</span>
+                            <span><strong>업무 시스템</strong>: 쇼핑몰의 주문, 결제, 재고, 은행의 이체처럼 정확성과 동시성이 중요한 서비스는 OLTP입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리포트와 대시보드</strong> — 기간별, 지역별 매출 집계처럼 이력 데이터를 분석하는 작업은 OLAP입니다.</span>
+                            <span><strong>리포트와 대시보드</strong>: 기간별, 지역별 매출 집계처럼 이력 데이터를 분석하는 작업은 OLAP입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분석 파이프라인</strong> — ETL로 업무 DB의 데이터를 웨어하우스로 옮기고, 웨어하우스에서 집계해 의사 결정에 씁니다.</span>
+                            <span><strong>분석 파이프라인</strong>: ETL로 업무 DB의 데이터를 웨어하우스로 옮기고, 웨어하우스에서 집계해 의사 결정에 씁니다.</span>
                         </div>
                     </div>
 
@@ -213,19 +206,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — OLTP가 지켜야 하는 ACID를 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: OLTP가 지켜야 하는 ACID를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/normalization}">정규화</a> — OLTP 스키마가 중복을 줄이는 방식을 봅니다.</span>
+                            <span><a th:href="@{/db/normalization}">정규화</a>: OLTP 스키마가 중복을 줄이는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/index}">인덱스</a> — OLTP에서 행 하나를 빨리 찾는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/index}">인덱스</a>: OLTP에서 행 하나를 빨리 찾는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/table-partitioning}">테이블 파티셔닝</a> — 큰 이력 테이블을 나눠 분석 쿼리가 읽는 범위를 줄이는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/table-partitioning}">테이블 파티셔닝</a>: 큰 이력 테이블을 나눠 분석 쿼리가 읽는 범위를 줄이는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -235,31 +228,31 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Stonebraker, M. et al., "C-Store: A Column-oriented DBMS", VLDB 2005</span>
+                            <span><strong>논문</strong>: Stonebraker, M. et al., "C-Store: A Column-oriented DBMS", VLDB 2005</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Abadi, D. et al., "The Design and Implementation of Modern Column-Oriented Database Systems", Foundations and Trends in Databases 5(3), 2012 (© 2013), pp. 197–280</span>
+                            <span><strong>논문</strong>: Abadi, D. et al., "The Design and Implementation of Modern Column-Oriented Database Systems", Foundations and Trends in Databases 5(3), 2012 (© 2013), pp. 197–280</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Codd, E. F., Codd, S. B., Salley, C. T., "Providing OLAP (On-line Analytical Processing) to User-Analysts: An IT Mandate", 1993</span>
+                            <span><strong>논문</strong>: Codd, E. F., Codd, S. B., Salley, C. T., "Providing OLAP (On-line Analytical Processing) to User-Analysts: An IT Mandate", 1993</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener">PostgreSQL: Transactions (Tutorial)</a> (SQL 코드의 BEGIN과 COMMIT 근거)</span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener">PostgreSQL: Transactions (Tutorial)</a> (SQL 코드의 BEGIN과 COMMIT 근거)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing" target="_blank" rel="noopener">Microsoft Learn: Online transaction processing (OLTP)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing" target="_blank" rel="noopener">Microsoft Learn: Online transaction processing (OLTP)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing" target="_blank" rel="noopener">Microsoft Learn: Online analytical processing (OLAP)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing" target="_blank" rel="noopener">Microsoft Learn: Online analytical processing (OLAP)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html" target="_blank" rel="noopener">Amazon Redshift: Columnar storage</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html" target="_blank" rel="noopener">Amazon Redshift: Columnar storage</a></span>
                         </div>
                     </div>
                 </div>
@@ -283,7 +276,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

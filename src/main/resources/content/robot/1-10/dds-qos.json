@@ -5,7 +5,7 @@
   "templateName": "dds-qos",
   "metaDescription": "DDS QoS는 ROS 2 발행자와 구독자가 데이터를 주고받는 신뢰성 · 내구성 규칙이며, 서로 호환되지 않으면 연결되지 않습니다. RELIABLE · BEST_EFFORT, TRANSIENT_LOCAL 호환 규칙을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 3,
   "seq": 123,
   "tags": [

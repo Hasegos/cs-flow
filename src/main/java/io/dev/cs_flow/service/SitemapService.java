@@ -8,14 +8,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * 사이트맵 · llms.txt 생성에 필요한 비즈니스 로직을 처리하는 서비스.
+ * 사이트맵 · RSS · llms.txt 생성에 필요한 비즈니스 로직을 처리하는 서비스.
  * <p>
- * 콘텐츠 JSON({@link ContentStore})의 공개된 토픽과 검증된 에러 항목으로 sitemap.xml 과 llms.txt 본문을 만든다.
+ * 콘텐츠 JSON({@link ContentStore})의 공개된 토픽과 검증된 에러 항목으로 sitemap.xml · rss.xml · llms.txt 본문을 만든다.
  * 메모리에 이미 있으므로 따로 캐시하지 않는다.
  * </p>
  */
@@ -28,6 +30,7 @@ public class SitemapService {
     private static final String CHANGE_FREQ_YEARLY  = "yearly";
 
     private static final String SLUG_PATTERN = "^[a-z0-9\\-]+$";
+    private static final ZoneOffset KOREA = ZoneOffset.ofHours(9);
 
     private final ContentStore contentStore;
     private final ErrorEntryService errorEntryService;
@@ -76,6 +79,44 @@ public class SitemapService {
     }
 
     /**
+     * rss.xml 본문을 만든다 (RSS 2.0).
+     * <p>
+     * 공개된 토픽을 최근에 고친 순서로 담는다. 네이버 서치어드바이저에 제출하는 용도다.
+     * </p>
+     *
+     * @return XML 형식의 RSS 문자열
+     */
+    public String buildRss() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+        sb.append("<rss version=\"2.0\"><channel>");
+        sb.append("<title>CS Flow</title>");
+        sb.append("<link>").append(SiteUrls.BASE).append("/</link>");
+        sb.append("<description>CS 전공 지식을 시각화로 눌러 보며 익히는 학습 사이트</description>");
+        sb.append("<language>ko</language>");
+
+        contentStore.topics().stream()
+                .filter(t -> t.subject().slug().matches(SLUG_PATTERN)
+                        && t.slug().matches(SLUG_PATTERN))
+                .sorted(Comparator.comparing(TopicInfo::updatedOn).reversed())
+                .forEach(t -> {
+                    String link = SiteUrls.BASE + "/" + t.subject().slug() + "/" + t.slug();
+                    sb.append("<item>")
+                            .append("<title>").append(escapeXml(t.title())).append("</title>")
+                            .append("<link>").append(link).append("</link>")
+                            .append("<guid>").append(link).append("</guid>")
+                            .append("<description>").append(escapeXml(t.metaDescription())).append("</description>")
+                            .append("<pubDate>")
+                            .append(t.updatedOn().atStartOfDay(KOREA).format(DateTimeFormatter.RFC_1123_DATE_TIME))
+                            .append("</pubDate>")
+                            .append("</item>");
+                });
+
+        sb.append("</channel></rss>");
+        return sb.toString();
+    }
+
+    /**
      * llms.txt 본문을 만든다 (https://llmstxt.org 형식의 Markdown).
      * <p>
      * AI 검색 · 답변 엔진이 사이트 구조를 한 번에 읽도록, 사이트 소개 뒤에 공개된 과목마다 토픽 링크와 설명을
@@ -101,7 +142,7 @@ public class SitemapService {
             sb.append("\n## ").append(subject.name()).append("\n\n");
             contentStore.topicsOf(subject.slug()).stream()
                     .filter(t -> t.slug().matches(SLUG_PATTERN))
-                    .forEach(t -> sb.append(link(t.title(),
+                    .forEach(t -> sb.append(link(llmsTitle(t),
                             SiteUrls.BASE + "/" + subject.slug() + "/" + t.slug(),
                             t.metaDescription())));
         }
@@ -113,6 +154,18 @@ public class SitemapService {
         sb.append(link("소개", SiteUrls.BASE + "/about", null));
         sb.append(link("이용 가이드", SiteUrls.BASE + "/guide", null));
         return sb.toString();
+    }
+
+    /**
+     * llms.txt 에 쓸 토픽 이름을 만든다. 다른 표기나 하위 용어가 있으면 괄호로 붙인다.
+     *
+     * @param topic 토픽
+     * @return 토픽 이름
+     */
+    private static String llmsTitle(TopicInfo topic) {
+        return topic.searchTerms().isEmpty()
+                ? topic.title()
+                : topic.title() + " (" + String.join(", ", topic.searchTerms()) + ")";
     }
 
     /**

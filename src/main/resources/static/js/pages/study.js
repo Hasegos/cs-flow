@@ -11,9 +11,9 @@
     var FILTERS     = ['bookmark', 'progress', 'done'];
     var STATUS_TEXT = { progress: '학습 중', done: '완료' };
     var EMPTY_TEXT  = {
-        bookmark: '아직 북마크한 토픽이 없어요.',
-        progress: '학습 중인 토픽이 없어요.',
-        done    : '아직 완료한 토픽이 없어요.'
+        bookmark: '아직 북마크한 토픽이 없습니다.',
+        progress: '학습 중인 토픽이 없습니다.',
+        done    : '아직 완료한 토픽이 없습니다.'
     };
 
     var summaryEl     = document.getElementById('study-summary');
@@ -220,7 +220,7 @@
     }
 
     resetBtn.addEventListener('click', function () {
-        if (!window.confirm('학습 기록(진행도·북마크)을 모두 지울까요? 퀴즈 풀이 기록은 그대로 남아요.')) return;
+        if (!window.confirm('학습 기록(진행도·북마크)을 모두 지울까요? 퀴즈 풀이 기록은 그대로 남습니다.')) return;
         learning.clear();
         render();
     });

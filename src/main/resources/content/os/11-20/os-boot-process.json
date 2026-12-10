@@ -5,7 +5,7 @@
   "templateName": "os-boot-process",
   "metaDescription": "OS 부팅은 전원을 켠 뒤 펌웨어(BIOS/UEFI) → 부트로더 → 커널 순서로 다음 단계를 불러내 운영체제를 실행하는 과정입니다. 단계별 흐름을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 20,
   "seq": 80,
   "tags": [

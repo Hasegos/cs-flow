@@ -5,7 +5,7 @@
   "templateName": "tree",
   "metaDescription": "트리(Tree)는 노드(Node)와 간선(Edge)으로 이루어진 계층적 자료구조입니다. 이진 트리, 전위·중위·후위 순회, 높이·깊이 개념을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 4,
   "seq": 34,
   "tags": [

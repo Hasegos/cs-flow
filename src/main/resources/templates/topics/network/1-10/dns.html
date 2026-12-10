@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">DNS</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">DNS</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -87,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">재귀 질의 흐름</h3>
                             <p class="overview-card__desc">브라우저가 example.com을 입력하면 로컬 DNS 리졸버에 질의합니다. 캐시에 없으면 루트 DNS → .com TLD DNS → example.com 권한 DNS 순서로 재귀 질의합니다. 최종적으로 IP 주소를 받아 브라우저에 반환하고, 결과를 TTL 동안 캐시합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DNS 계층 구조</h3>
                             <p class="overview-card__desc">DNS는 역트리 구조입니다. 루트(.)가 최상위이고, .com·.org·.kr 같은 TLD(Top Level Domain), 그 아래 example.com 같은 2차 도메인, www·mail 같은 서브도메인 순서입니다. 각 계층의 네임서버가 자신의 영역(Zone)에 대한 정보를 관리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DNS 레코드 종류</h3>
                             <p class="overview-card__desc">A: 도메인 → IPv4 주소. AAAA: 도메인 → IPv6 주소. CNAME: 도메인 → 다른 도메인(별칭). MX: 메일 서버 지정. NS: 네임서버 지정. TXT: 임의 텍스트(SPF·DKIM 등). PTR: IP → 도메인(역방향 조회). SOA: 존의 권한 시작 정보.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">TTL과 캐싱</h3>
                             <p class="overview-card__desc">TTL(Time To Live)은 DNS 레코드의 캐시 유효 시간(초)입니다. TTL=300이면 5분간 캐시에 저장됩니다. 짧은 TTL은 빠른 변경 반영을 가능하게 하지만 DNS 서버 부하를 증가시킵니다. 브라우저·OS·로컬 DNS 리졸버 등 여러 단계에서 캐싱이 발생합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">재귀 vs 반복 질의</h3>
                             <p class="overview-card__desc">재귀 질의(Recursive): 클라이언트가 로컬 리졸버에 요청하면, 리졸버가 최종 답을 찾아 반환합니다. 클라이언트는 한 번만 요청합니다. 반복 질의(Iterative): 각 DNS 서버가 다음에 물어볼 서버 주소를 알려주고, 클라이언트가 직접 순서대로 질의합니다. 실제로는 두 방식이 혼합됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DNS 보안 (DNSSEC)</h3>
                             <p class="overview-card__desc">기본 DNS는 UDP 53번 포트를 사용하며 암호화가 없어 스푸핑·캐시 포이즈닝에 취약합니다. DNSSEC은 디지털 서명으로 응답의 출처와 무결성을 검증합니다(내용을 암호화하지는 않습니다). DoH(DNS over HTTPS)와 DoT(DNS over TLS)는 DNS 질의 자체를 암호화해 프라이버시를 보호합니다(암호화되는 구간은 클라이언트와 리졸버 사이입니다).</p>
                         </div>
@@ -121,23 +114,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>루트 DNS 서버</strong> — 루트 네임서버는 A부터 M까지 13개의 이름으로 운영되며, 각 이름은 전 세계 여러 곳의 서버가 같은 주소를 쓰는 애니캐스트로 제공됩니다(root-servers.org는 2,000개 이상의 인스턴스가 운영 중이라고 안내합니다). 루트 서버는 TLD 서버 주소만 알고 있으며, 직접 IP를 반환하지 않습니다. 루트 존의 내용(TLD 위임)은 IANA가 관리하고, 루트 서버 운영은 여러 독립 기관이 나눠 맡습니다.</span>
+                            <span><strong>루트 DNS 서버</strong>: 루트 네임서버는 A부터 M까지 13개의 이름으로 운영되며, 각 이름은 전 세계 여러 곳의 서버가 같은 주소를 쓰는 애니캐스트로 제공됩니다(root-servers.org는 2,000개 이상의 인스턴스가 운영 중이라고 안내합니다). 루트 서버는 TLD 서버 주소만 알고 있으며, 직접 IP를 반환하지 않습니다. 루트 존의 내용(TLD 위임)은 IANA가 관리하고, 루트 서버 운영은 여러 독립 기관이 나눠 맡습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DNS 캐시 포이즈닝</strong> — 공격자가 가짜 DNS 응답을 주입해 캐시를 오염시키는 공격입니다. 카민스키 공격(2008)으로 심각성이 알려졌습니다. 랜덤 소스 포트와 트랜잭션 ID, DNSSEC 등으로 방어합니다.</span>
+                            <span><strong>DNS 캐시 포이즈닝</strong>: 공격자가 가짜 DNS 응답을 주입해 캐시를 오염시키는 공격입니다. 카민스키 공격(2008)으로 심각성이 알려졌습니다. 랜덤 소스 포트와 트랜잭션 ID, DNSSEC 등으로 방어합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>글루 레코드 (Glue Record)</strong> — 네임서버 도메인이 자신이 관리하는 존에 속할 때 발생하는 닭과 달걀 문제를 해결합니다. 부모 존에 네임서버의 IP를 직접 포함시켜 순환 참조를 방지합니다.</span>
+                            <span><strong>글루 레코드 (Glue Record)</strong>: 네임서버 도메인이 자신이 관리하는 존에 속할 때 발생하는 닭과 달걀 문제를 해결합니다. 부모 존에 네임서버의 IP를 직접 포함시켜 순환 참조를 방지합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DNS 라운드 로빈</strong> — 같은 도메인에 여러 A 레코드를 등록하면 DNS 서버가 순서를 바꿔가며 응답해 트래픽을 분산합니다. 단순하지만 기본 방식은 서버 상태를 확인하지 않아 장애 서버 주소도 돌려줄 수 있습니다.</span>
+                            <span><strong>DNS 라운드 로빈</strong>: 같은 도메인에 여러 A 레코드를 등록하면 DNS 서버가 순서를 바꿔가며 응답해 트래픽을 분산합니다. 단순하지만 기본 방식은 서버 상태를 확인하지 않아 장애 서버 주소도 돌려줄 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 브라우저가 리졸버에게 한 번만 묻고, 리졸버가 대신 돌아다니는 구조<br>② 루트 → TLD → 권한 서버로 범위가 좁아지며 IP 에 닿는 순서<br>③ 답을 TTL 동안 캐시해 다음 질의를 짧게 끝내는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 브라우저가 리졸버에게 한 번만 묻고, 리졸버가 대신 돌아다니는 구조<br>② 루트 → TLD → 권한 서버로 범위가 좁아지며 IP 에 닿는 순서<br>③ 답을 TTL 동안 캐시해 다음 질의를 짧게 끝내는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -151,19 +144,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이름의 길이 제한</strong> — 도메인 이름의 각 레이블(점으로 나뉜 한 마디)은 최대 63바이트이고, 전체 이름은 255바이트(점 표기에서 대개 253자)까지입니다.</span>
+                            <span><strong>이름의 길이 제한</strong>: 도메인 이름의 각 레이블(점으로 나뉜 한 마디)은 최대 63바이트이고, 전체 이름은 255바이트(점 표기에서 대개 253자)까지입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>UDP 응답 크기</strong> — 원래 DNS의 UDP 메시지는 512바이트로 제한되었고, EDNS(0) 확장으로 더 큰 크기를 협상합니다. 응답이 너무 크면 TCP로 다시 질의합니다.</span>
+                            <span><strong>UDP 응답 크기</strong>: 원래 DNS의 UDP 메시지는 512바이트로 제한되었고, EDNS(0) 확장으로 더 큰 크기를 협상합니다. 응답이 너무 크면 TCP로 다시 질의합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TTL의 영향</strong> — TTL이 300초이면 변경한 레코드가 캐시를 가진 리졸버에서 최대 5분 뒤에 바뀝니다. 86,400초(하루)이면 최대 하루입니다. 서버를 옮기기 전에 TTL을 낮춰 두면 전환 시간을 줄일 수 있습니다.</span>
+                            <span><strong>TTL의 영향</strong>: TTL이 300초이면 변경한 레코드가 캐시를 가진 리졸버에서 최대 5분 뒤에 바뀝니다. 86,400초(하루)이면 최대 하루입니다. 서버를 옮기기 전에 TTL을 낮춰 두면 전환 시간을 줄일 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이름 하나를 찾을 때의 질의</strong> — 캐시가 전혀 없을 때 www.example.com을 찾으려면 리졸버는 루트, .com, example.com 권한 서버 순으로 묻습니다(위임이 더 깊거나 CNAME이 있으면 단계가 늘어납니다). 캐시가 있으면 이 단계들이 생략됩니다.</span>
+                            <span><strong>이름 하나를 찾을 때의 질의</strong>: 캐시가 전혀 없을 때 www.example.com을 찾으려면 리졸버는 루트, .com, example.com 권한 서버 순으로 묻습니다(위임이 더 깊거나 CNAME이 있으면 단계가 늘어납니다). 캐시가 있으면 이 단계들이 생략됩니다.</span>
                         </div>
                     </div>
 
@@ -171,19 +164,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DNS는 UDP만 쓴다</strong> — 기본은 UDP 53이지만 응답이 크거나 영역 전송 같은 경우에는 TCP도 씁니다.</span>
+                            <span><strong>DNS는 UDP만 쓴다</strong>: 기본은 UDP 53이지만 응답이 크거나 영역 전송 같은 경우에는 TCP도 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DNS 변경은 전 세계에 '전파'된다</strong> — 서버가 값을 밀어 보내는 것이 아니라, 각 캐시의 TTL이 만료되면 새로 물어서 바뀝니다. 그래서 반영 시간이 캐시마다 다릅니다.</span>
+                            <span><strong>DNS 변경은 전 세계에 '전파'된다</strong>: 서버가 값을 밀어 보내는 것이 아니라, 각 캐시의 TTL이 만료되면 새로 물어서 바뀝니다. 그래서 반영 시간이 캐시마다 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>도메인의 루트(apex)에도 CNAME을 쓸 수 있다</strong> — CNAME이 있는 이름에는 다른 레코드를 둘 수 없습니다. 존 꼭대기(apex)에는 SOA와 NS가 있으므로 CNAME을 쓸 수 없습니다.</span>
+                            <span><strong>도메인의 루트(apex)에도 CNAME을 쓸 수 있다</strong>: CNAME이 있는 이름에는 다른 레코드를 둘 수 없습니다. 존 꼭대기(apex)에는 SOA와 NS가 있으므로 CNAME을 쓸 수 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DNSSEC이면 질의 내용이 암호화된다</strong> — DNSSEC은 응답이 진짜인지 서명으로 검증할 뿐 내용을 숨기지 않습니다. 숨기는 것은 DoH나 DoT의 역할입니다.</span>
+                            <span><strong>DNSSEC이면 질의 내용이 암호화된다</strong>: DNSSEC은 응답이 진짜인지 서명으로 검증할 뿐 내용을 숨기지 않습니다. 숨기는 것은 DoH나 DoT의 역할입니다.</span>
                         </div>
                     </div>
 
@@ -193,15 +186,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>dig 명령</strong> — <code>dig</code>로 레코드 종류와 TTL을 확인하고 <code>+trace</code> 옵션으로 루트부터의 위임 과정을 따라가 볼 수 있습니다.</span>
+                            <span><strong>dig 명령</strong>: <code>dig</code>로 레코드 종류와 TTL을 확인하고 <code>+trace</code> 옵션으로 루트부터의 위임 과정을 따라가 볼 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>JVM의 DNS 캐시</strong> — 자바의 <code>InetAddress</code>는 조회 결과를 캐시하고 기간은 <code>java.security</code>의 <code>networkaddress.cache.ttl</code> 보안 속성으로 조절한다고 문서가 설명합니다. DNS 레코드를 바꿨는데 애플리케이션이 이전 주소를 계속 쓴다면 이 캐시를 의심해 볼 수 있습니다.</span>
+                            <span><strong>JVM의 DNS 캐시</strong>: 자바의 <code>InetAddress</code>는 조회 결과를 캐시하고 기간은 <code>java.security</code>의 <code>networkaddress.cache.ttl</code> 보안 속성으로 조절한다고 문서가 설명합니다. DNS 레코드를 바꿨는데 애플리케이션이 이전 주소를 계속 쓴다면 이 캐시를 의심해 볼 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>루트 서버와 애니캐스트</strong> — 루트 서버는 A부터 M까지 13개의 이름으로 운영되고, 각 이름은 전 세계 여러 곳의 서버가 같은 주소를 쓰는 애니캐스트로 제공됩니다.</span>
+                            <span><strong>루트 서버와 애니캐스트</strong>: 루트 서버는 A부터 M까지 13개의 이름으로 운영되고, 각 이름은 전 세계 여러 곳의 서버가 같은 주소를 쓰는 애니캐스트로 제공됩니다.</span>
                         </div>
                     </div>
 
@@ -209,23 +202,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/http}">HTTP</a> — 이름을 주소로 바꾼 뒤 요청을 보내는 과정을 봅니다.</span>
+                            <span><a th:href="@{/network/http}">HTTP</a>: 이름을 주소로 바꾼 뒤 요청을 보내는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/cdn}">CDN</a> — DNS로 가까운 서버를 고르는 방식을 봅니다.</span>
+                            <span><a th:href="@{/network/cdn}">CDN</a>: DNS로 가까운 서버를 고르는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a> — DNS 라운드 로빈과 로드 밸런서를 비교합니다.</span>
+                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a>: DNS 라운드 로빈과 로드 밸런서를 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a> — DNS 질의 보호(DoH, DoT)에 쓰이는 암호화를 봅니다.</span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a>: DNS 질의 보호(DoH, DoT)에 쓰이는 암호화를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/osi-model}">OSI 7계층</a> — DNS가 속한 응용 계층의 위치를 봅니다.</span>
+                            <span><a th:href="@{/network/osi-model}">OSI 7계층</a>: DNS가 속한 응용 계층의 위치를 봅니다.</span>
                         </div>
                     </div>
 
@@ -235,23 +228,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DNS 개념</strong> — <a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener">RFC 1034 — Domain Names — Concepts and Facilities</a></span>
+                            <span><strong>DNS 개념</strong>: <a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener">RFC 1034 — Domain Names — Concepts and Facilities</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DNS 구현</strong> — <a href="https://www.rfc-editor.org/rfc/rfc1035" target="_blank" rel="noopener">RFC 1035 — Domain Names — Implementation and Specification</a></span>
+                            <span><strong>DNS 구현</strong>: <a href="https://www.rfc-editor.org/rfc/rfc1035" target="_blank" rel="noopener">RFC 1035 — Domain Names — Implementation and Specification</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>EDNS(0)</strong> — <a href="https://www.rfc-editor.org/rfc/rfc6891" target="_blank" rel="noopener">RFC 6891 — Extension Mechanisms for DNS (EDNS(0))</a></span>
+                            <span><strong>EDNS(0)</strong>: <a href="https://www.rfc-editor.org/rfc/rfc6891" target="_blank" rel="noopener">RFC 6891 — Extension Mechanisms for DNS (EDNS(0))</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>포이즈닝 방어</strong> — <a href="https://www.rfc-editor.org/rfc/rfc5452" target="_blank" rel="noopener">RFC 5452 — Measures for Making DNS More Resilient against Forged Answers</a></span>
+                            <span><strong>포이즈닝 방어</strong>: <a href="https://www.rfc-editor.org/rfc/rfc5452" target="_blank" rel="noopener">RFC 5452 — Measures for Making DNS More Resilient against Forged Answers</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java InetAddress</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html" target="_blank" rel="noopener">InetAddress — Java SE 21 API</a></span>
+                            <span><strong>Java InetAddress</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html" target="_blank" rel="noopener">InetAddress — Java SE 21 API</a></span>
                         </div>
                     </div>
                 </div>
@@ -275,7 +268,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

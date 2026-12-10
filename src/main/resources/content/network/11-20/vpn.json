@@ -5,7 +5,7 @@
   "templateName": "vpn",
   "metaDescription": "VPN(가상 사설망)은 공용 인터넷 위에 암호화된 터널을 만들어 사설망처럼 통신하게 하는 기술입니다. 터널링으로 패킷을 캡슐화해 보내는 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 15,
   "seq": 85,
   "tags": [

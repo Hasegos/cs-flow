@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">저장 프로시저 / 트리거</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 17</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">저장 프로시저 / 트리거</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">저장 프로시저</h3>
                             <p class="overview-card__desc">DB 안에 저장해 두고 이름으로 호출하는 SQL과 제어 흐름의 묶음입니다. 호출은 CALL 같은 문장으로 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">왕복 감소</h3>
                             <p class="overview-card__desc">여러 문장을 하나씩 보내면 문장마다 앱과 서버가 주고받지만, 프로시저는 호출 한 번으로 서버 안에서 처리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">트리거</h3>
                             <p class="overview-card__desc">지정한 테이블의 이벤트가 일어나면 자동으로 실행되는 DB 객체입니다. 사용자가 직접 호출하지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">BEFORE와 AFTER</h3>
                             <p class="overview-card__desc">PostgreSQL 같은 DB에서는 BEFORE 트리거가 변경 전에 값을 검증하거나 바꿀 수 있고, AFTER 트리거는 변경 후에 이력을 남깁니다. SQL Server는 BEFORE 대신 INSTEAD OF를 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OLD와 NEW</h3>
                             <p class="overview-card__desc">PostgreSQL의 행 단위 트리거는 UPDATE에서 변경 전 행(OLD)과 변경 후 행(NEW)을 모두 읽습니다. INSERT에는 OLD가, DELETE에는 NEW가 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">숨은 동작</h3>
                             <p class="overview-card__desc">트리거는 앱 코드에 보이지 않은 채 실행됩니다. 추적과 디버깅이 어렵고 쓰기 성능에도 영향을 줍니다.</p>
                         </div>
@@ -123,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>프로시저는 왕복을 줄입니다</strong> — 서버와 주고받는 횟수가 줄고, 업무 규칙을 한곳에 모아 여러 앱이 같은 규칙을 쓰게 할 수 있습니다.</span>
+                            <span><strong>프로시저는 왕복을 줄입니다</strong>: 서버와 주고받는 횟수가 줄고, 업무 규칙을 한곳에 모아 여러 앱이 같은 규칙을 쓰게 할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>대신 DB 안 코드를 관리해야 합니다</strong> — 프로시저 언어와 문법이 DB마다 달라 다른 DB로 옮기기 어렵고, DB 안의 코드를 팀의 배포와 테스트 흐름에 맞춰 관리해야 합니다.</span>
+                            <span><strong>대신 DB 안 코드를 관리해야 합니다</strong>: 프로시저 언어와 문법이 DB마다 달라 다른 DB로 옮기기 어렵고, DB 안의 코드를 팀의 배포와 테스트 흐름에 맞춰 관리해야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>트리거는 규칙이 빠질 가능성을 줄입니다</strong> — 지정한 이벤트에서는 어느 앱이 데이터를 바꾸든 같은 이력 기록과 검증이 실행됩니다. TRUNCATE나 트리거 비활성화처럼 예외도 있습니다.</span>
+                            <span><strong>트리거는 규칙이 빠질 가능성을 줄입니다</strong>: 지정한 이벤트에서는 어느 앱이 데이터를 바꾸든 같은 이력 기록과 검증이 실행됩니다. TRUNCATE나 트리거 비활성화처럼 예외도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>트리거 남용이 문제입니다</strong> — 보이지 않는 동작이 쌓이면 원인 추적이 어렵고, 데이터를 바꿀 때마다 추가 작업이 들어가 쓰기 성능이 떨어질 수 있습니다.</span>
+                            <span><strong>트리거 남용이 문제입니다</strong>: 보이지 않는 동작이 쌓이면 원인 추적이 어렵고, 데이터를 바꿀 때마다 추가 작업이 들어가 쓰기 성능이 떨어질 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 명시적 CALL의 실행 경로<br>② UPDATE가 트리거를 실행하는 시점<br>③ 실패 시 함께 롤백되는 변경<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 명시적 CALL의 실행 경로<br>② UPDATE가 트리거를 실행하는 시점<br>③ 실패 시 함께 롤백되는 변경<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>왕복 3번 대 1번</strong> — 이체를 SELECT 1번과 UPDATE 2번으로 하나씩 보내면 왕복이 3번이고, 프로시저를 호출하면 1번입니다.</span>
+                            <span><strong>왕복 3번 대 1번</strong>: 이체를 SELECT 1번과 UPDATE 2번으로 하나씩 보내면 왕복이 3번이고, 프로시저를 호출하면 1번입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>트리거 이력</strong> — 이체 한 번은 UPDATE 2번이고 트리거가 각각 이력을 남기므로 audit_log에 2행이 쌓입니다. 코드에서 이체 두 번을 실행하면 이력은 4건입니다.</span>
+                            <span><strong>트리거 이력</strong>: 이체 한 번은 UPDATE 2번이고 트리거가 각각 이력을 남기므로 audit_log에 2행이 쌓입니다. 코드에서 이체 두 번을 실행하면 이력은 4건입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>쿼리 1개, 쓰기 4번</strong> — 가상의 예로 주문 INSERT 하나에 재고, 이력, 요약 테이블을 갱신하는 트리거 3개가 붙으면 앱이 보낸 쿼리는 1개인데 쓰기는 4번입니다.</span>
+                            <span><strong>쿼리 1개, 쓰기 4번</strong>: 가상의 예로 주문 INSERT 하나에 재고, 이력, 요약 테이블을 갱신하는 트리거 3개가 붙으면 앱이 보낸 쿼리는 1개인데 쓰기는 4번입니다.</span>
                         </div>
                     </div>
 
@@ -171,23 +164,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>프로시저는 항상 더 빠르다</strong> — 왕복이 줄어 이점이 있을 수 있지만, 쿼리 자체가 하는 일은 같고 줄어드는 것은 왕복 비용입니다. 문장이 하나뿐이거나 왕복 비용이 작으면 차이가 거의 없습니다.</span>
+                            <span><strong>프로시저는 항상 더 빠르다</strong>: 왕복이 줄어 이점이 있을 수 있지만, 쿼리 자체가 하는 일은 같고 줄어드는 것은 왕복 비용입니다. 문장이 하나뿐이거나 왕복 비용이 작으면 차이가 거의 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>업무 로직은 모두 DB에 두는 것이 좋다</strong> — 프로시저 문법은 DB마다 달라 옮기기 어렵고, 어디에 둘지는 요구에 따라 정합니다.</span>
+                            <span><strong>업무 로직은 모두 DB에 두는 것이 좋다</strong>: 프로시저 문법은 DB마다 달라 옮기기 어렵고, 어디에 둘지는 요구에 따라 정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>트리거는 호출해야 실행된다</strong> — 트리거는 이벤트가 일어나면 자동으로 실행되며 사용자가 직접 호출하지 않습니다.</span>
+                            <span><strong>트리거는 호출해야 실행된다</strong>: 트리거는 이벤트가 일어나면 자동으로 실행되며 사용자가 직접 호출하지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>트리거는 공짜다</strong> — 데이터를 바꿀 때마다 트리거가 추가 작업을 하므로 쓰기 지연이 늘고, 트리거가 다른 트리거를 부르면 비용이 쌓입니다.</span>
+                            <span><strong>트리거는 공짜다</strong>: 데이터를 바꿀 때마다 트리거가 추가 작업을 하므로 쓰기 지연이 늘고, 트리거가 다른 트리거를 부르면 비용이 쌓입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>프로시저와 함수는 같다</strong> — 둘은 비슷하지만 DB에 따라 호출 방식과 반환 값, 트랜잭션 제어 가능 여부가 다릅니다.</span>
+                            <span><strong>프로시저와 함수는 같다</strong>: 둘은 비슷하지만 DB에 따라 호출 방식과 반환 값, 트랜잭션 제어 가능 여부가 다릅니다.</span>
                         </div>
                     </div>
 
@@ -197,15 +190,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>변경 이력과 감사 기록</strong> — 트리거로 누가 무엇을 바꿨는지 자동으로 감사 테이블에 남깁니다.</span>
+                            <span><strong>변경 이력과 감사 기록</strong>: 트리거로 누가 무엇을 바꿨는지 자동으로 감사 테이블에 남깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>여러 문장으로 된 업무 처리</strong> — 이체나 정산처럼 여러 테이블을 정해진 순서로 바꾸는 작업을 프로시저로 묶어 일관되게 실행합니다.</span>
+                            <span><strong>여러 문장으로 된 업무 처리</strong>: 이체나 정산처럼 여러 테이블을 정해진 순서로 바꾸는 작업을 프로시저로 묶어 일관되게 실행합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>배치와 데이터 정리</strong> — 주기적으로 실행하는 집계나 정리 작업을 프로시저로 두고 스케줄러가 호출합니다.</span>
+                            <span><strong>배치와 데이터 정리</strong>: 주기적으로 실행하는 집계나 정리 작업을 프로시저로 두고 스케줄러가 호출합니다.</span>
                         </div>
                     </div>
 
@@ -213,19 +206,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — 프로시저 안의 여러 문장이 하나의 단위로 실행되는 방식을 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: 프로시저 안의 여러 문장이 하나의 단위로 실행되는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/lock}">락</a> — 트리거가 추가로 바꾸는 행에 걸리는 잠금과의 관계를 봅니다.</span>
+                            <span><a th:href="@{/db/lock}">락</a>: 트리거가 추가로 바꾸는 행에 걸리는 잠금과의 관계를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/query-plan}">쿼리 실행 계획</a> — 쓰기 지연을 만드는 쿼리의 실행 방식을 확인합니다.</span>
+                            <span><a th:href="@{/db/query-plan}">쿼리 실행 계획</a>: 쓰기 지연을 만드는 쿼리의 실행 방식을 확인합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/normalization}">정규화</a> — 파생 값을 트리거로 유지하는 설계와 정규화의 관계를 봅니다.</span>
+                            <span><a th:href="@{/db/normalization}">정규화</a>: 파생 값을 트리거로 유지하는 설계와 정규화의 관계를 봅니다.</span>
                         </div>
                     </div>
 
@@ -235,27 +228,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/sql-createprocedure.html" target="_blank" rel="noopener">PostgreSQL: CREATE PROCEDURE</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/sql-createprocedure.html" target="_blank" rel="noopener">PostgreSQL: CREATE PROCEDURE</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/release/11.0/" target="_blank" rel="noopener">PostgreSQL 11 릴리스 노트 (프로시저 도입)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/release/11.0/" target="_blank" rel="noopener">PostgreSQL 11 릴리스 노트 (프로시저 도입)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/sql-call.html" target="_blank" rel="noopener">PostgreSQL: CALL</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/sql-call.html" target="_blank" rel="noopener">PostgreSQL: CALL</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/triggers.html" target="_blank" rel="noopener">PostgreSQL: Triggers</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/triggers.html" target="_blank" rel="noopener">PostgreSQL: Triggers</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" target="_blank" rel="noopener">PostgreSQL: CREATE TRIGGER</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/sql-createtrigger.html" target="_blank" rel="noopener">PostgreSQL: CREATE TRIGGER</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/plpgsql.html" target="_blank" rel="noopener">PostgreSQL: PL/pgSQL</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/plpgsql.html" target="_blank" rel="noopener">PostgreSQL: PL/pgSQL</a></span>
                         </div>
                     </div>
                 </div>
@@ -279,7 +272,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

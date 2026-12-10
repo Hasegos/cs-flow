@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">HTTP/3와 QUIC</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 18</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">HTTP/3와 QUIC</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">QUIC</h3>
                             <p class="overview-card__desc">UDP 위에서 동작하는 전송 프로토콜입니다. 재전송과 혼잡 제어로 신뢰성을 직접 보장하고, TLS 1.3 암호화를 기본으로 통합했습니다. 표준은 RFC 9000입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">HTTP/3</h3>
                             <p class="overview-card__desc">QUIC 위에서 동작하는 HTTP 버전입니다. 요청과 응답의 의미는 HTTP/2와 같고, 전송 방식과 헤더 압축(QPACK)이 달라졌습니다. 표준은 RFC 9114입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">HOL 블로킹</h3>
                             <p class="overview-card__desc">앞의 데이터가 늦어져 뒤의 데이터가 함께 기다리는 현상입니다. TCP 한 연결에 스트림을 여럿 태운 HTTP/2에서는 패킷 유실이 모든 스트림을 지연시킬 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스트림 다중화</h3>
                             <p class="overview-card__desc">QUIC은 한 연결 안에 여러 스트림을 두고, 스트림마다 독립적으로 순서를 관리합니다. 한 스트림의 유실이 다른 스트림의 전달을 막지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">0-RTT와 1-RTT</h3>
                             <p class="overview-card__desc">QUIC은 전송과 TLS 1.3 핸드셰이크를 합쳐 처음 연결을 1 RTT에 맺습니다. 전에 접속한 서버에는 첫 패킷에 데이터를 실어 보내는 0-RTT 재연결도 가능합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">연결 ID와 연결 이동</h3>
                             <p class="overview-card__desc">QUIC은 연결을 IP 주소와 포트가 아니라 연결 ID로 식별합니다. 그래서 Wi-Fi에서 모바일 네트워크로 옮겨 가 주소가 바뀌어도 연결을 이어 갈 수 있습니다.</p>
                         </div>
@@ -123,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TCP의 한계를 전송 계층에서 풉니다</strong> — HTTP/2가 HTTP 계층에서 다중화를 해도 아래의 TCP는 연결 하나의 순서만 알기 때문에, 유실의 영향은 모든 스트림에 번집니다. QUIC은 스트림을 전송 계층이 직접 압니다.</span>
+                            <span><strong>TCP의 한계를 전송 계층에서 풉니다</strong>: HTTP/2가 HTTP 계층에서 다중화를 해도 아래의 TCP는 연결 하나의 순서만 알기 때문에, 유실의 영향은 모든 스트림에 번집니다. QUIC은 스트림을 전송 계층이 직접 압니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>연결이 빨리 맺힙니다</strong> — 전송과 암호화 핸드셰이크를 합쳐 처음 연결은 1 RTT, 재연결은 0 RTT에 요청을 보낼 수 있어, 왕복 시간이 길거나 손실이 많은 네트워크에서 체감이 큽니다.</span>
+                            <span><strong>연결이 빨리 맺힙니다</strong>: 전송과 암호화 핸드셰이크를 합쳐 처음 연결은 1 RTT, 재연결은 0 RTT에 요청을 보낼 수 있어, 왕복 시간이 길거나 손실이 많은 네트워크에서 체감이 큽니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>항상 암호화됩니다</strong> — QUIC은 TLS 1.3을 통합해 HTTP 헤더와 본문을 포함한 애플리케이션 데이터를 암호화하고 패킷 번호 같은 일부 헤더 필드도 보호합니다. 연결 ID 같은 최소한의 필드는 평문입니다. 암호화 없는 HTTP/3는 없습니다.</span>
+                            <span><strong>항상 암호화됩니다</strong>: QUIC은 TLS 1.3을 통합해 HTTP 헤더와 본문을 포함한 애플리케이션 데이터를 암호화하고 패킷 번호 같은 일부 헤더 필드도 보호합니다. 연결 ID 같은 최소한의 필드는 평문입니다. 암호화 없는 HTTP/3는 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>UDP가 막히면 TCP로 돌아갑니다</strong> — 일부 네트워크는 UDP를 막거나 제한하므로, 브라우저는 HTTP/3가 안 되면 HTTP/2나 HTTP/1.1로 접속합니다. 서버는 TCP도 계속 열어 두어야 합니다.</span>
+                            <span><strong>UDP가 막히면 TCP로 돌아갑니다</strong>: 일부 네트워크는 UDP를 막거나 제한하므로, 브라우저는 HTTP/3가 안 되면 HTTP/2나 HTTP/1.1로 접속합니다. 서버는 TCP도 계속 열어 두어야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 연결 방식에 따라 첫 응답까지 걸리는 RTT 수가 달라지는 것<br>② TCP 위의 HTTP/2 에서 패킷 유실이 다른 스트림까지 막는 이유<br>③ QUIC 이 스트림마다 독립적으로 순서를 관리하는 방식<br>④ 연결 ID 로 네트워크가 바뀌어도 연결이 유지되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 연결 방식에 따라 첫 응답까지 걸리는 RTT 수가 달라지는 것<br>② TCP 위의 HTTP/2 에서 패킷 유실이 다른 스트림까지 막는 이유<br>③ QUIC 이 스트림마다 독립적으로 순서를 관리하는 방식<br>④ 연결 ID 로 네트워크가 바뀌어도 연결이 유지되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -152,19 +145,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>첫 응답까지의 시간</strong> — RTT가 50ms이고 서버 처리 시간을 뺀다면 처음 연결 기준으로 TCP + TLS 1.3은 150ms, QUIC은 100ms, QUIC 0-RTT는 50ms에 첫 응답을 받습니다. RTT가 클수록 차이는 그만큼 커집니다.</span>
+                            <span><strong>첫 응답까지의 시간</strong>: RTT가 50ms이고 서버 처리 시간을 뺀다면 처음 연결 기준으로 TCP + TLS 1.3은 150ms, QUIC은 100ms, QUIC 0-RTT는 50ms에 첫 응답을 받습니다. RTT가 클수록 차이는 그만큼 커집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>유실 한 번의 영향</strong> — 스트림 3개에 패킷을 3개씩 보내다 A2가 유실되면, 재전송이 올 때까지 TCP에서는 뒤따르는 패킷 5개가 대기하고 QUIC에서는 같은 스트림의 A3 1개만 대기합니다.</span>
+                            <span><strong>유실 한 번의 영향</strong>: 스트림 3개에 패킷을 3개씩 보내다 A2가 유실되면, 재전송이 올 때까지 TCP에서는 뒤따르는 패킷 5개가 대기하고 QUIC에서는 같은 스트림의 A3 1개만 대기합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TCP 재연결 비용</strong> — 네트워크가 바뀌어 TCP가 끊기면 TCP와 TLS 1.3 핸드셰이크 2 RTT를 다시 치러야 해 RTT 50ms 기준으로 핸드셰이크에만 100ms가 걸립니다(끊김을 알아채는 시간은 제외).</span>
+                            <span><strong>TCP 재연결 비용</strong>: 네트워크가 바뀌어 TCP가 끊기면 TCP와 TLS 1.3 핸드셰이크 2 RTT를 다시 치러야 해 RTT 50ms 기준으로 핸드셰이크에만 100ms가 걸립니다(끊김을 알아채는 시간은 제외).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>포트</strong> — HTTP/3는 보통 UDP 443을 쓰고, HTTP/2는 TCP 443을 씁니다. 방화벽에서 두 포트를 모두 열어야 합니다.</span>
+                            <span><strong>포트</strong>: HTTP/3는 보통 UDP 443을 쓰고, HTTP/2는 TCP 443을 씁니다. 방화벽에서 두 포트를 모두 열어야 합니다.</span>
                         </div>
                     </div>
 
@@ -172,19 +165,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>UDP를 쓰니 신뢰할 수 없다</strong> — QUIC은 UDP 위에서 재전송, 순서 보장, 혼잡 제어를 직접 구현해 신뢰성 있는 전달을 제공합니다. UDP는 그 아래의 단순한 운반 수단일 뿐입니다.</span>
+                            <span><strong>UDP를 쓰니 신뢰할 수 없다</strong>: QUIC은 UDP 위에서 재전송, 순서 보장, 혼잡 제어를 직접 구현해 신뢰성 있는 전달을 제공합니다. UDP는 그 아래의 단순한 운반 수단일 뿐입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/3는 항상 더 빠르다</strong> — 유실이 많거나 RTT가 긴 환경에서 이점이 크지만, 네트워크가 안정적이면 차이가 작을 수 있습니다. 암호화와 패킷 처리를 사용자 공간에서 하므로 CPU 비용이 TCP보다 커지는 경우도 있습니다.</span>
+                            <span><strong>HTTP/3는 항상 더 빠르다</strong>: 유실이 많거나 RTT가 긴 환경에서 이점이 크지만, 네트워크가 안정적이면 차이가 작을 수 있습니다. 암호화와 패킷 처리를 사용자 공간에서 하므로 CPU 비용이 TCP보다 커지는 경우도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/3는 HTTP를 새로 설계한 것이다</strong> — 메서드, 헤더, 상태 코드의 의미는 HTTP/2와 같고, 달라진 것은 이 의미를 실어 나르는 전송 방식입니다.</span>
+                            <span><strong>HTTP/3는 HTTP를 새로 설계한 것이다</strong>: 메서드, 헤더, 상태 코드의 의미는 HTTP/2와 같고, 달라진 것은 이 의미를 실어 나르는 전송 방식입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>0-RTT는 항상 안전하다</strong> — 0-RTT로 보낸 데이터는 공격자가 재전송할 수 있습니다. 조회처럼 여러 번 처리해도 되는 요청에만 쓰는 것이 일반적입니다.</span>
+                            <span><strong>0-RTT는 항상 안전하다</strong>: 0-RTT로 보낸 데이터는 공격자가 재전송할 수 있습니다. 조회처럼 여러 번 처리해도 되는 요청에만 쓰는 것이 일반적입니다.</span>
                         </div>
                     </div>
 
@@ -194,19 +187,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>브라우저와 CDN</strong> — 많은 CDN과 클라우드 로드 밸런서가 HTTP/3를 제공하고, 브라우저는 서버가 알려 주면 HTTP/3로 접속합니다. 사용자는 별다른 설정 없이 쓰게 됩니다.</span>
+                            <span><strong>브라우저와 CDN</strong>: 많은 CDN과 클라우드 로드 밸런서가 HTTP/3를 제공하고, 브라우저는 서버가 알려 주면 HTTP/3로 접속합니다. 사용자는 별다른 설정 없이 쓰게 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서버 소프트웨어</strong> — nginx, Caddy, 여러 CDN 엣지 등이 HTTP/3를 지원합니다. nginx는 QUIC을 지원하게 빌드한 버전에서 listen 지시문의 quic 옵션으로 켭니다.</span>
+                            <span><strong>서버 소프트웨어</strong>: nginx, Caddy, 여러 CDN 엣지 등이 HTTP/3를 지원합니다. nginx는 QUIC을 지원하게 빌드한 버전에서 listen 지시문의 quic 옵션으로 켭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>방화벽과 모니터링</strong> — UDP 443 트래픽을 허용해야 하고, 암호화된 QUIC 헤더 때문에 기존 TCP 중심의 패킷 분석 도구로는 연결 상태를 보기 어렵습니다.</span>
+                            <span><strong>방화벽과 모니터링</strong>: UDP 443 트래픽을 허용해야 하고, 암호화된 QUIC 헤더 때문에 기존 TCP 중심의 패킷 분석 도구로는 연결 상태를 보기 어렵습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>모바일 앱</strong> — 와이파이와 셀룰러를 오갈 때 연결 이동으로 연결을 이어 갈 수 있습니다.</span>
+                            <span><strong>모바일 앱</strong>: 와이파이와 셀룰러를 오갈 때 연결 이동으로 연결을 이어 갈 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -214,19 +207,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/http}">HTTP</a> — HTTP의 의미와 버전별 변화를 봅니다.</span>
+                            <span><a th:href="@{/network/http}">HTTP</a>: HTTP의 의미와 버전별 변화를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a> — QUIC에 통합된 TLS 1.3 핸드셰이크를 봅니다.</span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a>: QUIC에 통합된 TLS 1.3 핸드셰이크를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-congestion}">TCP 혼잡 제어</a> — QUIC도 구현하는 혼잡 제어의 원리를 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-congestion}">TCP 혼잡 제어</a>: QUIC도 구현하는 혼잡 제어의 원리를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a> — TCP와 UDP가 놓인 계층 구조를 봅니다.</span>
+                            <span><a th:href="@{/network/tcp-ip}">TCP/IP</a>: TCP와 UDP가 놓인 계층 구조를 봅니다.</span>
                         </div>
                     </div>
 
@@ -236,15 +229,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>표준</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9000" target="_blank" rel="noopener">RFC 9000 QUIC</a>, <a href="https://www.rfc-editor.org/rfc/rfc9001" target="_blank" rel="noopener">RFC 9001 Using TLS to Secure QUIC</a>, <a href="https://www.rfc-editor.org/rfc/rfc9114" target="_blank" rel="noopener">RFC 9114 HTTP/3</a></span>
+                            <span><strong>표준</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9000" target="_blank" rel="noopener">RFC 9000 QUIC</a>, <a href="https://www.rfc-editor.org/rfc/rfc9001" target="_blank" rel="noopener">RFC 9001 Using TLS to Secure QUIC</a>, <a href="https://www.rfc-editor.org/rfc/rfc9114" target="_blank" rel="noopener">RFC 9114 HTTP/3</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>보조 표준</strong> — <a href="https://www.rfc-editor.org/rfc/rfc9002" target="_blank" rel="noopener">RFC 9002 QUIC Loss Detection and Congestion Control</a>, <a href="https://www.rfc-editor.org/rfc/rfc7838" target="_blank" rel="noopener">RFC 7838 HTTP Alternative Services</a></span>
+                            <span><strong>보조 표준</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9002" target="_blank" rel="noopener">RFC 9002 QUIC Loss Detection and Congestion Control</a>, <a href="https://www.rfc-editor.org/rfc/rfc7838" target="_blank" rel="noopener">RFC 7838 HTTP Alternative Services</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>nginx</strong> — <a href="https://nginx.org/en/docs/quic.html" target="_blank" rel="noopener">nginx QUIC와 HTTP/3 문서</a>, <a href="https://nginx.org/en/docs/http/ngx_http_v3_module.html" target="_blank" rel="noopener">ngx_http_v3_module</a></span>
+                            <span><strong>nginx</strong>: <a href="https://nginx.org/en/docs/quic.html" target="_blank" rel="noopener">nginx QUIC와 HTTP/3 문서</a>, <a href="https://nginx.org/en/docs/http/ngx_http_v3_module.html" target="_blank" rel="noopener">ngx_http_v3_module</a></span>
                         </div>
                     </div>
                 </div>
@@ -268,7 +261,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

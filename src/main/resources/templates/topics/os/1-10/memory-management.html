@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">메모리 관리</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 06</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">메모리 관리</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -87,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">연속 할당 (Contiguous Allocation)</h3>
                             <p class="overview-card__desc">프로세스 전체를 연속된 하나의 메모리 영역에 배치합니다. 구현이 단순하고 주소 변환이 빠르지만, 메모리 해제 후 단편화가 누적되는 문제가 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">외부 단편화 (External Fragmentation)</h3>
                             <p class="overview-card__desc">총 여유 메모리는 충분하지만 연속된 공간이 없어 프로세스를 적재할 수 없는 현상입니다. 해결책은 압축(Compaction) 또는 페이징입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">페이징 (Paging)</h3>
                             <p class="overview-card__desc">물리 메모리를 고정 크기 프레임으로, 논리 메모리를 같은 크기 페이지로 나눕니다. 페이지를 빈 프레임 어디에나 배치할 수 있어 외부 단편화가 발생하지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">페이지 테이블</h3>
                             <p class="overview-card__desc">각 프로세스의 논리 페이지 번호와 물리 프레임 번호의 매핑 정보를 저장합니다. MMU(Memory Management Unit)가 주소 변환 시 참조합니다. TLB로 변환 속도를 높입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">내부 단편화 (Internal Fragmentation)</h3>
                             <p class="overview-card__desc">페이지 크기로 나누어떨어지지 않는 프로세스가 마지막 페이지의 남는 공간을 낭비합니다. 페이지 크기를 작게 하면 줄어들지만 페이지 테이블 크기가 커집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">세그멘테이션 (Segmentation)</h3>
                             <p class="overview-card__desc">프로그램을 코드·스택·힙 등 논리적 단위(세그먼트)로 나눠 각각을 독립적으로 관리합니다. 페이징과 달리 각 세그먼트 크기가 다릅니다. 현대 운영체제는 대부분 페이징을 중심으로 메모리를 관리합니다.</p>
                         </div>
@@ -121,23 +114,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>First Fit / Best Fit / Worst Fit</strong> — 연속 할당에서 빈 공간 선택 전략. First Fit은 첫 번째 맞는 공간, Best Fit은 가장 작게 남는 공간, Worst Fit은 가장 크게 남는 공간을 선택합니다. First Fit은 탐색이 짧아 빠릅니다. 전략마다 장단이 있고 요청 순서에 따라 결과가 달라집니다(아래 숫자로 확인하기 참고).</span>
+                            <span><strong>First Fit / Best Fit / Worst Fit</strong>: 연속 할당에서 빈 공간 선택 전략. First Fit은 첫 번째 맞는 공간, Best Fit은 가장 작게 남는 공간, Worst Fit은 가장 크게 남는 공간을 선택합니다. First Fit은 탐색이 짧아 빠릅니다. 전략마다 장단이 있고 요청 순서에 따라 결과가 달라집니다(아래 숫자로 확인하기 참고).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TLB (Translation Lookaside Buffer)</strong> — 페이지 테이블 접근 비용을 줄이는 하드웨어 캐시. 최근 변환 결과를 저장해 TLB Hit 시 메모리 접근 없이 주소를 변환합니다.</span>
+                            <span><strong>TLB (Translation Lookaside Buffer)</strong>: 페이지 테이블 접근 비용을 줄이는 하드웨어 캐시. 최근 변환 결과를 저장해 TLB Hit 시 메모리 접근 없이 주소를 변환합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>다단계 페이지 테이블</strong> — 페이지 테이블 자체가 너무 커지는 문제를 해결합니다. x86-64 리눅스는 보통 4단계 페이지 테이블을 사용하며(5단계도 지원) 실제 사용하는 항목만 메모리에 올립니다(Sparse).</span>
+                            <span><strong>다단계 페이지 테이블</strong>: 페이지 테이블 자체가 너무 커지는 문제를 해결합니다. x86-64 리눅스는 보통 4단계 페이지 테이블을 사용하며(5단계도 지원) 실제 사용하는 항목만 메모리에 올립니다(Sparse).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>압축 (Compaction)</strong> — 외부 단편화 해결을 위해 프로세스를 한쪽으로 몰아 큰 연속 공간을 만드는 방법입니다. 모든 실행 중인 프로세스의 메모리를 복사해야 하므로 비용이 매우 크고 실시간 시스템에서는 사용하기 어렵습니다.</span>
+                            <span><strong>압축 (Compaction)</strong>: 외부 단편화 해결을 위해 프로세스를 한쪽으로 몰아 큰 연속 공간을 만드는 방법입니다. 모든 실행 중인 프로세스의 메모리를 복사해야 하므로 비용이 매우 크고 실시간 시스템에서는 사용하기 어렵습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 연속 할당이 프로세스를 메모리에 통째로 이어 붙인다는 것<br>② 프로세스가 끝나면 사이에 구멍이 남는 이유<br>③ 여유가 충분해도 연속 공간이 없으면 실패하는 외부 단편화<br>④ 페이징이 연속 공간 요구를 없애는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 연속 할당이 프로세스를 메모리에 통째로 이어 붙인다는 것<br>② 프로세스가 끝나면 사이에 구멍이 남는 이유<br>③ 여유가 충분해도 연속 공간이 없으면 실패하는 외부 단편화<br>④ 페이징이 연속 공간 요구를 없애는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -151,27 +144,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주소 변환 계산</strong> — 페이지 크기가 4KB(4,096바이트)일 때 논리 주소 20,000은 20,000 ÷ 4,096 = 4 나머지 3,616이라서 페이지 번호 4, 오프셋 3,616입니다. 페이지 테이블에서 페이지 4가 프레임 7이라면 물리 주소는 7 × 4,096 + 3,616 = 32,288입니다.</span>
+                            <span><strong>주소 변환 계산</strong>: 페이지 크기가 4KB(4,096바이트)일 때 논리 주소 20,000은 20,000 ÷ 4,096 = 4 나머지 3,616이라서 페이지 번호 4, 오프셋 3,616입니다. 페이지 테이블에서 페이지 4가 프레임 7이라면 물리 주소는 7 × 4,096 + 3,616 = 32,288입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>내부 단편화</strong> — 프로세스가 10,000바이트이고 페이지가 4,096바이트이면 3페이지(12,288바이트)가 필요해 마지막 페이지에서 2,288바이트가 낭비됩니다. 프로세스 크기가 페이지 크기의 배수가 아니면 마지막 페이지에서 항상 일부가 낭비됩니다.</span>
+                            <span><strong>내부 단편화</strong>: 프로세스가 10,000바이트이고 페이지가 4,096바이트이면 3페이지(12,288바이트)가 필요해 마지막 페이지에서 2,288바이트가 낭비됩니다. 프로세스 크기가 페이지 크기의 배수가 아니면 마지막 페이지에서 항상 일부가 낭비됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>페이지 테이블의 크기</strong> — 32비트 주소와 4KB 페이지에서는 페이지 번호가 20비트라 항목이 2²⁰ = 1,048,576개이고, 항목이 4바이트이면 프로세스마다 4MB가 됩니다. 이렇게 큰 테이블을 줄이려고 다단계 페이지 테이블을 씁니다.</span>
+                            <span><strong>페이지 테이블의 크기</strong>: 32비트 주소와 4KB 페이지에서는 페이지 번호가 20비트라 항목이 2²⁰ = 1,048,576개이고, 항목이 4바이트이면 프로세스마다 4MB가 됩니다. 이렇게 큰 테이블을 줄이려고 다단계 페이지 테이블을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>x86-64의 4단계 구조</strong> — 리눅스 커널 문서는 x86-64가 4단계 페이지 테이블로 48비트 가상 주소를 쓴다고 설명합니다. 4KB 페이지의 오프셋 12비트를 빼면 36비트이고 4단계로 나누면 한 단계가 9비트(항목 512개)입니다.</span>
+                            <span><strong>x86-64의 4단계 구조</strong>: 리눅스 커널 문서는 x86-64가 4단계 페이지 테이블로 48비트 가상 주소를 쓴다고 설명합니다. 4KB 페이지의 오프셋 12비트를 빼면 36비트이고 4단계로 나누면 한 단계가 9비트(항목 512개)입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TLB가 접근 시간에 미치는 영향(가정)</strong> — TLB 접근 10ns, 메모리 접근 100ns로 가정합니다. 히트율 80%이면 평균 0.8 × 110 + 0.2 × 210 = 130ns이고, 히트율 99%이면 0.99 × 110 + 0.01 × 210 = 111ns입니다.</span>
+                            <span><strong>TLB가 접근 시간에 미치는 영향(가정)</strong>: TLB 접근 10ns, 메모리 접근 100ns로 가정합니다. 히트율 80%이면 평균 0.8 × 110 + 0.2 × 210 = 130ns이고, 히트율 99%이면 0.99 × 110 + 0.01 × 210 = 111ns입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>First, Best, Worst Fit 비교</strong> — 빈 공간이 100K, 500K, 200K, 300K, 600K이고 212K, 417K, 112K, 426K를 차례로 요청하면 First Fit과 Worst Fit은 426K를 배치하지 못하고, Best Fit은 네 요청을 모두 배치합니다.</span>
+                            <span><strong>First, Best, Worst Fit 비교</strong>: 빈 공간이 100K, 500K, 200K, 300K, 600K이고 212K, 417K, 112K, 426K를 차례로 요청하면 First Fit과 Worst Fit은 426K를 배치하지 못하고, Best Fit은 네 요청을 모두 배치합니다.</span>
                         </div>
                     </div>
 
@@ -179,19 +172,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>페이징은 단편화가 전혀 없다</strong> — 외부 단편화는 없애지만 마지막 페이지가 남아 내부 단편화는 생깁니다.</span>
+                            <span><strong>페이징은 단편화가 전혀 없다</strong>: 외부 단편화는 없애지만 마지막 페이지가 남아 내부 단편화는 생깁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논리 주소와 물리 주소는 같다</strong> — 프로세스가 보는 것은 논리 주소이고 MMU가 페이지 테이블로 물리 주소로 바꿉니다.</span>
+                            <span><strong>논리 주소와 물리 주소는 같다</strong>: 프로세스가 보는 것은 논리 주소이고 MMU가 페이지 테이블로 물리 주소로 바꿉니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TLB 미스는 페이지 폴트다</strong> — TLB 미스는 변환 결과가 TLB에 없어서 페이지 테이블을 찾아보는 것이고, 페이지 폴트는 해당 페이지가 메모리에 없을 때 운영체제가 개입하는 것입니다.</span>
+                            <span><strong>TLB 미스는 페이지 폴트다</strong>: TLB 미스는 변환 결과가 TLB에 없어서 페이지 테이블을 찾아보는 것이고, 페이지 폴트는 해당 페이지가 메모리에 없을 때 운영체제가 개입하는 것입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>free()를 호출하면 메모리가 바로 운영체제에 반환된다</strong> — 할당자는 해제된 메모리를 재사용하려고 들고 있다가 조건에 따라 반환합니다. glibc의 동작은 mallopt(3) 매뉴얼의 trim 관련 설명에서 볼 수 있습니다.</span>
+                            <span><strong>free()를 호출하면 메모리가 바로 운영체제에 반환된다</strong>: 할당자는 해제된 메모리를 재사용하려고 들고 있다가 조건에 따라 반환합니다. glibc의 동작은 mallopt(3) 매뉴얼의 trim 관련 설명에서 볼 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -201,15 +194,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>페이지 크기 확인</strong> — <code>sysconf(_SC_PAGESIZE)</code>로 시스템의 페이지 크기를 확인할 수 있고, x86에서는 보통 4KB입니다. 커널 hugetlbpage 문서는 2MB 같은 큰 페이지도 지원한다고 설명합니다.</span>
+                            <span><strong>페이지 크기 확인</strong>: <code>sysconf(_SC_PAGESIZE)</code>로 시스템의 페이지 크기를 확인할 수 있고, x86에서는 보통 4KB입니다. 커널 hugetlbpage 문서는 2MB 같은 큰 페이지도 지원한다고 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>프로세스 메모리 보기</strong> — <code>/proc/PID/status</code>의 <code>VmRSS</code>는 실제 메모리에 올라온 크기를(매뉴얼은 이 값이 부정확할 수 있다고 설명합니다), <code>/proc/PID/smaps</code>는 영역별 사용량을 보여 줍니다(proc_pid_status(5), proc_pid_smaps(5) 매뉴얼).</span>
+                            <span><strong>프로세스 메모리 보기</strong>: <code>/proc/PID/status</code>의 <code>VmRSS</code>는 실제 메모리에 올라온 크기를(매뉴얼은 이 값이 부정확할 수 있다고 설명합니다), <code>/proc/PID/smaps</code>는 영역별 사용량을 보여 줍니다(proc_pid_status(5), proc_pid_smaps(5) 매뉴얼).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Linux의 주소 공간 배치</strong> — x86-64 리눅스의 가상 주소 공간 배치는 커널 문서 x86_64 mm가 정리합니다.</span>
+                            <span><strong>Linux의 주소 공간 배치</strong>: x86-64 리눅스의 가상 주소 공간 배치는 커널 문서 x86_64 mm가 정리합니다.</span>
                         </div>
                     </div>
 
@@ -217,19 +210,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a> — 메모리보다 큰 주소 공간을 쓰는 방법을 봅니다.</span>
+                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리</a>: 메모리보다 큰 주소 공간을 쓰는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — 프로세스의 메모리 구조를 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: 프로세스의 메모리 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/thread}">스레드</a> — 주소 공간을 공유하는 실행 단위를 봅니다.</span>
+                            <span><a th:href="@{/os/thread}">스레드</a>: 주소 공간을 공유하는 실행 단위를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/system-call}">시스템 콜</a> — 메모리 할당이 커널로 들어가는 방식을 봅니다.</span>
+                            <span><a th:href="@{/os/system-call}">시스템 콜</a>: 메모리 할당이 커널로 들어가는 방식을 봅니다.</span>
                         </div>
                     </div>
 
@@ -239,23 +232,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>x86-64 메모리 배치</strong> — <a href="https://docs.kernel.org/arch/x86/x86_64/mm.html" target="_blank" rel="noopener">Complete virtual memory map with 4-level page tables — The Linux Kernel documentation</a></span>
+                            <span><strong>x86-64 메모리 배치</strong>: <a href="https://docs.kernel.org/arch/x86/x86_64/mm.html" target="_blank" rel="noopener">Complete virtual memory map with 4-level page tables — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>sysconf(3)</strong> — <a href="https://man7.org/linux/man-pages/man3/sysconf.3.html" target="_blank" rel="noopener">sysconf(3) — Linux manual page</a>, <a href="https://docs.kernel.org/admin-guide/mm/hugetlbpage.html" target="_blank" rel="noopener">HugeTLB Pages — The Linux Kernel documentation</a></span>
+                            <span><strong>sysconf(3)</strong>: <a href="https://man7.org/linux/man-pages/man3/sysconf.3.html" target="_blank" rel="noopener">sysconf(3) — Linux manual page</a>, <a href="https://docs.kernel.org/admin-guide/mm/hugetlbpage.html" target="_blank" rel="noopener">HugeTLB Pages — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>proc_pid_smaps(5)</strong> — <a href="https://man7.org/linux/man-pages/man5/proc_pid_smaps.5.html" target="_blank" rel="noopener">proc_pid_smaps(5) — Linux manual page</a></span>
+                            <span><strong>proc_pid_smaps(5)</strong>: <a href="https://man7.org/linux/man-pages/man5/proc_pid_smaps.5.html" target="_blank" rel="noopener">proc_pid_smaps(5) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>mallopt(3)</strong> — <a href="https://man7.org/linux/man-pages/man3/mallopt.3.html" target="_blank" rel="noopener">mallopt(3) — Linux manual page</a></span>
+                            <span><strong>mallopt(3)</strong>: <a href="https://man7.org/linux/man-pages/man3/mallopt.3.html" target="_blank" rel="noopener">mallopt(3) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Silberschatz, Galvin, Gagne, "Operating System Concepts", 10th Edition, "Main Memory" 장 / Intel, "Intel 64 and IA-32 Architectures Software Developer's Manual", Volume 3, "Paging" 장</span>
+                            <span><strong>교재</strong>: Silberschatz, Galvin, Gagne, "Operating System Concepts", 10th Edition, "Main Memory" 장 / Intel, "Intel 64 and IA-32 Architectures Software Developer's Manual", Volume 3, "Paging" 장</span>
                         </div>
                     </div>
                 </div>
@@ -279,7 +272,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

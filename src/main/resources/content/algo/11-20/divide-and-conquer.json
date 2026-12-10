@@ -5,7 +5,7 @@
   "templateName": "divide-and-conquer",
   "metaDescription": "분할정복은 큰 문제를 같은 종류의 작은 문제로 나누고(분할), 풀고(정복), 답을 합쳐(결합) 원래 문제를 푸는 알고리즘 설계 방식입니다. 병합 정렬 · 거듭제곱 예제를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 16,
   "seq": 106,
   "tags": [

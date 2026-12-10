@@ -18,13 +18,14 @@
 
     <!-- Canonical -->
     <link rel="canonical" th:href="${meta?.canonicalUrl} ?: 'https://csflow.kr/'">
+    <link rel="alternate" type="application/rss+xml" title="CS Flow" href="/rss.xml">
 
     <!-- OG -->
     <meta property="og:site_name" content="CS Flow">
     <meta property="og:locale" content="ko_KR">
     <meta property="og:type" content="website">
     <meta property="og:title"
-          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
+          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | 눌러 보며 이해하는 CS 전공 지식')">
     <meta property="og:description"
           th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.')">
     <meta property="og:url"
@@ -36,20 +37,20 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title"
-          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | CS 지식 인터랙티브 학습 플랫폼')">
+          th:content="${topic != null} ? ${topic.pageTitle()} : (${meta?.title} ?: 'CS Flow | 눌러 보며 이해하는 CS 전공 지식')">
     <meta name="twitter:image" th:content="${meta?.ogImage} ?: 'https://csflow.kr/img/og_image.png'">
     <meta name="twitter:description"
           th:content="${topic != null} ? ${topic.metaDescription} : (${meta?.description} ?: 'CS Flow는 컴퓨터 구조 · 운영체제 · 네트워크 · 자료구조 · 알고리즘 · 데이터베이스 · 로봇 · 임베디드 CS 지식 128개를 2.5D 시각화로 단계별로 돌려 보고 퀴즈로 확인하는 무료 학습 사이트입니다.')">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" th:href="@{/img/favicon.svg}">
-    <link rel="apple-touch-icon" th:href="@{/img/favicon.svg}">
+    <link rel="apple-touch-icon" th:href="@{/img/csflow_icon.png}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" data-async-css>
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"></noscript>
     <link rel="stylesheet" th:href="@{/css/common/reset.css}">
     <link rel="stylesheet" th:href="@{/css/common/header.css}">
     <link rel="stylesheet" th:href="@{/css/common/footer.css}">

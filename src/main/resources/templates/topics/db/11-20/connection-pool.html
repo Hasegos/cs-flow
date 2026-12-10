@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">커넥션 풀</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 15</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">커넥션 풀</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">연결 재사용</h3>
                             <p class="overview-card__desc">풀은 열린 연결을 보관하다 요청이 오면 빌려 주고, 끝나면 돌려받아 다음 요청에 다시 줍니다. 연결을 새로 만드는 비용을 줄입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">풀 크기</h3>
                             <p class="overview-card__desc">풀이 동시에 빌려 줄 수 있는 연결의 최대 수입니다. 크기를 넘는 요청은 연결이 반납될 때까지 기다립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">대기와 시간 초과</h3>
                             <p class="overview-card__desc">연결이 모두 사용 중이면 요청은 줄을 서고, 정해진 시간 안에 얻지 못하면 오류로 실패합니다. HikariCP에서는 connectionTimeout이 이 한도입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">반납</h3>
                             <p class="overview-card__desc">풀에서 받은 연결의 close()는 연결을 끊지 않고 풀에 돌려줍니다. 빌린 연결은 반드시 반납해야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">연결 누수</h3>
                             <p class="overview-card__desc">빌린 연결을 반납하지 않는 문제입니다. 쌓이면 풀이 비어 새 요청이 연결을 얻지 못하는 풀 고갈로 이어집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">HikariCP</h3>
                             <p class="overview-card__desc">가볍고 빠른 자바 커넥션 풀 구현체입니다. 스프링 부트는 HikariCP가 클래스패스에 있으면 이를 기본 풀로 사용합니다.</p>
                         </div>
@@ -123,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>연결 비용을 한 번만 냅니다</strong> — 연결을 만들고 인증하는 비용은 풀을 채울 때나 오래된 연결을 교체할 때만 내고, 요청마다 내지는 않습니다.</span>
+                            <span><strong>연결 비용을 한 번만 냅니다</strong>: 연결을 만들고 인증하는 비용은 풀을 채울 때나 오래된 연결을 교체할 때만 내고, 요청마다 내지는 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DB를 동시 연결 수로부터 보호합니다</strong> — 풀 크기가 DB로 가는 동시 연결의 상한이 되어 연결이 폭주해 성능이 떨어지거나 max_connections를 넘어 연결이 거부되는 것을 막습니다.</span>
+                            <span><strong>DB를 동시 연결 수로부터 보호합니다</strong>: 풀 크기가 DB로 가는 동시 연결의 상한이 되어 연결이 폭주해 성능이 떨어지거나 max_connections를 넘어 연결이 거부되는 것을 막습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀이 크다고 빠르지 않습니다</strong> — DB 서버가 동시에 효율적으로 처리할 수 있는 양에는 한계가 있어 연결을 지나치게 늘리면 경합이 커져 처리량이 줄 수 있습니다.</span>
+                            <span><strong>풀이 크다고 빠르지 않습니다</strong>: DB 서버가 동시에 효율적으로 처리할 수 있는 양에는 한계가 있어 연결을 지나치게 늘리면 경합이 커져 처리량이 줄 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서버 대수도 계산에 넣어야 합니다</strong> — 풀은 애플리케이션 인스턴스마다 있으므로 인스턴스 수와 풀 크기의 곱이 DB의 최대 연결 수를 넘지 않아야 하고, 예약된 연결과 관리용 접속도 빼고 계산해야 합니다.</span>
+                            <span><strong>서버 대수도 계산에 넣어야 합니다</strong>: 풀은 애플리케이션 인스턴스마다 있으므로 인스턴스 수와 풀 크기의 곱이 DB의 최대 연결 수를 넘지 않아야 하고, 예약된 연결과 관리용 접속도 빼고 계산해야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 요청마다 DB 연결을 새로 맺으면 드는 비용<br>② 풀이 연결을 빌려 주고 반납받아 재사용하는 방식<br>③ 풀 크기가 동시에 빌려 줄 수 있는 연결 수를 정하는 이유<br>④ 연결을 반납하지 않으면 풀이 고갈되는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 요청마다 DB 연결을 새로 맺으면 드는 비용<br>② 풀이 연결을 빌려 주고 반납받아 재사용하는 방식<br>③ 풀 크기가 동시에 빌려 줄 수 있는 연결 수를 정하는 이유<br>④ 연결을 반납하지 않으면 풀이 고갈되는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀 없이 3개 요청</strong> — 요청이 3개면 연결 생성과 종료가 3번 일어나고, 풀을 쓰면 미리 만든 연결 3개를 돌려 씁니다.</span>
+                            <span><strong>풀 없이 3개 요청</strong>: 요청이 3개면 연결 생성과 종료가 3번 일어나고, 풀을 쓰면 미리 만든 연결 3개를 돌려 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀 크기 3, 요청 5</strong> — 연결 3개가 모두 쓰이면 R4와 R5는 기다리고, R1이 반납하면 R4가 받습니다. R5가 한도 안에 연결을 얻지 못하면 오류로 실패합니다.</span>
+                            <span><strong>풀 크기 3, 요청 5</strong>: 연결 3개가 모두 쓰이면 R4와 R5는 기다리고, R1이 반납하면 R4가 받습니다. R5가 한도 안에 연결을 얻지 못하면 오류로 실패합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HikariCP 기본값</strong> — 풀 크기(maximumPoolSize) 10, 대기 한도(connectionTimeout) 30초, 누수 감지(leakDetectionThreshold) 0(꺼짐)입니다.</span>
+                            <span><strong>HikariCP 기본값</strong>: 풀 크기(maximumPoolSize) 10, 대기 한도(connectionTimeout) 30초, 누수 감지(leakDetectionThreshold) 0(꺼짐)입니다.</span>
                         </div>
                     </div>
 
@@ -171,23 +164,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀 크기는 클수록 좋다</strong> — 연결이 많으면 DB의 메모리 사용과 컨텍스트 전환, 잠금 경합이 늘어 처리량이 오히려 줄 수 있습니다. 필요한 만큼만 둡니다.</span>
+                            <span><strong>풀 크기는 클수록 좋다</strong>: 연결이 많으면 DB의 메모리 사용과 컨텍스트 전환, 잠금 경합이 늘어 처리량이 오히려 줄 수 있습니다. 필요한 만큼만 둡니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀의 close()는 연결을 끊는다</strong> — 풀이 준 연결의 close()는 실제 연결을 끊지 않고 풀에 반납합니다.</span>
+                            <span><strong>풀의 close()는 연결을 끊는다</strong>: 풀이 준 연결의 close()는 실제 연결을 끊지 않고 풀에 반납합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀을 쓰면 쿼리 자체가 빨라진다</strong> — 풀이 줄이는 것은 연결을 맺는 비용이고 쿼리 실행 시간은 그대로입니다.</span>
+                            <span><strong>풀을 쓰면 쿼리 자체가 빨라진다</strong>: 풀이 줄이는 것은 연결을 맺는 비용이고 쿼리 실행 시간은 그대로입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀이 가득 차면 DB가 바쁜 것이다</strong> — 연결 누수나 오래 걸리는 쿼리, 트랜잭션을 열어 둔 코드 때문에 연결이 반납되지 않아도 풀은 가득 찹니다. 원인을 따로 확인해야 합니다.</span>
+                            <span><strong>풀이 가득 차면 DB가 바쁜 것이다</strong>: 연결 누수나 오래 걸리는 쿼리, 트랜잭션을 열어 둔 코드 때문에 연결이 반납되지 않아도 풀은 가득 찹니다. 원인을 따로 확인해야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>풀 크기만 늘리면 대기가 해결된다</strong> — 쿼리가 느려서 연결을 오래 쥐고 있는 것이 원인이면 풀을 키워도 DB 부담만 커집니다. 쿼리와 트랜잭션 길이를 먼저 봅니다.</span>
+                            <span><strong>풀 크기만 늘리면 대기가 해결된다</strong>: 쿼리가 느려서 연결을 오래 쥐고 있는 것이 원인이면 풀을 키워도 DB 부담만 커집니다. 쿼리와 트랜잭션 길이를 먼저 봅니다.</span>
                         </div>
                     </div>
 
@@ -197,15 +190,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>웹 애플리케이션 서버</strong> — 요청이 몰려도 연결 생성 비용 없이 DB에 접근하고 연결 수가 DB 한도 안에 머물게 합니다.</span>
+                            <span><strong>웹 애플리케이션 서버</strong>: 요청이 몰려도 연결 생성 비용 없이 DB에 접근하고 연결 수가 DB 한도 안에 머물게 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>연결 수가 많은 환경의 프록시 풀</strong> — 애플리케이션 인스턴스가 많을 때 DB 앞에 연결 풀링 프록시를 두어 DB가 받는 연결 수를 줄이기도 합니다.</span>
+                            <span><strong>연결 수가 많은 환경의 프록시 풀</strong>: 애플리케이션 인스턴스가 많을 때 DB 앞에 연결 풀링 프록시를 두어 DB가 받는 연결 수를 줄이기도 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>운영 점검</strong> — 풀의 사용 중 연결 수와 대기 요청 수, 연결 획득 시간을 감시해 풀 크기를 조정하고 누수를 찾습니다.</span>
+                            <span><strong>운영 점검</strong>: 풀의 사용 중 연결 수와 대기 요청 수, 연결 획득 시간을 감시해 풀 크기를 조정하고 누수를 찾습니다.</span>
                         </div>
                     </div>
 
@@ -213,19 +206,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — 연결을 쥔 채 트랜잭션이 길어질 때의 영향을 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: 연결을 쥔 채 트랜잭션이 길어질 때의 영향을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/lock}">락</a> — 연결이 늘 때 커지는 잠금 경합을 봅니다.</span>
+                            <span><a th:href="@{/db/lock}">락</a>: 연결이 늘 때 커지는 잠금 경합을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/query-plan}">쿼리 실행 계획</a> — 연결을 오래 쥐는 느린 쿼리를 찾는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/query-plan}">쿼리 실행 계획</a>: 연결을 오래 쥐는 느린 쿼리를 찾는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/replication}">복제</a> — 읽기 부하를 나누는 구성과 풀을 함께 설계하는 방법을 봅니다.</span>
+                            <span><a th:href="@{/db/replication}">복제</a>: 읽기 부하를 나누는 구성과 풀을 함께 설계하는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -235,23 +228,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://github.com/brettwooldridge/HikariCP" target="_blank" rel="noopener">HikariCP: README (설정과 기본값)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://github.com/brettwooldridge/HikariCP" target="_blank" rel="noopener">HikariCP: README (설정과 기본값)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing" target="_blank" rel="noopener">HikariCP: About Pool Sizing</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing" target="_blank" rel="noopener">HikariCP: About Pool Sizing</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.spring.io/spring-boot/reference/data/sql.html" target="_blank" rel="noopener">Spring Boot: SQL Databases (Connection Pool)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.spring.io/spring-boot/reference/data/sql.html" target="_blank" rel="noopener">Spring Boot: SQL Databases (Connection Pool)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/runtime-config-connection.html" target="_blank" rel="noopener">PostgreSQL: Connections and Authentication</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/runtime-config-connection.html" target="_blank" rel="noopener">PostgreSQL: Connections and Authentication</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/monitoring-stats.html" target="_blank" rel="noopener">PostgreSQL: pg_stat_activity</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/monitoring-stats.html" target="_blank" rel="noopener">PostgreSQL: pg_stat_activity</a></span>
                         </div>
                     </div>
                 </div>
@@ -275,7 +268,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -5,9 +5,10 @@
   "templateName": "full-text-search",
   "metaDescription": "전문 검색(full-text search)은 자연어로 쓴 문서 가운데 질의에 맞는 문서를 찾고, 필요하면 관련도 순으로 정렬하는 기능입니다. 단어별로 문서를 찾는 역색인(Inverted Index) 구조와 LIKE 검색과의 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 20,
   "seq": 120,
+  "searchTerms": ["역인덱스"],
   "tags": [
     "검색엔진",
     "역색인",

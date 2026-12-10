@@ -5,7 +5,7 @@
   "templateName": "gpu-architecture",
   "metaDescription": "GPU(Graphics Processing Unit)는 이름 그대로 화면의 수많은 픽셀을 한꺼번에 계산하려고 만들어진 프로세서입니다. 수천 개 코어의 데이터 병렬 처리 구조와 CPU와의 설계 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 19,
   "seq": 69,
   "tags": [

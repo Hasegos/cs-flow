@@ -5,7 +5,7 @@
   "templateName": "tcp-vs-udp",
   "metaDescription": "TCP는 연결을 맺고 순서와 도착을 보장하는 전송 프로토콜, UDP는 그런 보장 없이 데이터그램을 바로 보내는 프로토콜입니다. 3-way handshake, 재전송, 흐름 제어 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 23,
   "seq": 128,
   "tags": [

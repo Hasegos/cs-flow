@@ -22,7 +22,7 @@ public class HomeController {
 
     /**
      * 랜딩 페이지를 렌더링한다.
-     * 공개된 과목 목록과, "이어서 학습하기"에서 마지막 토픽을 찾는 데 쓸 공개 토픽 목록을 함께 전달한다.
+     * 과목별 토픽 목록과, "이어서 학습하기"에서 마지막 토픽을 찾는 데 쓸 공개 토픽 목록을 함께 전달한다.
      *
      * @param model 뷰에 전달할 데이터 모델
      * @return 랜딩 페이지 뷰 이름
@@ -30,10 +30,10 @@ public class HomeController {
     @GetMapping("/")
     public String home(Model model){
         log.info("홈 페이지 요청");
-        model.addAttribute("subjects", subjectService.getPublishedSubjects());
+        model.addAttribute("subjectCards", subjectService.getSubjectCards());
         model.addAttribute("topicIndexJson", topicService.getTopicIndexJson());
         model.addAttribute("meta",
-                PageMeta.of("/", "CS 정리 | CS 지식 인터랙티브 학습 플랫폼 - CS Flow", null, false));
+                PageMeta.of("/", "CS 정리 | 눌러 보며 이해하는 CS 전공 지식 - CS Flow", null, false));
         return "home";
     }
 }

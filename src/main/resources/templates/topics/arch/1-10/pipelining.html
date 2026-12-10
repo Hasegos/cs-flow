@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">파이프라이닝</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">파이프라이닝</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,7 +114,6 @@
                             <p class="overview-card__desc">결과를 써야 하는 명령어는 목적지 레지스터에 저장합니다. 파이프라인의 마지막 단계로 명령어 실행이 완료됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">파이프라인 해저드</h3>
                             <p class="overview-card__desc">데이터 의존성(Data Hazard), 제어 해저드(Control Hazard), 구조적 해저드(Structural Hazard)로 인해 파이프라인이 멈출 수 있습니다.</p>
                         </div>
@@ -124,27 +122,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>성능 향상</strong> — 파이프라이닝 없이 5단계 명령어 4개를 처리하면 20클럭이 필요하지만, 파이프라이닝 적용 시 이상적으로 8클럭으로 단축됩니다.</span>
+                            <span><strong>성능 향상</strong>: 파이프라이닝 없이 5단계 명령어 4개를 처리하면 20클럭이 필요하지만, 파이프라이닝 적용 시 이상적으로 8클럭으로 단축됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>처리량 vs 지연시간</strong> — 파이프라이닝은 개별 명령어의 실행 시간(지연시간)을 줄이지 않습니다. 단위 시간당 완료되는 명령어 수(처리량)를 높입니다.</span>
+                            <span><strong>처리량 vs 지연시간</strong>: 파이프라이닝은 개별 명령어의 실행 시간(지연시간)을 줄이지 않습니다. 단위 시간당 완료되는 명령어 수(처리량)를 높입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이프라인 스톨(Stall)</strong> — 해저드가 생기면 CPU는 버블(Bubble)을 삽입해 대기합니다. 이렇게 파이프라인이 멈추는 현상을 스톨이라 하고, 해저드를 감지해 파이프라인을 멈추게 하는 하드웨어를 인터록(Interlock)이라 합니다.</span>
+                            <span><strong>파이프라인 스톨(Stall)</strong>: 해저드가 생기면 CPU는 버블(Bubble)을 삽입해 대기합니다. 이렇게 파이프라인이 멈추는 현상을 스톨이라 하고, 해저드를 감지해 파이프라인을 멈추게 하는 하드웨어를 인터록(Interlock)이라 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>포워딩(Forwarding)</strong> — 데이터 해저드를 줄이기 위해 아직 WB 단계를 거치지 않은 연산 결과를 다음 명령어의 EX 단계에 직접 전달하는 기법입니다.</span>
+                            <span><strong>포워딩(Forwarding)</strong>: 데이터 해저드를 줄이기 위해 아직 WB 단계를 거치지 않은 연산 결과를 다음 명령어의 EX 단계에 직접 전달하는 기법입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분기 예측(Branch Prediction)</strong> — 제어 해저드를 줄이기 위해 분기 결과를 미리 예측하고 실행합니다. 예측이 틀리면 파이프라인을 플러시(Flush)합니다.</span>
+                            <span><strong>분기 예측(Branch Prediction)</strong>: 제어 해저드를 줄이기 위해 분기 결과를 미리 예측하고 실행합니다. 예측이 틀리면 파이프라인을 플러시(Flush)합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 명령어 하나를 다섯 칸으로 쪼개는 이유<br>② 칸을 겹쳐 쓰면 클럭이 얼마나 줄어드는지<br>③ 처리량은 늘지만 명령어 하나의 시간은 그대로인 것<br>④ 해저드가 생기면 파이프라인이 멈추는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 명령어 하나를 다섯 칸으로 쪼개는 이유<br>② 칸을 겹쳐 쓰면 클럭이 얼마나 줄어드는지<br>③ 처리량은 늘지만 명령어 하나의 시간은 그대로인 것<br>④ 해저드가 생기면 파이프라인이 멈추는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -158,15 +156,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>구조적 해저드</strong> — 두 명령어가 같은 하드웨어를 같은 사이클에 쓰려 할 때 생깁니다. 메모리가 하나이면 IF 단계의 명령어 읽기와 MEM 단계의 데이터 접근이 겹치므로, 명령어 캐시와 데이터 캐시를 나누는 식으로 해결합니다.</span>
+                            <span><strong>구조적 해저드</strong>: 두 명령어가 같은 하드웨어를 같은 사이클에 쓰려 할 때 생깁니다. 메모리가 하나이면 IF 단계의 명령어 읽기와 MEM 단계의 데이터 접근이 겹치므로, 명령어 캐시와 데이터 캐시를 나누는 식으로 해결합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데이터 해저드</strong> — 앞 명령어의 결과가 아직 레지스터에 쓰이지 않았는데 뒤 명령어가 그 값을 읽으려 할 때 생깁니다. 포워딩으로 대부분 해결하지만, LOAD 바로 다음 명령어가 그 값을 쓰는 경우(load-use)는 5단계 파이프라인에서 포워딩을 해도 1사이클을 기다려야 합니다.</span>
+                            <span><strong>데이터 해저드</strong>: 앞 명령어의 결과가 아직 레지스터에 쓰이지 않았는데 뒤 명령어가 그 값을 읽으려 할 때 생깁니다. 포워딩으로 대부분 해결하지만, LOAD 바로 다음 명령어가 그 값을 쓰는 경우(load-use)는 5단계 파이프라인에서 포워딩을 해도 1사이클을 기다려야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>제어 해저드</strong> — 분기 결과가 정해지기 전에는 다음에 가져올 명령어를 알 수 없을 때 생깁니다. 기다리거나(스톨), 예측하거나(분기 예측), 분기 뒤의 명령어를 먼저 실행하는 분기 지연 슬롯으로 줄입니다.</span>
+                            <span><strong>제어 해저드</strong>: 분기 결과가 정해지기 전에는 다음에 가져올 명령어를 알 수 없을 때 생깁니다. 기다리거나(스톨), 예측하거나(분기 예측), 분기 뒤의 명령어를 먼저 실행하는 분기 지연 슬롯으로 줄입니다.</span>
                         </div>
                     </div>
 
@@ -174,19 +172,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>단계가 많을수록 무조건 빠르다</strong> — 단계를 잘게 나누면 클럭을 높일 수 있지만, 분기 예측이 틀렸을 때 버려지는 명령어와 단계 사이 레지스터의 오버헤드도 늘어납니다. 인텔 펜티엄 4(NetBurst)는 20단계까지 늘렸지만, 이후 Core 마이크로아키텍처는 단계 수를 줄였습니다.</span>
+                            <span><strong>단계가 많을수록 무조건 빠르다</strong>: 단계를 잘게 나누면 클럭을 높일 수 있지만, 분기 예측이 틀렸을 때 버려지는 명령어와 단계 사이 레지스터의 오버헤드도 늘어납니다. 인텔 펜티엄 4(NetBurst)는 20단계까지 늘렸지만, 이후 Core 마이크로아키텍처는 단계 수를 줄였습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이프라이닝은 멀티코어와 같은 병렬 처리다</strong> — 파이프라인은 코어 하나 안에서 서로 다른 명령어가 서로 다른 단계에 있는 것(명령어 수준 병렬성)이고, 멀티코어는 코어 여러 개가 각자 명령어를 실행하는 것입니다. 한 사이클에 명령어를 여러 개 시작하는 슈퍼스칼라는 파이프라인을 폭으로 넓힌 구조입니다.</span>
+                            <span><strong>파이프라이닝은 멀티코어와 같은 병렬 처리다</strong>: 파이프라인은 코어 하나 안에서 서로 다른 명령어가 서로 다른 단계에 있는 것(명령어 수준 병렬성)이고, 멀티코어는 코어 여러 개가 각자 명령어를 실행하는 것입니다. 한 사이클에 명령어를 여러 개 시작하는 슈퍼스칼라는 파이프라인을 폭으로 넓힌 구조입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>파이프라인 스톨은 오류다</strong> — 정확한 결과를 위해 하드웨어가 일부러 기다리는 정상 동작입니다. 틀리는 것이 아니라 느려지는 것입니다.</span>
+                            <span><strong>파이프라인 스톨은 오류다</strong>: 정확한 결과를 위해 하드웨어가 일부러 기다리는 정상 동작입니다. 틀리는 것이 아니라 느려지는 것입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>x86 같은 복잡한 명령어 집합은 파이프라인을 쓸 수 없다</strong> — x86 CPU는 명령어를 내부에서 더 단순한 마이크로 연산으로 변환하고, 복잡한 명령어는 여러 개로 나누거나 마이크로코드로 처리해 파이프라인에 태웁니다. 그래서 겉모습은 복잡해도 내부는 파이프라인 구조를 따릅니다.</span>
+                            <span><strong>x86 같은 복잡한 명령어 집합은 파이프라인을 쓸 수 없다</strong>: x86 CPU는 명령어를 내부에서 더 단순한 마이크로 연산으로 변환하고, 복잡한 명령어는 여러 개로 나누거나 마이크로코드로 처리해 파이프라인에 태웁니다. 그래서 겉모습은 복잡해도 내부는 파이프라인 구조를 따릅니다.</span>
                         </div>
                     </div>
 
@@ -196,11 +194,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재 속 5단계 모델</strong> — IF, ID, EX, MEM, WB 5단계 파이프라인은 MIPS 같은 초기 RISC 프로세서를 바탕으로 한 컴퓨터 구조 교재의 표준 설명 모델입니다. 오늘날의 CPU는 이보다 훨씬 복잡합니다.</span>
+                            <span><strong>교재 속 5단계 모델</strong>: IF, ID, EX, MEM, WB 5단계 파이프라인은 MIPS 같은 초기 RISC 프로세서를 바탕으로 한 컴퓨터 구조 교재의 표준 설명 모델입니다. 오늘날의 CPU는 이보다 훨씬 복잡합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 perf stat</strong> — 실행한 명령어 수와 사이클 수, 사이클당 명령어 수(IPC)를 출력합니다. IPC가 평균 1보다 크면 한 사이클에 명령어를 둘 이상 끝낸다는 뜻이라 슈퍼스칼라 구조임을 알 수 있습니다.</span>
+                            <span><strong>리눅스 perf stat</strong>: 실행한 명령어 수와 사이클 수, 사이클당 명령어 수(IPC)를 출력합니다. IPC가 평균 1보다 크면 한 사이클에 명령어를 둘 이상 끝낸다는 뜻이라 슈퍼스칼라 구조임을 알 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -208,23 +206,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a> — 파이프라인으로 쪼개기 전의 한 명령어 실행 과정을 봅니다.</span>
+                            <span><a th:href="@{/arch/instruction-cycle}">명령어 사이클</a>: 파이프라인으로 쪼개기 전의 한 명령어 실행 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/branch-prediction}">분기 예측</a> — 제어 해저드를 줄이는 예측기의 동작을 봅니다.</span>
+                            <span><a th:href="@{/arch/branch-prediction}">분기 예측</a>: 제어 해저드를 줄이는 예측기의 동작을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a> — 의존성이 없는 명령어를 먼저 실행해 스톨을 숨기는 방법을 봅니다.</span>
+                            <span><a th:href="@{/arch/out-of-order-execution}">비순차 실행</a>: 의존성이 없는 명령어를 먼저 실행해 스톨을 숨기는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — MEM 단계의 대기를 줄이는 캐시의 동작을 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: MEM 단계의 대기를 줄이는 캐시의 동작을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/gpu-architecture}">GPU 아키텍처</a> — 단순한 연산 유닛을 아주 많이 두고 같은 계산을 수많은 데이터에 동시에 적용하는 구조를 봅니다.</span>
+                            <span><a th:href="@{/arch/gpu-architecture}">GPU 아키텍처</a>: 단순한 연산 유닛을 아주 많이 두고 같은 계산을 수많은 데이터에 동시에 적용하는 구조를 봅니다.</span>
                         </div>
                     </div>
 
@@ -234,11 +232,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Patterson, Hennessy, "Computer Organization and Design: MIPS Edition" 5판 4장 "The Processor"의 "An Overview of Pipelining"과 "Data Hazards: Forwarding versus Stalling" 절</span>
+                            <span><strong>교재</strong>: Patterson, Hennessy, "Computer Organization and Design: MIPS Edition" 5판 4장 "The Processor"의 "An Overview of Pipelining"과 "Data Hazards: Forwarding versus Stalling" 절</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>perf stat</strong> — <a href="https://man7.org/linux/man-pages/man1/perf-stat.1.html" target="_blank" rel="noopener">perf-stat(1) — Linux manual page</a></span>
+                            <span><strong>perf stat</strong>: <a href="https://man7.org/linux/man-pages/man1/perf-stat.1.html" target="_blank" rel="noopener">perf-stat(1) — Linux manual page</a></span>
                         </div>
                     </div>
                 </div>
@@ -279,7 +277,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">재귀 vs 반복</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 19</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">재귀 vs 반복</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -90,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">기저 사례와 재귀 단계</h3>
                             <p class="overview-card__desc">재귀는 더 호출하지 않고 답을 돌려주는 기저 사례와, 더 작은 입력으로 자신을 호출하는 재귀 단계로 이루어집니다. 기저 사례가 없으면 끝나지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">호출 스택 프레임</h3>
                             <p class="overview-card__desc">함수를 호출할 때마다 보통 매개변수와 지역 변수, 돌아갈 위치를 담은 프레임이 스택에 쌓이고, 반환하면 꺼내집니다. 재귀 깊이만큼 프레임이 쌓입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스택 오버플로우</h3>
                             <p class="overview-card__desc">호출 스택은 크기가 한정되어 있습니다. 재귀가 너무 깊어지거나 기저 사례가 없으면 스택이 가득 차 오류가 납니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">중복 계산</h3>
                             <p class="overview-card__desc">fib(n)이 fib(n - 1)과 fib(n - 2)를 각각 호출하면 같은 부분 문제를 여러 번 풉니다. 호출 수가 지수적으로 늘어납니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">꼬리 호출 최적화</h3>
                             <p class="overview-card__desc">재귀 호출이 함수의 마지막 연산이면 이전 프레임을 재사용해 스택 증가 없이 실행할 수 있습니다. 지원하는 언어와 그렇지 않은 언어가 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">반복과 명시적 스택</h3>
                             <p class="overview-card__desc">깊이가 큰 입력은 반복문으로 바꾸거나, 호출 스택 대신 직접 만든 스택 자료구조에 상태를 쌓아 같은 일을 합니다.</p>
                         </div>
@@ -124,23 +117,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공간이 다릅니다</strong> — 재귀는 깊이에 비례하는 O(깊이)의 스택 공간을 쓰고, 같은 계산의 반복문은 보통 변수 몇 개의 O(1)입니다. 팩토리얼 fact(n)은 재귀에서 프레임이 n개 쌓입니다.</span>
+                            <span><strong>공간이 다릅니다</strong>: 재귀는 깊이에 비례하는 O(깊이)의 스택 공간을 쓰고, 같은 계산의 반복문은 보통 변수 몇 개의 O(1)입니다. 팩토리얼 fact(n)은 재귀에서 프레임이 n개 쌓입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>시간은 알고리즘이 정합니다</strong> — 재귀냐 반복이냐보다 같은 계산을 몇 번 하는지가 중요합니다. 중복을 없애지 않은 재귀 피보나치는 지수 시간, 값을 저장하거나 반복으로 바꾸면 덧셈을 상수 시간으로 볼 때 n에 비례합니다.</span>
+                            <span><strong>시간은 알고리즘이 정합니다</strong>: 재귀냐 반복이냐보다 같은 계산을 몇 번 하는지가 중요합니다. 중복을 없애지 않은 재귀 피보나치는 지수 시간, 값을 저장하거나 반복으로 바꾸면 덧셈을 상수 시간으로 볼 때 n에 비례합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>재귀가 자연스러운 문제가 있습니다</strong> — 트리 순회, 분할정복, 백트래킹처럼 구조 자체가 재귀적인 문제는 재귀로 쓰면 코드가 짧고 의도가 드러납니다.</span>
+                            <span><strong>재귀가 자연스러운 문제가 있습니다</strong>: 트리 순회, 분할정복, 백트래킹처럼 구조 자체가 재귀적인 문제는 재귀로 쓰면 코드가 짧고 의도가 드러납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>깊이 한도를 확인하세요</strong> — CPython은 재귀 깊이의 기본 한도가 1000이고 자바는 스택 크기에 따라 StackOverflowError가 납니다. 입력이 크면 반복이나 명시적 스택이 안전합니다.</span>
+                            <span><strong>깊이 한도를 확인하세요</strong>: CPython은 재귀 깊이의 기본 한도가 1000이고 자바는 스택 크기에 따라 StackOverflowError가 납니다. 입력이 크면 반복이나 명시적 스택이 안전합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 재귀 호출이 스택 프레임을 쌓는 것을 본다<br>② 기저 사례에서 돌아오며 결과를 전달한다<br>③ 반복과 재귀가 사용하는 저장 공간을 비교한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 재귀 호출이 스택 프레임을 쌓는 것을 본다<br>② 기저 사례에서 돌아오며 결과를 전달한다<br>③ 반복과 재귀가 사용하는 저장 공간을 비교한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -156,23 +149,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>팩토리얼 fact(5)</strong> — fact(5)부터 fact(1)까지 프레임이 5개 쌓였다가 1, 2, 6, 24, 120을 차례로 반환합니다. 반복문은 result에 1, 2, 6, 24, 120이 되도록 변수 두 개만 갱신합니다.</span>
+                            <span><strong>팩토리얼 fact(5)</strong>: fact(5)부터 fact(1)까지 프레임이 5개 쌓였다가 1, 2, 6, 24, 120을 차례로 반환합니다. 반복문은 result에 1, 2, 6, 24, 120이 되도록 변수 두 개만 갱신합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>fib(5)의 호출</strong> — 호출은 모두 15번이고 서로 다른 n은 0부터 5까지 6가지입니다. fib(1)은 5번, fib(0)은 3번, fib(2)는 3번, fib(3)은 2번 계산되어 9번이 중복입니다.</span>
+                            <span><strong>fib(5)의 호출</strong>: 호출은 모두 15번이고 서로 다른 n은 0부터 5까지 6가지입니다. fib(1)은 5번, fib(0)은 3번, fib(2)는 3번, fib(3)은 2번 계산되어 9번이 중복입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>호출 수의 증가</strong> — fib(25)는 242,785번, fib(30)은 2,692,537번 호출됩니다. n이 1 늘 때 호출 수가 대략 1.6배씩 늘어납니다.</span>
+                            <span><strong>호출 수의 증가</strong>: fib(25)는 242,785번, fib(30)은 2,692,537번 호출됩니다. n이 1 늘 때 호출 수가 대략 1.6배씩 늘어납니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모이제이션</strong> — 계산한 값을 저장하면 fib(5)의 호출은 9번, 실제 계산은 6번입니다. fib(50)도 51개의 서로 다른 값만 계산해 12,586,269,025를 얻습니다.</span>
+                            <span><strong>메모이제이션</strong>: 계산한 값을 저장하면 fib(5)의 호출은 9번, 실제 계산은 6번입니다. fib(50)도 51개의 서로 다른 값만 계산해 12,586,269,025를 얻습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>꼬리 재귀</strong> — fact_tail(5, 1)의 acc는 1, 5, 20, 60, 120으로 바뀌고 5번 호출됩니다. 최적화가 없는 환경에서는 프레임이 5개, 있으면 1개입니다.</span>
+                            <span><strong>꼬리 재귀</strong>: fact_tail(5, 1)의 acc는 1, 5, 20, 60, 120으로 바뀌고 5번 호출됩니다. 최적화가 없는 환경에서는 프레임이 5개, 있으면 1개입니다.</span>
                         </div>
                     </div>
 
@@ -180,23 +173,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>재귀는 항상 느리다</strong> — 호출 오버헤드는 있지만 병합 정렬처럼 재귀로 쓴 분할정복도 O(n log n)입니다. 문제는 재귀 자체가 아니라 같은 계산을 되풀이하는 구조입니다.</span>
+                            <span><strong>재귀는 항상 느리다</strong>: 호출 오버헤드는 있지만 병합 정렬처럼 재귀로 쓴 분할정복도 O(n log n)입니다. 문제는 재귀 자체가 아니라 같은 계산을 되풀이하는 구조입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>꼬리 재귀로 쓰면 스택이 안 쌓인다</strong> — 최적화는 언어와 컴파일러에 달려 있습니다. 자바와 CPython은 지원하지 않아 꼬리 재귀로 써도 깊이가 n까지 자랍니다.</span>
+                            <span><strong>꼬리 재귀로 쓰면 스택이 안 쌓인다</strong>: 최적화는 언어와 컴파일러에 달려 있습니다. 자바와 CPython은 지원하지 않아 꼬리 재귀로 써도 깊이가 n까지 자랍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>반복으로 바꾸면 항상 점근적으로 빨라진다</strong> — 메모이제이션 없는 재귀를 그대로 반복으로 옮기면 시간 복잡도는 같습니다. 줄어드는 것은 호출 오버헤드이고, 명시적 스택으로 옮기면 공간은 여전히 깊이에 비례하며 호출 스택 한도만 피합니다.</span>
+                            <span><strong>반복으로 바꾸면 항상 점근적으로 빨라진다</strong>: 메모이제이션 없는 재귀를 그대로 반복으로 옮기면 시간 복잡도는 같습니다. 줄어드는 것은 호출 오버헤드이고, 명시적 스택으로 옮기면 공간은 여전히 깊이에 비례하며 호출 스택 한도만 피합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>재귀 깊이는 입력 크기 n과 같다</strong> — 팩토리얼은 n이지만 이진 탐색이나 병합 정렬은 깊이가 log n 정도입니다. 깊이는 문제를 얼마나 줄여 나가는지에 달려 있습니다.</span>
+                            <span><strong>재귀 깊이는 입력 크기 n과 같다</strong>: 팩토리얼은 n이지만 이진 탐색이나 병합 정렬은 깊이가 log n 정도입니다. 깊이는 문제를 얼마나 줄여 나가는지에 달려 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기저 사례는 있으면 좋은 정도다</strong> — 기저 사례가 없거나 도달하지 못하면 재귀가 끝나지 않고 스택 오버플로우로 끝납니다.</span>
+                            <span><strong>기저 사례는 있으면 좋은 정도다</strong>: 기저 사례가 없거나 도달하지 못하면 재귀가 끝나지 않고 스택 오버플로우로 끝납니다.</span>
                         </div>
                     </div>
 
@@ -206,15 +199,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>트리와 그래프 탐색</strong> — 트리 순회나 DFS는 재귀로 쓰면 구조가 그대로 드러납니다. 깊이가 클 때는 명시적 스택으로 바꿉니다.</span>
+                            <span><strong>트리와 그래프 탐색</strong>: 트리 순회나 DFS는 재귀로 쓰면 구조가 그대로 드러납니다. 깊이가 클 때는 명시적 스택으로 바꿉니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>분할정복과 백트래킹</strong> — 병합 정렬, 퀵 정렬, 경우의 수를 탐색하는 백트래킹은 재귀로 표현합니다.</span>
+                            <span><strong>분할정복과 백트래킹</strong>: 병합 정렬, 퀵 정렬, 경우의 수를 탐색하는 백트래킹은 재귀로 표현합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>동적 계획법</strong> — 재귀에 메모이제이션을 더한 하향식과 표를 채우는 반복문의 상향식이 같은 점화식을 풉니다.</span>
+                            <span><strong>동적 계획법</strong>: 재귀에 메모이제이션을 더한 하향식과 표를 채우는 반복문의 상향식이 같은 점화식을 풉니다.</span>
                         </div>
                     </div>
 
@@ -222,19 +215,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/ds/stack-queue}">스택과 큐</a> — 호출 스택의 바탕이 되는 후입선출 구조를 봅니다.</span>
+                            <span><a th:href="@{/ds/stack-queue}">스택과 큐</a>: 호출 스택의 바탕이 되는 후입선출 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/dp-basic}">동적 계획법 기초</a> — 피보나치의 중복 계산을 저장으로 없애는 방법을 봅니다.</span>
+                            <span><a th:href="@{/algo/dp-basic}">동적 계획법 기초</a>: 피보나치의 중복 계산을 저장으로 없애는 방법을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/divide-and-conquer}">분할정복</a> — 재귀로 나누고 합치는 구조를 봅니다.</span>
+                            <span><a th:href="@{/algo/divide-and-conquer}">분할정복</a>: 재귀로 나누고 합치는 구조를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/algo/backtracking}">백트래킹</a> — 재귀로 경우의 수를 탐색하고 되돌아오는 과정을 봅니다.</span>
+                            <span><a th:href="@{/algo/backtracking}">백트래킹</a>: 재귀로 경우의 수를 탐색하고 되돌아오는 과정을 봅니다.</span>
                         </div>
                     </div>
 
@@ -244,27 +237,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — McCarthy, J., "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I", Communications of the ACM 3(4), 1960</span>
+                            <span><strong>논문</strong>: McCarthy, J., "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I", Communications of the ACM 3(4), 1960</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Steele, G. L., "Debunking the 'Expensive Procedure Call' Myth, or, Procedure Call Implementations Considered Harmful, or, LAMBDA: The Ultimate GOTO", ACM '77 (Seattle), 1977</span>
+                            <span><strong>논문</strong>: Steele, G. L., "Debunking the 'Expensive Procedure Call' Myth, or, Procedure Call Implementations Considered Harmful, or, LAMBDA: The Ultimate GOTO", ACM '77 (Seattle), 1977</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Chapter 4 Divide-and-Conquer (재귀식과 재귀 호출 트리)</span>
+                            <span><strong>교재</strong>: Cormen, Leiserson, Rivest, Stein, "Introduction to Algorithms", 3rd ed., Chapter 4 Divide-and-Conquer (재귀식과 재귀 호출 트리)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.python.org/3/library/sys.html#sys.getrecursionlimit" target="_blank" rel="noopener">Python sys.getrecursionlimit (한도 조회·변경)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.python.org/3/library/sys.html#sys.getrecursionlimit" target="_blank" rel="noopener">Python sys.getrecursionlimit (한도 조회·변경)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.python.org/3/library/functools.html#functools.lru_cache" target="_blank" rel="noopener">Python functools.lru_cache</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.python.org/3/library/functools.html#functools.lru_cache" target="_blank" rel="noopener">Python functools.lru_cache</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackOverflowError.html" target="_blank" rel="noopener">Java StackOverflowError</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackOverflowError.html" target="_blank" rel="noopener">Java StackOverflowError</a></span>
                         </div>
                     </div>
                 </div>
@@ -288,7 +281,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

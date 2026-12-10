@@ -5,7 +5,7 @@
   "templateName": "interrupt",
   "metaDescription": "인터럽트(Interrupt)는 CPU가 현재 작업을 수행하는 도중 긴급한 이벤트가 발생했음을 알리는 신호입니다. 하드웨어·소프트웨어 인터럽트, ISR, IVT 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 8,
   "seq": 8,
   "tags": [

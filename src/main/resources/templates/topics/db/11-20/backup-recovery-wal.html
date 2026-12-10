@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">백업 / 복구(WAL)</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 18</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">백업 / 복구(WAL)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">WAL 원칙</h3>
                             <p class="overview-card__desc">데이터 페이지를 디스크에 쓰기 전에 그 변경을 설명하는 로그 레코드를 먼저 디스크에 기록합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">체크포인트</h3>
                             <p class="overview-card__desc">메모리의 더티 페이지를 데이터 파일에 기록하는 시점입니다. 복구는 마지막 체크포인트가 가리키는 지점의 로그부터 재생하면 됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">redo (재생)</h3>
                             <p class="overview-card__desc">장애 뒤 재시작할 때 로그를 순서대로 다시 적용해 데이터 파일에 반영되지 못한 커밋된 변경을 복원하는 과정입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">베이스 백업</h3>
                             <p class="overview-card__desc">데이터베이스 파일 전체를 복사해 둔 백업입니다. 복사 중 생긴 불일치는 WAL 재생이 바로잡아 주므로 PITR의 출발점이 됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">WAL 아카이브</h3>
                             <p class="overview-card__desc">서버가 채운 WAL 세그먼트를 안전한 곳에 계속 보관하는 것입니다. 베이스 백업 이후의 변경을 이어서 재생하려면 필요합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">PITR</h3>
                             <p class="overview-card__desc">베이스 백업에 WAL을 재생하다 원하는 시점에서 멈춰 그 시점의 상태로 복구하는 방법입니다. 잘못된 DELETE 직전으로 돌아가는 것이 대표적인 용도입니다.</p>
                         </div>
@@ -123,23 +116,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>기본 설정에서 커밋은 로그가 디스크에 닿으면 끝납니다</strong> — 데이터 페이지를 여기저기 쓰지 않고 로그를 순서대로 기록하면 되므로, 변경이 많아도 커밋 비용을 줄일 수 있습니다.</span>
+                            <span><strong>기본 설정에서 커밋은 로그가 디스크에 닿으면 끝납니다</strong>: 데이터 페이지를 여기저기 쓰지 않고 로그를 순서대로 기록하면 되므로, 변경이 많아도 커밋 비용을 줄일 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>WAL이 내구성을 지킵니다</strong> — 서버가 갑자기 꺼져도 커밋된 변경은 로그에 남아 있어 재시작 때 재생으로 복원됩니다.</span>
+                            <span><strong>WAL이 내구성을 지킵니다</strong>: 서버가 갑자기 꺼져도 커밋된 변경은 로그에 남아 있어 재시작 때 재생으로 복원됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복제는 백업이 아닙니다</strong> — 잘못된 DELETE도 복제 서버에 그대로 전파되므로, 사람의 실수를 되돌리려면 따로 보관한 백업과 PITR이 필요합니다.</span>
+                            <span><strong>복제는 백업이 아닙니다</strong>: 잘못된 DELETE도 복제 서버에 그대로 전파되므로, 사람의 실수를 되돌리려면 따로 보관한 백업과 PITR이 필요합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복구 범위는 보관 정책이 정합니다</strong> — 베이스 백업의 주기와 WAL 보관 기간이 어디까지 되돌릴 수 있는지를 결정합니다.</span>
+                            <span><strong>복구 범위는 보관 정책이 정합니다</strong>: 베이스 백업의 주기와 WAL 보관 기간이 어디까지 되돌릴 수 있는지를 결정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 데이터 파일보다 로그를 먼저 쓰는 이유<br>② 커밋이 로그를 디스크에 쓰면 끝나는 이유<br>③ 장애가 나도 로그를 재생해 복구하는 과정<br>④ 베이스 백업과 WAL 로 원하는 시점까지 되돌리는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 데이터 파일보다 로그를 먼저 쓰는 이유<br>② 커밋이 로그를 디스크에 쓰면 끝나는 이유<br>③ 장애가 나도 로그를 재생해 복구하는 과정<br>④ 베이스 백업과 WAL 로 원하는 시점까지 되돌리는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>장애 직전</strong> — T1이 x를 2로 바꿔 커밋했고 T2는 y를 9로 바꿨지만 커밋하지 못했습니다. 데이터 파일은 아직 x = 1, y = 5입니다.</span>
+                            <span><strong>장애 직전</strong>: T1이 x를 2로 바꿔 커밋했고 T2는 y를 9로 바꿨지만 커밋하지 못했습니다. 데이터 파일은 아직 x = 1, y = 5입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복구 결과</strong> — 복구가 끝나면 커밋 기록이 있는 T1만 남아 x = 2, y = 5가 됩니다. 미커밋 T2의 y = 9는 보이지 않습니다.</span>
+                            <span><strong>복구 결과</strong>: 복구가 끝나면 커밋 기록이 있는 T1만 남아 x = 2, y = 5가 됩니다. 미커밋 T2의 y = 9는 보이지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PITR 결과</strong> — t = 0의 베이스 백업(x = 1, y = 5)에 t = 4까지 WAL을 재생하면 x = 3, y = 9이고, 끝까지 재생하면 t = 5의 DELETE로 x가 사라져 y = 9만 남습니다.</span>
+                            <span><strong>PITR 결과</strong>: t = 0의 베이스 백업(x = 1, y = 5)에 t = 4까지 WAL을 재생하면 x = 3, y = 9이고, 끝까지 재생하면 t = 5의 DELETE로 x가 사라져 y = 9만 남습니다.</span>
                         </div>
                     </div>
 
@@ -171,23 +164,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커밋하면 데이터 파일에 바로 쓰인다</strong> — 커밋은 로그가 디스크에 닿으면 끝나고, 데이터 파일은 나중에 체크포인트(와 백그라운드 라이터)가 반영합니다.</span>
+                            <span><strong>커밋하면 데이터 파일에 바로 쓰인다</strong>: 커밋은 로그가 디스크에 닿으면 끝나고, 데이터 파일은 나중에 체크포인트(와 백그라운드 라이터)가 반영합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복제가 있으면 백업이 필요 없다</strong> — 복제는 실수로 지운 데이터도 그대로 따라 지웁니다. 복제는 가용성에, 백업은 되돌리기에 쓰는 것입니다.</span>
+                            <span><strong>복제가 있으면 백업이 필요 없다</strong>: 복제는 실수로 지운 데이터도 그대로 따라 지웁니다. 복제는 가용성에, 백업은 되돌리기에 쓰는 것입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>백업은 받아 두기만 하면 된다</strong> — 복구를 실제로 해 보지 않은 백업은 쓸 수 있는지 확신하기 어렵습니다. 정기적으로 복구를 시험하는 것이 좋습니다.</span>
+                            <span><strong>백업은 받아 두기만 하면 된다</strong>: 복구를 실제로 해 보지 않은 백업은 쓸 수 있는지 확신하기 어렵습니다. 정기적으로 복구를 시험하는 것이 좋습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>WAL이 있으면 어느 시점으로든 복구할 수 있다</strong> — 베이스 백업 이후의 WAL이 끊기지 않고 보관되어 있어야 하고, 보관 기간 밖의 시점으로는 갈 수 없습니다.</span>
+                            <span><strong>WAL이 있으면 어느 시점으로든 복구할 수 있다</strong>: 베이스 백업 이후의 WAL이 끊기지 않고 보관되어 있어야 하고, 보관 기간 밖의 시점으로는 갈 수 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복구하면 커밋하지 않은 변경도 살아난다</strong> — 복구가 끝나면 커밋된 변경만 결과에 보이고, 커밋하지 못한 변경은 보이지 않습니다.</span>
+                            <span><strong>복구하면 커밋하지 않은 변경도 살아난다</strong>: 복구가 끝나면 커밋된 변경만 결과에 보이고, 커밋하지 못한 변경은 보이지 않습니다.</span>
                         </div>
                     </div>
 
@@ -197,15 +190,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>장애 복구</strong> — 서버 비정상 종료 뒤 재시작만으로 커밋된 데이터가 복원됩니다.</span>
+                            <span><strong>장애 복구</strong>: 서버 비정상 종료 뒤 재시작만으로 커밋된 데이터가 복원됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>사람의 실수 되돌리기</strong> — 잘못된 DELETE나 UPDATE 직전 시점으로 PITR합니다.</span>
+                            <span><strong>사람의 실수 되돌리기</strong>: 잘못된 DELETE나 UPDATE 직전 시점으로 PITR합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>복제 서버 구성</strong> — WAL을 다른 서버로 보내 대기 서버를 최신 상태로 유지합니다.</span>
+                            <span><strong>복제 서버 구성</strong>: WAL을 다른 서버로 보내 대기 서버를 최신 상태로 유지합니다.</span>
                         </div>
                     </div>
 
@@ -213,19 +206,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/transaction}">트랜잭션</a> — 커밋과 내구성(ACID의 D)을 봅니다.</span>
+                            <span><a th:href="@{/db/transaction}">트랜잭션</a>: 커밋과 내구성(ACID의 D)을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/replication}">복제</a> — WAL을 전달해 다른 서버에 복사하는 방식을 봅니다.</span>
+                            <span><a th:href="@{/db/replication}">복제</a>: WAL을 전달해 다른 서버에 복사하는 방식을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/mvcc}">MVCC</a> — 복구 뒤 미커밋 변경이 보이지 않는 이유와 이어집니다.</span>
+                            <span><a th:href="@{/db/mvcc}">MVCC</a>: 복구 뒤 미커밋 변경이 보이지 않는 이유와 이어집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/db/cap-theorem}">CAP 이론</a> — 동기 복제와 가용성의 균형을 이어서 봅니다.</span>
+                            <span><a th:href="@{/db/cap-theorem}">CAP 이론</a>: 동기 복제와 가용성의 균형을 이어서 봅니다.</span>
                         </div>
                     </div>
 
@@ -235,31 +228,31 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/wal-intro.html" target="_blank" rel="noopener">PostgreSQL: Write-Ahead Logging (WAL)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/wal-intro.html" target="_blank" rel="noopener">PostgreSQL: Write-Ahead Logging (WAL)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" target="_blank" rel="noopener">PostgreSQL: Continuous Archiving and PITR</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/continuous-archiving.html" target="_blank" rel="noopener">PostgreSQL: Continuous Archiving and PITR</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/wal-configuration.html" target="_blank" rel="noopener">PostgreSQL: WAL Configuration</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/wal-configuration.html" target="_blank" rel="noopener">PostgreSQL: WAL Configuration</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/backup-dump.html" target="_blank" rel="noopener">PostgreSQL: SQL Dump</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/backup-dump.html" target="_blank" rel="noopener">PostgreSQL: SQL Dump</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/app-pgbasebackup.html" target="_blank" rel="noopener">PostgreSQL: pg_basebackup</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/app-pgbasebackup.html" target="_blank" rel="noopener">PostgreSQL: pg_basebackup</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>공식 문서</strong> — <a href="https://www.postgresql.org/docs/current/runtime-config-wal.html" target="_blank" rel="noopener">PostgreSQL: WAL 설정 (synchronous_commit, 아카이브, 복구 목표)</a></span>
+                            <span><strong>공식 문서</strong>: <a href="https://www.postgresql.org/docs/current/runtime-config-wal.html" target="_blank" rel="noopener">PostgreSQL: WAL 설정 (synchronous_commit, 아카이브, 복구 목표)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — Mohan, C., Haderle, D., Lindsay, B., Pirahesh, H., Schwarz, P., "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging", ACM Transactions on Database Systems 17(1), 1992</span>
+                            <span><strong>논문</strong>: Mohan, C., Haderle, D., Lindsay, B., Pirahesh, H., Schwarz, P., "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging", ACM Transactions on Database Systems 17(1), 1992</span>
                         </div>
                     </div>
                 </div>
@@ -283,7 +276,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

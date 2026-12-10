@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,8 +30,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">I/O 방식</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 10</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">I/O 방식</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -89,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Programmed I/O</h3>
                             <p class="overview-card__desc">CPU가 장치 상태 레지스터를 반복 확인(Polling)하며 완료를 기다립니다. 구현이 단순하지만 I/O 내내 CPU가 점유되어 다른 작업을 할 수 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Interrupt-Driven I/O</h3>
                             <p class="overview-card__desc">CPU가 I/O 명령만 내리고 즉시 다른 작업으로 돌아갑니다. 장치가 완료되면 인터럽트 신호를 보내 CPU에 통보합니다. 폴링 낭비가 없어집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DMA (Direct Memory Access)</h3>
                             <p class="overview-card__desc">DMA 컨트롤러가 버스를 직접 제어해 장치↔메모리 간 데이터를 전송합니다. CPU는 시작과 완료 인터럽트 처리만 담당해 부담이 최소화됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Interrupt Controller</h3>
                             <p class="overview-card__desc">여러 장치의 인터럽트 요청(IRQ)을 수집해 우선순위를 결정하고 CPU에 전달하는 하드웨어입니다. x86에서는 PIC가 쓰였고 현재 시스템은 주로 APIC를 사용합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Device Controller</h3>
                             <p class="overview-card__desc">실제 I/O 장치(디스크, 키보드 등)와 시스템 버스 사이에서 신호를 변환하는 하드웨어입니다. 데이터 레지스터·상태 레지스터·커맨드 레지스터를 가집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">사이클 스틸링</h3>
                             <p class="overview-card__desc">DMA가 버스를 점유하는 순간 CPU의 메모리 접근이 한 사이클 지연됩니다. 대용량 전송에서는 보통 CPU 효율 이득이 지연 비용보다 크므로 실용적입니다.</p>
                         </div>
@@ -123,27 +116,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>방식별 CPU 점유율</strong> — Programmed I/O: 전송 내내 100% / Interrupt-Driven: 명령+ISR 처리만 / DMA: 설정+ISR 처리만 (~0%)</span>
+                            <span><strong>방식별 CPU 점유율</strong>: Programmed I/O는 전송 내내 100% / Interrupt-Driven은 명령+ISR 처리만 / DMA는 설정+ISR 처리만 (~0%)</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>ISR (Interrupt Service Routine)</strong> — 인터럽트 발생 시 실행되는 OS 핸들러입니다. 현재 실행 중인 프로세스를 잠시 중단하고 빠르게 처리 후 복귀합니다.</span>
+                            <span><strong>ISR (Interrupt Service Routine)</strong>: 인터럽트 발생 시 실행되는 OS 핸들러입니다. 현재 실행 중인 프로세스를 잠시 중단하고 빠르게 처리 후 복귀합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리 맵드 I/O</strong> — 장치 레지스터를 메모리 주소 공간에 매핑해 일반 메모리 명령(MOV)으로 I/O를 수행합니다. 포트 맵드 I/O(IN/OUT 명령)와 대비됩니다.</span>
+                            <span><strong>메모리 맵드 I/O</strong>: 장치 레지스터를 메모리 주소 공간에 매핑해 일반 메모리 명령(MOV)으로 I/O를 수행합니다. 포트 맵드 I/O(IN/OUT 명령)와 대비됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>적용 사례</strong> — 저속 소형 장치(GPIO, 센서): Programmed I/O 또는 IRQ / 고속 대용량 전송(NVMe, 네트워크 NIC): DMA / 고속 장치는 DMA를 쓰는 것이 일반적입니다.</span>
+                            <span><strong>적용 사례</strong>: 저속 소형 장치(GPIO, 센서)는 Programmed I/O나 IRQ를, 고속 대용량 전송(NVMe, 네트워크 NIC)은 DMA를 쓰는 것이 일반적입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>버스 중재 (Bus Arbitration)</strong> — CPU와 DMA가 동시에 버스를 요청할 때 DMA 컨트롤러가 버스 사용 권한을 중재합니다. DMA 완료 후 CPU에 버스가 반환됩니다.</span>
+                            <span><strong>버스 중재 (Bus Arbitration)</strong>: CPU와 DMA가 동시에 버스를 요청할 때 DMA 컨트롤러가 버스 사용 권한을 중재합니다. DMA 완료 후 CPU에 버스가 반환됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 장치가 느려서 생기는 문제와 폴링의 낭비<br>② 인터럽트가 기다리는 시간을 돌려주는 방식<br>③ DMA 가 데이터 이동까지 가져가는 구조<br>④ 세 방식이 CPU 를 얼마나 쓰는지의 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 장치가 느려서 생기는 문제와 폴링의 낭비<br>② 인터럽트가 기다리는 시간을 돌려주는 방식<br>③ DMA 가 데이터 이동까지 가져가는 구조<br>④ 세 방식이 CPU 를 얼마나 쓰는지의 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -157,11 +150,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>4KB 블록 하나를 옮길 때(설명용 계산)</strong> — 4바이트마다 인터럽트가 걸리는 장치라면 4,096 ÷ 4 = 1,024번의 인터럽트가 필요합니다. DMA는 CPU가 전송을 설정하고 끝났을 때 인터럽트를 한 번 받으므로, 인터럽트 횟수가 블록당 1번으로 줄어듭니다.</span>
+                            <span><strong>4KB 블록 하나를 옮길 때(설명용 계산)</strong>: 4바이트마다 인터럽트가 걸리는 장치라면 4,096 ÷ 4 = 1,024번의 인터럽트가 필요합니다. DMA는 CPU가 전송을 설정하고 끝났을 때 인터럽트를 한 번 받으므로, 인터럽트 횟수가 블록당 1번으로 줄어듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>폴링은 대기 시간만큼 CPU를 씁니다</strong> — 장치가 1ms 걸린다면 프로그램 I/O는 그 1ms 동안 CPU가 상태 레지스터를 계속 읽습니다. 3GHz CPU라면 사이클로 약 300만 번입니다.</span>
+                            <span><strong>폴링은 대기 시간만큼 CPU를 씁니다</strong>: 장치가 1ms 걸린다면 프로그램 I/O는 그 1ms 동안 CPU가 상태 레지스터를 계속 읽습니다. 3GHz CPU라면 사이클로 약 300만 번입니다.</span>
                         </div>
                     </div>
 
@@ -169,19 +162,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DMA를 쓰면 CPU가 전혀 관여하지 않는다</strong> — CPU가 DMA 컨트롤러에 출발지, 목적지, 전송 크기를 설정해야 하고, 끝나면 인터럽트로 알려 줍니다. 빠지는 것은 데이터를 한 단위씩 옮기는 일입니다.</span>
+                            <span><strong>DMA를 쓰면 CPU가 전혀 관여하지 않는다</strong>: CPU가 DMA 컨트롤러에 출발지, 목적지, 전송 크기를 설정해야 하고, 끝나면 인터럽트로 알려 줍니다. 빠지는 것은 데이터를 한 단위씩 옮기는 일입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DMA 중에는 CPU가 완전히 멈춘다</strong> — CPU는 다른 작업을 계속합니다. 다만 DMA가 버스를 쓰는 순간에는 CPU의 메모리 접근이 늦어질 수 있습니다(사이클 스틸링).</span>
+                            <span><strong>DMA 중에는 CPU가 완전히 멈춘다</strong>: CPU는 다른 작업을 계속합니다. 다만 DMA가 버스를 쓰는 순간에는 CPU의 메모리 접근이 늦어질 수 있습니다(사이클 스틸링).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리 맵드 I/O는 장치가 메모리라는 뜻이다</strong> — 장치의 레지스터에 메모리 주소를 배정해 일반 읽기·쓰기 명령으로 접근하게 한 것이고, 그 주소 뒤에 있는 것은 RAM이 아니라 장치입니다.</span>
+                            <span><strong>메모리 맵드 I/O는 장치가 메모리라는 뜻이다</strong>: 장치의 레지스터에 메모리 주소를 배정해 일반 읽기·쓰기 명령으로 접근하게 한 것이고, 그 주소 뒤에 있는 것은 RAM이 아니라 장치입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DMA 버퍼는 CPU 캐시와 상관없다</strong> — DMA가 메모리를 바꾸면 CPU 캐시의 사본이 오래된 값이 될 수 있어서, 운영체제 드라이버가 이를 맞추는 처리를 합니다. 리눅스는 DMA API 문서에서 캐시 일관성을 다룹니다.</span>
+                            <span><strong>DMA 버퍼는 CPU 캐시와 상관없다</strong>: DMA가 메모리를 바꾸면 CPU 캐시의 사본이 오래된 값이 될 수 있어서, 운영체제 드라이버가 이를 맞추는 처리를 합니다. 리눅스는 DMA API 문서에서 캐시 일관성을 다룹니다.</span>
                         </div>
                     </div>
 
@@ -191,15 +184,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스의 I/O 영역 확인</strong> — <code>cat /proc/iomem</code>은 I/O 메모리 맵(물리 주소 영역)을, <code>cat /proc/ioports</code>는 등록된 I/O 포트 영역을 보여 줍니다.</span>
+                            <span><strong>리눅스의 I/O 영역 확인</strong>: <code>cat /proc/iomem</code>은 I/O 메모리 맵(물리 주소 영역)을, <code>cat /proc/ioports</code>는 등록된 I/O 포트 영역을 보여 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DMA API</strong> — 리눅스 커널 문서의 DMA API는 드라이버가 DMA용 메모리를 확보하고 CPU 캐시와의 일관성을 처리하는 방법을 설명합니다.</span>
+                            <span><strong>DMA API</strong>: 리눅스 커널 문서의 DMA API는 드라이버가 DMA용 메모리를 확보하고 CPU 캐시와의 일관성을 처리하는 방법을 설명합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>인터럽트 통계</strong> — <code>/proc/interrupts</code>에서 장치별 인터럽트 횟수를 볼 수 있어, 인터럽트 구동 I/O가 얼마나 일어나는지 확인할 수 있습니다.</span>
+                            <span><strong>인터럽트 통계</strong>: <code>/proc/interrupts</code>에서 장치별 인터럽트 횟수를 볼 수 있어, 인터럽트 구동 I/O가 얼마나 일어나는지 확인할 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -207,19 +200,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/interrupt}">인터럽트</a> — I/O 완료를 알리는 인터럽트의 처리 과정을 봅니다.</span>
+                            <span><a th:href="@{/arch/interrupt}">인터럽트</a>: I/O 완료를 알리는 인터럽트의 처리 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/bus-architecture}">버스 구조</a> — DMA와 CPU가 버스를 두고 경쟁하는 중재를 봅니다.</span>
+                            <span><a th:href="@{/arch/bus-architecture}">버스 구조</a>: DMA와 CPU가 버스를 두고 경쟁하는 중재를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/file-system}">파일 시스템</a> — 디스크 I/O가 운영체제에서 어떻게 쓰이는지 봅니다.</span>
+                            <span><a th:href="@{/os/file-system}">파일 시스템</a>: 디스크 I/O가 운영체제에서 어떻게 쓰이는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/disk-scheduling}">디스크 스케줄링</a> — I/O 요청 순서를 바꿔 디스크 헤드 이동을 줄이는 방법을 봅니다.</span>
+                            <span><a th:href="@{/os/disk-scheduling}">디스크 스케줄링</a>: I/O 요청 순서를 바꿔 디스크 헤드 이동을 줄이는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -229,15 +222,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DMA API</strong> — <a href="https://docs.kernel.org/core-api/dma-api.html" target="_blank" rel="noopener">Dynamic DMA mapping Guide — The Linux Kernel documentation</a></span>
+                            <span><strong>DMA API</strong>: <a href="https://docs.kernel.org/core-api/dma-api.html" target="_blank" rel="noopener">Dynamic DMA mapping Guide — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>/proc 파일</strong> — <a href="https://man7.org/linux/man-pages/man5/proc_iomem.5.html" target="_blank" rel="noopener">proc_iomem(5)</a>, <a href="https://man7.org/linux/man-pages/man5/proc_ioports.5.html" target="_blank" rel="noopener">proc_ioports(5) — Linux manual page</a></span>
+                            <span><strong>/proc 파일</strong>: <a href="https://man7.org/linux/man-pages/man5/proc_iomem.5.html" target="_blank" rel="noopener">proc_iomem(5)</a>, <a href="https://man7.org/linux/man-pages/man5/proc_ioports.5.html" target="_blank" rel="noopener">proc_ioports(5) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>NAPI</strong> — <a href="https://docs.kernel.org/networking/napi.html" target="_blank" rel="noopener">NAPI — The Linux Kernel documentation</a></span>
+                            <span><strong>NAPI</strong>: <a href="https://docs.kernel.org/networking/napi.html" target="_blank" rel="noopener">NAPI — The Linux Kernel documentation</a></span>
                         </div>
                     </div>
                 </div>
@@ -278,7 +271,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

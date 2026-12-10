@@ -5,7 +5,7 @@
   "templateName": "skip-list",
   "metaDescription": "스킵 리스트는 정렬된 연결 리스트 위에 여러 단계의 빠른 길을 확률적으로 쌓아, 평균 O(log n)에 탐색 · 삽입 · 삭제하는 자료구조입니다. 다중 레벨 탐색 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 15,
   "seq": 95,
   "tags": [

@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,8 +31,9 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">좀비 / 고아 프로세스</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 17</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">좀비 / 고아 프로세스</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -92,32 +91,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">종료 상태 회수</h3>
                             <p class="overview-card__desc">부모가 wait()나 waitpid()를 호출하면 종료한 자식의 종료 상태를 받아 가고, 이때 커널이 자식의 프로세스 테이블 항목을 완전히 지웁니다. 이 회수를 reaping(수확)이라고도 부릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">좀비 프로세스</h3>
                             <p class="overview-card__desc">종료는 했지만 부모가 회수하지 않은 자식입니다. 메모리 같은 자원은 대부분 반납되었고 PID, 종료 상태, 자원 사용 정보 같은 최소한의 정보만 남습니다. ps에서는 상태 Z, defunct로 보입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">고아 프로세스</h3>
                             <p class="overview-card__desc">부모가 먼저 종료되어 부모 없이 실행 중인 프로세스입니다. 커널이 이 프로세스의 부모를 init(PID 1, 보통 systemd)으로 바꿔 입양시키고, 이후 종료되면 init이 회수합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">SIGCHLD</h3>
                             <p class="overview-card__desc">자식이 종료하면 커널이 부모에게 SIGCHLD 신호를 보냅니다. 부모는 이 신호를 받았을 때 핸들러에서 waitpid를 호출해 자식을 회수하는 방식을 흔히 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">프로세스 테이블의 한계</h3>
                             <p class="overview-card__desc">프로세스 테이블의 항목과 PID는 무한하지 않습니다. 좀비가 항목을 차지한 채 쌓이면 새 프로세스를 만들 수 없게 될 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">입양과 서브리퍼</h3>
                             <p class="overview-card__desc">고아의 새 부모는 기본적으로 init이지만, 리눅스에서는 서브리퍼로 지정된 조상 프로세스가 있으면 그쪽이 입양합니다. 컨테이너의 PID 1은 해당 PID namespace의 init 역할을 합니다.</p>
                         </div>
@@ -126,23 +119,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>좀비는 죽은 프로세스의 기록입니다</strong> — CPU나 메모리를 거의 쓰지 않지만 프로세스 테이블 항목과 PID를 차지합니다.</span>
+                            <span><strong>좀비는 죽은 프로세스의 기록입니다</strong>: CPU나 메모리를 거의 쓰지 않지만 프로세스 테이블 항목과 PID를 차지합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>좀비는 kill로 없앨 수 없습니다</strong> — 이미 죽었기 때문에 SIGKILL을 보내도 소용이 없습니다. 부모가 회수하거나 부모가 종료되어야 사라집니다.</span>
+                            <span><strong>좀비는 kill로 없앨 수 없습니다</strong>: 이미 죽었기 때문에 SIGKILL을 보내도 소용이 없습니다. 부모가 회수하거나 부모가 종료되어야 사라집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>고아는 init이 입양합니다</strong> — 부모를 잃은 프로세스도 계속 실행되며, 종료 시 init이 회수하므로 좀비로 남지 않습니다.</span>
+                            <span><strong>고아는 init이 입양합니다</strong>: 부모를 잃은 프로세스도 계속 실행되며, 종료 시 init이 회수하므로 좀비로 남지 않습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>원인은 회수하지 않는 부모입니다</strong> — 자식을 만들고 wait를 부르지 않는 오래 사는 부모(서버, 데몬)가 좀비를 쌓습니다.</span>
+                            <span><strong>원인은 회수하지 않는 부모입니다</strong>: 자식을 만들고 wait를 부르지 않는 오래 사는 부모(서버, 데몬)가 좀비를 쌓습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 종료한 자식이 좀비로 남는 이유<br>② 부모의 wait 로 좀비를 회수하는 것과 고아가 생기는 경우<br>③ 고아를 새 부모가 입양하는 과정과 좀비 · 고아의 구분<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 종료한 자식이 좀비로 남는 이유<br>② 부모의 wait 로 좀비를 회수하는 것과 고아가 생기는 경우<br>③ 고아를 새 부모가 입양하는 과정과 좀비 · 고아의 구분<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -155,11 +148,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PPID 변화</strong> — 부모(PID 200)가 먼저 종료하면 자식(PID 201)의 PPID가 보통 200에서 1로 바뀝니다. 프로세스 번호는 예시입니다.</span>
+                            <span><strong>PPID 변화</strong>: 부모(PID 200)가 먼저 종료하면 자식(PID 201)의 PPID가 보통 200에서 1로 바뀝니다. 프로세스 번호는 예시입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>좀비 누적(가정값)</strong> — 프로세스 테이블이 8칸이고 init과 부모가 2칸을 쓰면, 회수되지 않은 좀비가 6개 쌓이는 순간 남은 칸이 없어 새 프로세스를 만들 수 없습니다. 실제 한도는 시스템 설정에 따라 훨씬 큽니다.</span>
+                            <span><strong>좀비 누적(가정값)</strong>: 프로세스 테이블이 8칸이고 init과 부모가 2칸을 쓰면, 회수되지 않은 좀비가 6개 쌓이는 순간 남은 칸이 없어 새 프로세스를 만들 수 없습니다. 실제 한도는 시스템 설정에 따라 훨씬 큽니다.</span>
                         </div>
                     </div>
 
@@ -167,19 +160,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>좀비는 자원을 많이 먹는다</strong> — 메모리나 CPU는 거의 쓰지 않습니다. 문제는 프로세스 테이블 항목과 PID를 차지한다는 점입니다.</span>
+                            <span><strong>좀비는 자원을 많이 먹는다</strong>: 메모리나 CPU는 거의 쓰지 않습니다. 문제는 프로세스 테이블 항목과 PID를 차지한다는 점입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>부모가 죽은 프로세스가 좀비다</strong> — 부모가 먼저 죽은 쪽은 고아입니다. 좀비는 자식이 먼저 끝났는데 부모가 회수하지 않은 쪽입니다.</span>
+                            <span><strong>부모가 죽은 프로세스가 좀비다</strong>: 부모가 먼저 죽은 쪽은 고아입니다. 좀비는 자식이 먼저 끝났는데 부모가 회수하지 않은 쪽입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>kill -9로 좀비를 지울 수 있다</strong> — 이미 종료한 프로세스에는 신호가 효과가 없습니다. 부모가 wait하거나 부모가 종료되어 init이 회수해야 합니다.</span>
+                            <span><strong>kill -9로 좀비를 지울 수 있다</strong>: 이미 종료한 프로세스에는 신호가 효과가 없습니다. 부모가 wait하거나 부모가 종료되어 init이 회수해야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>고아 프로세스는 반드시 종료된다</strong> — 고아는 입양된 뒤에도 계속 실행됩니다. 데몬이 일부러 고아가 되도록 만드는 경우도 있습니다.</span>
+                            <span><strong>고아 프로세스는 반드시 종료된다</strong>: 고아는 입양된 뒤에도 계속 실행됩니다. 데몬이 일부러 고아가 되도록 만드는 경우도 있습니다.</span>
                         </div>
                     </div>
 
@@ -189,19 +182,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>wait(2) 문서</strong> — 좀비는 부모가 회수하기 전까지 커널 프로세스 테이블의 한 칸을 차지하고, 테이블이 차면 더 만들 수 없다고 설명합니다. SIGCHLD를 무시하도록 설정하면 종료한 자식이 좀비가 되지 않는다는 규정도 있습니다.</span>
+                            <span><strong>wait(2) 문서</strong>: 좀비는 부모가 회수하기 전까지 커널 프로세스 테이블의 한 칸을 차지하고, 테이블이 차면 더 만들 수 없다고 설명합니다. SIGCHLD를 무시하도록 설정하면 종료한 자식이 좀비가 되지 않는다는 규정도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너</strong> — 컨테이너의 첫 프로세스가 자식을 회수하지 않으면 컨테이너 안에 좀비가 쌓일 수 있습니다. docker run의 --init 옵션은 회수를 맡는 작은 init 프로세스를 PID 1로 넣어 줍니다.</span>
+                            <span><strong>컨테이너</strong>: 컨테이너의 첫 프로세스가 자식을 회수하지 않으면 컨테이너 안에 좀비가 쌓일 수 있습니다. docker run의 --init 옵션은 회수를 맡는 작은 init 프로세스를 PID 1로 넣어 줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>관찰</strong> — ps의 상태 열에서 Z로 보이는 프로세스가 좀비이고, PPID를 보면 회수하지 않는 부모를 찾을 수 있습니다.</span>
+                            <span><strong>관찰</strong>: ps의 상태 열에서 Z로 보이는 프로세스가 좀비이고, PPID를 보면 회수하지 않는 부모를 찾을 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>데몬화</strong> — 전통적인 데몬은 fork 후 부모를 종료해 자식이 보통 init에 입양되고, setsid로 제어 터미널에서 분리됩니다.</span>
+                            <span><strong>데몬화</strong>: 전통적인 데몬은 fork 후 부모를 종료해 자식이 보통 init에 입양되고, setsid로 제어 터미널에서 분리됩니다.</span>
                         </div>
                     </div>
 
@@ -209,15 +202,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — 프로세스 상태와 PCB, 프로세스 테이블이 무엇인지 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: 프로세스 상태와 PCB, 프로세스 테이블이 무엇인지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/system-call}">시스템 콜</a> — fork, exit, wait가 시스템 콜로 호출되는 과정을 봅니다.</span>
+                            <span><a th:href="@{/os/system-call}">시스템 콜</a>: fork, exit, wait가 시스템 콜로 호출되는 과정을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/thread}">스레드</a> — 프로세스와 스레드의 종료 처리가 어떻게 다른지 비교합니다.</span>
+                            <span><a th:href="@{/os/thread}">스레드</a>: 프로세스와 스레드의 종료 처리가 어떻게 다른지 비교합니다.</span>
                         </div>
                     </div>
 
@@ -227,15 +220,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 man 페이지</strong> — <a href="https://man7.org/linux/man-pages/man2/wait.2.html" target="_blank" rel="noopener">wait(2)</a>, <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener">signal(7)</a>, <a href="https://man7.org/linux/man-pages/man2/prctl.2.html" target="_blank" rel="noopener">prctl(2)</a>, <a href="https://man7.org/linux/man-pages/man1/ps.1.html" target="_blank" rel="noopener">ps(1)</a></span>
+                            <span><strong>리눅스 man 페이지</strong>: <a href="https://man7.org/linux/man-pages/man2/wait.2.html" target="_blank" rel="noopener">wait(2)</a>, <a href="https://man7.org/linux/man-pages/man7/signal.7.html" target="_blank" rel="noopener">signal(7)</a>, <a href="https://man7.org/linux/man-pages/man2/prctl.2.html" target="_blank" rel="noopener">prctl(2)</a>, <a href="https://man7.org/linux/man-pages/man1/ps.1.html" target="_blank" rel="noopener">ps(1)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Docker</strong> — <a href="https://docs.docker.com/reference/cli/docker/container/run/" target="_blank" rel="noopener">docker container run</a></span>
+                            <span><strong>Docker</strong>: <a href="https://docs.docker.com/reference/cli/docker/container/run/" target="_blank" rel="noopener">docker container run</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Silberschatz 외, "Operating System Concepts"의 프로세스 종료 절, W. Richard Stevens, "Advanced Programming in the UNIX Environment"</span>
+                            <span><strong>교재</strong>: Silberschatz 외, "Operating System Concepts"의 프로세스 종료 절, W. Richard Stevens, "Advanced Programming in the UNIX Environment"</span>
                         </div>
                     </div>
                 </div>
@@ -259,7 +252,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

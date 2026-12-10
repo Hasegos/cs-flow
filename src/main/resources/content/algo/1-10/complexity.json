@@ -5,9 +5,10 @@
   "templateName": "complexity",
   "metaDescription": "시간/공간 복잡도(Big-O 표기법)는 입력 크기 n이 커질수록 실행 시간이나 메모리 사용량이 얼마나 빠르게 늘어나는지를 나타내는 표기법입니다. Big-O 표기법, O(1)·O(log n)·O(n)·O(n²) 그래프 비교를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 1,
   "seq": 41,
+  "searchTerms": ["빅오 표기법"],
   "tags": [
     "알고리즘",
     "Big-O",
