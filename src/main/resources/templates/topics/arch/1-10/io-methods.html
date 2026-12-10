@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">I/O 방식</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 10</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">I/O 방식</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Programmed I/O</h3>
                             <p class="overview-card__desc">CPU가 장치 상태 레지스터를 반복 확인(Polling)하며 완료를 기다립니다. 구현이 단순하지만 I/O 내내 CPU가 점유되어 다른 작업을 할 수 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Interrupt-Driven I/O</h3>
                             <p class="overview-card__desc">CPU가 I/O 명령만 내리고 즉시 다른 작업으로 돌아갑니다. 장치가 완료되면 인터럽트 신호를 보내 CPU에 통보합니다. 폴링 낭비가 없어집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DMA (Direct Memory Access)</h3>
                             <p class="overview-card__desc">DMA 컨트롤러가 버스를 직접 제어해 장치↔메모리 간 데이터를 전송합니다. CPU는 시작과 완료 인터럽트 처리만 담당해 부담이 최소화됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Interrupt Controller</h3>
                             <p class="overview-card__desc">여러 장치의 인터럽트 요청(IRQ)을 수집해 우선순위를 결정하고 CPU에 전달하는 하드웨어입니다. x86에서는 PIC가 쓰였고 현재 시스템은 주로 APIC를 사용합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Device Controller</h3>
                             <p class="overview-card__desc">실제 I/O 장치(디스크, 키보드 등)와 시스템 버스 사이에서 신호를 변환하는 하드웨어입니다. 데이터 레지스터·상태 레지스터·커맨드 레지스터를 가집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">사이클 스틸링</h3>
                             <p class="overview-card__desc">DMA가 버스를 점유하는 순간 CPU의 메모리 접근이 한 사이클 지연됩니다. 대용량 전송에서는 보통 CPU 효율 이득이 지연 비용보다 크므로 실용적입니다.</p>
                         </div>
@@ -278,7 +269,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

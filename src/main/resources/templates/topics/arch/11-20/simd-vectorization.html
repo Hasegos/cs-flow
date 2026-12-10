@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">SIMD 벡터 연산</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 14</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">SIMD 벡터 연산</h1>
 
                 <div class="topic-tags">
@@ -96,32 +93,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">SIMD와 플린 분류</h3>
                             <p class="overview-card__desc">플린 분류는 명령 흐름의 수와 데이터 흐름의 수로 컴퓨터를 나눕니다. SISD는 명령 하나가 데이터 하나를, SIMD는 명령 하나가 데이터 여러 개를 처리합니다. 일반 CPU의 벡터 확장 명령이 SIMD에 해당합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">벡터 레지스터와 레인</h3>
                             <p class="overview-card__desc">벡터 레지스터는 같은 크기의 원소 여러 개를 칸(레인)으로 나눠 담습니다. 레인 수는 레지스터 폭을 원소 크기로 나눈 값입니다. 128비트 레지스터에는 32비트 float이 4개, 8비트 정수가 16개 들어갑니다. 연산은 같은 위치의 레인끼리 일어납니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">명령어 집합 확장</h3>
                             <p class="overview-card__desc">x86에는 SSE, AVX, AVX2, AVX-512가 있고, Arm에는 NEON과 SVE가 있으며, RISC-V에는 벡터 확장(RVV)이 있습니다. CPU마다 지원하는 확장이 다르므로 컴파일 옵션이나 실행 시점의 확인으로 쓸 수 있는 명령을 정합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">자동 벡터화와 인트린식</h3>
                             <p class="overview-card__desc">컴파일러가 스칼라 루프를 벡터 명령으로 바꿔 주는 것이 자동 벡터화입니다. 더 세밀하게 제어하려면 _mm_add_ps 같은 인트린식 함수로 벡터 명령을 직접 씁니다. 인트린식은 CPU 종류에 묶이는 대신, 대응하는 명령이 문서에 대부분 적혀 있어 어떤 명령이 나갈지 짐작하기 쉽습니다. 일부는 여러 명령으로 풀리고, 컴파일러가 최적화로 결과를 바꿀 수도 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">마스크와 조건문</h3>
                             <p class="overview-card__desc">벡터 연산은 모든 레인에 같은 명령을 실행하므로 레인마다 다른 경로로 분기할 수 없습니다. 대신 비교 결과를 레인별 참/거짓 마스크로 만들고, 마스크로 결과를 고릅니다. AVX-512의 opmask 레지스터와 Arm SVE의 predicate 레지스터는 레인별로 연산을 켜고 끄는 마스크를 명령에 지정할 수 있게 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">나머지 처리와 메모리 정렬</h3>
                             <p class="overview-card__desc">배열 길이가 레인 수의 배수가 아니면 끝에 남은 원소를 따로 처리해야 합니다. 메모리 정렬도 영향을 줍니다. 예를 들어 SSE의 _mm_load_ps는 16바이트로 정렬된 주소를 요구하고, _mm_loadu_ps는 정렬을 요구하지 않습니다.</p>
                         </div>
@@ -304,7 +295,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

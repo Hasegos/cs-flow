@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">캐시 일관성(MESI)</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 15</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">캐시 일관성(MESI)</h1>
 
                 <div class="topic-tags">
@@ -95,32 +92,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">캐시 일관성</h3>
                             <p class="overview-card__desc">같은 주소에 대해 (1) 한 코어가 쓴 값은 그 코어가 이어서 읽으면 그대로 읽히고, (2) 다른 코어가 쓴 값은 충분한 시간이 지난 뒤 읽히며, (3) 같은 주소에 대한 쓰기는 모든 코어에서 같은 순서로 보이는 성질입니다(Hennessy &amp; Patterson). 코어마다 복사본이 있어도 하나의 메모리처럼 보이게 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">MESI 네 가지 상태</h3>
                             <p class="overview-card__desc">M(수정됨)은 이 캐시만 가지고 있고 메모리보다 최신인 상태, E(단독)는 이 캐시만 가지고 있고 메모리와 같은 상태, S(공유)는 여러 캐시가 가지고 있고 메모리와 같은 상태, I(무효)는 쓸 수 없는 상태입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스누핑과 디렉터리</h3>
                             <p class="overview-card__desc">스누핑은 모든 캐시가 공용 버스 같은 브로드캐스트 매체에서 다른 코어의 요청을 엿보고 자기 상태를 바꾸는 방식입니다. 디렉터리 방식은 캐시 라인마다 어느 캐시가 복사본을 가졌는지 기록해 두고 필요한 캐시에만 신호를 보내므로 코어 수가 많은 시스템에 알맞습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">무효화와 갱신</h3>
                             <p class="overview-card__desc">한 코어가 쓸 때 다른 복사본을 무효로 만드는 방식(write-invalidate)과 새 값으로 갱신하는 방식(write-update)이 있습니다. 교재는 최근 멀티프로세서가 무효화 방식을 택했다고 설명하며, 이 시각화도 무효화 방식입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">캐시 라인 단위 관리</h3>
                             <p class="overview-card__desc">일관성은 변수 하나가 아니라 캐시 라인(x86에서 흔히 64바이트) 단위로 관리됩니다. 라인 안의 어느 바이트를 쓰든 그 라인 전체의 상태가 바뀝니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">거짓 공유</h3>
                             <p class="overview-card__desc">코어들이 서로 다른 변수를 쓰는데 그 변수들이 같은 캐시 라인에 있으면, 한 코어의 쓰기가 다른 코어의 라인을 무효화해 라인이 계속 오갑니다. 공유하는 데이터가 없는데도 공유한 것처럼 느려집니다.</p>
                         </div>
@@ -296,7 +287,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

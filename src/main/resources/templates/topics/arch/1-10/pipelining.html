@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">파이프라이닝</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">파이프라이닝</h1>
 
                 <div class="topic-tags">
@@ -115,7 +112,6 @@
                             <p class="overview-card__desc">결과를 써야 하는 명령어는 목적지 레지스터에 저장합니다. 파이프라인의 마지막 단계로 명령어 실행이 완료됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">파이프라인 해저드</h3>
                             <p class="overview-card__desc">데이터 의존성(Data Hazard), 제어 해저드(Control Hazard), 구조적 해저드(Structural Hazard)로 인해 파이프라인이 멈출 수 있습니다.</p>
                         </div>
@@ -279,7 +275,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

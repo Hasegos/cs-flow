@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">GPU 아키텍처</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 19</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">GPU 아키텍처</h1>
 
                 <div class="topic-tags">
@@ -93,32 +90,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">지연 지향과 처리량 지향</h3>
                             <p class="overview-card__desc">CPU는 한 스레드의 지연을 줄이려고 큰 캐시, 분기 예측, 비순차 실행 같은 장치에 칩 면적을 씁니다. GPU는 그 면적을 연산 유닛에 더 많이 써서 같은 시간에 처리하는 일의 양(처리량)을 키웁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">SIMT와 워프</h3>
                             <p class="overview-card__desc">NVIDIA GPU는 스레드 32개를 묶은 워프 단위로 명령어를 하나씩 실행합니다. 워프 안의 스레드는 같은 명령을 각자의 데이터로 실행하고, 분기가 갈리면 각 경로를 차례로 실행하며 해당 경로가 아닌 스레드는 꺼 둡니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스레드 계층과 SM</h3>
                             <p class="overview-card__desc">CUDA에서는 스레드를 블록으로, 블록을 그리드로 묶어 실행합니다. 블록은 GPU의 스트리밍 멀티프로세서(SM) 하나에 배정되어 그 안의 워프들이 번갈아 실행됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">GPU의 메모리 구조</h3>
                             <p class="overview-card__desc">모든 스레드가 접근하는 전역 메모리, 블록 안의 스레드가 공유하는 공유 메모리, 스레드마다 쓰는 레지스터로 나뉩니다. 공유 메모리는 전역 메모리보다 훨씬 가까워서 데이터를 재사용할 때 쓰입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">지연 숨기기</h3>
                             <p class="overview-card__desc">한 워프가 메모리를 기다리면 SM이 곧바로 다른 워프를 실행합니다. 실행할 수 있는 워프가 충분히 많으면 기다리는 시간이 다른 워프의 계산으로 채워져 연산 유닛이 쉬지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">호스트와 장치 사이의 전송</h3>
                             <p class="overview-card__desc">CPU(호스트)의 메모리와 GPU(장치)의 메모리는 따로이고, 데이터를 PCIe 같은 연결로 옮겨야 합니다. 계산이 이 전송 시간보다 충분히 크지 않으면 GPU로 옮겨도 이득이 작을 수 있습니다.</p>
                         </div>
@@ -285,7 +276,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

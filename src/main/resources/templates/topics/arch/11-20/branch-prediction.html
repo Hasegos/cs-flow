@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">분기 예측</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 12</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">분기 예측</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">분기 해저드</h3>
                             <p class="overview-card__desc">분기 결과(taken 또는 not-taken)가 확정되기 전에는 다음에 가져올 명령어 주소를 알 수 없어 파이프라인이 멈출 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">정적 예측</h3>
                             <p class="overview-card__desc">실행 기록과 무관하게 규칙 하나로 예측합니다. "항상 taken"이나 "뒤로 가는 분기는 taken" 같은 방식입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">동적 예측</h3>
                             <p class="overview-card__desc">분기 주소의 일부 비트로 찾는 하드웨어 테이블(BHT)에 과거 결과를 기록하고, 그 기록을 보고 예측합니다. 반복되는 패턴에 강합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">1비트 예측기</h3>
                             <p class="overview-card__desc">직전 결과 하나만 기억해 그대로 다음을 예측합니다. 반복문이 끝날 때와 다시 시작할 때 연속으로 두 번 틀립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">2비트 포화 카운터</h3>
                             <p class="overview-card__desc">0~3 사이 카운터를 씁니다. 강한 상태(0 또는 3)에서는 한 번 어긋나도 예측을 바로 뒤집지 않고, 같은 방향으로 두 번 어긋나야 예측이 바뀝니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">예측 실패 비용</h3>
                             <p class="overview-card__desc">틀리면 잘못 가져온 명령어를 버리는 flush가 일어납니다. 낭비되는 사이클 수는 분기가 확정되는 단계의 깊이에 비례합니다.</p>
                         </div>
@@ -288,7 +279,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

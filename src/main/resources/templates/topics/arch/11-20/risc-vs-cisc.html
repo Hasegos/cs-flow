@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">RISC vs CISC</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 18</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">RISC vs CISC</h1>
 
                 <div class="topic-tags">
@@ -93,32 +90,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ISA와 구현의 구분</h3>
                             <p class="overview-card__desc">ISA는 소프트웨어가 볼 수 있는 명령어, 레지스터, 주소 지정 방식의 약속이고, 마이크로아키텍처는 그것을 하드웨어로 구현하는 방법입니다. 같은 ISA를 서로 다른 구현으로 만들 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">RISC의 특징</h3>
                             <p class="overview-card__desc">단순하고 길이가 일정한 명령어, 적은 종류의 주소 지정 방식, 많은 레지스터, 그리고 연산은 레지스터끼리 하고 메모리는 load/store 명령으로만 접근하는 구조가 대표적입니다. 디코딩과 파이프라인 구현이 단순해집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">CISC의 특징</h3>
                             <p class="overview-card__desc">한 명령어가 여러 단계의 작업(예: 메모리 값을 읽어 더하고 다시 저장)을 하고, 명령어 길이가 가변적이며, 연산 명령어가 메모리 피연산자를 직접 다룰 수 있습니다. 같은 프로그램이 더 적은 명령어로 표현될 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">load/store 구조</h3>
                             <p class="overview-card__desc">연산 명령어는 레지스터만 다루고, 메모리와 레지스터 사이의 이동은 load와 store 명령어가 맡는 구조입니다. 메모리 접근이 명령어마다 눈에 보여 파이프라인과 스케줄링을 단순하게 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">마이크로 연산</h3>
                             <p class="overview-card__desc">현대 x86 CPU는 명령어를 해독해 더 단순한 내부 연산(마이크로 연산, micro-op)으로 바꿔 실행합니다. 복잡한 ISA를 유지하면서 안쪽 실행 엔진은 단순한 연산 단위로 설계하는 방식입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">CPU 시간 식</h3>
                             <p class="overview-card__desc">CPU 시간 = 명령어 수 × 명령어당 평균 사이클(CPI) × 사이클 시간입니다. RISC는 명령어 수가 늘고 CPI가 낮아지는 경향, CISC는 명령어 수가 줄고 CPI가 높아지는 경향이 있지만 실제 성능은 세 요소의 곱으로 정해집니다.</p>
                         </div>
@@ -298,7 +289,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
