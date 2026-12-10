@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">동적 프로그래밍 기초</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 10</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">동적 프로그래밍 기초</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">최적 부분 구조</h3>
                             <p class="overview-card__desc">큰 문제의 답이 작은 부분 문제들의 답으로 구성될 수 있는 성질입니다. fib(n) = fib(n-1) + fib(n-2)처럼, 전체 문제의 해가 부분 문제 해의 조합으로 표현됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">중복 부분 문제</h3>
                             <p class="overview-card__desc">재귀로 문제를 나누다 보면 같은 부분 문제가 여러 번 나타나는 경우가 많습니다. fib(5)를 계산할 때 fib(2)는 여러 경로에서 반복해서 계산됩니다. DP는 이 중복을 제거해 속도를 높입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">완전 탐색 (재귀)</h3>
                             <p class="overview-card__desc">부분 문제를 저장하지 않고 매번 새로 계산하는 방식입니다. 구현은 간단하지만 같은 계산을 반복해 지수 시간(O(2ⁿ) 이하, 정확히는 약 1.618ⁿ)이 걸립니다. DP가 왜 필요한지 보여주는 기준점입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">메모이제이션 (Top-down)</h3>
                             <p class="overview-card__desc">재귀 구조는 그대로 두되, 한 번 계산한 결과를 캐시(memo)에 저장해두고 재사용합니다. 재귀 호출 방향이 위(큰 문제)에서 아래(작은 문제)로 내려가 Top-down이라 부릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">타뷸레이션 (Bottom-up)</h3>
                             <p class="overview-card__desc">재귀 없이 반복문으로 작은 부분 문제부터 표(table)를 채워 올라갑니다. 가장 작은 문제(기저 사례)에서 시작해 큰 문제로 향하기 때문에 Bottom-up이라 부릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">시간·공간 트레이드오프</h3>
                             <p class="overview-card__desc">메모이제이션·타뷸레이션 모두 시간복잡도를 O(2ⁿ)에서 O(n)으로 낮추는 대신, 결과를 저장할 공간(캐시 또는 표)이 추가로 필요합니다 — 전형적인 시간과 공간을 맞바꾸는 전략입니다.</p>
                         </div>
@@ -268,7 +259,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

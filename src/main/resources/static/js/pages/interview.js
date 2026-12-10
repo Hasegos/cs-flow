@@ -17,7 +17,7 @@
     const SLUG_PATTERN = /^[a-z0-9-]+$/;
     const MAX_PERIOD_DAYS = 180;
     const engine = window.CsFlow.PlanEngine;
-    const SHARE_CONFIRM = '이 브라우저에 저장된 계획이 있어요.\n공유받은 계획으로 바꿀까요?\n답변 기록은 이 기기에만 남아 따라오지 않아요.';
+    const SHARE_CONFIRM = '이 브라우저에 저장된 계획이 있습니다.\n공유받은 계획으로 바꿀까요?\n답변 기록은 이 기기에만 남아 따라오지 않습니다.';
     const DAY_TYPE_TEXT = { LEARN: '학습', REVIEW: '약점 보충', MOCK: '모의 면접', REST: '휴식' };
     const ROLE_TEXT = { BACKEND: '백엔드', FRONTEND: '프런트엔드', EMBEDDED: '임베디드', COMMON: '공통' };
     const WEEKDAY_TEXT = ['월', '화', '수', '목', '금', '토', '일'];
@@ -183,7 +183,7 @@
             return;
         }
         savePlan(shared);
-        showToast('공유받은 계획을 불러왔어요');
+        showToast('공유받은 계획을 불러왔습니다');
     }
 
     /* ===================== 화면 전환 ===================== */
@@ -255,8 +255,8 @@
             if (show) showOnly('plan');
         }).catch(function (e) {
             showLoadError(e && e.message === '질문 목록을 받지 못했습니다'
-                ? '질문을 불러오지 못했어요. 새로고침해서 다시 시도해 주세요.'
-                : '계획을 만들지 못했어요. 조건을 다시 확인해 주세요.');
+                ? '질문을 불러오지 못했습니다. 새로고침해서 다시 시도해 주세요.'
+                : '계획을 만들지 못했습니다. 조건을 다시 확인해 주세요.');
         });
     }
 
@@ -321,12 +321,12 @@
             plan = view;
             renderPlan();
             showOnly('plan');
-            showToast(editing ? '조건을 바꿨어요' : '계획을 만들었어요');
+            showToast(editing ? '조건을 바꿨습니다' : '계획을 만들었습니다');
             editing = false;
             submitBtn.disabled = false;
         }).catch(function (e) {
             submitBtn.disabled = false;
-            setError(e && e.message ? e.message : '계획을 만들지 못했어요. 조건을 확인해 주세요.');
+            setError(e && e.message ? e.message : '계획을 만들지 못했습니다. 조건을 확인해 주세요.');
         });
     }
 
@@ -350,7 +350,7 @@
             totalCount: Number(body.totalCount) || 0,
             selfRating: body.selfRating || null
         });
-        showToast('기록했어요');
+        showToast('기록했습니다');
         loadPlan(false);
     }
 
@@ -392,12 +392,12 @@
      * @returns 안내 문구
      */
     function todayNote() {
-        if (plan.todayType === 'REST') return '오늘은 쉬는 날이에요. 푹 쉬고 내일 이어서 해요.';
-        if (plan.todayType === 'REVIEW') return '아직 보충할 질문이 없어요. 답변이 쌓이면 약한 부분을 여기에 채워 드려요.';
-        if (plan.todayType) return '오늘 풀 질문이 없어요.';
-        if (plan.today < plan.startDate) return monthDay(plan.startDate) + '부터 시작해요.';
-        if (plan.today === plan.targetDate) return '오늘이 면접일이에요. 지금까지 한 만큼 충분해요. 잘 다녀오세요!';
-        return '면접일이 지났어요. 새 계획을 만들려면 아래에서 조건을 바꿔 주세요.';
+        if (plan.todayType === 'REST') return '오늘은 쉬는 날입니다. 푹 쉬고 내일 이어서 합니다.';
+        if (plan.todayType === 'REVIEW') return '아직 보충할 질문이 없습니다. 답변이 쌓이면 약한 부분을 여기에 채워 드립니다.';
+        if (plan.todayType) return '오늘 풀 질문이 없습니다.';
+        if (plan.today < plan.startDate) return monthDay(plan.startDate) + '부터 시작합니다.';
+        if (plan.today === plan.targetDate) return '오늘이 면접일입니다. 지금까지 한 만큼 충분해요. 잘 다녀오세요!';
+        return '면접일이 지났습니다. 새 계획을 만들려면 아래에서 조건을 바꿔 주세요.';
     }
 
     /**
@@ -527,15 +527,15 @@
         clear(listEl);
 
         if (plan.weakSubjects.length === 0) {
-            noteEl.textContent = '아직 답변이 쌓이지 않았어요. 답변이 쌓이면 약한 과목을 알려 드려요.';
+            noteEl.textContent = '아직 답변이 쌓이지 않았어요. 답변이 쌓이면 약한 과목을 알려 드립니다.';
         } else {
-            noteEl.textContent = '약점 보충일에 이 과목의 질문을 먼저 다시 풀어요.';
+            noteEl.textContent = '약점 보충일에 이 과목의 질문을 먼저 다시 풉니다.';
             plan.weakSubjects.forEach(function (slug) {
                 listEl.appendChild(el('span', 'interview-weak__item', subjectName(slug)));
             });
         }
         if (plan.droppedCount > 0) {
-            noteEl.textContent += ' 밀린 질문이 많아 ' + plan.droppedCount + '문제는 이번 계획에서 뺐어요.';
+            noteEl.textContent += ' 밀린 질문이 많아 ' + plan.droppedCount + '문제는 이번 계획에서 뺐습니다.';
         }
     }
 
@@ -609,7 +609,7 @@
         const link = window.location.origin + window.location.pathname + '#' + store.format(spec);
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(link).then(function () {
-                showToast('계획 주소를 복사했어요');
+                showToast('계획 주소를 복사했습니다');
             }).catch(function () {
                 window.prompt('이 주소를 복사해 두세요', link);
             });
@@ -619,7 +619,7 @@
     });
 
     document.getElementById('interview-forget').addEventListener('click', function () {
-        if (!window.confirm('이 브라우저에서 계획을 해제할까요?\n계획 주소를 복사해 두지 않았다면 다시 열 수 없어요.')) return;
+        if (!window.confirm('이 브라우저에서 계획을 해제할까요?\n계획 주소를 복사해 두지 않았다면 다시 열 수 없습니다.')) return;
 
         forgetPlan();
         openSetup(false);

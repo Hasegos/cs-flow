@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">쿼리 실행 계획</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 07</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">쿼리 실행 계획</h1>
 
                 <div class="topic-tags">
@@ -91,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">쿼리 옵티마이저</h3>
                             <p class="overview-card__desc">같은 쿼리라도 실행할 수 있는 방법이 여러 가지입니다. 옵티마이저는 각 방법의 예상 비용을 계산해 가장 싼 것을 고릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">선택도 (Selectivity)</h3>
                             <p class="overview-card__desc">조건에 맞는 행이 전체에서 차지하는 비율입니다. 선택도가 낮을수록(희귀한 값일수록) 인덱스가 유리합니다. 자료에 따라 '선택도가 높다'를 반대 뜻으로 쓰기도 하므로 정의를 확인해야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인덱스 스캔의 숨은 비용</h3>
                             <p class="overview-card__desc">인덱스 스캔은 행 하나하나를 흩어진 위치에서 읽어옵니다(랜덤 접근). 일치하는 행이 많으면 이 비용이 풀 스캔보다 오히려 커집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">EXPLAIN의 type</h3>
                             <p class="overview-card__desc">MySQL EXPLAIN 기준으로 ALL(풀 스캔), const·ref·range(인덱스 사용) 등으로 어떤 방식이 선택됐는지 보여줍니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">EXPLAIN의 key와 rows</h3>
                             <p class="overview-card__desc">key는 실제로 사용된 인덱스 이름(안 쓰였으면 NULL), rows는 옵티마이저가 예상한 스캔 행 수입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인덱스가 무시되는 흔한 이유</h3>
                             <p class="overview-card__desc">조건에 맞는 값이 테이블의 상당 부분을 차지할 때(예: 성별, 상태 플래그처럼 값의 종류가 적은 컬럼)는 인덱스가 있어도 옵티마이저가 풀 스캔을 선택합니다.</p>
                         </div>
@@ -255,7 +246,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -14,8 +14,6 @@
     <main class="errdict">
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,7 @@
                     <span class="topic-breadcrumb__current" th:text="${entry.title}">에러 제목</span>
                 </nav>
 
-                <span class="topic-hero__slug" th:text="'errors · ' + ${entry.category}">errors · ros2</span>
+                <span class="topic-hero__slug" th:text="'에러 사전 · ' + ${entry.category}">errors · ros2</span>
                 <h1 class="topic-hero__title" th:text="${entry.title}">에러 제목</h1>
 
                 <div class="topic-tags">
@@ -120,7 +118,7 @@
 
         <!-- 관련 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(entry.topics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${entry.topics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

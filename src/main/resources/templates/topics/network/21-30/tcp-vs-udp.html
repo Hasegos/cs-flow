@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">TCP vs UDP와 흐름 제어</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 23</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">TCP vs UDP와 흐름 제어</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">연결형과 비연결형</h3>
                             <p class="overview-card__desc">TCP는 데이터를 보내기 전에 양쪽이 연결 상태를 만들고 유지합니다. UDP는 연결 상태가 없어서 보내고 싶을 때 바로 데이터그램을 보냅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">바이트 스트림과 데이터그램</h3>
                             <p class="overview-card__desc">TCP는 바이트가 이어진 흐름을 전달하므로 보낸 단위와 받는 단위가 같다고 보장하지 않습니다. UDP는 보낸 데이터그램 하나가 받는 쪽에 한 덩어리로 전달됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">순서 번호와 확인 응답</h3>
                             <p class="overview-card__desc">TCP는 보낸 바이트마다 번호를 매기고, 수신 측이 "다음에 받을 번호"를 ack로 알립니다. 확인이 오지 않으면 송신 측이 같은 데이터를 다시 보냅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">3-way handshake</h3>
                             <p class="overview-card__desc">SYN, SYN-ACK, ACK 세 번의 교환으로 양쪽이 서로의 초기 순서 번호를 확인하고 연결을 만듭니다. 연결을 닫을 때는 FIN과 ACK를 양방향으로 주고받습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">흐름 제어</h3>
                             <p class="overview-card__desc">수신 측이 ACK에 수신 윈도(받을 수 있는 크기)를 실어 알리고, 송신 측이 확인받지 못한 데이터를 그 크기 이하로만 유지해 수신 버퍼가 넘치지 않게 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">혼잡 제어</h3>
                             <p class="overview-card__desc">네트워크가 붐비지 않도록 송신 측이 혼잡 윈도로 보내는 양을 스스로 조절하는 장치입니다. 흐름 제어가 수신 측을 지킨다면 혼잡 제어는 네트워크를 지킵니다.</p>
                         </div>
@@ -273,7 +264,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

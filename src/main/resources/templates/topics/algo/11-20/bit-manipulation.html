@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">비트 조작 트릭</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 15</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">비트 조작 트릭</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">비트 연산자</h3>
                             <p class="overview-card__desc">AND(&amp;)는 둘 다 1일 때, OR(|)은 하나라도 1일 때, XOR(^)은 서로 다를 때 1입니다. NOT(~)은 모든 비트를 뒤집습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">시프트</h3>
                             <p class="overview-card__desc">고정 폭 정수에서 &lt;&lt;는 2의 거듭제곱을 곱한 효과(넘친 비트는 버려짐)를, &gt;&gt;는 2의 거듭제곱으로 내림 나눗셈한 효과를 냅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">n &amp; (n - 1)</h3>
                             <p class="overview-card__desc">n의 가장 낮은 1 하나를 지운 값입니다. n - 1은 가장 낮은 1이 0이 되고 그 아래가 모두 1이 되기 때문에 AND하면 그 부분이 사라집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">2의 거듭제곱 판별</h3>
                             <p class="overview-card__desc">2의 거듭제곱은 1이 하나뿐이라 n &amp; (n - 1)이 0입니다. n이 양수일 때만 이 판별이 맞습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">XOR의 성질</h3>
                             <p class="overview-card__desc">a ^ a = 0이고 a ^ 0 = a이며 교환법칙과 결합법칙이 성립합니다. 그래서 쌍으로 나오는 값은 모두 사라지고 홀로 나온 값만 남습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">비트마스크</h3>
                             <p class="overview-card__desc">정수의 각 비트를 집합의 원소 하나로 대응시킵니다. 추가는 |, 삭제는 &amp; ~, 확인은 &amp;, 토글은 ^로 한 번에 처리합니다.</p>
                         </div>
@@ -293,7 +284,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

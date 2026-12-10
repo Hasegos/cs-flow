@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">P vs NP / NP-완전</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 20</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">P vs NP / NP-완전</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">P</h3>
                             <p class="overview-card__desc">입력 크기 n의 다항식 시간 안에 풀 수 있는 결정 문제의 집합입니다. "배열이 정렬되어 있는가", "거리가 k 이하인 경로가 있는가(음수 사이클이 없는 그래프)" 같은 결정 문제가 속합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">NP</h3>
                             <p class="overview-card__desc">답(인증서)이 주어졌을 때 다항 시간에 맞는지 확인할 수 있는 결정 문제의 집합입니다. 답을 찾는 일이 어렵더라도 확인이 쉬우면 NP입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인증서와 검증</h3>
                             <p class="overview-card__desc">인증서는 "예"라는 답이 맞다는 증거입니다. 부분집합 합에서는 합이 목표가 되는 부분집합 자체가 인증서이고, 더해 보면 검증됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">다항 시간 환원</h3>
                             <p class="overview-card__desc">A ≤p B는 A의 입력을 다항 시간에 B의 입력으로 바꿔 B의 답이 A의 답이 되게 하는 변환입니다. B가 쉬우면 A도 쉽습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">NP-난해와 NP-완전</h3>
                             <p class="overview-card__desc">NP-난해는 NP의 모든 문제가 환원되는 문제이고, NP에도 속하면 NP-완전입니다. NP-난해 문제는 NP 밖에 있을 수도 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">P = NP 문제</h3>
                             <p class="overview-card__desc">P와 NP가 같은 집합인지를 묻는 문제입니다. 증명되지 않은 열린 문제이며 NP-완전 문제 하나가 다항 시간에 풀리면 P = NP가 됩니다.</p>
                         </div>
@@ -288,7 +279,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

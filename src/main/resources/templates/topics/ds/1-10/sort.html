@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">정렬 알고리즘</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 09</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">정렬 알고리즘</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">버블 정렬 (Bubble Sort)</h3>
                             <p class="overview-card__desc">인접한 두 원소를 비교해 순서가 잘못됐으면 교환합니다. 구현이 가장 단순하지만 시간복잡도는 O(n²)로 느립니다. 추가 메모리가 필요 없는 제자리(in-place) 정렬입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">병합 정렬 (Merge Sort)</h3>
                             <p class="overview-card__desc">배열을 절반씩 나눈 뒤, 정렬된 두 부분을 합치는 분할 정복(Divide and Conquer) 알고리즘입니다. 항상 O(n log n)을 보장하지만, 병합 과정에 임시 배열이 필요해 O(n)의 추가 공간을 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">퀵 정렬 (Quick Sort)</h3>
                             <p class="overview-card__desc">기준값(pivot)을 정해 작은 값과 큰 값으로 분할(partition)하고 재귀적으로 정렬합니다. 평균 O(n log n)로 실전에서 빠른 편이지만, 피벗이 계속 한쪽으로 치우치면 최악의 경우 O(n²)입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">비교 기반 정렬의 한계</h3>
                             <p class="overview-card__desc">두 원소를 비교해 순서를 정하는 방식의 정렬은 최악의 경우 O(n log n)보다 빠를 수 없다고 알려져 있습니다. 이보다 빠른 정렬이 필요하면 계수 정렬·기수 정렬처럼 비교하지 않는 방식을 사용합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">안정 정렬 (Stable Sort)</h3>
                             <p class="overview-card__desc">값이 같은 원소들의 상대적 순서를 유지하는 정렬을 안정 정렬이라 합니다. 버블·병합 정렬은 안정 정렬이지만, 퀵 정렬(Lomuto 분할)은 일반적으로 안정 정렬이 아닙니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">제자리 정렬 (In-place)</h3>
                             <p class="overview-card__desc">입력 크기에 비례하지 않는 추가 메모리만 사용하는 정렬입니다. 버블·퀵 정렬은 추가 배열 없이 제자리에서 정렬하지만(퀵 정렬은 재귀 호출 스택 제외), 병합 정렬은 병합을 위해 O(n) 임시 배열이 필요합니다.</p>
                         </div>
@@ -273,7 +264,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">방화벽 패킷 필터링</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 16</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">방화벽 패킷 필터링</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">패킷 필터링</h3>
                             <p class="overview-card__desc">패킷 헤더의 출발지 · 목적지 IP, 포트 번호, 프로토콜(TCP, UDP 등)을 규칙과 비교해 허용하거나 차단합니다. 패킷의 내용(페이로드)은 보지 않는 것이 기본입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">규칙과 매칭 순서</h3>
                             <p class="overview-card__desc">iptables, nftables, 네트워크 ACL처럼 순서가 있는 규칙은 위에서부터 차례로 비교해 처음 일치한 규칙의 동작을 적용합니다(AWS 보안 그룹은 허용 규칙만 있어 순서가 없습니다). 그래서 구체적인 규칙을 위에, 넓은 규칙을 아래에 두는 순서가 결과를 바꿉니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">기본 정책</h3>
                             <p class="overview-card__desc">어떤 규칙에도 일치하지 않는 패킷을 어떻게 할지 정하는 설정입니다. 기본 거부(default deny)는 허용한 것만 통과시키고, 기본 허용은 차단한 것만 막습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">상태 기반 방화벽</h3>
                             <p class="overview-card__desc">연결 상태를 표로 추적해, 허용된 연결의 응답 패킷은 별도 규칙 없이 통과시킵니다. 표에 없는 패킷은 허용 규칙에 일치하지 않으면(보통 인바운드 기본 거부) 차단합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인바운드와 아웃바운드</h3>
                             <p class="overview-card__desc">밖에서 안으로 들어오는 방향이 인바운드, 안에서 밖으로 나가는 방향이 아웃바운드입니다. 보통 인바운드는 엄격하게, 아웃바운드는 비교적 느슨하게 정합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">애플리케이션 계층 방화벽</h3>
                             <p class="overview-card__desc">헤더뿐 아니라 HTTP 요청 같은 응용 계층의 내용을 보고 판단하는 방화벽입니다. 웹 공격을 막는 웹 애플리케이션 방화벽(WAF)이 한 예입니다.</p>
                         </div>
@@ -269,7 +260,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

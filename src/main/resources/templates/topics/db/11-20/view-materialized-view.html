@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">뷰 / 구체화 뷰</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 16</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">뷰 / 구체화 뷰</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">일반 뷰</h3>
                             <p class="overview-card__desc">이름을 붙여 저장한 쿼리입니다. 데이터는 저장하지 않고 조회할 때마다 원본에 쿼리가 실행됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">구체화 뷰</h3>
                             <p class="overview-card__desc">쿼리 결과를 실제 데이터로 저장해 둔 뷰입니다. 조회는 저장된 결과를 읽으므로 무거운 쿼리도 가볍게 조회합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">REFRESH</h3>
                             <p class="overview-card__desc">구체화 뷰의 저장된 결과를 원본 기준으로 다시 만드는 명령입니다. PostgreSQL에서는 REFRESH MATERIALIZED VIEW를 직접 실행해야 갱신됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">신선도</h3>
                             <p class="overview-card__desc">구체화 뷰는 갱신하기 전까지 원본보다 오래된 데이터를 보여 줄 수 있습니다. 허용할 수 있는 지연을 정해 갱신 주기를 잡습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">CONCURRENTLY</h3>
                             <p class="overview-card__desc">PostgreSQL에서 갱신하는 동안 조회를 막지 않는 REFRESH 옵션입니다. 표현식과 WHERE 없이 컬럼으로만 만든 UNIQUE 인덱스가 필요합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">추상화와 보안</h3>
                             <p class="overview-card__desc">뷰로 복잡한 쿼리를 감싸 단순하게 쓰고, 보여 줄 열을 제한할 수 있습니다. 행 제한을 믿고 쓰려면 PostgreSQL에서는 security_barrier를 함께 써야 합니다.</p>
                         </div>
@@ -279,7 +270,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

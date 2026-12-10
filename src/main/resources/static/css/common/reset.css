@@ -29,7 +29,8 @@
 
     /* 폰트 */
     --font-sans: 'Noto Sans KR', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', monospace;
+    --font-mono: var(--font-sans);
+    --font-code: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', monospace;
 
     /* 반경 */
     --radius-sm: 6px;
@@ -112,6 +113,8 @@ html {
 }
 
 body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
@@ -195,8 +198,6 @@ h1, h2, h3, h4 {
 .section-header__label {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
     color: var(--color-teal);
     margin-bottom: 0.75rem;
 }
@@ -210,5 +211,5 @@ h1, h2, h3, h4 {
 .section-header__desc {
     font-size: 0.95rem;
     color: var(--color-text-muted);
-    font-weight: 300;
+    font-weight: 400;
 }

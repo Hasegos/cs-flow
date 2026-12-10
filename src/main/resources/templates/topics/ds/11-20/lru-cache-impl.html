@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">LRU 캐시 구현</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 16</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">LRU 캐시 구현</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">LRU 정책</h3>
                             <p class="overview-card__desc">용량이 가득 찼을 때 가장 오래 사용되지 않은 항목을 제거합니다. 기준은 삽입 순서가 아니라 마지막으로 사용한 시점입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">해시맵</h3>
                             <p class="overview-card__desc">키에서 리스트 노드로 가는 길을 만들어, 항목을 찾는 데 리스트를 훑지 않아도 되게 합니다. 평균 O(1)로 조회합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">이중 연결 리스트</h3>
                             <p class="overview-card__desc">앞쪽이 가장 최근, 뒤쪽이 가장 오래된 항목인 순서를 유지합니다. 노드가 앞뒤 포인터를 모두 가져 중간 노드도 O(1)에 떼어 낼 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">조회 = 맨 앞으로 이동</h3>
                             <p class="overview-card__desc">get으로 항목을 쓰면 그 노드를 떼어 리스트 맨 앞으로 옮깁니다. 값을 갱신하는 put도 사용으로 보고 같은 방식으로 처리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">용량 초과 시 맨 뒤 제거</h3>
                             <p class="overview-card__desc">새 키를 넣을 때 가득 차 있으면 리스트 맨 뒤 노드를 제거하고 해시맵에서도 그 키를 지웁니다. 둘 중 하나만 지우면 불일치가 생깁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">더미 노드</h3>
                             <p class="overview-card__desc">값이 없는 head와 tail 노드를 양 끝에 두면, 리스트가 비었거나 노드가 하나일 때의 예외 처리 없이 같은 코드로 삽입과 삭제를 합니다.</p>
                         </div>
@@ -277,7 +268,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

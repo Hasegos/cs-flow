@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">암달의 법칙</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">암달의 법칙</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">속도 향상(Speedup)</h3>
                             <p class="overview-card__desc">개선 전 실행 시간 ÷ 개선 후 실행 시간입니다. 실행 시간이 절반으로 줄었다면 속도 향상은 2배입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">병렬 비율 p</h3>
                             <p class="overview-card__desc">전체 실행 시간 중 여러 코어로 나눠 처리할 수 있는 부분의 비율입니다. 나머지 (1-p)는 반드시 직렬로 실행됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">암달의 법칙 공식</h3>
                             <p class="overview-card__desc">Speedup(N) = 1 / ((1-p) + p/N). N은 코어(프로세서) 수이며, 직렬 부분은 그대로 두고 병렬 부분만 N으로 나눕니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">이론적 한계</h3>
                             <p class="overview-card__desc">N을 무한대로 늘리면 p/N이 0에 가까워져 Speedup은 1/(1-p)에 수렴합니다. p=0.8이면 최대 5배입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">수확 체감</h3>
                             <p class="overview-card__desc">코어를 늘릴수록 코어당 효율이 떨어지고, 어느 지점부터는 코어를 2배로 늘려도 추가로 얻는 폭이 줄어듭니다. p=0.8에서 4코어는 2.5배, 8코어는 약 3.33배, 16코어는 4배입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">구스타프슨의 법칙</h3>
                             <p class="overview-card__desc">암달의 법칙은 문제 크기가 고정이라고 가정합니다. 구스타프슨의 법칙은 코어가 늘면 처리할 문제 크기도 함께 키운다는 관점으로 확장성을 설명합니다.</p>
                         </div>
@@ -273,7 +264,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">SQL JOIN</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 02</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">SQL JOIN</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">INNER JOIN</h3>
                             <p class="overview-card__desc">양쪽 테이블 모두에 값이 있는 행만 남깁니다. 벤 다이어그램에서 두 원이 겹치는 부분(교집합)입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">LEFT JOIN</h3>
                             <p class="overview-card__desc">왼쪽(A) 테이블의 모든 행을 남기고, 짝이 없는 오른쪽(B) 값은 NULL로 채웁니다. 벤 다이어그램에서 왼쪽 원 전체입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">RIGHT JOIN</h3>
                             <p class="overview-card__desc">오른쪽(B) 테이블의 모든 행을 남기고, 짝이 없는 왼쪽(A) 값은 NULL로 채웁니다. 벤 다이어그램에서 오른쪽 원 전체입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">FULL OUTER JOIN</h3>
                             <p class="overview-card__desc">양쪽 테이블의 모든 행을 남기고, 짝이 없는 쪽은 NULL로 채웁니다. 벤 다이어그램에서 두 원의 합집합입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">JOIN 조건</h3>
                             <p class="overview-card__desc">보통 외래키 = 기본키 형태로 조건을 겁니다. 예: <code>ORDERS.user_id = USERS.id</code>. 이 조건에 맞는 행끼리만 짝지어집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">왜 NULL이 나올까</h3>
                             <p class="overview-card__desc">OUTER JOIN(LEFT/RIGHT/FULL)에서 짝이 없는 행도 결과에 포함시키다 보니, 상대 테이블 쪽 컬럼을 채울 값이 없어 NULL이 들어갑니다.</p>
                         </div>
@@ -261,7 +252,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

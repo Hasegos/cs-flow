@@ -82,7 +82,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String handleNotFoundException(NotFoundException e, Model model){
         log.warn("[404] NotFoundException 발생: {}", e.getMessage());
-        model.addAttribute("message", "찾을 수 없는 페이지예요");
+        model.addAttribute("message", "찾을 수 없는 페이지입니다");
         return "error/error";
     }
 
@@ -107,7 +107,7 @@ public class GlobalExceptionHandler {
     public Object handleBadRequest(Exception e, HttpServletRequest request, Model model){
         log.warn("[400] 잘못된 요청 - URI: {}, {}", request.getRequestURI(), e.getClass().getSimpleName());
         if (isBrowserRequest(request)) {
-            model.addAttribute("message", "잘못된 요청이에요");
+            model.addAttribute("message", "잘못된 요청입니다");
             return "error/error";
         }
         return ResponseEntity.badRequest().build();
@@ -127,7 +127,7 @@ public class GlobalExceptionHandler {
                                            HttpServletRequest request, Model model){
         log.warn("[405] 지원하지 않는 메서드 - {} {}", request.getMethod(), request.getRequestURI());
         if (isBrowserRequest(request)) {
-            model.addAttribute("message", "잘못된 요청이에요");
+            model.addAttribute("message", "잘못된 요청입니다");
             return "error/error";
         }
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
@@ -184,7 +184,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String handleException(Exception e, Model model){
         log.error("[500] 예상치 못한 예외 발생: {}", e.getMessage(), e);
-        model.addAttribute("message", "서버 오류가 발생했어요. 잠시후 다시 시도해주세요.");
+        model.addAttribute("message", "서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
         return "error/error";
     }
 }

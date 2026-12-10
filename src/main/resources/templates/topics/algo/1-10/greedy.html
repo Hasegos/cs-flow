@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">그리디</span>
                 </nav>
 
-                <span class="topic-hero__slug">algo · 07</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">그리디</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">거스름돈 문제</h3>
                             <p class="overview-card__desc">거슬러줄 금액이 남아있는 한, 그 금액을 넘지 않는 가장 큰 동전을 계속 사용합니다. 한 번 사용한 동전은 되돌리지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">활동 선택 문제</h3>
                             <p class="overview-card__desc">겹치지 않는 활동을 최대한 많이 고르는 문제입니다. "종료 시간이 가장 빠른 활동"부터 순서대로 검토하며, 이미 선택한 활동과 겹치지 않으면 무조건 선택합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">왜 종료 시간 기준인가</h3>
                             <p class="overview-card__desc">활동을 일찍 끝낼수록 남은 시간에 다른 활동을 더 많이 넣을 자리가 생깁니다. 그래서 "언제 시작하는가"가 아니라 "언제 끝나는가"가 유리한 정렬 기준입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">되돌리지 않는다(번복 없음)</h3>
                             <p class="overview-card__desc">DP는 "포함 vs 제외" 두 경우를 모두 계산해 비교하지만, 그리디는 한 번 결정하면 끝입니다. 이 "번복 없음"이 그리디를 빠르게 만들지만, 동시에 최적해를 놓칠 위험이기도 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">그리디가 항상 통하지는 않는다</h3>
                             <p class="overview-card__desc">algo-06의 0/1 배낭 문제에서 "가치가 가장 높은 아이템부터 담기"는 그리디지만 최적해를 보장하지 못합니다. 반면 이 토픽의 두 문제는 이 시각화의 조건에서 그리디로 최적해가 나옵니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">시간복잡도</h3>
                             <p class="overview-card__desc">거스름돈은 동전 종류만큼, 활동 선택은 정렬 O(n log n) 이후 한 번 훑기만 하면 됩니다(O(n)). 모든 조합을 비교하는 DP보다 훨씬 빠릅니다.</p>
                         </div>
@@ -248,7 +239,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">가상 메모리</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 07</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">가상 메모리</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">가상 주소 공간</h3>
                             <p class="overview-card__desc">각 프로세스는 독립된 가상 주소 공간을 가집니다. 실제 물리 메모리 위치와 무관하게 하나의 연속된 주소 범위를 쓰는 것처럼 보입니다(실제로는 일부 구간만 매핑됩니다).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">페이지 (Page)</h3>
                             <p class="overview-card__desc">가상 주소 공간을 고정 크기(보통 4KB)로 나눈 단위입니다. 물리 메모리의 같은 크기 단위인 프레임(Frame)에 매핑됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">페이지 테이블</h3>
                             <p class="overview-card__desc">가상 페이지 번호(VPN)를 물리 프레임 번호(PFN)로 변환하는 테이블입니다. 각 프로세스마다 별도로 존재합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">TLB</h3>
                             <p class="overview-card__desc">Translation Lookaside Buffer. 페이지 테이블 조회 비용을 줄이기 위한 하드웨어 캐시입니다. 최근 변환 결과를 저장합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">페이지 폴트</h3>
                             <p class="overview-card__desc">접근한 페이지가 물리 메모리에 없거나 접근 권한이 맞지 않을 때 발생합니다. OS가 원인을 확인하고, 정상 접근이면 페이지를 읽어 오거나(메이저 폴트) 빈 페이지를 할당하거나(마이너 폴트) 복사해서(Copy-on-Write) 처리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스왑 (Swap)</h3>
                             <p class="overview-card__desc">물리 메모리가 부족할 때 쓰지 않는 페이지를 내보내 두는 디스크 공간(스왑 영역)입니다. 내보내는 동작을 스왑 아웃, 다시 읽어 오는 동작을 스왑 인이라고 합니다. 파일에서 온 변경 없는 페이지는 스왑 영역이 아니라 원본 파일에서 다시 읽습니다.</p>
                         </div>
@@ -299,7 +290,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

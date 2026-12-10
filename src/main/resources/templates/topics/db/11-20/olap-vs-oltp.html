@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">OLAP vs OLTP</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 19</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">OLAP vs OLTP</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OLTP</h3>
                             <p class="overview-card__desc">짧은 읽기·쓰기 트랜잭션을 많은 사용자가 동시에 실행합니다. 행 단위 접근이 많고 일관성과 동시성이 중요합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">OLAP</h3>
                             <p class="overview-card__desc">대량의 이력 데이터를 집계하고 분석합니다. 복잡한 읽기 쿼리가 중심이고 한 쿼리가 많은 행을 훑습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">데이터 웨어하우스</h3>
                             <p class="overview-card__desc">여러 업무 시스템의 데이터를 모아 분석용으로 저장하는 저장소입니다. OLAP 분석이 주로 여기서 이루어집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">행 지향 저장</h3>
                             <p class="overview-card__desc">한 행의 값을 이어 붙여 저장합니다. 행 하나를 읽고 쓰기에 좋아 OLTP에 어울립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">컬럼 지향 저장</h3>
                             <p class="overview-card__desc">한 열의 값을 모아 저장합니다. 필요한 열만 읽고 같은 열끼리 압축이 잘 되어 OLAP에 유리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">ETL</h3>
                             <p class="overview-card__desc">업무 시스템의 데이터를 추출(Extract)하고 변환(Transform)해 웨어하우스에 적재(Load)하는 과정입니다. 분석 부하를 업무 DB와 분리합니다.</p>
                         </div>
@@ -283,7 +274,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">프로세스</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 01</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">프로세스</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">PCB (Process Control Block)</h3>
                             <p class="overview-card__desc">OS가 프로세스를 관리하기 위해 유지하는 자료구조입니다. PID, 상태, PC(Program Counter), 레지스터 값, 메모리 정보, 스케줄링 우선순위 등을 저장합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">프로세스 상태</h3>
                             <p class="overview-card__desc">New(생성) → Ready(준비) → Running(실행) → Waiting(대기) → Terminated(종료)의 5가지 상태로 설명하는 것이 교재의 일반적인 모델입니다(운영체제마다 세부 상태는 다릅니다). OS 스케줄러가 Ready ↔ Running 전이를 제어합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">컨텍스트 스위칭</h3>
                             <p class="overview-card__desc">CPU가 현재 프로세스의 상태를 PCB에 저장하고, 다음 프로세스의 상태를 PCB에서 복원하는 작업입니다. 순수한 오버헤드로 작용하므로 빈도를 최소화하는 것이 중요합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">프로세스 메모리 구조</h3>
                             <p class="overview-card__desc">Code(텍스트) / Data(초기화된 전역·정적 변수) / BSS(미초기화 전역·정적 변수, 0으로 초기화) / Heap(동적 할당, 보통 위로 성장) / Stack(함수 호출, 보통 아래로 성장) 5개 영역으로 나눠 설명하는 것이 일반적입니다(실제 배치는 운영체제와 아키텍처에 따라 다릅니다).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">fork() / exec()</h3>
                             <p class="overview-card__desc">fork()는 부모 프로세스를 복제해 자식 프로세스를 생성합니다. exec()는 현재 프로세스 이미지를 새 프로그램으로 교체합니다. 두 조합으로 새 프로세스를 실행합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">좀비 / 고아 프로세스</h3>
                             <p class="overview-card__desc">자식이 종료됐지만 부모가 wait()을 호출하지 않은 경우 좀비 프로세스가 됩니다. 부모가 먼저 종료되면 자식은 고아(Orphan)가 되어, 가장 가까운 subreaper 프로세스에 입양됩니다(지정된 subreaper가 없으면 그 PID 네임스페이스의 init, 보통 PID 1).</p>
                         </div>
@@ -302,7 +293,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

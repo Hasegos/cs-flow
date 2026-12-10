@@ -9,43 +9,24 @@
 </head>
 <body>
 
-    <!-- 모서리 장식 -->
-    <span class="error-decoration error-decoration--tl">cs_flow // error</span>
-    <span class="error-decoration error-decoration--br">system.halt()</span>
-
-    <div class="error">
-
-        <!-- 아이콘 -->
-        <div class="error-icon">
-            <div class="error-icon__ring"></div>
-            <div class="error-icon__ring"></div>
-            <div class="error-icon__ring"></div>
-            <div class="error-icon__core">
-                <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-purple)" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="12" y1="8" x2="12" y2="12"/>
-                    <line x1="12" y1="16" x2="12.01" y2="16"/>
-                </svg>
-            </div>
-        </div>
-
-        <!-- 텍스트 -->
-        <p class="error__code">signal lost</p>
-        <h1 class="error__title">앗, 문제가 발생했어요.</h1>
+    <main class="error">
+        <h1 class="error__title">페이지를 열 수 없습니다</h1>
         <p class="error__message" th:text="${message}">
-            요청하신 페이지를 찾을 수 없거나 서버에 오류가 발생했어요.
+            찾을 수 없는 페이지입니다
         </p>
 
-        <!-- 홈으로 버튼 -->
-        <a href="/" class="error__btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"/>
-            </svg>
-            홈으로 돌아가기
-        </a>
-    </div>
+        <form class="error__search" role="search" method="get" th:action="@{/search}">
+            <input type="search" name="q" class="error__search-input" maxlength="50"
+                   placeholder="개념 검색 (예: 캐시, TCP)" aria-label="토픽 검색">
+            <button type="submit" class="error__search-btn">검색</button>
+        </form>
+
+        <a th:href="@{/}" class="error__home">홈으로</a>
+    </main>
+
+    <script th:src="@{/js/common/core.js}"></script>
+    <script th:src="@{/js/common/font.js}"></script>
+    <script th:src="@{/js/common/theme.js}"></script>
 
 </body>
 </html>

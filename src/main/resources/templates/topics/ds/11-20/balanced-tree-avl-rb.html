@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">균형 이진트리 AVL과 레드-블랙</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">균형 이진트리 AVL과 레드-블랙</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">균형 인수</h3>
                             <p class="overview-card__desc">노드의 왼쪽 서브트리 높이에서 오른쪽 서브트리 높이를 뺀 값입니다. AVL 트리는 모든 노드의 균형 인수가 -1, 0, 1 중 하나가 되도록 유지합니다. 이 토픽은 왼쪽 - 오른쪽으로 정의하며, 교재에 따라 부호가 반대일 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">회전</h3>
                             <p class="overview-card__desc">노드 몇 개의 부모-자식 관계를 바꿔 트리 모양을 고치는 O(1) 연산입니다. 회전해도 중위 순회 순서(키의 정렬 순서)는 그대로여서 이진 탐색 트리의 성질이 유지됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">LL · RR · LR · RL</h3>
                             <p class="overview-card__desc">불균형이 생긴 방향입니다. LL과 RR은 단일 회전(오른쪽, 왼쪽) 한 번으로, LR과 RL은 안쪽 자식을 먼저 회전한 뒤 반대쪽으로 한 번 더 도는 이중 회전으로 해결합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">레드-블랙 규칙</h3>
                             <p class="overview-card__desc">모든 노드는 빨강 또는 검정이고, 루트는 검정이며, NIL 리프는 검정이고, 빨강 노드의 자식은 모두 검정이며, 어떤 노드에서 자손 NIL 리프까지 가는 모든 경로의 검정 노드 수가 같습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">삼촌의 색</h3>
                             <p class="overview-card__desc">레드-블랙 삽입에서 부모와 새 노드가 모두 빨강일 때 삼촌(부모의 형제)의 색이 처리 방법을 정합니다. 빨강이면 색만 바꾸고, 검정이면 회전과 색 바꾸기로 해결합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">높이의 상한</h3>
                             <p class="overview-card__desc">노드가 n개일 때 AVL 트리의 높이는 약 1.44 log2(n + 2) 이하이고, 레드-블랙 트리의 높이는 2 log2(n + 1) 이하입니다. 둘 다 O(log n)입니다.</p>
                         </div>
@@ -269,7 +260,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

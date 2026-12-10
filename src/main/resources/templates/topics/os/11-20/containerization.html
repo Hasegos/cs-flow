@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">VM vs 컨테이너</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 15</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">VM vs 컨테이너</h1>
 
                 <div class="topic-tags">
@@ -92,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">가상 머신</h3>
                             <p class="overview-card__desc">하이퍼바이저가 만든 가상 하드웨어 위에서 게스트 운영체제가 통째로 실행되는 방식입니다. 게스트마다 자기 커널을 가지므로 호스트와 다른 종류의 운영체제도 실행할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">하이퍼바이저</h3>
                             <p class="overview-card__desc">하드웨어 자원을 여러 가상 머신에 나누어 주고 서로 격리하는 소프트웨어입니다. VMware ESXi, KVM, Hyper-V, Xen 등이 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">컨테이너</h3>
                             <p class="overview-card__desc">호스트 운영체제의 커널을 공유하면서 프로세스를 격리해 실행하는 방식입니다. 컨테이너 안의 프로세스는 호스트에서 보면 일반 프로세스이며, 격리는 커널의 기능으로 만들어집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">컨테이너 이미지</h3>
                             <p class="overview-card__desc">앱과 실행에 필요한 파일을 묶은 읽기 전용 템플릿입니다. 여러 층(레이어)으로 이뤄져 공통 층을 컨테이너끼리 재사용하고, 이미지로부터 컨테이너를 실행합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">커널 공유의 의미</h3>
                             <p class="overview-card__desc">컨테이너는 게스트 운영체제를 부팅하지 않으므로 시작이 빠르고 메모리와 디스크를 적게 씁니다. 반대로 호스트 커널이 곧 모든 컨테이너의 커널이라 호스트와 다른 종류의 커널은 쓸 수 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">격리의 강도</h3>
                             <p class="overview-card__desc">VM은 게스트 커널과 하이퍼바이저가 경계를 이루고, 컨테이너는 공유하는 커널의 격리 기능이 경계입니다. 커널의 취약점은 컨테이너에서 더 넓은 영향을 줄 수 있어 보안이 중요하면 둘을 함께 쓰기도 합니다.</p>
                         </div>
@@ -271,7 +262,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

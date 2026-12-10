@@ -301,6 +301,6 @@
         render(update(function (r) {
             r.st = 'done';
         }));
-        window.CsFlow.showToast('학습 완료로 표시했어요');
+        window.CsFlow.showToast('학습 완료로 표시했습니다');
     });
 })();

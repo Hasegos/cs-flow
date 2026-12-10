@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">비순차 실행</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 13</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">비순차 실행</h1>
 
                 <div class="topic-tags">
@@ -99,32 +96,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">명령어 수준 병렬성(ILP)</h3>
                             <p class="overview-card__desc">서로 결과를 주고받지 않는 명령어는 동시에 실행하거나 순서를 바꿔 실행해도 결과가 같습니다. 프로그램 안에 이런 독립 명령어가 얼마나 있는지가 비순차 실행으로 얻을 수 있는 성능의 상한입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">진짜 의존성(RAW)</h3>
                             <p class="overview-card__desc">앞 명령어가 쓴 레지스터를 뒤 명령어가 읽는 관계(Read After Write)입니다. 값이 만들어지기 전에는 계산할 수 없으므로 비순차 실행으로도 없앨 수 없고, 값이 나올 때까지 기다려야 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">가짜 의존성과 레지스터 리네이밍</h3>
                             <p class="overview-card__desc">WAR(Write After Read)과 WAW(Write After Write)는 값을 주고받아서가 아니라 같은 레지스터 이름을 다시 써서 생기는 충돌입니다. CPU는 프로그램의 레지스터 이름을 내부의 더 많은 물리 레지스터에 매번 새로 연결해(리네이밍) 이 충돌을 없앱니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">예약 스테이션(발행 대기열)</h3>
                             <p class="overview-card__desc">해독된 명령어는 실행 유닛 앞의 대기열에서 피연산자를 기다립니다. 필요한 값이 모두 준비되면 원래 순서와 상관없이 비어 있는 실행 유닛으로 발행(issue)됩니다. 교재에 따라 이 단계를 dispatch라 부르고, 대기열에 넣는 단계를 issue라 부르기도 합니다(Hennessy &amp; Patterson의 토마술로 설명).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">리오더 버퍼(ROB)</h3>
                             <p class="overview-card__desc">명령어가 들어온 순서대로 한 칸씩 자리를 잡는 원형 버퍼입니다. 실행이 먼저 끝난 명령어도 결과를 여기에 보관한 채, 앞선 명령어가 모두 끝나기를 기다립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">순서대로 확정과 정밀 예외</h3>
                             <p class="overview-card__desc">ROB 맨 앞(head)의 명령어가 완료돼야 그 결과를 레지스터와 메모리에 반영(commit, retire)합니다. 그래서 예외가 나면 그 지점 이전 명령어의 결과만 반영된 깔끔한 상태로 멈출 수 있습니다(정밀 예외).</p>
                         </div>
@@ -300,7 +291,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

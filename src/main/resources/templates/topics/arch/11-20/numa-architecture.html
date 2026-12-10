@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">NUMA 아키텍처</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 16</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">NUMA 아키텍처</h1>
 
                 <div class="topic-tags">
@@ -94,32 +91,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">UMA와 NUMA</h3>
                             <p class="overview-card__desc">UMA는 모든 프로세서가 메모리를 같은 지연으로 접근하는 구조이고, NUMA는 메모리를 노드별로 나눠 붙여 접근 지연이 위치에 따라 달라지는 구조입니다. 교재는 메모리를 프로세서 쪽에 물리적으로 나눠 둔 분산 공유 메모리(DSM) 구조를 NUMA라고도 부른다고 설명합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">노드</h3>
                             <p class="overview-card__desc">CPU(코어들)와 그에 직접 연결된 로컬 메모리를 묶은 단위입니다. 리눅스에서 노드 목록은 numactl --hardware 같은 명령으로 확인합니다. 노드 수가 반드시 소켓 수와 같지는 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">로컬 접근과 원격 접근</h3>
                             <p class="overview-card__desc">자기 노드의 메모리를 읽는 것이 로컬 접근이고, 다른 노드의 메모리를 읽는 것이 원격 접근입니다. 원격 접근은 인터커넥트를 지나 상대 노드의 메모리까지 요청이 전달되므로 로컬보다 지연이 큽니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">노드 간 거리</h3>
                             <p class="overview-card__desc">노드 사이의 상대적인 접근 비용을 거리(distance) 값으로 표시합니다. numactl --hardware 출력에서 자기 자신까지의 거리는 10이고 다른 노드는 그보다 큰 값입니다. 거리는 상대값이지 측정한 지연이 아닙니다. 이 시각화는 로컬 10, 원격 21이라는 예시 값을 거리 그대로 비용으로 가정합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">메모리 배치 정책</h3>
                             <p class="overview-card__desc">리눅스의 기본 정책은 메모리를 요청한 CPU가 속한 노드에서 할당하는 것(로컬 할당)이고, 익명 메모리는 페이지를 처음 접근(page fault)하는 시점에 실제로 할당됩니다. 정책을 바꿔 특정 노드에만 할당하거나(bind) 페이지 단위로 여러 노드에 돌아가며 할당(interleave)할 수 있고, numactl로 지정합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">자동 NUMA 밸런싱</h3>
                             <p class="overview-card__desc">리눅스 커널에는 접근 패턴을 보고 페이지나 스레드를 옮겨 로컬 접근을 늘리려는 자동 NUMA 밸런싱 기능이 있고 kernel.numa_balancing 설정으로 켜고 끕니다.</p>
                         </div>
@@ -286,7 +277,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

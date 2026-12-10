@@ -27,6 +27,15 @@
         var draw = env.cam.draw;
 
         /**
+         * 끝 단계 다음에 처음부터 다시 재생하는 무대인지 본다.
+         *
+         * @returns data-viz-loop 안에 있으면 true
+         */
+        function loops() {
+            return !!stageEl.closest('[data-viz-loop]');
+        }
+
+        /**
          * from 단계에서 to 단계로 장면을 움직인다.
          *
          * @param from 직전 단계 번호
@@ -148,10 +157,9 @@
             q('[data-title]').textContent = s.title || s.name;
             barN.textContent = (i + 1) + ' / ' + steps.length;
             var last = i >= steps.length - 1;
-            padPlay.disabled = last;
+            padPlay.disabled = last && !loops();
             padNext.disabled = last;
             padBack.disabled = i <= 0;
-            q('[data-play]').disabled = last;
             var bodyEl = q('[data-body]');
             bodyEl.textContent = '';
             rich(bodyEl, s.body);
@@ -196,9 +204,6 @@
             }
             q('[data-fill]').style.width = (i / (steps.length - 1) * 94) + '%';
             q('[data-count]').textContent = steps.length + '단계 중 ' + (i + 1) + '단계';
-            q('[data-next]').textContent = i >= steps.length - 1
-                ? '처음으로 ↺' : '다음: ' + steps[i + 1].name + ' →';
-
             animate(prev, i);
         }
 
@@ -208,16 +213,13 @@
         function stop() {
             st.playing = false;
             clearTimeout(st.timer);
-            var b = q('[data-play]');
-            b.classList.remove('is-on');
-            b.textContent = '▶ 재생';
             padPlay.textContent = '▶';
             padPlay.setAttribute('aria-label', '재생');
             padPlay.classList.remove('is-on');
         }
 
         /**
-         * 재생을 켜거나 끈다. 켜 두면 단계를 일정 간격으로 넘기고 끝 단계에서 멈춘다.
+         * 재생을 켜거나 끈다. 끝 단계에서 멈추고, 반복 무대는 처음부터 다시 넘긴다.
          */
         function play() {
             if (st.playing) {
@@ -225,29 +227,26 @@
                 return;
             }
             st.playing = true;
-            var b = q('[data-play]');
-            b.classList.add('is-on');
-            b.textContent = '❚❚ 멈춤';
             padPlay.textContent = '❚❚';
             padPlay.setAttribute('aria-label', '멈춤');
             padPlay.classList.add('is-on');
 
             /**
-             * 다음 단계로 한 걸음 가고 다음 걸음을 예약한다. 끝 단계에서 재생을 멈춘다.
+             * 다음 단계로 한 걸음 가고 다음 걸음을 예약한다. 반복 무대가 아니면 끝에서 멈춘다.
              */
             function tick() {
                 if (!st.playing) return;
-                if (st.now >= steps.length - 1) {
+                var end = st.now >= steps.length - 1;
+                if (end && !loops()) {
                     stop();
                     return;
                 }
-                goto(st.now + 1);
+                goto(end ? 0 : st.now + 1);
                 st.timer = setTimeout(tick, cfg.pace || 2100);
             }
             st.timer = setTimeout(tick, 400);
         }
 
-        q('[data-play]').addEventListener('click', play);
         padPlay.addEventListener('click', play);
         padReset.addEventListener('click', function () {
             stop();
@@ -261,26 +260,14 @@
             stop();
             if (st.now < steps.length - 1) goto(st.now + 1);
         });
-        q('[data-reset]').addEventListener('click', function () {
-            stop();
-            goto(0);
-        });
-        q('[data-prev]').addEventListener('click', function () {
-            stop();
-            if (st.now > 0) goto(st.now - 1);
-        });
-        q('[data-next]').addEventListener('click', function () {
-            stop();
-            goto(st.now >= steps.length - 1 ? 0 : st.now + 1);
-        });
 
         /**
-         * 키보드 입력을 받는다. 무대가 화면에 보일 때만 듣는다. ← → 단계, Space 재생, R 처음.
+         * 키보드 입력을 받는다. 무대가 보이고 data-viz-nokeys 밖일 때만 듣는다. ← → 단계, Space 재생, R 처음.
          *
          * @param e keydown 이벤트
          */
         function onKey(e) {
-            if (!stageEl.offsetParent) return;
+            if (!stageEl.offsetParent || stageEl.closest('[data-viz-nokeys]')) return;
             if (e.target.matches('input, textarea, select')) return;
             if (e.key === 'ArrowRight') {
                 stop();
@@ -299,7 +286,7 @@
         document.addEventListener('keydown', onKey);
 
         document.addEventListener('visibilitychange', function () {
-            if (document.hidden) stop();
+            if (document.hidden && !loops()) stop();
         });
         window.addEventListener('csflow-viz-pause', stop);
 

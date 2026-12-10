@@ -9,37 +9,6 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.topic-hero__bg-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--color-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
-  background-size: 60px 60px;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.topic-hero__bg-grid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 80% 100% at 50% 100%, transparent 30%, var(--color-bg) 100%);
-}
-
-.topic-hero__glow {
-  position: absolute;
-  top: -100px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 500px;
-  height: 260px;
-  background: radial-gradient(ellipse at center, var(--subject-accent, var(--color-purple)) 0%, transparent 70%);
-  opacity: 0.07;
-  pointer-events: none;
-  filter: blur(40px);
-}
-
 .topic-hero__inner {
   position: relative;
   z-index: 1;
@@ -89,8 +58,6 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--subject-accent, var(--color-purple));
   margin-bottom: 0.6rem;
   opacity: 0.9;
@@ -112,7 +79,6 @@
 .topic-tags__item {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -248,6 +214,13 @@
   margin-left: 0.6rem;
 }
 
+@media (max-width: 640px) {
+  .topic-share {
+    margin-top: 0.5rem;
+    margin-left: 0;
+  }
+}
+
 .topic-share__btn {
   display: inline-flex;
   align-items: center;
@@ -301,8 +274,6 @@
   padding: 1rem 1.5rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   background: none;
   border: none;
@@ -398,7 +369,7 @@
 .overview__lead {
   font-size: 1.1rem;
   color: var(--color-text-sub);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.9;
   margin-bottom: 2.5rem;
   border-left: 3px solid var(--subject-accent, var(--color-purple));
@@ -427,8 +398,6 @@
 .overview-card__label {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
   color: var(--subject-accent, var(--color-purple));
   margin-bottom: 0.6rem;
 }
@@ -442,8 +411,8 @@
 
 .overview-card__desc {
   font-size: 0.95rem;
-  color: var(--color-text-muted);
-  font-weight: 300;
+  color: var(--color-text-sub);
+  font-weight: 400;
   line-height: 1.7;
 }
 
@@ -524,8 +493,6 @@
 .quiz-question__label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
   color: var(--subject-accent, var(--color-purple));
   margin-bottom: 0.6rem;
 }
@@ -583,7 +550,7 @@
   display: none;
   font-size: 0.9rem;
   color: var(--color-text-sub);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius-sm);
@@ -634,8 +601,6 @@
 .related__label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
   color: var(--color-teal);
   margin-bottom: 1.25rem;
 }
@@ -665,8 +630,6 @@
 .related-card__subject {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
   margin-bottom: 0.3rem;
 }
@@ -694,7 +657,7 @@
 /* === .topic-errors — 큰 그림 탭의 "이 개념에서 만나는 에러" === */
 .topic-errors__lead {
   font-size: 0.9rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.8;
   color: var(--color-text-sub);
   margin: 0 0 1.25rem;
@@ -731,7 +694,7 @@
 }
 
 .topic-errors__message {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.78rem;
   line-height: 1.5;
   color: var(--color-text-muted);
@@ -750,7 +713,6 @@
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
   color: var(--color-teal);
 }
 
@@ -805,7 +767,6 @@
   .topic-tabs__btn {
     flex: 1 1 auto;
     padding: 0.9rem 0.6rem;
-    letter-spacing: 0.04em;
     white-space: nowrap;
   }
 
@@ -851,8 +812,6 @@
 .topic-next-nav__label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 

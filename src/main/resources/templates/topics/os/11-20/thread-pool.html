@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">스레드 풀</span>
                 </nav>
 
-                <span class="topic-hero__slug">os · 11</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">스레드 풀</h1>
 
                 <div class="topic-tags">
@@ -92,32 +89,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스레드 재사용</h3>
                             <p class="overview-card__desc">풀의 스레드는 일을 마치면 사라지지 않고 큐에서 다음 일감을 꺼내 이어서 실행합니다. 스레드 생성과 소멸이 일감마다 일어나지 않고, 풀이 필요한 만큼만 스레드를 만들어 재사용합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">작업 큐</h3>
                             <p class="overview-card__desc">모든 스레드가 일하는 동안 들어온 작업이 순서를 기다리는 곳입니다. 스레드가 비면 보통 먼저 들어온 작업부터 꺼내 실행하므로, 큐가 가득 차기 전까지는 요청이 몰려도 코어 수를 넘어 스레드가 늘지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">풀 크기</h3>
                             <p class="overview-card__desc">동시에 일하는 스레드의 상한입니다. 계산이 많은 작업은 코어 수 안팎이면 코어가 차고, 입출력을 기다리는 시간이 긴 작업은 대기 시간 동안 다른 스레드가 일하도록 더 크게 잡습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">CPU 바운드와 I/O 바운드</h3>
                             <p class="overview-card__desc">작업 시간 대부분을 계산에 쓰면 CPU 바운드, 디스크나 네트워크를 기다리는 데 쓰면 I/O 바운드입니다. 두 유형은 알맞은 풀 크기가 다릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">거부 정책</h3>
                             <p class="overview-card__desc">큐가 가득 차고 스레드도 상한에 닿으면 새 작업을 받을 수 없습니다. 이때 예외를 던지거나, 호출한 스레드가 직접 실행하거나, 작업을 버리는 정책 가운데 하나를 고릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">큐의 길이</h3>
                             <p class="overview-card__desc">큐에 길이 제한이 없으면 일감이 끝없이 쌓여 메모리를 다 쓸 수 있습니다. 길이를 제한하면 과부하를 일찍 드러내고 거부 정책으로 이어집니다.</p>
                         </div>
@@ -267,7 +258,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

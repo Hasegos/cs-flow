@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">DNS</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">DNS</h1>
 
                 <div class="topic-tags">
@@ -87,32 +84,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">재귀 질의 흐름</h3>
                             <p class="overview-card__desc">브라우저가 example.com을 입력하면 로컬 DNS 리졸버에 질의합니다. 캐시에 없으면 루트 DNS → .com TLD DNS → example.com 권한 DNS 순서로 재귀 질의합니다. 최종적으로 IP 주소를 받아 브라우저에 반환하고, 결과를 TTL 동안 캐시합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DNS 계층 구조</h3>
                             <p class="overview-card__desc">DNS는 역트리 구조입니다. 루트(.)가 최상위이고, .com·.org·.kr 같은 TLD(Top Level Domain), 그 아래 example.com 같은 2차 도메인, www·mail 같은 서브도메인 순서입니다. 각 계층의 네임서버가 자신의 영역(Zone)에 대한 정보를 관리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DNS 레코드 종류</h3>
                             <p class="overview-card__desc">A: 도메인 → IPv4 주소. AAAA: 도메인 → IPv6 주소. CNAME: 도메인 → 다른 도메인(별칭). MX: 메일 서버 지정. NS: 네임서버 지정. TXT: 임의 텍스트(SPF·DKIM 등). PTR: IP → 도메인(역방향 조회). SOA: 존의 권한 시작 정보.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">TTL과 캐싱</h3>
                             <p class="overview-card__desc">TTL(Time To Live)은 DNS 레코드의 캐시 유효 시간(초)입니다. TTL=300이면 5분간 캐시에 저장됩니다. 짧은 TTL은 빠른 변경 반영을 가능하게 하지만 DNS 서버 부하를 증가시킵니다. 브라우저·OS·로컬 DNS 리졸버 등 여러 단계에서 캐싱이 발생합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">재귀 vs 반복 질의</h3>
                             <p class="overview-card__desc">재귀 질의(Recursive): 클라이언트가 로컬 리졸버에 요청하면, 리졸버가 최종 답을 찾아 반환합니다. 클라이언트는 한 번만 요청합니다. 반복 질의(Iterative): 각 DNS 서버가 다음에 물어볼 서버 주소를 알려주고, 클라이언트가 직접 순서대로 질의합니다. 실제로는 두 방식이 혼합됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DNS 보안 (DNSSEC)</h3>
                             <p class="overview-card__desc">기본 DNS는 UDP 53번 포트를 사용하며 암호화가 없어 스푸핑·캐시 포이즈닝에 취약합니다. DNSSEC은 디지털 서명으로 응답의 출처와 무결성을 검증합니다(내용을 암호화하지는 않습니다). DoH(DNS over HTTPS)와 DoT(DNS over TLS)는 DNS 질의 자체를 암호화해 프라이버시를 보호합니다(암호화되는 구간은 클라이언트와 리졸버 사이입니다).</p>
                         </div>
@@ -275,7 +266,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

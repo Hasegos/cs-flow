@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">로드 밸런서</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 08</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">로드 밸런서</h1>
 
                 <div class="topic-tags">
@@ -87,32 +84,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Round Robin</h3>
                             <p class="overview-card__desc">요청을 서버 목록에 순서대로 순환 배분합니다. 구현이 단순하고 서버 성능이 동일할 때 효과적입니다. Weighted Round Robin은 서버 성능에 따라 가중치를 부여해 더 많은 요청을 보냅니다. 세션 유지가 필요 없는 무상태 서비스에 적합합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Least Connection</h3>
                             <p class="overview-card__desc">현재 활성 연결이 가장 적은 서버로 요청을 보냅니다. 요청 처리 시간이 다양할 때 효과적입니다. 긴 작업을 처리 중인 서버에 추가 부하가 쌓이는 것을 방지합니다. Weighted Least Connection은 서버 성능도 고려합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">IP Hash</h3>
                             <p class="overview-card__desc">클라이언트 IP를 해시해 항상 같은 서버로 연결합니다. 세션 상태를 서버에 저장하는 경우 유용합니다. 같은 사용자가 항상 같은 서버에 접속해 세션 유지가 가능합니다. 단, 특정 IP에 트래픽이 집중되면 불균형이 발생할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">L4 vs L7 로드 밸런서</h3>
                             <p class="overview-card__desc">L4(전송 계층): TCP/UDP 포트와 IP 기반으로 분산합니다. 빠르고 단순하며 패킷 내용을 보지 않습니다. L7(응용 계층): HTTP 헤더, URL, 쿠키 등을 분석해 분산합니다. /api는 API 서버, /static은 파일 서버로 라우팅하는 콘텐츠 기반 분산이 가능합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">헬스 체크</h3>
                             <p class="overview-card__desc">로드 밸런서는 주기적으로 서버 상태를 확인합니다. HTTP 헬스 체크는 /health 엔드포인트에 GET 요청을 보내 200 응답을 확인합니다. 서버가 응답하지 않으면 자동으로 풀에서 제외하고, 복구되면 자동으로 복귀합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">세션 퍼시스턴스</h3>
                             <p class="overview-card__desc">Sticky Session이라고도 합니다. 같은 클라이언트의 요청을 항상 같은 서버로 보냅니다. 로드 밸런서가 발급하는 쿠키나 애플리케이션 쿠키(JSESSIONID 등), IP Hash 방식을 사용합니다. 단, 해당 서버 장애 시 세션이 손실되므로 Redis 같은 외부 세션 저장소 사용을 권장합니다.</p>
                         </div>
@@ -279,7 +270,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

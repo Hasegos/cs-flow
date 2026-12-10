@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">VPN 터널링</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 15</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">VPN 터널링</h1>
 
                 <div class="topic-tags">
@@ -91,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">VPN</h3>
                             <p class="overview-card__desc">공용 인터넷 위에 암호화된 터널을 만들어 사설망처럼 쓰게 하는 기술입니다. 원격 근무자가 회사 내부 자원에 안전하게 접속하거나, 떨어진 지사끼리 네트워크를 잇는 데 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">터널링과 캡슐화</h3>
                             <p class="overview-card__desc">원래의 패킷을 다른 프로토콜의 패킷 안에 넣어 전달하는 방식입니다. 안쪽 패킷은 목적지에 도착해서야 꺼내지므로, 중간 장비는 바깥 패킷의 주소만 보고 전달합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">암호화와 인증</h3>
                             <p class="overview-card__desc">터널 안의 데이터를 암호화해 도청을 막고, 상대가 맞는지 인증과 무결성 검사로 확인해 위조와 변조를 막습니다. 터널의 두 끝은 키를 미리 정하거나 키 교환으로 공유합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">VPN 게이트웨이</h3>
                             <p class="overview-card__desc">회사나 지사의 네트워크 쪽에서 터널의 한쪽 끝을 맡는 장비입니다. 들어온 암호화 패킷을 복호화해 내부망에 넘기고, 나가는 패킷은 암호화해 터널로 내보냅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">원격 접속과 사이트 간</h3>
                             <p class="overview-card__desc">개별 기기가 게이트웨이와 터널을 만드는 것이 원격 접속 VPN이고, 두 네트워크의 게이트웨이끼리 터널을 만드는 것이 사이트 간 VPN입니다. 사이트 간에서는 안쪽 기기들이 VPN을 의식하지 않고 통신합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">IPsec · WireGuard · OpenVPN</h3>
                             <p class="overview-card__desc">대표적인 VPN 프로토콜입니다. IPsec은 IP 계층에서 패킷을 보호하고, WireGuard는 UDP 위에서 동작하는 간결한 방식이며, OpenVPN은 TLS를 이용합니다.</p>
                         </div>
@@ -266,7 +257,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">그래프 색칠 문제</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 20</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">그래프 색칠 문제</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">정점 색칠 조건</h3>
                             <p class="overview-card__desc">간선으로 이어진 두 정점은 같은 색을 가질 수 없습니다. 이어지지 않은 정점끼리는 같은 색을 써도 됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">색칠 수 χ(G)</h3>
                             <p class="overview-card__desc">조건을 지키며 칠하는 데 필요한 최소 색의 개수입니다. 서로 모두 이웃한 정점 k개(클리크)가 있으면 색칠 수는 적어도 k입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">그리디 색칠</h3>
                             <p class="overview-card__desc">정해진 순서로 정점을 보며, 이미 칠해진 이웃이 쓰지 않는 가장 작은 번호의 색을 칠합니다. 빠르지만 최소 색을 보장하지는 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">정점 순서의 영향</h3>
                             <p class="overview-card__desc">같은 그래프도 칠하는 순서에 따라 쓰는 색의 수가 달라집니다. 이웃이 많은 정점부터 칠하면 대체로 색이 적게 듭니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">백트래킹</h3>
                             <p class="overview-card__desc">m가지 색으로 칠할 수 있는지 정점마다 색을 시도하고, 막히면 직전 선택으로 되돌아가 다른 색을 고릅니다. 답이 있으면 반드시 찾지만 최악에는 느립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">최대 차수 + 1</h3>
                             <p class="overview-card__desc">정점의 이웃이 d개이면 이웃이 막는 색은 많아야 d개라 색 d + 1개 중 하나는 남습니다. 그래서 그리디는 어떤 순서로도 최대 차수 + 1개 이하의 색을 씁니다.</p>
                         </div>
@@ -300,7 +291,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

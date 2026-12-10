@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">DDS QoS(신뢰성·내구성)</span>
                 </nav>
 
-                <span class="topic-hero__slug">robot · 03</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">DDS QoS(신뢰성·내구성)</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">QoS 프로파일</h3>
                             <p class="overview-card__desc">이력(history), 신뢰성(reliability), 내구성(durability), 마감 시간(deadline), 수명(lifespan), 생존성(liveliness) 같은 정책을 묶은 설정입니다. 발행자와 구독자가 각자 가집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">신뢰성(reliability)</h3>
                             <p class="overview-card__desc">RELIABLE은 유실되면 다시 보내 전달을 보장하려 하고, BEST_EFFORT는 재전송 없이 보내서 네트워크가 나쁘면 유실될 수 있습니다. 재전송을 기다리지 않아 BEST_EFFORT는 지연이 적은 편입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">내구성(durability)</h3>
                             <p class="overview-card__desc">VOLATILE은 구독자가 연결된 이후의 메시지만 전달합니다. TRANSIENT_LOCAL은 발행자가 최근 메시지를 보관했다가 늦게 연결한 구독자에게도 전달합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">이력과 깊이(history, depth)</h3>
                             <p class="overview-card__desc">KEEP_LAST는 최근 depth개의 메시지만 보관하고, KEEP_ALL은 자원이 허용하는 한 모두 보관합니다. 큐가 가득 차면 KEEP_LAST는 오래된 메시지를 버립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">제공과 요청의 호환</h3>
                             <p class="overview-card__desc">발행자는 제공(offered)하고 구독자는 요청(requested)합니다. 요청이 제공보다 더 강한 약속이면 호환되지 않아 연결되지 않습니다. 반대로 제공이 더 강하면 연결됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">미리 만들어진 프로파일</h3>
                             <p class="overview-card__desc">기본(default), 센서 데이터(sensor data), 서비스, 파라미터 등 용도별 프로파일이 있습니다. 센서 데이터 프로파일은 BEST_EFFORT와 작은 depth로 최신 값을 빨리 받는 데 맞춥니다.</p>
                         </div>
@@ -264,7 +255,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

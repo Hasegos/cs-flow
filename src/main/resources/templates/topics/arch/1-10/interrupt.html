@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">인터럽트</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 08</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">인터럽트</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">하드웨어 인터럽트</h3>
                             <p class="overview-card__desc">키보드 입력, 마우스 클릭, 네트워크 패킷 수신 등 외부 하드웨어 장치가 CPU에 보내는 신호입니다. 비동기적으로 발생하며 CPU는 현재 명령어를 끝낸 뒤 처리합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">소프트웨어 인터럽트 (트랩)</h3>
                             <p class="overview-card__desc">프로그램이 의도적으로 발생시키는 인터럽트입니다. 시스템 콜(System Call)이 대표적이며, 사용자 모드에서 커널 기능을 요청할 때 사용됩니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">예외 (Exception)</h3>
                             <p class="overview-card__desc">0으로 나누기, 페이지 폴트, 잘못된 메모리 접근 등 CPU 내부에서 발생하는 오류 상황입니다. 동기적으로 발생하며 즉시 처리가 필요합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인터럽트 서비스 루틴 (ISR)</h3>
                             <p class="overview-card__desc">인터럽트 발생 시 실행되는 처리 함수입니다. x86 실제 모드에서는 IVT(Interrupt Vector Table), 보호 모드(현대 OS)에서는 IDT(Interrupt Descriptor Table)에 각 인터럽트 번호별 ISR 주소가 등록되어 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인터럽트 디스크립터 테이블 (IDT / IVT)</h3>
                             <p class="overview-card__desc">인터럽트 번호와 ISR 주소를 매핑한 테이블입니다. x86 실제 모드에서는 IVT를, 보호 모드(현대 OS)에서는 IDT를 사용합니다. CPU는 인터럽트 발생 시 이 테이블을 참조해 해당 ISR로 점프합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">인터럽트 우선순위</h3>
                             <p class="overview-card__desc">여러 인터럽트가 동시에 발생하면 우선순위가 높은 것을 먼저 처리합니다. 중첩을 허용하는 구성에서는 우선순위가 낮은 ISR 실행 중 높은 우선순위 인터럽트가 오면 중단하고 처리합니다.</p>
                         </div>
@@ -283,7 +274,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">gRPC 통신</span>
                 </nav>
 
-                <span class="topic-hero__slug">network · 19</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">gRPC 통신</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">RPC</h3>
                             <p class="overview-card__desc">다른 서버의 함수를 로컬 함수처럼 호출하는 방식입니다. 네트워크 통신, 직렬화, 오류 처리를 프레임워크가 감춰 주어 개발자는 함수 호출처럼 코드를 씁니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">Protocol Buffers</h3>
                             <p class="overview-card__desc">.proto 파일에 스키마를 정의하고 이진 형식으로 직렬화하는 데이터 포맷입니다. 필드 이름 대신 필드 번호를 전송해 JSON보다 크기가 작고 처리도 빠릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">HTTP/2 위의 전송</h3>
                             <p class="overview-card__desc">gRPC 호출은 HTTP/2 스트림 하나에 대응합니다. 연결 하나에서 여러 호출이 동시에 진행되는 멀티플렉싱과 헤더 압축의 이점을 그대로 얻습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">네 가지 호출 방식</h3>
                             <p class="overview-card__desc">단항(요청 1, 응답 1), 서버 스트리밍(응답 여러 개), 클라이언트 스트리밍(요청 여러 개), 양방향 스트리밍(양쪽이 여러 개)이 있고 .proto의 stream 키워드로 정합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">스텁과 코드 생성</h3>
                             <p class="overview-card__desc">protoc 컴파일러가 .proto에서 클라이언트 스텁과 서버 뼈대 코드를 만듭니다. 언어가 달라도 같은 .proto를 쓰면 서로 호출할 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">상태 코드와 데드라인</h3>
                             <p class="overview-card__desc">gRPC는 HTTP 상태 코드와 별개로 자체 상태 코드(OK, NOT_FOUND, DEADLINE_EXCEEDED 등)를 쓰고, 호출마다 제한 시간(데드라인)을 정해 오래 걸리는 호출을 끊을 수 있습니다.</p>
                         </div>
@@ -268,7 +259,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

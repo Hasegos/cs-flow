@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="subject-hero">
-            <div class="subject-hero__bg-grid"></div>
-            <div class="subject-hero__glow"></div>
 
             <div class="subject-hero__inner">
                 <div class="subject-hero__breadcrumb">
@@ -31,7 +29,6 @@
                 </div>
 
                 <div class="subject-hero__meta">
-                    <span class="subject-hero__slug">search</span>
                 </div>
                 <h1 class="subject-hero__title">CS 지식 검색</h1>
                 <p class="subject-hero__count">
@@ -78,7 +75,7 @@
                             </div>
                             <div class="topic-card__stats">
                                 <span class="topic-card__stat" th:text="'조회 ' + ${topic.viewCount}">조회 0</span>
-                                <span class="topic-card__stat" th:text="'추천 ' + ${topic.likeCount}">추천 0</span>
+                                <span class="topic-card__stat" th:if="${topic.likeCount > 0}" th:text="'추천 ' + ${topic.likeCount}">추천 1</span>
                             </div>
                         </div>
 
@@ -151,14 +148,14 @@
                             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                         </svg>
                     </div>
-                    <p class="topic-empty__text">검색 결과가 없어요.</p>
+                    <p class="topic-empty__text">검색 결과가 없습니다.</p>
                     <p class="topic-empty__sub">다른 검색어로 찾아보거나 과목별로 둘러보세요.</p>
                     <a th:href="@{/}" class="btn btn--ghost">홈으로 돌아가기</a>
                 </div>
 
                 <!-- 검색 전 -->
                 <p class="topic-filter__summary" th:if="${q == null}">
-                    제목이나 태그로 전체 과목의 토픽을 찾을 수 있어요.
+                    제목이나 태그로 전체 과목의 토픽을 찾을 수 있습니다.
                 </p>
                 </div>
             </div>

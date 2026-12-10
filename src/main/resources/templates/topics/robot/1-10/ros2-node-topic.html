@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">ROS2 노드와 토픽(발행·구독)</span>
                 </nav>
 
-                <span class="topic-hero__slug">robot · 01</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">ROS2 노드와 토픽(발행·구독)</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">노드(node)</h3>
                             <p class="overview-card__desc">하나의 논리적인 일을 맡은 계산 단위입니다. 라이다 드라이버, 지도 작성, 모터 제어처럼 역할별로 노드를 나누고, 노드끼리 토픽 · 서비스 · 액션으로 통신합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">토픽(topic)</h3>
                             <p class="overview-card__desc">이름이 붙은 데이터 통로입니다. 발행자가 메시지를 내보내고 구독자가 받는 단방향 통신이며, 센서 값처럼 계속 흘러가는 데이터에 맞습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">메시지(message)</h3>
                             <p class="overview-card__desc">토픽으로 오가는 데이터의 형식입니다. sensor_msgs/msg/LaserScan처럼 .msg 파일로 필드를 정의하고, 토픽마다 하나의 메시지 타입을 가집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">발행자와 구독자</h3>
                             <p class="overview-card__desc">publisher는 토픽에 메시지를 보내고 subscription은 콜백 함수로 받습니다. 한 노드가 여러 토픽의 발행자와 구독자를 동시에 가질 수 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">DDS와 디스커버리</h3>
                             <p class="overview-card__desc">ROS 2는 데이터 전달에 DDS 표준 기반의 미들웨어를 씁니다. 같은 토픽 이름과 타입을 가진 발행자와 구독자를 디스커버리로 자동으로 찾아 연결합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">큐 크기(depth)</h3>
                             <p class="overview-card__desc">발행자와 구독자가 메시지를 임시로 쌓아 두는 크기입니다. 구독자가 처리하는 속도보다 메시지가 빨리 오면 큐가 차고, 가득 차면 오래된 메시지부터 버려집니다.</p>
                         </div>
@@ -272,7 +263,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

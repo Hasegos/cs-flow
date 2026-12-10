@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">엔디언(빅/리틀)</span>
                 </nav>
 
-                <span class="topic-hero__slug">arch · 20</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">엔디언(빅/리틀)</h1>
 
                 <div class="topic-tags">
@@ -91,32 +88,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">빅 엔디언</h3>
                             <p class="overview-card__desc">가장 큰 자릿수 바이트를 가장 낮은 주소에 저장합니다. 0x12345678은 낮은 주소부터 12 34 56 78로 놓여 값을 쓴 모양 그대로 읽힙니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">리틀 엔디언</h3>
                             <p class="overview-card__desc">가장 작은 자릿수 바이트를 가장 낮은 주소에 저장합니다. 0x12345678은 낮은 주소부터 78 56 34 12로 놓입니다. x86과 x86-64가 이 방식입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">바이트 단위 순서</h3>
                             <p class="overview-card__desc">엔디언은 바이트를 놓는 순서이고 바이트 안의 비트 순서가 아닙니다. 바이트 하나(8비트)짜리 값에는 순서가 없어 엔디언의 영향을 받지 않습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">네트워크 바이트 순서</h3>
                             <p class="overview-card__desc">네트워크 프로토콜이 여러 바이트 필드를 보낼 때 쓰는 표준 순서로, 빅 엔디언입니다. 호스트가 리틀 엔디언이면 보내기 전에 변환하고 받은 뒤 되돌립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">htons·htonl 계열</h3>
                             <p class="overview-card__desc">host to network short/long의 약자로, 16비트와 32비트 값을 호스트 순서에서 네트워크 순서로 바꾸는 함수입니다. 반대 방향은 ntohs, ntohl입니다. 호스트 순서가 이미 빅 엔디언이면 값이 그대로입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">바이트로 접근할 때 드러남</h3>
                             <p class="overview-card__desc">정수를 정수로만 읽고 쓰면 엔디언이 보이지 않습니다. 정수가 놓인 메모리를 1바이트씩 읽거나, 바이트 배열을 정수로 해석하거나, 바이트를 그대로 파일·소켓에 쓸 때 드러납니다.</p>
                         </div>
@@ -271,7 +262,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

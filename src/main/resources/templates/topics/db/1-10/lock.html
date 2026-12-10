@@ -13,8 +13,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -32,7 +30,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">락 / 동시성</span>
                 </nav>
 
-                <span class="topic-hero__slug">db · 05</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">락 / 동시성</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">공유락 (Shared Lock, S)</h3>
                             <p class="overview-card__desc">읽기용 락입니다. 여러 트랜잭션이 같은 데이터에 동시에 걸 수 있습니다 — 읽기끼리는 서로 방해가 안 됩니다. MVCC를 쓰는 DB(PostgreSQL, Oracle, MySQL InnoDB)의 일반 SELECT는 기본 격리 수준에서 행 읽기 락을 걸지 않습니다. 락 기반으로 읽는 DB는 다르고, InnoDB SERIALIZABLE 같은 예외도 있습니다(아래 오해 참고).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">배타락 (Exclusive Lock, X)</h3>
                             <p class="overview-card__desc">쓰기(INSERT/UPDATE/DELETE)용 락입니다. 한 번에 하나의 트랜잭션만 가질 수 있고, 같은 데이터에 대한 다른 S·X 락과 호환되지 않습니다(MVCC의 일반 SELECT는 행 락을 요청하지 않아 행 쓰기에 막히지 않습니다).</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">락 대기 (Lock Wait)</h3>
                             <p class="overview-card__desc">이미 다른 트랜잭션이 배타락을 쥐고 있으면, 후발 트랜잭션은 그 락이 풀릴 때까지 멈춰서 기다립니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">데드락 (Deadlock)</h3>
                             <p class="overview-card__desc">트랜잭션 A가 B의 락을, B가 A의 락을 동시에 기다리는 순환 대기 상태입니다. 아무도 스스로 풀려날 수 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">데드락 감지와 희생자(Victim)</h3>
                             <p class="overview-card__desc">많은 DB는 대기-그래프(wait-for graph)에서 순환을 찾아내면, 그중 한 트랜잭션(또는 문장)을 롤백시켜 순환을 끊습니다. 방식과 롤백 범위는 DB마다 다릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">데드락을 줄이는 방법</h3>
                             <p class="overview-card__desc">여러 테이블/행을 잠글 때 항상 같은 순서로 접근하면, 서로 반대 순서로 기다리는 상황 자체가 생기지 않습니다.</p>
                         </div>
@@ -256,7 +247,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
