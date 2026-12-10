@@ -40,9 +40,10 @@
 
 /* === 플랫폼 소개 문구 === */
 .footer__desc {
+  word-break: keep-all;
   font-size: 0.85rem;
   color: var(--color-text-muted);
-  font-weight: 300;
+  font-weight: 400;
   max-width: 420px;
   line-height: 1.6;
 }
