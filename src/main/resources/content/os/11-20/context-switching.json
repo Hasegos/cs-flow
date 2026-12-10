@@ -5,9 +5,10 @@
   "templateName": "context-switching",
   "metaDescription": "컨텍스트 스위칭은 CPU가 실행 중인 프로세스(또는 스레드)의 상태를 PCB에 저장하고 다른 것의 상태를 복원해 실행을 바꾸는 과정입니다. 전환 비용과 프로세스 · 스레드 전환 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 12,
   "seq": 72,
+  "searchTerms": ["문맥 교환"],
   "tags": [
     "프로세스",
     "스케줄링",

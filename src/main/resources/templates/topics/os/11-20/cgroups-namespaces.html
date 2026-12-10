@@ -32,6 +32,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">cgroups / namespace</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -117,23 +119,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>namespace는 시야를, cgroups는 사용량을 나눕니다</strong> — 서로 다른 문제를 푸는 기능이며, 컨테이너는 둘을 함께 씁니다.</span>
+                            <span><strong>namespace는 시야를, cgroups는 사용량을 나눕니다</strong>: 서로 다른 문제를 푸는 기능이며, 컨테이너는 둘을 함께 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너는 커널 기능의 조합입니다</strong> — 별도의 "컨테이너"라는 커널 객체가 있는 것이 아니라, 프로세스에 여러 namespace와 cgroup을 적용한 결과입니다.</span>
+                            <span><strong>컨테이너는 커널 기능의 조합입니다</strong>: 별도의 "컨테이너"라는 커널 객체가 있는 것이 아니라, 프로세스에 여러 namespace와 cgroup을 적용한 결과입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>호스트에서는 일반 프로세스입니다</strong> — 컨테이너 안의 프로세스도 호스트에서 보면 호스트 PID를 가진 평범한 프로세스입니다.</span>
+                            <span><strong>호스트에서는 일반 프로세스입니다</strong>: 컨테이너 안의 프로세스도 호스트에서 보면 호스트 PID를 가진 평범한 프로세스입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>자원 상한 없이는 이웃이 피해를 봅니다</strong> — 상한을 걸지 않은 컨테이너 하나가 메모리나 CPU를 다 써 같은 호스트의 다른 컨테이너를 느리게 하거나 종료시킬 수 있습니다.</span>
+                            <span><strong>자원 상한 없이는 이웃이 피해를 봅니다</strong>: 상한을 걸지 않은 컨테이너 하나가 메모리나 CPU를 다 써 같은 호스트의 다른 컨테이너를 느리게 하거나 종료시킬 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① namespace 가 프로세스에게 보이는 범위를 나누는 방법<br>② cgroups 가 메모리와 CPU 사용량을 제한하는 방법<br>③ 둘이 합쳐져 컨테이너가 되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① namespace 가 프로세스에게 보이는 범위를 나누는 방법<br>② cgroups 가 메모리와 CPU 사용량을 제한하는 방법<br>③ 둘이 합쳐져 컨테이너가 되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -146,15 +148,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>PID 번호</strong> — 호스트 PID가 3001, 3002인 컨테이너 A의 프로세스는 컨테이너 안에서 PID 1, 2로 보입니다. 호스트 PID 3101, 3102인 컨테이너 B의 프로세스도 B 안에서 PID 1, 2입니다.</span>
+                            <span><strong>PID 번호</strong>: 호스트 PID가 3001, 3002인 컨테이너 A의 프로세스는 컨테이너 안에서 PID 1, 2로 보입니다. 호스트 PID 3101, 3102인 컨테이너 B의 프로세스도 B 안에서 PID 1, 2입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리 상한</strong> — 상한 512MB인 그룹이 128MB씩 요청하면 4번째 요청까지 512MB로 상한에 닿고, 5번째 요청(640MB가 되는 시점)에서 회수가 되지 않으면 OOM killer가 그 그룹의 프로세스를 종료합니다(값은 예시).</span>
+                            <span><strong>메모리 상한</strong>: 상한 512MB인 그룹이 128MB씩 요청하면 4번째 요청까지 512MB로 상한에 닿고, 5번째 요청(640MB가 되는 시점)에서 회수가 되지 않으면 OOM killer가 그 그룹의 프로세스를 종료합니다(값은 예시).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>CPU 상한</strong> — 주기 100,000µs마다 쿼터 50,000µs이면 50,000 ÷ 100,000 = 50%입니다. CPU를 100% 쓰려는 프로세스도 50%까지만 실행됩니다.</span>
+                            <span><strong>CPU 상한</strong>: 주기 100,000µs마다 쿼터 50,000µs이면 50,000 ÷ 100,000 = 50%입니다. CPU를 100% 쓰려는 프로세스도 50%까지만 실행됩니다.</span>
                         </div>
                     </div>
 
@@ -162,19 +164,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>namespace가 자원을 제한한다</strong> — namespace는 보이는 범위를 나눌 뿐 사용량을 제한하지 않습니다. 사용량 제한은 cgroups의 일입니다.</span>
+                            <span><strong>namespace가 자원을 제한한다</strong>: namespace는 보이는 범위를 나눌 뿐 사용량을 제한하지 않습니다. 사용량 제한은 cgroups의 일입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>cgroups가 프로세스를 숨긴다</strong> — cgroups는 자원 사용량을 제한하고 계측할 뿐 다른 프로세스를 보이지 않게 하지 않습니다. 가리는 일은 namespace가 합니다.</span>
+                            <span><strong>cgroups가 프로세스를 숨긴다</strong>: cgroups는 자원 사용량을 제한하고 계측할 뿐 다른 프로세스를 보이지 않게 하지 않습니다. 가리는 일은 namespace가 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너 안의 root는 호스트의 root와 똑같다</strong> — 기본 설정에서는 UID가 같게 보일 수 있지만, 컨테이너의 권한은 제한되고 사용자 namespace를 쓰면 안의 root를 호스트의 일반 사용자에 대응시킬 수 있습니다.</span>
+                            <span><strong>컨테이너 안의 root는 호스트의 root와 똑같다</strong>: 기본 설정에서는 UID가 같게 보일 수 있지만, 컨테이너의 권한은 제한되고 사용자 namespace를 쓰면 안의 root를 호스트의 일반 사용자에 대응시킬 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>컨테이너는 Docker만의 기술이다</strong> — namespace와 cgroups는 리눅스 커널 기능이어서 Docker 없이도 쓸 수 있고, Docker 외의 컨테이너 런타임도 같은 기능을 씁니다.</span>
+                            <span><strong>컨테이너는 Docker만의 기술이다</strong>: namespace와 cgroups는 리눅스 커널 기능이어서 Docker 없이도 쓸 수 있고, Docker 외의 컨테이너 런타임도 같은 기능을 씁니다.</span>
                         </div>
                     </div>
 
@@ -184,19 +186,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Docker 옵션</strong> — docker run의 --memory와 --cpus 옵션은 컨테이너의 cgroup에 메모리와 CPU 상한을 설정합니다.</span>
+                            <span><strong>Docker 옵션</strong>: docker run의 --memory와 --cpus 옵션은 컨테이너의 cgroup에 메모리와 CPU 상한을 설정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>쿠버네티스</strong> — 파드의 resources.requests와 limits는 컨테이너 런타임을 거쳐 cgroup 설정으로 반영되고, 메모리 limit을 넘으면 OOM으로 종료될 수 있습니다.</span>
+                            <span><strong>쿠버네티스</strong>: 파드의 resources.requests와 limits는 컨테이너 런타임을 거쳐 cgroup 설정으로 반영되고, 메모리 limit을 넘으면 OOM으로 종료될 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>관찰 도구</strong> — lsns는 시스템의 namespace 목록을, /proc/PID/ns는 프로세스가 속한 namespace를 보여 주고, cgroup v2는 /sys/fs/cgroup 아래 파일(memory.max, cpu.max 등)로 설정합니다.</span>
+                            <span><strong>관찰 도구</strong>: lsns는 시스템의 namespace 목록을, /proc/PID/ns는 프로세스가 속한 namespace를 보여 주고, cgroup v2는 /sys/fs/cgroup 아래 파일(memory.max, cpu.max 등)로 설정합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>systemd</strong> — systemd는 서비스마다 cgroup을 만들어 프로세스를 묶고, MemoryMax나 CPUQuota 같은 설정으로 자원 상한을 정합니다.</span>
+                            <span><strong>systemd</strong>: systemd는 서비스마다 cgroup을 만들어 프로세스를 묶고, MemoryMax나 CPUQuota 같은 설정으로 자원 상한을 정합니다.</span>
                         </div>
                     </div>
 
@@ -204,19 +206,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/process}">프로세스</a> — namespace가 나누는 대상인 프로세스가 무엇인지 봅니다.</span>
+                            <span><a th:href="@{/os/process}">프로세스</a>: namespace가 나누는 대상인 프로세스가 무엇인지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/memory-management}">메모리 관리</a> — cgroups의 메모리 상한이 걸리는 바탕을 봅니다.</span>
+                            <span><a th:href="@{/os/memory-management}">메모리 관리</a>: cgroups의 메모리 상한이 걸리는 바탕을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a> — CPU 쿼터가 스케줄링과 어떻게 이어지는지 봅니다.</span>
+                            <span><a th:href="@{/os/cpu-scheduling}">CPU 스케줄링</a>: CPU 쿼터가 스케줄링과 어떻게 이어지는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/system-call}">시스템 콜</a> — clone, unshare 같은 시스템 콜로 namespace가 만들어지는 과정을 봅니다.</span>
+                            <span><a th:href="@{/os/system-call}">시스템 콜</a>: clone, unshare 같은 시스템 콜로 namespace가 만들어지는 과정을 봅니다.</span>
                         </div>
                     </div>
 
@@ -226,15 +228,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 man 페이지</strong> — <a href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener">namespaces(7)</a>, <a href="https://man7.org/linux/man-pages/man7/pid_namespaces.7.html" target="_blank" rel="noopener">pid_namespaces(7)</a>, <a href="https://man7.org/linux/man-pages/man7/cgroups.7.html" target="_blank" rel="noopener">cgroups(7)</a>, <a href="https://man7.org/linux/man-pages/man1/unshare.1.html" target="_blank" rel="noopener">unshare(1)</a></span>
+                            <span><strong>리눅스 man 페이지</strong>: <a href="https://man7.org/linux/man-pages/man7/namespaces.7.html" target="_blank" rel="noopener">namespaces(7)</a>, <a href="https://man7.org/linux/man-pages/man7/pid_namespaces.7.html" target="_blank" rel="noopener">pid_namespaces(7)</a>, <a href="https://man7.org/linux/man-pages/man7/cgroups.7.html" target="_blank" rel="noopener">cgroups(7)</a>, <a href="https://man7.org/linux/man-pages/man1/unshare.1.html" target="_blank" rel="noopener">unshare(1)</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>커널 문서</strong> — <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener">Control Group v2</a></span>
+                            <span><strong>커널 문서</strong>: <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html" target="_blank" rel="noopener">Control Group v2</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Docker·쿠버네티스</strong> — <a href="https://docs.docker.com/engine/containers/resource_constraints/" target="_blank" rel="noopener">Docker resource constraints</a>, <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" target="_blank" rel="noopener">Resource management for Pods and containers</a></span>
+                            <span><strong>Docker·쿠버네티스</strong>: <a href="https://docs.docker.com/engine/containers/resource_constraints/" target="_blank" rel="noopener">Docker resource constraints</a>, <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" target="_blank" rel="noopener">Resource management for Pods and containers</a></span>
                         </div>
                     </div>
                 </div>
