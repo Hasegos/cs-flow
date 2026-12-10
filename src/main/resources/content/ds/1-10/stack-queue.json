@@ -5,7 +5,7 @@
   "templateName": "stack-queue",
   "metaDescription": "스택(Stack)과 큐(Queue)는 데이터 삽입·삭제 순서를 제한하는 선형 자료구조입니다. Push·Pop, Enqueue·Dequeue 동작 원리와 활용 사례를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 2,
   "seq": 32,
   "tags": [
