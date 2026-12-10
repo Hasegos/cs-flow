@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">캐시 메모리</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -115,27 +117,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>히트율 (Hit Rate)</strong> — 전체 메모리 접근 중 캐시 히트 비율입니다. 히트율이 높을수록 성능이 좋습니다. 실제 값은 프로그램의 접근 패턴과 캐시 구성에 따라 크게 달라집니다.</span>
+                            <span><strong>히트율 (Hit Rate)</strong>: 전체 메모리 접근 중 캐시 히트 비율입니다. 히트율이 높을수록 성능이 좋습니다. 실제 값은 프로그램의 접근 패턴과 캐시 구성에 따라 크게 달라집니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>블록 (Block / Cache Line)</strong> — 캐시는 데이터를 바이트 단위가 아닌 블록(보통 64바이트) 단위로 메모리에서 가져옵니다. 공간 지역성 활용의 핵심입니다.</span>
+                            <span><strong>블록 (Block / Cache Line)</strong>: 캐시는 데이터를 바이트 단위가 아닌 블록(보통 64바이트) 단위로 메모리에서 가져옵니다. 공간 지역성 활용의 핵심입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>직접 매핑 (Direct Mapped)</strong> — 메모리 블록이 캐시의 고정된 한 슬롯에만 들어갈 수 있습니다. 구조가 단순하지만 충돌 미스가 발생할 수 있습니다.</span>
+                            <span><strong>직접 매핑 (Direct Mapped)</strong>: 메모리 블록이 캐시의 고정된 한 슬롯에만 들어갈 수 있습니다. 구조가 단순하지만 충돌 미스가 발생할 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>연관 매핑 (Fully Associative)</strong> — 메모리 블록이 캐시의 어느 슬롯에든 들어갈 수 있습니다. 충돌 미스가 없지만 검색 비용이 높습니다.</span>
+                            <span><strong>연관 매핑 (Fully Associative)</strong>: 메모리 블록이 캐시의 어느 슬롯에든 들어갈 수 있습니다. 충돌 미스가 없지만 검색 비용이 높습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>세트 연관 매핑 (Set Associative)</strong> — 직접·연관 매핑의 절충안입니다. 캐시를 세트로 나누고 각 세트 내에서 연관 매핑을 적용합니다.</span>
+                            <span><strong>세트 연관 매핑 (Set Associative)</strong>: 직접·연관 매핑의 절충안입니다. 캐시를 세트로 나누고 각 세트 내에서 연관 매핑을 적용합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 히트와 미스가 갈리는 자리<br>② 방금 쓴 블록을 다시 쓸 때 캐시가 버는 시간<br>③ 슬롯이 꽉 찼을 때 무엇을 내보내는지<br>④ 내보낸 블록을 다시 찾으면 또 미스가 되는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 히트와 미스가 갈리는 자리<br>② 방금 쓴 블록을 다시 쓸 때 캐시가 버는 시간<br>③ 슬롯이 꽉 찼을 때 무엇을 내보내는지<br>④ 내보낸 블록을 다시 찾으면 또 미스가 되는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -154,15 +156,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>강제 미스(Compulsory)</strong> — 그 블록을 처음 접근해서 캐시에 없는 경우입니다. 캐시가 아무리 커도 피할 수 없습니다.</span>
+                            <span><strong>강제 미스(Compulsory)</strong>: 그 블록을 처음 접근해서 캐시에 없는 경우입니다. 캐시가 아무리 커도 피할 수 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>용량 미스(Capacity)</strong> — 작업에 필요한 데이터가 캐시보다 커서 쫓겨났다가 다시 필요해지는 경우입니다. 캐시를 키우면 줄어듭니다.</span>
+                            <span><strong>용량 미스(Capacity)</strong>: 작업에 필요한 데이터가 캐시보다 커서 쫓겨났다가 다시 필요해지는 경우입니다. 캐시를 키우면 줄어듭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>충돌 미스(Conflict)</strong> — 캐시에 빈 곳이 있어도 직접 매핑이나 세트 연관 매핑에서 같은 세트로 몰려 쫓겨나는 경우입니다. 연관도(way 수)를 높이면 줄어듭니다.</span>
+                            <span><strong>충돌 미스(Conflict)</strong>: 캐시에 빈 곳이 있어도 직접 매핑이나 세트 연관 매핑에서 같은 세트로 몰려 쫓겨나는 경우입니다. 연관도(way 수)를 높이면 줄어듭니다.</span>
                         </div>
                     </div>
 
@@ -170,19 +172,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시는 읽기만 빠르게 해 준다</strong> — 쓰기도 캐시를 거칩니다. Write-Back 방식은 캐시 라인에 더티(dirty) 비트를 두고, 그 라인이 쫓겨날 때에만 메모리에 써서 메모리 쓰기 횟수를 줄입니다.</span>
+                            <span><strong>캐시는 읽기만 빠르게 해 준다</strong>: 쓰기도 캐시를 거칩니다. Write-Back 방식은 캐시 라인에 더티(dirty) 비트를 두고, 그 라인이 쫓겨날 때에만 메모리에 써서 메모리 쓰기 횟수를 줄입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>멀티코어에서는 캐시를 코어가 함께 쓰니 동기화 걱정이 없다</strong> — L1은 코어마다 있어서 같은 주소를 서로 다른 값으로 갖지 않도록 캐시 일관성 프로토콜(MESI 등)이 필요합니다. 또 서로 다른 변수라도 같은 캐시 라인에 있으면 한 코어의 쓰기가 다른 코어의 캐시 라인을 무효화하는 <strong>거짓 공유(false sharing)</strong>로 느려질 수 있습니다.</span>
+                            <span><strong>멀티코어에서는 캐시를 코어가 함께 쓰니 동기화 걱정이 없다</strong>: L1은 코어마다 있어서 같은 주소를 서로 다른 값으로 갖지 않도록 캐시 일관성 프로토콜(MESI 등)이 필요합니다. 또 서로 다른 변수라도 같은 캐시 라인에 있으면 한 코어의 쓰기가 다른 코어의 캐시 라인을 무효화하는 <strong>거짓 공유(false sharing)</strong>로 느려질 수 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>히트율이 90%면 충분하다</strong> — 미스 한 번의 비용이 히트보다 훨씬 커서 히트율이 몇 %p만 달라져도 평균 접근 시간이 크게 달라집니다. 메모리 계층 구조 토픽의 계산 예를 보세요.</span>
+                            <span><strong>히트율이 90%면 충분하다</strong>: 미스 한 번의 비용이 히트보다 훨씬 커서 히트율이 몇 %p만 달라져도 평균 접근 시간이 크게 달라집니다. 메모리 계층 구조 토픽의 계산 예를 보세요.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>캐시는 코드와 무관한 하드웨어의 일이다</strong> — 캐시는 하드웨어가 자동으로 관리하지만, 같은 데이터를 어떤 순서로 접근하는지에 따라 히트율이 크게 달라집니다.</span>
+                            <span><strong>캐시는 코드와 무관한 하드웨어의 일이다</strong>: 캐시는 하드웨어가 자동으로 관리하지만, 같은 데이터를 어떤 순서로 접근하는지에 따라 히트율이 크게 달라집니다.</span>
                         </div>
                     </div>
 
@@ -192,15 +194,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>lscpu</strong> — CPU의 L1d, L1i, L2, L3 캐시 크기를 보여줍니다(man 문서에 따르면 전체 CPU를 요약한 값입니다).</span>
+                            <span><strong>lscpu</strong>: CPU의 L1d, L1i, L2, L3 캐시 크기를 보여줍니다(man 문서에 따르면 전체 CPU를 요약한 값입니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 perf stat</strong> — <code>-e cache-references,cache-misses</code> 이벤트로 캐시 참조와 미스 횟수를 세어 미스율을 계산할 수 있습니다. 보통 마지막 레벨 캐시(LLC) 기준이며, 이벤트의 정확한 의미는 CPU마다 다릅니다.</span>
+                            <span><strong>리눅스 perf stat</strong>: <code>-e cache-references,cache-misses</code> 이벤트로 캐시 참조와 미스 횟수를 세어 미스율을 계산할 수 있습니다. 보통 마지막 레벨 캐시(LLC) 기준이며, 이벤트의 정확한 의미는 CPU마다 다릅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Java의 LongAdder</strong> — 값을 여러 셀에 나눠 더하고 필요할 때 합치는 구조로, 서로 다른 셀이 같은 캐시 라인에 놓여 거짓 공유가 생기지 않도록 셀에 패딩 어노테이션(@Contended)을 붙입니다.</span>
+                            <span><strong>Java의 LongAdder</strong>: 값을 여러 셀에 나눠 더하고 필요할 때 합치는 구조로, 서로 다른 셀이 같은 캐시 라인에 놓여 거짓 공유가 생기지 않도록 셀에 패딩 어노테이션(@Contended)을 붙입니다.</span>
                         </div>
                     </div>
 
@@ -208,23 +210,23 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a> — 캐시가 계층 안에서 차지하는 위치와 평균 접근 시간 계산을 봅니다.</span>
+                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a>: 캐시가 계층 안에서 차지하는 위치와 평균 접근 시간 계산을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/virtual-memory}">가상 메모리</a> — TLB도 일종의 캐시라는 점에서 같은 원리를 어떻게 쓰는지 봅니다.</span>
+                            <span><a th:href="@{/arch/virtual-memory}">가상 메모리</a>: TLB도 일종의 캐시라는 점에서 같은 원리를 어떻게 쓰는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/von-neumann}">폰 노이만 구조</a> — 캐시가 풀려는 CPU와 메모리 사이의 병목을 봅니다.</span>
+                            <span><a th:href="@{/arch/von-neumann}">폰 노이만 구조</a>: 캐시가 풀려는 CPU와 메모리 사이의 병목을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a> — MEM 단계의 대기를 캐시가 어떻게 줄이는지 봅니다.</span>
+                            <span><a th:href="@{/arch/pipelining}">파이프라이닝</a>: MEM 단계의 대기를 캐시가 어떻게 줄이는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-coherence}">캐시 일관성(MESI)</a> — 멀티코어에서 코어마다 가진 캐시의 복사본을 일치시키는 방법을 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-coherence}">캐시 일관성(MESI)</a>: 멀티코어에서 코어마다 가진 캐시의 복사본을 일치시키는 방법을 봅니다.</span>
                         </div>
                     </div>
 
@@ -234,19 +236,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>lscpu</strong> — <a href="https://man7.org/linux/man-pages/man1/lscpu.1.html" target="_blank" rel="noopener">lscpu(1) — Linux manual page</a></span>
+                            <span><strong>lscpu</strong>: <a href="https://man7.org/linux/man-pages/man1/lscpu.1.html" target="_blank" rel="noopener">lscpu(1) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>perf stat</strong> — <a href="https://man7.org/linux/man-pages/man1/perf-stat.1.html" target="_blank" rel="noopener">perf-stat(1)</a>, <a href="https://man7.org/linux/man-pages/man2/perf_event_open.2.html" target="_blank" rel="noopener">perf_event_open(2) — Linux manual page</a></span>
+                            <span><strong>perf stat</strong>: <a href="https://man7.org/linux/man-pages/man1/perf-stat.1.html" target="_blank" rel="noopener">perf-stat(1)</a>, <a href="https://man7.org/linux/man-pages/man2/perf_event_open.2.html" target="_blank" rel="noopener">perf_event_open(2) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>교재</strong> — Hennessy, Patterson, "Computer Architecture: A Quantitative Approach" 6판 부록 B "Review of Memory Hierarchy"</span>
+                            <span><strong>교재</strong>: Hennessy, Patterson, "Computer Architecture: A Quantitative Approach" 6판 부록 B "Review of Memory Hierarchy"</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>원 논문</strong> — Wilkes, "Slave memories and dynamic storage allocation", IEEE Transactions on Electronic Computers, 1965</span>
+                            <span><strong>원 논문</strong>: Wilkes, "Slave memories and dynamic storage allocation", IEEE Transactions on Electronic Computers, 1965</span>
                         </div>
                     </div>
                 </div>

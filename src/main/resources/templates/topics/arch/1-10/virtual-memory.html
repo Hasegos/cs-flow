@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">가상 메모리</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -114,27 +116,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>주소 변환 흐름</strong> — 가상 주소를 VPN(페이지 번호)과 Offset(페이지 내 위치)으로 분리 후 TLB 조회 → (미스 시) 페이지 테이블 조회 → 물리 주소 = PFN과 Offset을 이어 붙인 값</span>
+                            <span><strong>주소 변환 흐름</strong>: 가상 주소를 VPN(페이지 번호)과 Offset(페이지 내 위치)으로 분리 후 TLB 조회 → (미스 시) 페이지 테이블 조회 → 물리 주소 = PFN과 Offset을 이어 붙인 값</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TLB 히트율</strong> — 지역성 덕분에 대체로 매우 높습니다(강의 자료에서 흔히 제시하는 값은 미스율 0.01~2% 수준이며 구조마다 다릅니다). TLB 미스가 나면 페이지 테이블을 걸어 내려가야 해서 대략 10~100 사이클의 추가 비용이 듭니다(구조마다 다릅니다).</span>
+                            <span><strong>TLB 히트율</strong>: 지역성 덕분에 대체로 매우 높습니다(강의 자료에서 흔히 제시하는 값은 미스율 0.01~2% 수준이며 구조마다 다릅니다). TLB 미스가 나면 페이지 테이블을 걸어 내려가야 해서 대략 10~100 사이클의 추가 비용이 듭니다(구조마다 다릅니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>페이지 교체 알고리즘</strong> — 물리 메모리가 꽉 찼을 때 어떤 페이지를 내보낼지 결정합니다. LRU, FIFO, Clock 알고리즘 등이 사용됩니다.</span>
+                            <span><strong>페이지 교체 알고리즘</strong>: 물리 메모리가 꽉 찼을 때 어떤 페이지를 내보낼지 결정합니다. LRU, FIFO, Clock 알고리즘 등이 사용됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>메모리 보호</strong> — 각 프로세스가 독립된 가상 주소 공간을 가지므로 일반 접근 경로로는 한 프로세스가 다른 프로세스의 메모리에 접근할 수 없습니다(공유하도록 명시한 영역이나 운영체제가 허용한 디버깅 같은 경우는 예외입니다).</span>
+                            <span><strong>메모리 보호</strong>: 각 프로세스가 독립된 가상 주소 공간을 가지므로 일반 접근 경로로는 한 프로세스가 다른 프로세스의 메모리에 접근할 수 없습니다(공유하도록 명시한 영역이나 운영체제가 허용한 디버깅 같은 경우는 예외입니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Thrashing</strong> — 페이지 폴트가 너무 자주 발생해 시스템이 실제 작업보다 페이지 교체에 더 많은 시간을 쓰는 현상입니다.</span>
+                            <span><strong>Thrashing</strong>: 페이지 폴트가 너무 자주 발생해 시스템이 실제 작업보다 페이지 교체에 더 많은 시간을 쓰는 현상입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 가상 주소가 VPN 과 Offset 으로 나뉘는 것<br>② TLB 를 먼저 보는 이유<br>③ TLB 미스와 페이지 폴트가 다른 것<br>④ 폴트 한 번에 드는 비용<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 가상 주소가 VPN 과 Offset 으로 나뉘는 것<br>② TLB 를 먼저 보는 이유<br>③ TLB 미스와 페이지 폴트가 다른 것<br>④ 폴트 한 번에 드는 비용<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -148,27 +150,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>1. 접근</strong> — CPU가 가상 주소에 접근합니다. TLB에 변환 결과가 없으면 페이지 테이블을 확인합니다.</span>
+                            <span><strong>1. 접근</strong>: CPU가 가상 주소에 접근합니다. TLB에 변환 결과가 없으면 페이지 테이블을 확인합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>2. 폴트 발생</strong> — 페이지 테이블 항목의 유효(present) 비트가 0이거나 접근 권한이 맞지 않으면 CPU가 예외를 일으키고 제어가 운영체제로 넘어갑니다.</span>
+                            <span><strong>2. 폴트 발생</strong>: 페이지 테이블 항목의 유효(present) 비트가 0이거나 접근 권한이 맞지 않으면 CPU가 예외를 일으키고 제어가 운영체제로 넘어갑니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>3. 접근 검사</strong> — 운영체제는 이 접근이 허용된 주소인지 확인합니다. 허용되지 않은 주소이면 프로세스에 오류를 알립니다(리눅스에서는 SIGSEGV 시그널).</span>
+                            <span><strong>3. 접근 검사</strong>: 운영체제는 이 접근이 허용된 주소인지 확인합니다. 허용되지 않은 주소이면 프로세스에 오류를 알립니다(리눅스에서는 SIGSEGV 시그널).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>4. 프레임 확보</strong> — 비어 있는 프레임을 찾습니다. 없으면 페이지 교체 알고리즘으로 내보낼 페이지를 고르고, 내용이 바뀐 페이지는 디스크에 먼저 기록합니다.</span>
+                            <span><strong>4. 프레임 확보</strong>: 비어 있는 프레임을 찾습니다. 없으면 페이지 교체 알고리즘으로 내보낼 페이지를 고르고, 내용이 바뀐 페이지는 디스크에 먼저 기록합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>5. 적재</strong> — 디스크(스왑 영역이나 파일)에서 필요한 페이지를 읽어 프레임에 올리고 페이지 테이블을 갱신합니다.</span>
+                            <span><strong>5. 적재</strong>: 디스크(스왑 영역이나 파일)에서 필요한 페이지를 읽어 프레임에 올리고 페이지 테이블을 갱신합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>6. 재실행</strong> — 폴트가 났던 명령어를 처음부터 다시 실행합니다. 프로그램은 폴트가 있었다는 사실을 알지 못합니다.</span>
+                            <span><strong>6. 재실행</strong>: 폴트가 났던 명령어를 처음부터 다시 실행합니다. 프로그램은 폴트가 있었다는 사실을 알지 못합니다.</span>
                         </div>
                     </div>
 
@@ -176,19 +178,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가상 메모리는 디스크를 RAM처럼 쓰는 기능이다</strong> — 스왑은 가상 메모리의 한 부분일 뿐입니다. 핵심은 프로세스마다 독립된 주소 공간을 주고 주소를 변환하고 보호하는 것이며, 스왑 영역이 없는 시스템에서도 이 기능은 동작합니다.</span>
+                            <span><strong>가상 메모리는 디스크를 RAM처럼 쓰는 기능이다</strong>: 스왑은 가상 메모리의 한 부분일 뿐입니다. 핵심은 프로세스마다 독립된 주소 공간을 주고 주소를 변환하고 보호하는 것이며, 스왑 영역이 없는 시스템에서도 이 기능은 동작합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가상 주소 공간의 크기는 설치된 RAM 크기와 같다</strong> — 주소 공간의 크기는 CPU 구조가 정합니다. x86-64의 4단계 페이지 테이블은 48비트 가상 주소를 쓰고, 리눅스는 이를 사용자 영역과 커널 영역으로 128TiB씩 나눕니다. RAM이 16GB여도 프로세스가 볼 수 있는 주소 공간은 그보다 훨씬 큽니다.</span>
+                            <span><strong>가상 주소 공간의 크기는 설치된 RAM 크기와 같다</strong>: 주소 공간의 크기는 CPU 구조가 정합니다. x86-64의 4단계 페이지 테이블은 48비트 가상 주소를 쓰고, 리눅스는 이를 사용자 영역과 커널 영역으로 128TiB씩 나눕니다. RAM이 16GB여도 프로세스가 볼 수 있는 주소 공간은 그보다 훨씬 큽니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>페이지 폴트는 오류다</strong> — 정상 동작입니다. 리눅스는 디스크 읽기가 필요 없는 마이너 폴트(예: 처음 접근하는 메모리에 0으로 채운 페이지를 할당)와 디스크 읽기가 필요한 메이저 폴트로 구분합니다. 프로그램이 SIGSEGV로 종료되는 것은 보통 허용되지 않은 주소에 접근하거나 권한을 위반했을 때입니다(파일 매핑 범위를 벗어나면 SIGBUS 등 다른 경우도 있습니다).</span>
+                            <span><strong>페이지 폴트는 오류다</strong>: 정상 동작입니다. 리눅스는 디스크 읽기가 필요 없는 마이너 폴트(예: 처음 접근하는 메모리에 0으로 채운 페이지를 할당)와 디스크 읽기가 필요한 메이저 폴트로 구분합니다. 프로그램이 SIGSEGV로 종료되는 것은 보통 허용되지 않은 주소에 접근하거나 권한을 위반했을 때입니다(파일 매핑 범위를 벗어나면 SIGBUS 등 다른 경우도 있습니다).</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>TLB는 데이터 캐시의 일부다</strong> — TLB는 가상 주소를 물리 주소로 바꾼 결과를 저장하는 별도의 캐시이고, 데이터 캐시는 메모리 내용을 저장합니다. 프로세스를 전환하면 주소 대응이 달라지므로 TLB를 비우거나, 항목에 프로세스 식별자(x86에서는 PCID)를 붙여 구분하기도 합니다.</span>
+                            <span><strong>TLB는 데이터 캐시의 일부다</strong>: TLB는 가상 주소를 물리 주소로 바꾼 결과를 저장하는 별도의 캐시이고, 데이터 캐시는 메모리 내용을 저장합니다. 프로세스를 전환하면 주소 대응이 달라지므로 TLB를 비우거나, 항목에 프로세스 식별자(x86에서는 PCID)를 붙여 구분하기도 합니다.</span>
                         </div>
                     </div>
 
@@ -198,15 +200,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 /proc/&lt;pid&gt;/maps</strong> — 프로세스의 가상 주소 영역(코드, 힙, 스택, 공유 라이브러리)과 읽기·쓰기·실행 권한을 한 줄씩 보여줍니다.</span>
+                            <span><strong>리눅스 /proc/&lt;pid&gt;/maps</strong>: 프로세스의 가상 주소 영역(코드, 힙, 스택, 공유 라이브러리)과 읽기·쓰기·실행 권한을 한 줄씩 보여줍니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>/usr/bin/time -v (GNU time)</strong> — 프로그램을 실행하고 마이너 폴트와 메이저 폴트 횟수를 출력합니다. 메이저 폴트가 많으면 디스크 읽기 때문에 느려졌다는 단서가 됩니다.</span>
+                            <span><strong>/usr/bin/time -v (GNU time)</strong>: 프로그램을 실행하고 마이너 폴트와 메이저 폴트 횟수를 출력합니다. 메이저 폴트가 많으면 디스크 읽기 때문에 느려졌다는 단서가 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Windows</strong> — 프로세스마다 독립된 가상 주소 공간을 주고, 물리 메모리가 부족하면 일부 내용을 디스크의 페이징 파일로 내보냅니다.</span>
+                            <span><strong>Windows</strong>: 프로세스마다 독립된 가상 주소 공간을 주고, 물리 메모리가 부족하면 일부 내용을 디스크의 페이징 파일로 내보냅니다.</span>
                         </div>
                     </div>
 
@@ -214,19 +216,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a> — 레지스터부터 디스크까지, 가상 메모리가 어느 계층 사이를 잇는지 봅니다.</span>
+                            <span><a th:href="@{/arch/memory-hierarchy}">메모리 계층 구조</a>: 레지스터부터 디스크까지, 가상 메모리가 어느 계층 사이를 잇는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a> — TLB와 비슷하게 최근 결과를 가까이 두는 캐시의 동작을 봅니다.</span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: TLB와 비슷하게 최근 결과를 가까이 두는 캐시의 동작을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리(운영체제)</a> — 운영체제 쪽에서 페이지 교체와 스래싱을 어떻게 다루는지 봅니다.</span>
+                            <span><a th:href="@{/os/virtual-memory-os}">가상 메모리(운영체제)</a>: 운영체제 쪽에서 페이지 교체와 스래싱을 어떻게 다루는지 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/os/memory-management}">메모리 관리</a> — 페이징과 세그멘테이션 등 메모리 할당 방식을 비교합니다.</span>
+                            <span><a th:href="@{/os/memory-management}">메모리 관리</a>: 페이징과 세그멘테이션 등 메모리 할당 방식을 비교합니다.</span>
                         </div>
                     </div>
 
@@ -236,19 +238,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>리눅스 메모리 관리 개념</strong> — <a href="https://docs.kernel.org/admin-guide/mm/concepts.html" target="_blank" rel="noopener">Concepts overview — The Linux Kernel documentation</a></span>
+                            <span><strong>리눅스 메모리 관리 개념</strong>: <a href="https://docs.kernel.org/admin-guide/mm/concepts.html" target="_blank" rel="noopener">Concepts overview — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>x86-64 주소 공간 배치</strong> — <a href="https://docs.kernel.org/arch/x86/x86_64/mm.html" target="_blank" rel="noopener">Complete virtual memory map with 4-level page tables — The Linux Kernel documentation</a></span>
+                            <span><strong>x86-64 주소 공간 배치</strong>: <a href="https://docs.kernel.org/arch/x86/x86_64/mm.html" target="_blank" rel="noopener">Complete virtual memory map with 4-level page tables — The Linux Kernel documentation</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>/proc 파일</strong> — <a href="https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html" target="_blank" rel="noopener">proc_pid_maps(5) — Linux manual page</a></span>
+                            <span><strong>/proc 파일</strong>: <a href="https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html" target="_blank" rel="noopener">proc_pid_maps(5) — Linux manual page</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Windows 가상 주소 공간</strong> — <a href="https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space" target="_blank" rel="noopener">Virtual Address Space — Microsoft Learn</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage" target="_blank" rel="noopener">Virtual Address Space and Physical Storage — Microsoft Learn</a> (페이징 파일)</span>
+                            <span><strong>Windows 가상 주소 공간</strong>: <a href="https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space" target="_blank" rel="noopener">Virtual Address Space — Microsoft Learn</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space-and-physical-storage" target="_blank" rel="noopener">Virtual Address Space and Physical Storage — Microsoft Learn</a> (페이징 파일)</span>
                         </div>
                     </div>
 

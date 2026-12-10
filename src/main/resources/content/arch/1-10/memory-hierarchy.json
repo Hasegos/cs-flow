@@ -5,7 +5,7 @@
   "templateName": "memory-hierarchy",
   "metaDescription": "메모리 계층 구조는 레지스터 · 캐시 · RAM · SSD처럼 빠르고 작은 저장 장치부터 느리고 큰 장치까지 계층으로 배치한 구조입니다. 지역성 원리와 캐시가 효과를 내는 이유를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 6,
   "seq": 6,
   "tags": [
