@@ -5,9 +5,10 @@
   "templateName": "sort-compare",
   "metaDescription": "병합 정렬 · 퀵 정렬 · 힙 정렬은 평균 O(n log n)의 대표적인 비교 정렬입니다. 같은 배열을 정렬할 때 실제 비교 횟수와 단계별 동작, 시간 복잡도 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 3,
   "seq": 43,
+  "searchTerms": ["병합 정렬", "머지 소트"],
   "tags": [
     "알고리즘",
     "정렬",
