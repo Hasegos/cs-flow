@@ -5,9 +5,10 @@
   "templateName": "memory-management",
   "metaDescription": "메모리 관리는 프로세스에 메모리를 효율적으로 할당하고 해제하는 OS의 핵심 기능입니다. 연속 할당, 내부·외부 단편화, 페이징·세그멘테이션 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 6,
   "seq": 16,
+  "searchTerms": ["페이징", "세그멘테이션"],
   "tags": [
     "OS",
     "메모리",
