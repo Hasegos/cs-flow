@@ -31,6 +31,8 @@
                 </nav>
 
                 <h1 class="topic-hero__title" th:text="${topic.title}">로드 밸런서</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
                 <div class="topic-tags">
                     <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
@@ -112,19 +114,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Active-Passive vs Active-Active</strong> — Active-Passive는 평소엔 하나만 사용하고 장애 시 다른 하나로 전환합니다. Active-Active는 두 로드 밸런서가 동시에 트래픽을 처리합니다. Active-Active가 자원 활용률이 높지만 설정이 복잡합니다.</span>
+                            <span><strong>Active-Passive vs Active-Active</strong>: Active-Passive는 평소엔 하나만 사용하고 장애 시 다른 하나로 전환합니다. Active-Active는 두 로드 밸런서가 동시에 트래픽을 처리합니다. Active-Active가 자원 활용률이 높지만 설정이 복잡합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>DSR (Direct Server Return)</strong> — 응답 트래픽이 로드 밸런서를 거치지 않고 클라이언트에 직접 전달됩니다. 응답이 요청보다 훨씬 큰 서비스(동영상 스트리밍 등)에서 로드 밸런서 병목을 줄일 수 있습니다. 요청은 LB를 거치지만 응답은 서버에서 직접 나갑니다. LVS의 Direct Routing 방식은 로드 밸런서와 서버가 같은 LAN 구간에 있어야 합니다.</span>
+                            <span><strong>DSR (Direct Server Return)</strong>: 응답 트래픽이 로드 밸런서를 거치지 않고 클라이언트에 직접 전달됩니다. 응답이 요청보다 훨씬 큰 서비스(동영상 스트리밍 등)에서 로드 밸런서 병목을 줄일 수 있습니다. 요청은 LB를 거치지만 응답은 서버에서 직접 나갑니다. LVS의 Direct Routing 방식은 로드 밸런서와 서버가 같은 LAN 구간에 있어야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>nginx vs HAProxy</strong> — nginx는 HTTP(L7) 로드 밸런서로 정적 파일 서빙, SSL 종료, 캐싱도 겸하고, stream 모듈(기본 빌드에는 빠져 있어 <code>--with-stream</code>이 필요)로 TCP/UDP도 분산합니다. HAProxy는 TCP와 HTTP 로드 밸런싱을 모두 지원하는 전용 소프트웨어입니다. 클라우드에서는 AWS ALB/NLB, GCP Cloud Load Balancing을 사용합니다.</span>
+                            <span><strong>nginx vs HAProxy</strong>: nginx는 HTTP(L7) 로드 밸런서로 정적 파일 서빙, SSL 종료, 캐싱도 겸하고, stream 모듈(기본 빌드에는 빠져 있어 <code>--with-stream</code>이 필요)로 TCP/UDP도 분산합니다. HAProxy는 TCP와 HTTP 로드 밸런싱을 모두 지원하는 전용 소프트웨어입니다. 클라우드에서는 AWS ALB/NLB, GCP Cloud Load Balancing을 사용합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong> — <br>① 로드 밸런서가 서버 앞에서 요청을 나눠 주는 구조<br>② Round Robin · Least Connection · IP Hash 가 서버를 고르는 기준의 차이<br>③ 헬스 체크가 죽은 서버를 풀에서 빼고 요청을 우회시키는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 로드 밸런서가 서버 앞에서 요청을 나눠 주는 구조<br>② Round Robin · Least Connection · IP Hash 가 서버를 고르는 기준의 차이<br>③ 헬스 체크가 죽은 서버를 풀에서 빼고 요청을 우회시키는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
                         </div>
                     </div>
 
@@ -138,19 +140,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>가용성의 숫자</strong> — 1년은 8,760시간이라서 가용성 99.9%는 연 8.76시간, 99.99%는 약 52.6분, 99.999%는 약 5.3분의 정지만 허용합니다.</span>
+                            <span><strong>가용성의 숫자</strong>: 1년은 8,760시간이라서 가용성 99.9%는 연 8.76시간, 99.99%는 약 52.6분, 99.999%는 약 5.3분의 정지만 허용합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>두 대를 두면 얼마나 좋아지나</strong> — 서버 한 대의 가용성이 99%(정지 확률 0.01)이고 두 대가 서로 독립이라고 가정하면, 둘이 동시에 멈출 확률은 0.01 × 0.01 = 0.0001이라서 서버 쪽 가용성은 99.99%가 됩니다. 로드 밸런서 자체의 가용성과 서버가 공유하는 DB 같은 의존성은 따로 봐야 합니다.</span>
+                            <span><strong>두 대를 두면 얼마나 좋아지나</strong>: 서버 한 대의 가용성이 99%(정지 확률 0.01)이고 두 대가 서로 독립이라고 가정하면, 둘이 동시에 멈출 확률은 0.01 × 0.01 = 0.0001이라서 서버 쪽 가용성은 99.99%가 됩니다. 로드 밸런서 자체의 가용성과 서버가 공유하는 DB 같은 의존성은 따로 봐야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>해시와 서버 수 변화</strong> — 키를 서버 수로 나눈 나머지로 서버를 고르면, 서버가 3대에서 4대로 늘 때 키를 균등하게 가정하면 같은 서버에 남는 키는 3/12, 곧 25%뿐이고 75%가 다른 서버로 옮겨 갑니다. 이런 이동을 줄이려고 일관된 해싱(consistent hashing)을 씁니다.</span>
+                            <span><strong>해시와 서버 수 변화</strong>: 키를 서버 수로 나눈 나머지로 서버를 고르면, 서버가 3대에서 4대로 늘 때 키를 균등하게 가정하면 같은 서버에 남는 키는 3/12, 곧 25%뿐이고 75%가 다른 서버로 옮겨 갑니다. 이런 이동을 줄이려고 일관된 해싱(consistent hashing)을 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Least Connection 계산</strong> — 서버 A, B, C의 활성 연결이 5, 2, 8개이면 다음 요청은 B로 갑니다. 가중치 3:1:1의 Weighted Round Robin이라면 5개 요청 중 3개가 첫 서버로 갑니다.</span>
+                            <span><strong>Least Connection 계산</strong>: 서버 A, B, C의 활성 연결이 5, 2, 8개이면 다음 요청은 B로 갑니다. 가중치 3:1:1의 Weighted Round Robin이라면 5개 요청 중 3개가 첫 서버로 갑니다.</span>
                         </div>
                     </div>
 
@@ -158,19 +160,19 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>로드 밸런서를 두면 장애가 없어진다</strong> — 로드 밸런서가 단일 장애 지점이 될 수 있습니다. 그래서 로드 밸런서 자체도 이중화하거나 관리형 서비스를 씁니다.</span>
+                            <span><strong>로드 밸런서를 두면 장애가 없어진다</strong>: 로드 밸런서가 단일 장애 지점이 될 수 있습니다. 그래서 로드 밸런서 자체도 이중화하거나 관리형 서비스를 씁니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Round Robin이면 부하가 항상 고르다</strong> — 요청 개수는 고르게 나누지만 요청마다 처리 비용이 다르면 서버 부하는 달라집니다. 이때는 활성 연결 수를 보는 방식이 낫습니다.</span>
+                            <span><strong>Round Robin이면 부하가 항상 고르다</strong>: 요청 개수는 고르게 나누지만 요청마다 처리 비용이 다르면 서버 부하는 달라집니다. 이때는 활성 연결 수를 보는 방식이 낫습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>L7이 항상 더 좋다</strong> — L7은 내용을 보고 정교하게 나눌 수 있지만, HTTP를 해석해야 해서 처리 비용이 늘고 HTTPS라면 TLS를 끝내야 합니다. 단순한 TCP 분산에는 L4가 적합합니다.</span>
+                            <span><strong>L7이 항상 더 좋다</strong>: L7은 내용을 보고 정교하게 나눌 수 있지만, HTTP를 해석해야 해서 처리 비용이 늘고 HTTPS라면 TLS를 끝내야 합니다. 단순한 TCP 분산에는 L4가 적합합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>헬스 체크가 200이면 정상이다</strong> — 체크 엔드포인트가 무엇을 확인하느냐에 달려 있습니다. 프로세스만 확인하면 DB 연결이 끊긴 서버를 정상으로 볼 수 있습니다.</span>
+                            <span><strong>헬스 체크가 200이면 정상이다</strong>: 체크 엔드포인트가 무엇을 확인하느냐에 달려 있습니다. 프로세스만 확인하면 DB 연결이 끊긴 서버를 정상으로 볼 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -180,15 +182,15 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>nginx upstream</strong> — nginx는 기본이 가중치 라운드 로빈이고 <code>least_conn</code>, <code>ip_hash</code>, <code>hash ... consistent</code> 지시어로 방식을 바꿉니다. <code>ip_hash</code>는 IPv4 주소의 앞 세 옥텟을 키로 씁니다. 오픈소스 nginx의 서버 상태 확인은 요청 실패를 보고 판단하는 수동 방식이고 주기적인 능동 확인은 NGINX Plus 기능입니다.</span>
+                            <span><strong>nginx upstream</strong>: nginx는 기본이 가중치 라운드 로빈이고 <code>least_conn</code>, <code>ip_hash</code>, <code>hash ... consistent</code> 지시어로 방식을 바꿉니다. <code>ip_hash</code>는 IPv4 주소의 앞 세 옥텟을 키로 씁니다. 오픈소스 nginx의 서버 상태 확인은 요청 실패를 보고 판단하는 수동 방식이고 주기적인 능동 확인은 NGINX Plus 기능입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>클라우드 서비스</strong> — AWS의 Application Load Balancer는 HTTP/HTTPS를 다루는 L7 방식이고 Network Load Balancer는 TCP/UDP/TLS를 다루는 L4 방식입니다.</span>
+                            <span><strong>클라우드 서비스</strong>: AWS의 Application Load Balancer는 HTTP/HTTPS를 다루는 L7 방식이고 Network Load Balancer는 TCP/UDP/TLS를 다루는 L4 방식입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spring Boot 헬스 체크</strong> — Spring Boot Actuator의 <code>/actuator/health</code> 엔드포인트가 애플리케이션과 DB 같은 의존성의 상태를 모아 보여 주므로 헬스 체크 경로로 쓸 수 있습니다.</span>
+                            <span><strong>Spring Boot 헬스 체크</strong>: Spring Boot Actuator의 <code>/actuator/health</code> 엔드포인트가 애플리케이션과 DB 같은 의존성의 상태를 모아 보여 주므로 헬스 체크 경로로 쓸 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -196,27 +198,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/dns}">DNS</a> — DNS 라운드 로빈과 로드 밸런서를 비교합니다.</span>
+                            <span><a th:href="@{/network/dns}">DNS</a>: DNS 라운드 로빈과 로드 밸런서를 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a> — 로드 밸런서에서 TLS를 끝낼 때의 흐름을 봅니다.</span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a>: 로드 밸런서에서 TLS를 끝낼 때의 흐름을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/http}">HTTP</a> — L7 분산이 읽는 헤더와 쿠키를 봅니다.</span>
+                            <span><a th:href="@{/network/http}">HTTP</a>: L7 분산이 읽는 헤더와 쿠키를 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/cdn}">CDN</a> — 엣지에서 트래픽을 나누는 구조를 비교합니다.</span>
+                            <span><a th:href="@{/network/cdn}">CDN</a>: 엣지에서 트래픽을 나누는 구조를 비교합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/websocket}">WebSocket</a> — 오래 유지되는 연결을 분산할 때의 고려점을 봅니다.</span>
+                            <span><a th:href="@{/network/websocket}">WebSocket</a>: 오래 유지되는 연결을 분산할 때의 고려점을 봅니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><a th:href="@{/network/proxy-forward-reverse}">포워드 / 리버스 프록시</a> — 클라이언트와 서버 사이에서 요청을 대신 전달하는 중계 서버를 봅니다.</span>
+                            <span><a th:href="@{/network/proxy-forward-reverse}">포워드 / 리버스 프록시</a>: 클라이언트와 서버 사이에서 요청을 대신 전달하는 중계 서버를 봅니다.</span>
                         </div>
                     </div>
 
@@ -226,27 +228,27 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>nginx upstream</strong> — <a href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html" target="_blank" rel="noopener">nginx — ngx_http_upstream_module</a></span>
+                            <span><strong>nginx upstream</strong>: <a href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html" target="_blank" rel="noopener">nginx — ngx_http_upstream_module</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>nginx 로드 밸런싱</strong> — <a href="https://nginx.org/en/docs/http/load_balancing.html" target="_blank" rel="noopener">nginx — Using nginx as HTTP load balancer</a></span>
+                            <span><strong>nginx 로드 밸런싱</strong>: <a href="https://nginx.org/en/docs/http/load_balancing.html" target="_blank" rel="noopener">nginx — Using nginx as HTTP load balancer</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>AWS ALB</strong> — <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html" target="_blank" rel="noopener">What is an Application Load Balancer? — AWS</a></span>
+                            <span><strong>AWS ALB</strong>: <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html" target="_blank" rel="noopener">What is an Application Load Balancer? — AWS</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>AWS NLB</strong> — <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html" target="_blank" rel="noopener">What is a Network Load Balancer? — AWS</a></span>
+                            <span><strong>AWS NLB</strong>: <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html" target="_blank" rel="noopener">What is a Network Load Balancer? — AWS</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>Spring Boot Actuator</strong> — <a href="https://docs.spring.io/spring-boot/reference/actuator/endpoints.html" target="_blank" rel="noopener">Endpoints — Spring Boot Reference</a></span>
+                            <span><strong>Spring Boot Actuator</strong>: <a href="https://docs.spring.io/spring-boot/reference/actuator/endpoints.html" target="_blank" rel="noopener">Endpoints — Spring Boot Reference</a></span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>논문</strong> — D. Karger 외, "Consistent Hashing and Random Trees", ACM STOC 1997</span>
+                            <span><strong>논문</strong>: D. Karger 외, "Consistent Hashing and Random Trees", ACM STOC 1997</span>
                         </div>
                     </div>
                 </div>

@@ -5,9 +5,10 @@
   "templateName": "tcp-ip",
   "metaDescription": "TCP(Transmission Control Protocol)는 연결 지향적이고 신뢰성 있는 데이터 전송을 보장하는 프로토콜입니다. 3-way handshake, 4-way termination, 흐름 제어, 오류 검출 동작 원리를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 2,
   "seq": 22,
+  "searchTerms": ["3-way handshake", "4-way handshake"],
   "tags": [
     "네트워크",
     "TCP",

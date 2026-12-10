@@ -6,9 +6,10 @@
   "templateName": "osi-model",
   "metaDescription": "OSI 7계층 모델은 네트워크 통신을 7개의 계층으로 표준화한 참조 모델입니다. 물리·데이터링크·네트워크·전송·세션·표현·응용 계층별 데이터 캡슐화·역캡슐화를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-10",
   "order": 1,
   "seq": 21,
+  "searchTerms": ["OSI 모델"],
   "tags": [
     "네트워크",
     "OSI",
