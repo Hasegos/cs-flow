@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">분리집합(Union-Find)</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 14</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">분리집합(Union-Find)</h1>
 
                 <div class="topic-tags">
@@ -90,32 +87,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">서로소 집합</h3>
                             <p class="overview-card__desc">모든 원소가 정확히 한 집합에만 속하도록 나눈 것입니다. 처음에는 원소마다 자기만 든 집합이고, union으로 합치면 집합의 개수가 하나씩 줄어듭니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">parent 배열</h3>
                             <p class="overview-card__desc">parent[i]는 i의 부모입니다. parent[i] == i이면 i가 루트이고, 두 원소의 루트가 같으면 같은 집합입니다. 포인터 없이 배열 하나로 숲을 표현합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">find와 union</h3>
                             <p class="overview-card__desc">find(x)는 x에서 부모를 따라 루트까지 올라갑니다. union(a, b)는 두 루트를 찾아 하나를 다른 쪽 밑에 붙입니다. 두 루트가 이미 같으면 합칠 것이 없습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">크기 기준 합치기</h3>
                             <p class="overview-card__desc">작은 트리의 루트를 큰 트리의 루트 밑에 붙입니다. 깊이가 늘어나는 쪽은 항상 작은 트리라서, 높이가 log2(n)을 넘지 않습니다. 크기 대신 높이의 상한인 랭크를 기준으로 삼는 방식도 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">경로 압축</h3>
                             <p class="overview-card__desc">find가 루트를 찾으며 지나온 모든 노드의 부모를 루트로 바꿉니다. 트리가 납작해져서 같은 경로를 다시 걸을 때는 한 번에 루트에 닿습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">역 아커만 함수</h3>
                             <p class="overview-card__desc">두 최적화를 함께 쓰면 연산 하나의 분할 상환 비용이 역 아커만 함수 α(n)에 비례합니다. α(n)은 현실적인 입력 크기에서 정의에 따라 4 또는 5 이하여서 사실상 상수로 봅니다.</p>
                         </div>
@@ -273,7 +264,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

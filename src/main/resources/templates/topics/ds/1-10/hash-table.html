@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">해시 테이블</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 03</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">해시 테이블</h1>
 
                 <div class="topic-tags">
@@ -88,32 +85,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">해시 함수</h3>
                             <p class="overview-card__desc">임의 크기의 키를 고정 범위의 정수(해시값)로 변환합니다. 좋은 해시 함수는 결정론적(같은 입력 → 같은 출력), 균등 분포, 빠른 계산 속도를 갖춥니다. 개념적으로는 hash(key) % capacity로 버킷 인덱스를 결정하고, 실제 구현은 비트 연산 등으로 조금씩 다릅니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">충돌(Collision)</h3>
                             <p class="overview-card__desc">서로 다른 두 키가 동일한 해시 인덱스로 매핑되는 현상입니다. 비둘기집 원리에 의해 키 공간이 배열 크기보다 크면 충돌은 반드시 발생합니다. 충돌 해결 방법으로 체이닝(Chaining)과 오픈 어드레싱(Open Addressing)이 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">체이닝 (Chaining)</h3>
                             <p class="overview-card__desc">같은 버킷에 충돌한 키들을 연결 리스트로 연결합니다. 버킷이 연결 리스트의 헤드를 가리킵니다. 삽입은 O(1)이고 탐색은 버킷의 리스트 길이에 비례합니다. Java의 HashMap이 이 방식을 사용하며, OpenJDK 구현에서는 한 버킷이 길어지고 전체 용량이 64 이상이면 트리(Red-Black Tree)로 전환합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">오픈 어드레싱 (Open Addressing)</h3>
                             <p class="overview-card__desc">충돌 시 다른 빈 버킷을 탐색합니다. Linear Probing은 index+1, +2, ...를 순서대로 탐색합니다. Quadratic Probing은 index+1², +2², ...으로 탐색합니다. Double Hashing은 두 번째 해시 함수로 보폭을 결정합니다. 일반적으로 메모리 지역성이 좋아 캐시 효율이 높은 편입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">부하율 (Load Factor)</h3>
                             <p class="overview-card__desc">저장된 항목 수 / 버킷 수로 계산합니다. 부하율이 높을수록 충돌이 잦아져 성능이 O(n)에 가까워집니다. Java HashMap의 기본 부하율은 0.75로, 이를 초과하면 배열을 2배로 늘리고 전체를 재해싱(Rehashing)합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">삭제와 Tombstone</h3>
                             <p class="overview-card__desc">오픈 어드레싱에서 단순 삭제(null 처리)는 탐색 체인을 끊어 이후 항목을 찾지 못하게 합니다. 이를 방지하기 위해 삭제된 슬롯에 Tombstone(묘비) 마커를 남겨 탐색은 계속하되 삽입 시에는 재사용합니다. 체이닝에서는 이 문제가 없습니다.</p>
                         </div>
@@ -284,7 +275,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

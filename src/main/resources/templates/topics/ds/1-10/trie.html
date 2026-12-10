@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">트라이</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 08</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">트라이</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">노드와 문자 간선</h3>
                             <p class="overview-card__desc">트라이에서는 노드가 아니라 간선이 문자 하나를 나타냅니다. 루트는 빈 문자열이며, 루트에서 임의의 노드까지 내려가는 경로가 곧 하나의 문자열입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">isEnd 플래그</h3>
                             <p class="overview-card__desc">노드가 실제로 저장된 단어의 끝이면 isEnd를 true로 표시합니다. 경로가 존재해도 isEnd가 false면 그 문자열은 저장된 완전한 단어가 아니라 단순 접두사일 뿐입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">삽입 (Insert)</h3>
                             <p class="overview-card__desc">문자를 하나씩 따라가며 이미 있는 노드는 재사용하고, 없는 노드는 새로 만듭니다. 마지막 문자의 노드에 isEnd를 표시하며 완료합니다. 시간복잡도는 단어 길이 L에 비례한 O(L)입니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">검색 (Search / contains)</h3>
                             <p class="overview-card__desc">문자를 하나씩 따라가다 경로가 끊기면 즉시 false입니다. 끝까지 도달해도 마지막 노드의 isEnd가 false면 false를 반환합니다. 완전히 일치하는 단어인지 확인합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">접두사 검색 (startsWith)</h3>
                             <p class="overview-card__desc">경로가 끝까지 존재하기만 하면 true입니다. isEnd 여부는 확인하지 않습니다. 자동완성 기능은 이 접두사 검색을 기반으로 후보 단어들을 찾습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">접두사 공유</h3>
                             <p class="overview-card__desc">CAR, CARD, CARE처럼 같은 접두사를 가진 단어들은 그 접두사까지의 경로를 공유합니다. 접두사를 공유하는 단어가 많을수록 해시 테이블 대비 메모리 이점이 생길 수 있습니다.</p>
                         </div>
@@ -269,7 +260,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"

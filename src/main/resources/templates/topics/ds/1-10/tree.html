@@ -14,8 +14,6 @@
     <main>
         <!-- hero -->
         <section class="topic-hero">
-            <div class="topic-hero__bg-grid"></div>
-            <div class="topic-hero__glow"></div>
             <div class="topic-hero__inner">
 
                 <nav class="topic-breadcrumb">
@@ -33,7 +31,6 @@
                     <span class="topic-breadcrumb__current" th:text="${topic.title}">트리</span>
                 </nav>
 
-                <span class="topic-hero__slug">ds · 04</span>
                 <h1 class="topic-hero__title" th:text="${topic.title}">트리</h1>
 
                 <div class="topic-tags">
@@ -89,32 +86,26 @@
 
                     <div class="overview__grid">
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">노드와 간선</h3>
                             <p class="overview-card__desc">노드(Node)는 데이터를 담는 단위이고, 간선(Edge)은 노드 사이의 연결입니다. 최상위 노드를 루트(Root)라 하며, 자식이 없는 노드를 리프(Leaf)라 합니다. 노드 N개로 이루어진 트리는 항상 N-1개의 간선을 가집니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">레벨과 높이</h3>
                             <p class="overview-card__desc">레벨(Level)은 루트로부터의 거리로, 루트는 레벨 0입니다. 높이(Height)는 이 설명에서 루트에서 가장 깊은 리프까지의 레벨입니다(교재에 따라 노드 수로 세기도 합니다). 루트에서 특정 노드로 가는 경로는 하나만 존재합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">이진 트리 (Binary Tree)</h3>
                             <p class="overview-card__desc">각 노드가 최대 2개의 자식(왼쪽 자식, 오른쪽 자식)만 가질 수 있는 트리입니다. 모든 레벨이 노드로 가득 찬 트리를 포화 이진 트리(교재에 따라 용어가 다릅니다), 마지막 레벨을 제외하고 왼쪽부터 채워진 트리를 완전 이진 트리라 합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">전위 순회 (Preorder)</h3>
                             <p class="overview-card__desc">루트 → 왼쪽 서브트리 → 오른쪽 서브트리 순서로 방문합니다. 루트를 가장 먼저 처리하므로 트리 구조를 복사하거나 디렉토리 목록을 출력할 때 사용합니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">중위 순회 (Inorder)</h3>
                             <p class="overview-card__desc">왼쪽 서브트리 → 루트 → 오른쪽 서브트리 순서로 방문합니다. 이진 탐색 트리(BST)에서 중위 순회를 하면 값이 오름차순으로 정렬되어 나오는 특성이 있습니다.</p>
                         </div>
                         <div class="overview-card">
-                            <p class="overview-card__label">핵심 개념</p>
                             <h3 class="overview-card__title">후위 순회 (Postorder)</h3>
                             <p class="overview-card__desc">왼쪽 서브트리 → 오른쪽 서브트리 → 루트 순서로 방문합니다. 자식을 모두 처리한 뒤 부모를 처리하므로 트리 삭제, 디렉토리 용량 합산처럼 하위 결과가 필요한 작업에 사용합니다.</p>
                         </div>
@@ -273,7 +264,7 @@
 
         <!-- 연관 개념 -->
         <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
-            <p class="related__label">Related Concepts</p>
+            <p class="related__label">관련 개념</p>
             <div class="related__grid">
                 <a th:each="related : ${relatedTopics}"
                    th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
