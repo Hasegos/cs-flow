@@ -137,7 +137,7 @@ public class TopicService {
      * 조건에 맞는 공개된 토픽 목록을 페이지 단위로 조회한다. 조회수 · 추천수는 DB 값을 slug로 합친다.
      *
      * @param subjectSlug 과목 영문 식별자, null이면 전체 과목
-     * @param condition   검색 조건 (검색어는 대소문자·띄어쓰기 무시 부분 일치, 태그는 정확히 일치)
+     * @param condition   검색 조건 (검색어는 제목 · 태그 · 영문 slug 에서 대소문자·띄어쓰기 무시 부분 일치, 태그는 정확히 일치)
      * @param page        페이지 번호 (0-based)
      * @param size        페이지 크기
      * @param sort        정렬 기준 ("view"면 조회수 내림차순, "like"면 추천수 내림차순, 그 외는 전체 순서(seq) 오름차순)
@@ -157,6 +157,8 @@ public class TopicService {
                 .filter(t -> condition.tag() == null || t.tags().stream().anyMatch(tag -> tag.tag().equals(condition.tag())))
                 .filter(t -> query == null
                         || SearchPatterns.contains(t.title(), query)
+                        || SearchPatterns.contains(t.slug(), query)
+                        || SearchPatterns.contains(t.slug().replace("-", ""), query)
                         || t.tags().stream().anyMatch(tag -> SearchPatterns.contains(tag.tag(), query)))
                 .map(t -> {
                     TopicStat s = stats.get(t.slug());

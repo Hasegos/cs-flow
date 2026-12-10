@@ -101,6 +101,17 @@
     }
 
     /**
+     * 영문 slug 에 검색어가 들어 있는지 본다. 붙임표를 뺀 모양도 같이 본다.
+     *
+     * @param slug 토픽 slug
+     * @param query normalize 로 정리한 검색어
+     * @returns 부분 일치하면 true
+     */
+    function slugContains(slug, query) {
+        return contains(slug, query) || contains(String(slug || '').replace(/-/g, ''), query);
+    }
+
+    /**
      * HTML 에 넣을 글자를 이스케이프한다.
      *
      * @param value 글자
@@ -150,7 +161,9 @@
             + '<h3 class="topic-card__title">' + esc(t.title) + '</h3>' + tags
             + '<div class="topic-card__stats">'
             + '<span class="topic-card__stat">조회 ' + t.viewCount + '</span> '
-            + '<span class="topic-card__stat">추천 ' + t.likeCount + '</span></div></div>'
+            + (t.likeCount > 0
+                ? '<span class="topic-card__stat">추천 ' + t.likeCount + '</span>' : '')
+            + '</div></div>'
             + '<div class="topic-card__arrow">' + ARROW_SVG + '</div></a>';
     }
 
@@ -177,13 +190,14 @@
     function fillSearch(doc, query) {
         return loadIndex().then(function (items) {
             var hits = items.filter(function (t) {
-                return contains(t.title, query) || t.tags.some(function (tag) {
-                    return contains(tag, query);
-                });
+                return contains(t.title, query) || slugContains(t.slug, query)
+                    || t.tags.some(function (tag) {
+                        return contains(tag, query);
+                    });
             });
             doc.getElementById('topic-results').innerHTML = hits.length
                 ? '<div class="topic-grid">' + hits.map(searchCard).join('') + '</div>'
-                : emptyBlock('검색 결과가 없어요.');
+                : emptyBlock('검색 결과가 없습니다.');
             setCount(doc, hits.length);
         });
     }
@@ -217,7 +231,9 @@
         }
         var tags = (card.getAttribute('data-tags') || '').split('|').filter(Boolean);
         if (tag && tags.indexOf(tag) < 0) return false;
-        return !query || contains(title, query) || tags.some(function (t) {
+        var slug = (card.getAttribute('href') || '').split('/').pop();
+        if (!query || contains(title, query) || slugContains(slug, query)) return true;
+        return tags.some(function (t) {
             return contains(t, query);
         });
     }
@@ -281,7 +297,7 @@
         var grid = results.querySelector('.topic-grid');
         var sort = results.querySelector('.topic-list__sort');
         if (sort) sort.remove();
-        if (grid) grid.outerHTML = emptyBlock('조건에 맞는 항목이 없어요.');
+        if (grid) grid.outerHTML = emptyBlock('조건에 맞는 항목이 없습니다.');
     }
 
     /**
