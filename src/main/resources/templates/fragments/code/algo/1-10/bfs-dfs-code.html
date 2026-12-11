@@ -1,0 +1,49 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 트리를 큐와 스택으로 훑기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">BfsDfs</span> {
+    <span class="cm">// 노드 번호가 인덱스, 값은 자식 목록</span>
+    <span class="kw">static final int</span>[][] CHILD = {{<span class="num">1</span>, <span class="num">2</span>}, {<span class="num">3</span>, <span class="num">4</span>}, {<span class="num">5</span>, <span class="num">6</span>}, {}, {}, {<span class="num">7</span>}, {}, {}};
+
+    <span class="kw">static</span> String <span class="fn">walk</span>(<span class="kw">boolean</span> stack) {
+        Deque&lt;Integer&gt; waiting = <span class="kw">new</span> ArrayDeque&lt;&gt;();
+        waiting.<span class="fn">add</span>(<span class="num">0</span>);
+        StringBuilder order = <span class="kw">new</span> StringBuilder();
+
+        <span class="kw">while</span> (!waiting.<span class="fn">isEmpty</span>()) {
+            <span class="cm">// 꺼내는 쪽만 다르다: 큐는 앞, 스택은 뒤</span>
+            <span class="kw">int</span> node = stack ? waiting.<span class="fn">pollLast</span>() : waiting.<span class="fn">pollFirst</span>();
+            order.<span class="fn">append</span>(<span class="st">" "</span>).<span class="fn">append</span>(node);
+
+            <span class="kw">int</span>[] next = CHILD[node];
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; next.length; i++) {
+                <span class="cm">// 스택은 뒤집어 넣어야 번호가 작은 자식을 먼저 꺼낸다</span>
+                waiting.<span class="fn">addLast</span>(next[stack ? next.length - <span class="num">1</span> - i : i]);
+            }
+        }
+        <span class="kw">return</span> order.<span class="fn">toString</span>();
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        System.out.<span class="fn">println</span>(<span class="st">"BFS:"</span> + <span class="fn">walk</span>(<span class="kw">false</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"DFS:"</span> + <span class="fn">walk</span>(<span class="kw">true</span>));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>BFS: 0 1 2 3 4 5 6 7
+DFS: 0 1 3 4 2 5 7 6</pre>
+            </div>
+            <p class="code-desc">
+                그림은 순환이 없는 트리라 방문 표시가 필요 없습니다. 일반 그래프에서는 방문한 노드를 따로 기록해야 같은 곳을 맴돌지 않습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

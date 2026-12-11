@@ -1,0 +1,47 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 5!을 재귀와 반복으로 계산</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">Factorial</span> {
+    <span class="kw">static long</span> <span class="fn">recursive</span>(<span class="kw">int</span> n, <span class="kw">int</span> depth) {
+        System.out.<span class="fn">println</span>(<span class="st">"호출 fact("</span> + n + <span class="st">"), 스택 깊이 "</span> + depth);
+        <span class="kw">long</span> value = n &lt;= <span class="num">1</span> ? <span class="num">1</span> : n * <span class="fn">recursive</span>(n - <span class="num">1</span>, depth + <span class="num">1</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"반환 fact("</span> + n + <span class="st">") = "</span> + value);
+        <span class="kw">return</span> value;
+    }
+
+    <span class="kw">static long</span> <span class="fn">iterative</span>(<span class="kw">int</span> n) {
+        <span class="kw">long</span> result = <span class="num">1</span>;   <span class="cm">// 변수는 result 와 i 둘뿐</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= n; i++) result *= i;
+        <span class="kw">return</span> result;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">recursive</span>(<span class="num">5</span>, <span class="num">1</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"반복 결과 "</span> + <span class="fn">iterative</span>(<span class="num">5</span>));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>호출 fact(5), 스택 깊이 1
+호출 fact(4), 스택 깊이 2
+호출 fact(3), 스택 깊이 3
+호출 fact(2), 스택 깊이 4
+호출 fact(1), 스택 깊이 5
+반환 fact(1) = 1
+반환 fact(2) = 2
+반환 fact(3) = 6
+반환 fact(4) = 24
+반환 fact(5) = 120
+반복 결과 120</pre>
+            </div>
+            <p class="code-desc">
+                <code>recursive(100000, 1)</code>처럼 깊게 부르면 <code>StackOverflowError</code>가 날 수 있습니다. 반복문은 프레임이 쌓이지 않습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
