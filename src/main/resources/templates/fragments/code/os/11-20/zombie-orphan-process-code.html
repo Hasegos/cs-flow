@@ -54,7 +54,7 @@ sa.sa_flags = SA_RESTART;
         </div>
 
         <div class="code-block-wrap">
-            <p class="code-block-label">셸 · Docker · Python:좀비 관찰과 회수</p>
+            <p class="code-block-label">셸 · Docker · Python: 좀비 관찰과 회수</p>
             <div class="code-block">
 <pre><span class="cm"># 좀비 찾기: 상태 Z, 그 PPID가 회수하지 않는 부모</span>
 ps -eo pid,ppid,stat,cmd | awk <span class="st">'&#36;3 ~ /^Z/'</span>

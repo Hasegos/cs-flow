@@ -2,7 +2,8 @@
     <div class="code-section">
 
         <div class="code-block-wrap">
-            <p class="code-block-label">C: 교착 상태 발생 / Lock 순서 통일로 예방</p>
+            <h3 class="code-block-label">C: 락 순서를 통일해 예방하기</h3>
+            <p class="code-desc">같은 두 락을 반대 순서로 잡는 함수와, 같은 순서로 잡는 함수를 나란히 둔 코드입니다.</p>
             <div class="code-block">
 <pre><span class="kw">#include</span> <span class="st">&lt;stdio.h&gt;</span>
 <span class="kw">#include</span> <span class="st">&lt;pthread.h&gt;</span>
@@ -60,14 +61,19 @@ pthread_mutex_t r2 = PTHREAD_MUTEX_INITIALIZER;
 }</pre>
             </div>
             <p class="code-desc">
-                교착 상태는 Lock 획득 순서를 정반대로 할 때 발생합니다. T1이 r1→r2, T2가 r2→r1 순서로 획득하면 각자 첫 번째 Lock을 보유한 채 두 번째 Lock을 기다리는 순환 대기가 형성됩니다.<br>
-                예방책: 모든 스레드에서 Lock 번호 오름차순(r1 → r2)으로만 획득합니다. 이렇게 하면 순환 대기 조건이 성립할 수 없어 교착 상태가 발생하지 않습니다.<br>
+                교착 상태는 Lock 획득 순서를 정반대로 할 때 발생합니다. T1이 r1→r2, T2가 r2→r1 순서로 획득하면 각자 첫 번째 Lock을 보유한 채 두 번째 Lock을 기다리는 순환 대기가 형성됩니다.
+            </p>
+            <p class="code-desc">
+                예방책: 모든 스레드에서 Lock 번호 오름차순(r1 → r2)으로만 획득합니다. 이렇게 하면 순환 대기 조건이 성립할 수 없어 교착 상태가 발생하지 않습니다.
+            </p>
+            <p class="code-desc">
                 pthread_mutex_trylock()은 Lock이 이미 잠겨 있으면 즉시 EBUSY로 실패하는 비블로킹(non-blocking) 함수입니다. 시간 제한 대기가 필요하면 pthread_mutex_timedlock()을 사용합니다. trylock 실패 시 보유한 Lock을 풀고 재시도하는 방식으로 교착을 회피할 수 있지만, 라이브락 가능성이 있으므로 재시도 간격에 지수 백오프(Exponential Backoff)를 적용해야 합니다.
             </p>
         </div>
 
         <div class="code-block-wrap">
-            <p class="code-block-label">Java: 교착 상태를 만들고 JVM으로 탐지하기</p>
+            <h3 class="code-block-label">Java: 교착 상태를 만들고 탐지하기</h3>
+            <p class="code-desc">스레드 둘이 락을 반대 순서로 잡아 멈추게 한 뒤, JVM에게 어느 스레드가 걸렸는지 묻는 코드입니다.</p>
             <div class="code-block">
 <pre><span class="kw">import</span> java.lang.management.ManagementFactory;
 <span class="kw">import</span> java.lang.management.ThreadInfo;
@@ -134,8 +140,12 @@ T3 완료
 T4 완료</pre>
             </div>
             <p class="code-desc">
-                T1은 r1을, T2는 r2를 잡은 상태에서 서로의 락을 요청해 둘 다 BLOCKED가 됩니다. ThreadMXBean.findDeadlockedThreads()는 이렇게 고리를 이룬 스레드를 찾아 줍니다.<br>
-                같은 순서로 잡는 T3 · T4는 고리가 생길 수 없어 끝까지 실행됩니다. 교착 상태에 빠진 T1 · T2는 풀 방법이 없으므로 데몬 스레드로 만들어, 프로그램이 끝날 때 함께 사라지게 했습니다.<br>
+                T1은 r1을, T2는 r2를 잡은 상태에서 서로의 락을 요청해 둘 다 BLOCKED가 됩니다. ThreadMXBean.findDeadlockedThreads()는 이렇게 고리를 이룬 스레드를 찾아 줍니다.
+            </p>
+            <p class="code-desc">
+                같은 순서로 잡는 T3 · T4는 고리가 생길 수 없어 끝까지 실행됩니다. 교착 상태에 빠진 T1 · T2는 풀 방법이 없으므로 데몬 스레드로 만들어, 프로그램이 끝날 때 함께 사라지게 했습니다.
+            </p>
+            <p class="code-desc">
                 실행 중인 프로세스라면 jstack &lt;PID&gt;가 출력하는 스레드 덤프에서도 같은 고리를 확인할 수 있습니다.
             </p>
         </div>

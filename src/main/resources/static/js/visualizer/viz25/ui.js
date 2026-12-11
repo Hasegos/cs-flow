@@ -197,8 +197,13 @@
                 }
                 return item;
             });
+            // 지금 단계 설명은 패널에 있으니 전체본은 닫아 둔다
+            var heading = h('h2', 'viz-script__heading', '단계별 해설');
+            var toggle = h('span', 'viz-script__toggle', steps.length + '단계 ');
             topicArea.appendChild(h('section', 'viz-script', [
-                h('h2', 'viz-script__heading', '단계별 해설'), h('ol', 'viz-script__list', items)
+                h('details', null, [
+                    h('summary', 'viz-script__summary', [heading, toggle]), h('ol', 'viz-script__list', items)
+                ])
             ]));
         }
 

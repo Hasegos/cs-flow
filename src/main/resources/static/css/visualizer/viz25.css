@@ -53,16 +53,48 @@
 }
 
 /* 단계 해설 전체 목록. 무대 밖이라 .viz 색 대신 사이트 색을 쓴다 */
+.viz-script {
+  max-width: 780px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.viz-script__summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.viz-script__summary::-webkit-details-marker {
+  display: none;
+}
+
 .viz-script__heading {
-  margin-bottom: 0.75rem;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
+}
+
+.viz-script__toggle {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.viz-script__toggle::after {
+  content: "펼치기";
+}
+
+details[open] .viz-script__toggle::after {
+  content: "접기";
 }
 
 .viz-script__list {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  padding-left: 1.5rem;
+  padding: 16px 0 0 1.5rem;
   list-style: decimal;
 }
 
@@ -74,6 +106,12 @@
 .viz-script__text {
   color: var(--color-text-sub);
   line-height: 1.7;
+}
+
+/* 해설의 code 는 한글 용어 강조에도 쓴다. 고정폭이면 한글 간격이 벌어진다 */
+.viz-script__text code {
+  font-family: inherit;
+  font-weight: 700;
 }
 
 .viz-tag {
