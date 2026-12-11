@@ -10,30 +10,104 @@
     var mount = document.getElementById('visualizer-container');
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
-    var X0 = -315, UNIT = 42;
+    var X0 = -315, WIDTH = 630, MIN_GAP = 36;
     var HH = 22, BODY = 8;
     var LANE_Y = [36, 172, 308];
     var PROC_Y = -180;
     var HEAD = HH + 24;
+    var TONES = ['accent', 'ok', 'warn', 'calm'];
+    var DEFAULTS = { arrival: [0, 1, 2, 3], burst: [6, 3, 4, 2], q: [2] };
 
-    var PROCS = [
-        { id: 'P1', arrival: 0, burst: 6, tone: 'accent' },
-        { id: 'P2', arrival: 1, burst: 3, tone: 'ok' },
-        { id: 'P3', arrival: 2, burst: 4, tone: 'warn' },
-        { id: 'P4', arrival: 3, burst: 2, tone: 'calm' }
-    ];
+    var query = new URLSearchParams(window.location.search);
+
+    /**
+     * 주소의 쉼표 목록을 읽는다. 개수나 범위가 틀리면 기본값을 쓴다.
+     *
+     * @param name 주소 항목 이름
+     * @param min 최솟값
+     * @param max 최댓값
+     * @returns 정수 배열
+     */
+    function read(name, min, max) {
+        var list = (query.get(name) || '').split(',').map(Number);
+        var ok = list.length === DEFAULTS[name].length && list.every(function (v) {
+            return Number.isInteger(v) && v >= min && v <= max;
+        });
+        return ok ? list : DEFAULTS[name];
+    }
+
+    var arrival = read('arrival', 0, 6), burst = read('burst', 1, 8), Q = read('q', 1, 8)[0];
+    var custom = [arrival, burst, Q].join() !== [DEFAULTS.arrival, DEFAULTS.burst, 2].join();
+
+    var PROCS = TONES.map(function (tone, i) {
+        return { id: 'P' + (i + 1), arrival: arrival[i], burst: burst[i], tone: tone };
+    });
+
+    /**
+     * 한 규칙으로 CPU 를 나눠 준 조각을 구한다.
+     *
+     * @param kind 'fcfs' · 'sjf' · 'rr'
+     * @returns [프로세스 번호, 시작, 끝] 배열
+     */
+    function schedule(kind) {
+        var left = burst.slice(), queue = [], seen = [], slots = [], t = 0;
+        var order = [0, 1, 2, 3].sort(function (a, b) {
+            return arrival[a] - arrival[b];
+        });
+
+        /**
+         * 지금까지 도착한 프로세스를 대기 줄에 넣는다.
+         */
+        function admit() {
+            order.forEach(function (i) {
+                if (!seen[i] && arrival[i] <= t) {
+                    seen[i] = true;
+                    queue.push(i);
+                }
+            });
+        }
+
+        /**
+         * 남은 일이 있는지 본다.
+         *
+         * @returns 있으면 true
+         */
+        function busy() {
+            return left.some(function (v) {
+                return v > 0;
+            });
+        }
+
+        admit();
+        while (busy()) {
+            if (!queue.length) {
+                t++;
+                admit();
+                continue;
+            }
+            var at = 0;
+            for (var j = 1; kind === 'sjf' && j < queue.length; j++) {
+                if (left[queue[j]] < left[queue[at]]) at = j;
+            }
+            var i = queue.splice(at, 1)[0];
+            var run = kind === 'rr' ? Math.min(Q, left[i]) : left[i];
+            slots.push([i, t, t + run]);
+            t += run;
+            left[i] -= run;
+            admit();
+            if (left[i] > 0) queue.push(i);
+        }
+        return slots;
+    }
 
     var LANES = [
-        { name: 'FCFS', slots: [[0, 0, 6], [1, 6, 9], [2, 9, 13], [3, 13, 15]] },
-        { name: 'SJF', slots: [[0, 0, 6], [3, 6, 8], [1, 8, 11], [2, 11, 15]] },
-        {
-            name: 'RR (q=2)',
-            slots: [
-                [0, 0, 2], [1, 2, 4], [2, 4, 6], [0, 6, 8],
-                [3, 8, 10], [1, 10, 11], [2, 11, 13], [0, 13, 15]
-            ]
-        }
+        { name: 'FCFS', slots: schedule('fcfs') },
+        { name: 'SJF', slots: schedule('sjf') },
+        { name: 'RR (q=' + Q + ')', slots: schedule('rr') }
     ];
+
+    var END = LANES[0].slots[LANES[0].slots.length - 1][2];
+    var UNIT = WIDTH / END;
 
     var GOALS = [
         'FCFS는 먼저 온 긴 일 때문에 뒤가 오래 기다린다는 것',
@@ -205,16 +279,126 @@
      * @returns 평균 대기 시간
      */
     function stats(lane) {
+        var w = 0;
+        waits(lane).forEach(function (v) {
+            w += v;
+        });
+        return w / PROCS.length;
+    }
+
+    /**
+     * 한 줄에서 프로세스마다의 대기 시간을 구한다.
+     *
+     * @param lane 줄 번호
+     * @returns 대기 시간 배열
+     */
+    function waits(lane) {
         var finish = [0, 0, 0, 0];
         LANES[lane].slots.forEach(function (s) {
             finish[s[0]] = Math.max(finish[s[0]], s[2]);
         });
-        var w = 0;
-        PROCS.forEach(function (p, i) {
-            w += finish[i] - p.arrival - p.burst;
+        return PROCS.map(function (p, i) {
+            return finish[i] - p.arrival - p.burst;
         });
-        return w / PROCS.length;
     }
+
+    /**
+     * 평균 대기가 짧은 순서로 세 규칙을 적는다.
+     *
+     * @returns 'SJF 4.75 < FCFS 5.50 < ...' 형태의 글
+     */
+    function ranking() {
+        var list = LANES.map(function (lane, l) {
+            return { name: lane.name.split(' ')[0], avg: stats(l) };
+        }).sort(function (a, b) {
+            return a.avg - b.avg;
+        });
+        return list.map(function (x, i) {
+            var sign = i === 0 ? '' : (x.avg === list[i - 1].avg ? ' = ' : ' < ');
+            return sign + x.name + ' ' + x.avg.toFixed(2);
+        }).join('');
+    }
+
+    /**
+     * 넣은 값이 기본값과 다르면 값이 들어간 해설로 바꾼다.
+     */
+    function rewrite() {
+        var turn = burst.reduce(function (a, b) {
+            return a + b;
+        }) / PROCS.length;
+        STEPS[0].body = 'P1~P4의 도착 시각은 <code>' + arrival.join(' · ') + '</code>, CPU를 쓰는 시간은 <code>'
+            + burst.join(' · ') + '</code>입니다. 넣은 값으로 세 규칙을 계산합니다.';
+        STEPS[5].title = 'RR: 퀀텀 ' + Q + '씩 돌려 씁니다';
+        LANES.forEach(function (lane, l) {
+            var run = STEPS[1 + l * 2], result = STEPS[2 + l * 2], avg = stats(l);
+            run.body = '실행 순서는 ' + lane.slots.map(function (s) {
+                return PROCS[s[0]].id + ' <code>' + s[1] + '~' + s[2] + '</code>';
+            }).join(', ') + '입니다.';
+            run.deltas = [['+', 'T=' + lane.slots[0][1] + ' 시작 → T=' + END + ' 완료']];
+            result.title = lane.name + ': 평균 대기 ' + avg.toFixed(2);
+            result.body = '대기 시간은 ' + waits(l).map(function (v, i) {
+                return PROCS[i].id + ' <code>' + v + '</code>';
+            }).join(', ') + '이고, 평균은 <code>' + avg.toFixed(2) + '</code>입니다.';
+            result.hud = [
+                ['알고리즘', lane.name, ''],
+                ['평균 대기', avg.toFixed(2), ''],
+                ['평균 반환', (avg + turn).toFixed(2), '']
+            ];
+            result.deltas = [['~', '대기: ' + waits(l).join(' · ')]];
+            delete result.callout;
+        });
+        STEPS[7].body = '이 값에서 평균 대기는 <code>' + ranking().replace(/</g, '&lt;')
+            + '</code>입니다. 값을 바꾸면 순서도 달라집니다.';
+        STEPS[7].hud = LANES.map(function (lane, l) {
+            return [lane.name, stats(l).toFixed(2), ''];
+        });
+        STEPS[7].deltas = [['~', ranking()]];
+    }
+
+    /**
+     * 시각화 위에 값 입력 칸을 붙인다. 계산 단추는 값을 주소에 담아 다시 연다.
+     */
+    function addForm() {
+        var form = document.createElement('form');
+        form.className = 'viz-input';
+        [['arrival', '도착', arrival, 0, 6], ['burst', '실행 시간', burst, 1, 8], ['q', '퀀텀', [Q], 1, 8]]
+            .forEach(function (row) {
+                var set = document.createElement('fieldset');
+                var legend = document.createElement('legend');
+                legend.textContent = row[1];
+                set.appendChild(legend);
+                row[2].forEach(function (value, i) {
+                    var input = document.createElement('input');
+                    input.type = 'number';
+                    input.name = row[0];
+                    input.value = value;
+                    input.min = row[3];
+                    input.max = row[4];
+                    input.required = true;
+                    input.setAttribute('aria-label', (row[0] === 'q' ? '' : 'P' + (i + 1) + ' ') + row[1]);
+                    set.appendChild(input);
+                });
+                form.appendChild(set);
+            });
+        var button = document.createElement('button');
+        button.textContent = '이 값으로 계산';
+        form.appendChild(button);
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var data = new FormData(form);
+            window.location.href = window.location.pathname
+                + '?arrival=' + data.getAll('arrival').join(',')
+                + '&burst=' + data.getAll('burst').join(',')
+                + '&q=' + data.get('q') + '#visualizer';
+        });
+        form.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+        });
+        mount.parentNode.insertBefore(form, mount);
+    }
+
+    if (custom) rewrite();
+    addForm();
 
     window.CsFlow.viz25.stage({
         mount: mount,
@@ -264,7 +448,7 @@
                     : (l === step.lane && step.phase === 'res' ? 'now' : 'idle');
 
                 k.line(svg, {
-                    x1: X0, y1: cy + HH + BODY + 3, x2: X0 + 15 * UNIT, y2: cy + HH + BODY + 3,
+                    x1: X0, y1: cy + HH + BODY + 3, x2: X0 + WIDTH, y2: cy + HH + BODY + 3,
                     w: 1, dash: '4 5', op: 0.35
                 });
                 k.text(svg, {
@@ -281,15 +465,22 @@
                             cx: cx, cy: cy, hw: (s[2] - s[1]) * UNIT / 2 - 1.5, hh: HH, body: BODY,
                             tone: PROCS[s[0]].tone, state: tiles, rise: rise
                         });
-                        k.text(svg, {
-                            x: cx, y: cy - rise, text: PROCS[s[0]].id, size: 10, bold: true
-                        });
+                        if ((s[2] - s[1]) * UNIT >= MIN_GAP) {
+                            k.text(svg, {
+                                x: cx, y: cy - rise, text: PROCS[s[0]].id, size: 10, bold: true
+                            });
+                        }
                     });
                     var ticks = [lane.slots[0][1]];
                     lane.slots.forEach(function (s) {
+                        if (s[1] !== ticks[ticks.length - 1]) ticks.push(s[1]);
                         ticks.push(s[2]);
                     });
+                    var shown = -MIN_GAP;
                     ticks.forEach(function (tm) {
+                        var near = tm !== END && (END - tm) * UNIT < MIN_GAP;
+                        if (near || (tm !== END && tm * UNIT - shown < MIN_GAP)) return;
+                        shown = tm * UNIT;
                         k.text(svg, {
                             x: X0 + tm * UNIT, y: cy + HH + BODY + 20, text: String(tm), size: 10,
                             dim: tiles === 'done'
@@ -298,7 +489,7 @@
                 }
 
                 var avg = stats(l);
-                var endX = X0 + 15 * UNIT;
+                var endX = X0 + WIDTH;
                 k.text(svg, {
                     x: endX, y: cy - HEAD, anchor: 'end', bold: true, size: 10,
                     text: '평균 대기 ' + (stat === 'idle' ? '?' : avg.toFixed(2)),
@@ -309,7 +500,7 @@
 
             if (step.key === 'summary') {
                 k.text(svg, {
-                    x: X0 + 15 * UNIT / 2, y: 392, text: 'SJF 4.75  <  FCFS 5.50  <  RR 7.00',
+                    x: X0 + WIDTH / 2, y: 392, text: ranking(),
                     size: 11, bold: true, tone: 'ok'
                 });
             }
