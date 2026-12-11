@@ -146,6 +146,26 @@ details[open] .viz-script__toggle::after {
   font-size: 0.95rem;
 }
 
+.viz-script__go {
+  padding: 0.1rem 0.4rem;
+  margin-left: -0.4rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.viz-script__go:hover {
+  background: var(--color-surface-2);
+}
+
+.viz-script__list li.is-now .viz-script__go {
+  background: var(--color-purple-dim);
+}
+
 .viz-script__text {
   color: var(--color-text-sub);
   line-height: 1.7;

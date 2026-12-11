@@ -19,7 +19,7 @@
      *
      * @param cfg 무대 설정 { mount, title, steps, scene, goals, legend, aspect, pad, countIndex,
      *   countUnit } 와 선택 키 barPad · hudPad · minW · pace · paper · view · duration · readable
-     * @returns { goto, play, stop, el, svg, kit }. mount 가 없으면 null
+     * @returns { goto, play, stop, refresh, el, svg, kit }. mount 가 없으면 null
      */
     function stage(cfg) {
         var mount = cfg.mount;
@@ -124,7 +124,17 @@
             if (st.measuredOk && fit && Math.abs(fit - stageEl.offsetWidth) > 1) relayout();
         });
 
-        return { goto: goto, play: play, stop: stop, el: root, svg: svg, kit: kit };
+        /**
+         * 토픽이 단계 데이터를 바꾼 뒤 부른다. 해설을 다시 쓰고 첫 단계부터 다시 그린다.
+         */
+        function refresh() {
+            stop();
+            ui.fillScript();
+            goto(0, 0);
+            remeasure();
+        }
+
+        return { goto: goto, play: play, stop: stop, refresh: refresh, el: root, svg: svg, kit: kit };
     }
 
     window.CsFlow.viz25 = {
