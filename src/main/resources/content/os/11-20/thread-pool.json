@@ -5,7 +5,7 @@
   "templateName": "thread-pool",
   "metaDescription": "스레드 풀은 스레드를 미리 만들어 두고 작업 큐의 일을 꺼내 재사용하는 방식입니다. 요청마다 스레드를 만드는 방식과의 비용 차이와 풀 크기 결정 기준을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-11",
   "order": 11,
   "seq": 71,
   "searchTerms": ["쓰레드 풀"],

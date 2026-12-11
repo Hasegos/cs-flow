@@ -5,7 +5,7 @@
   "templateName": "containerization",
   "metaDescription": "가상 머신(VM)과 컨테이너는 서버 한 대에서 여러 앱을 격리해 돌리는 두 방법으로, VM은 게스트 OS를 통째로 띄우고 컨테이너는 호스트 커널을 공유합니다. 두 구조의 차이를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-11",
   "order": 15,
   "seq": 75,
   "searchTerms": ["도커", "가상 머신"],
