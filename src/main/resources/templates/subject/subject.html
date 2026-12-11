@@ -95,7 +95,7 @@
                        class="topic-list__sort-btn" rel="nofollow">조회순</a>
                     <a th:href="@{/{slug}(slug=${subject.slug}, sort='like')} + ${condition.filterParams()}"
                        th:classappend="${currentSort == 'like'} ? ' is-active' : ''"
-                       class="topic-list__sort-btn" rel="nofollow">인기순</a>
+                       class="topic-list__sort-btn" rel="nofollow">좋아요순</a>
                 </div>
 
                 <!-- 토픽 있을 때 -->
@@ -120,7 +120,7 @@
                             </div>
                             <div class="topic-card__stats">
                                 <span class="topic-card__stat" th:text="'조회 ' + ${topic.viewCount}">조회 0</span>
-                                <span class="topic-card__stat" th:if="${topic.likeCount > 0}" th:text="'추천 ' + ${topic.likeCount}">추천 1</span>
+                                <span class="topic-card__stat" th:if="${topic.likeCount > 0}" th:text="'좋아요 ' + ${topic.likeCount}">좋아요 1</span>
                             </div>
                         </div>
 
