@@ -87,7 +87,7 @@
                     <div class="overview__grid">
                         <div class="overview-card">
                             <h3 class="overview-card__title">교착 상태 4조건 (코프만)</h3>
-                            <p class="overview-card__desc">상호 배제(Mutual Exclusion) · 점유와 대기(Hold and Wait) · 비선점(No Preemption) · 순환 대기(Circular Wait) — 네 조건이 동시에 성립할 때만 교착 상태가 발생합니다. 하나만 깨도 예방됩니다.</p>
+                            <p class="overview-card__desc">상호 배제(Mutual Exclusion) · 점유와 대기(Hold and Wait) · 비선점(No Preemption) · 순환 대기(Circular Wait)의 네 조건이 동시에 성립할 때만 교착 상태가 발생합니다. 하나만 깨도 예방됩니다.</p>
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">자원 할당 그래프 (RAG)</h3>
@@ -95,7 +95,7 @@
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">교착 상태 예방</h3>
-                            <p class="overview-card__desc">4조건 중 하나를 원천 차단합니다. 순환 대기 예방이 실무에서 가장 흔합니다 — Lock 획득 순서를 전역적으로 통일합니다. 비선점 허용(우선순위 기반 선점)이나 점유와 대기 금지(모든 자원 한꺼번에 요청)도 방법입니다.</p>
+                            <p class="overview-card__desc">4조건 중 하나를 원천 차단합니다. 실무에서는 순환 대기를 막는 방법이 가장 흔합니다. Lock 획득 순서를 전역적으로 통일합니다. 비선점 허용(우선순위 기반 선점)이나 점유와 대기 금지(모든 자원 한꺼번에 요청)도 방법입니다.</p>
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">은행원 알고리즘 (회피)</h3>
@@ -134,7 +134,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 교착이 되려면 네 조건이 모두 성립해야 한다는 것<br>② 자원 할당 그래프에서 고리가 교착을 뜻하는 이유<br>③ 조건 하나만 깨도 교착을 막을 수 있다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>프로세스 둘이 자원 둘을 하나씩 잡아 가는 그래프를 작동 원리 탭에 그려 두었습니다. 화살표가 고리로 닫히는 순간 네 조건이 모두 채워지고, 하나를 깨면 풀립니다.</span>
                         </div>
                     </div>
 
