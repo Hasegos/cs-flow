@@ -1,0 +1,49 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 연산 횟수를 직접 세기</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">Complexity</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (<span class="kw">int</span> n : <span class="kw">new int</span>[]{<span class="num">12</span>, <span class="num">1000</span>}) {
+            <span class="kw">long</span> linear = <span class="num">0</span>, square = <span class="num">0</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+                linear++;
+                <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; n; j++) square++;
+            }
+            <span class="kw">double</span> log = Math.<span class="fn">log</span>(n) / Math.<span class="fn">log</span>(<span class="num">2</span>);
+
+            System.out.<span class="fn">println</span>(<span class="st">"n = "</span> + n);
+            System.out.<span class="fn">println</span>(<span class="st">"  O(1)     : 1"</span>);
+            System.out.<span class="fn">printf</span>(<span class="st">"  O(log n) : %.1f%n"</span>, log);
+            System.out.<span class="fn">printf</span>(<span class="st">"  O(n)     : %,d%n"</span>, linear);
+            System.out.<span class="fn">printf</span>(<span class="st">"  O(n²)    : %,d%n"</span>, square);
+            <span class="cm">// 2ⁿ 은 long 을 넘으므로 반복해서 세지 않고 값만 구한다</span>
+            System.out.<span class="fn">printf</span>(<span class="st">"  O(2ⁿ)    : %.4g%n"</span>, Math.<span class="fn">pow</span>(<span class="num">2</span>, n));
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>n = 12
+  O(1)     : 1
+  O(log n) : 3.6
+  O(n)     : 12
+  O(n²)    : 144
+  O(2ⁿ)    : 4096
+n = 1000
+  O(1)     : 1
+  O(log n) : 10.0
+  O(n)     : 1,000
+  O(n²)    : 1,000,000
+  O(2ⁿ)    : 1.072e+301</pre>
+            </div>
+            <p class="code-desc">
+                n을 12에서 1000으로 키우면 O(n)은 약 83배, O(n²)은 약 6,900배가 됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

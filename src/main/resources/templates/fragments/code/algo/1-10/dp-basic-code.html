@@ -1,0 +1,50 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 DP 표를 채우고 거슬러 올라가기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">Knapsack</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] weight = {<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>}, value = {<span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>};
+        <span class="kw">int</span> capacity = <span class="num">5</span>;
+        <span class="kw">int</span>[][] dp = <span class="kw">new int</span>[weight.length + <span class="num">1</span>][capacity + <span class="num">1</span>];
+
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= weight.length; i++) {
+            <span class="kw">for</span> (<span class="kw">int</span> c = <span class="num">0</span>; c &lt;= capacity; c++) {
+                dp[i][c] = dp[i - <span class="num">1</span>][c];   <span class="cm">// 안 넣을 때</span>
+                <span class="kw">if</span> (c &gt;= weight[i - <span class="num">1</span>]) {
+                    dp[i][c] = Math.<span class="fn">max</span>(dp[i][c], dp[i - <span class="num">1</span>][c - weight[i - <span class="num">1</span>]] + value[i - <span class="num">1</span>]);
+                }
+            }
+        }
+        <span class="kw">for</span> (<span class="kw">int</span>[] row : dp) System.out.<span class="fn">println</span>(Arrays.<span class="fn">toString</span>(row));
+
+        <span class="cm">// 윗칸과 값이 다르면 그 아이템을 넣은 것이다</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = weight.length, c = capacity; i &gt; <span class="num">0</span>; i--) {
+            <span class="kw">if</span> (dp[i][c] != dp[i - <span class="num">1</span>][c]) {
+                System.out.<span class="fn">println</span>(<span class="st">"아이템 "</span> + i + <span class="st">" 선택"</span>);
+                c -= weight[i - <span class="num">1</span>];
+            }
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>[0, 0, 0, 0, 0, 0]
+[0, 0, 3, 3, 3, 3]
+[0, 0, 3, 4, 4, 7]
+[0, 0, 3, 4, 5, 7]
+아이템 2 선택
+아이템 1 선택</pre>
+            </div>
+            <p class="code-desc">
+                마지막 줄의 마지막 값 7이 최대 가치입니다. 표 크기만큼만 계산합니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
