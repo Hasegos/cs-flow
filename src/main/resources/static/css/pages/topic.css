@@ -511,9 +511,11 @@
 }
 
 /* === 실제 코드에서: 구역 제목, 코드 예제, 실행 결과 === */
+/* 위의 시각화 내용이 가운데라 같은 축에 둔다 */
 .code-link-divider {
+  width: 100%;
   max-width: 780px;
-  margin: 32px 0 24px;
+  margin: 32px auto 24px;
   padding-top: 24px;
   border-top: 1px solid var(--color-border);
   font-size: 1.125rem;
@@ -523,7 +525,9 @@
 .code-section {
   display: flex;
   flex-direction: column;
+  width: 100%;
   max-width: 780px;
+  margin-inline: auto;
 }
 
 .code-block-wrap {
