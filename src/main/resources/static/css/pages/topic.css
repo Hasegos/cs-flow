@@ -105,7 +105,7 @@
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   padding: 0.4rem 0.9rem;
   margin-top: 1.25rem;
   cursor: pointer;
@@ -166,7 +166,7 @@
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: border-color var(--transition), color var(--transition);
 }
@@ -198,7 +198,7 @@
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   padding: 0 0.9rem;
   cursor: pointer;
   transition: border-color var(--transition), color var(--transition), background var(--transition);
@@ -217,6 +217,7 @@
 
 /* === 공유 버튼 === */
 .topic-share {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -231,33 +232,66 @@
   }
 }
 
-.topic-share__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
+.topic-share__toggle {
   height: 34px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
+  padding: 0 0.9rem;
   cursor: pointer;
   transition: border-color var(--transition), color var(--transition);
 }
 
-.topic-share__btn:hover {
+.topic-share__toggle:hover,
+.topic-share__toggle[aria-expanded="true"] {
   border-color: var(--color-border-hover);
+  color: var(--color-text);
+}
+
+/* .topic-hero 가 overflow: hidden 이라 아래로 펴면 잘린다. 위로 편다 */
+.topic-share__menu {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 2;
+  min-width: 9.5rem;
+  padding: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.topic-share__menu[hidden] {
+  display: none;
+}
+
+.topic-share__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-text-sub);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.topic-share__btn:hover {
+  background: var(--color-surface-2);
   color: var(--color-text);
 }
 
 .topic-share__btn svg {
   width: 16px;
   height: 16px;
-}
-
-.topic-share__btn--copied {
-  border-color: var(--subject-accent, var(--color-purple));
-  color: var(--subject-accent, var(--color-purple));
 }
 
 /* === 탭 네비게이션 === */
