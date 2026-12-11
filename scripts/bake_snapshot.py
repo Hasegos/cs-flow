@@ -183,7 +183,7 @@ def main() -> None:
                 assets.add(ref)
     # 면접 계획은 브라우저에서 계산하므로 질문 목록도 스냅샷에 넣어야 서버 없이 열린다
     assets |= {"/robots.txt", "/ads.txt", "/llms.txt", "/rss.xml", "/907909c1eab6819926877f037487d5f2.txt",
-               "/data/interview.json", "/data/search.json"}
+               "/favicon.ico", "/data/interview.json", "/data/search.json"}
 
     with ThreadPoolExecutor(WORKERS) as pool:
         bodies = dict(zip(sorted(assets), pool.map(bake_asset, sorted(assets))))
