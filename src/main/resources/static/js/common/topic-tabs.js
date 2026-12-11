@@ -1,11 +1,21 @@
 /**
- * 토픽 탭 전환, 다음 단계 버튼, 코드 예제 꾸밈
+ * 토픽 정의 문장, 탭 전환, 다음 단계 버튼, 코드 예제 꾸밈
  *
- * 토픽 화면의 탭(큰 그림 · 작동 원리 · 퀴즈)을 바꾸고 다음 단계로 넘긴다.
+ * 제목 아래에 설명 첫 문장을 보여주고, 탭(큰 그림 · 작동 원리 · 퀴즈)을 바꾸고 다음 단계로 넘긴다.
  * 코드 예제에는 설명 문단, 언어 이름, 복사 단추, 긴 코드 접기를 붙인다. 토픽 화면에서만 읽는다.
  */
 (function () {
     'use strict';
+
+    /* ===================== 제목 아래 정의 한 문장 ===================== */
+    const title = document.querySelector('.topic-hero__title');
+    const description = document.querySelector('meta[name="description"]');
+    if (title && description) {
+        const summary = document.createElement('p');
+        summary.className = 'topic-hero__summary';
+        summary.textContent = description.content.split(/(?<=다\.)\s/)[0];
+        title.after(summary);
+    }
 
     /* ===================== 탭 전환 ===================== */
     const tabBtns = document.querySelectorAll('.topic-tabs__btn');

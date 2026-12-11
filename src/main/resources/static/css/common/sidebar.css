@@ -10,7 +10,7 @@
 
 /* 헤더 높이만큼은 목차가 이미 차지하므로 히어로에서 뺀다 */
 @media (max-width: 1140px) {
-  body:has(.side-nav) .topic-hero { padding-top: 3rem; }
+  body:has(.side-nav) .topic-hero { padding-top: 1.5rem; }
   body:has(.side-nav) .subject-hero { padding-top: 5rem; }
 }
 

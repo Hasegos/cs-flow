@@ -3,8 +3,8 @@
 /* === 토픽 히어로 === */
 .topic-hero {
   position: relative;
-  padding-top: calc(var(--header-h) + 3rem);
-  padding-bottom: 2.5rem;
+  padding-top: calc(var(--header-h) + 1.5rem);
+  padding-bottom: 1.5rem;
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
 }
@@ -12,7 +12,7 @@
 .topic-hero__inner {
   position: relative;
   z-index: 1;
-  max-width: 1200px;
+  max-width: 844px;
   margin: 0 auto;
   padding: 0 2rem;
   animation: topic-fade-up 0.5s ease both;
@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
   font-size: 0.82rem;
   color: var(--color-text-muted);
 }
@@ -66,7 +66,7 @@
 .topic-hero__title {
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   color: var(--color-text);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 /* === 태그 목록 === */
@@ -74,6 +74,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.topic-tags:has(+ .topic-hero__updated) {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 0.75rem;
 }
 
 .topic-tags__item {
@@ -88,11 +94,17 @@
 
 /* === 최종 수정일 === */
 .topic-hero__updated {
-  display: block;
-  margin-top: 0.75rem;
+  display: inline;
+  white-space: nowrap;
+  vertical-align: middle;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--color-text-muted);
+}
+
+.topic-hero__updated::after {
+  content: '';
+  display: block;
 }
 
 /* === 추천(좋아요) 버튼 === */
@@ -107,7 +119,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: 0.4rem 0.9rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   cursor: pointer;
   transition: border-color var(--transition), color var(--transition);
 }
@@ -132,12 +144,6 @@
   display: none;
 }
 
-.topic-like-end {
-  display: flex;
-  justify-content: center;
-  padding: 0 2rem 1.5rem;
-}
-
 .topic-like--active {
   border-color: var(--subject-accent, var(--color-purple));
   color: var(--subject-accent, var(--color-purple));
@@ -152,8 +158,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 1.25rem;
-  margin-left: 0.6rem;
+  margin-top: 1rem;
+  margin-left: 0.4rem;
 }
 
 /* === .topic-bookmark — 북마크 버튼 === */
@@ -221,8 +227,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 1.25rem;
-  margin-left: 0.6rem;
+  margin-top: 1rem;
+  margin-left: 0.2rem;
   vertical-align: top;
 }
 
@@ -305,7 +311,7 @@
 }
 
 .topic-tabs__inner {
-  max-width: 1200px;
+  max-width: 844px;
   margin: 0 auto;
   padding: 0 2rem;
   display: flex;
@@ -350,9 +356,9 @@
 
 /* === 탭 콘텐츠 영역 === */
 .topic-content {
-  max-width: 1200px;
+  max-width: 844px;
   margin: 0 auto;
-  padding: 3rem 2rem 5rem;
+  padding: 1.5rem 2rem 2rem;
 }
 
 .topic-panel {
@@ -767,7 +773,7 @@
 
 /* === 연관 개념 (하단 공통) === */
 .related {
-  max-width: 1200px;
+  max-width: 844px;
   margin: 0 auto;
   padding: 0 2rem 5rem;
   border-top: 1px solid var(--color-border);
@@ -948,7 +954,7 @@
   }
 
   .topic-content  {
-    padding: 2rem 1.25rem 4rem;
+    padding: 1.25rem 1.25rem 2rem;
   }
 
   .related {
@@ -961,7 +967,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  max-width: 1200px;
+  max-width: 844px;
   margin: 0 auto;
   padding: 0 2rem 3rem;
 }
@@ -1017,6 +1023,11 @@
     flex-wrap: wrap;
     gap: 0.4rem 1rem;
   }
+}
+
+.topic-hero__summary {
+  margin-bottom: 0.75rem;
+  color: var(--color-text-sub);
 }
 
 /* 제목 아래 다른 표기 · 하위 용어 */
