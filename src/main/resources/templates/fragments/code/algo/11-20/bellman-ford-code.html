@@ -1,0 +1,50 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 간선을 같은 순서로 완화하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">BellmanFord</span> {
+    <span class="kw">static final int</span> INF = <span class="num">1_000_000_000</span>;
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// 정점 번호: S=0, A=1, B=2, C=3, D=4</span>
+        <span class="kw">int</span>[][] edges = {{<span class="num">3</span>, <span class="num">4</span>, <span class="num">2</span>}, {<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>}, {<span class="num">1</span>, <span class="num">2</span>, -<span class="num">3</span>}, {<span class="num">0</span>, <span class="num">1</span>, <span class="num">4</span>},
+            {<span class="num">0</span>, <span class="num">2</span>, <span class="num">5</span>}, {<span class="num">1</span>, <span class="num">3</span>, <span class="num">8</span>}, {<span class="num">2</span>, <span class="num">4</span>, <span class="num">7</span>}};
+        <span class="kw">int</span>[] d = {<span class="num">0</span>, INF, INF, INF, INF};
+
+        <span class="kw">for</span> (<span class="kw">int</span> round = <span class="num">1</span>; round &lt;= d.length - <span class="num">1</span>; round++) {
+            <span class="kw">for</span> (<span class="kw">int</span>[] e : edges) <span class="fn">relax</span>(d, e);
+            System.out.<span class="fn">println</span>(<span class="st">"라운드 "</span> + round + <span class="st">": "</span> + Arrays.<span class="fn">toString</span>(d));
+        }
+
+        <span class="cm">// 한 번 더 줄어드는 간선이 있으면 음수 사이클이다</span>
+        <span class="kw">boolean</span> changed = <span class="kw">false</span>;
+        <span class="kw">for</span> (<span class="kw">int</span>[] e : edges) changed |= <span class="fn">relax</span>(d, e);
+        System.out.<span class="fn">println</span>(changed ? <span class="st">"음수 사이클 있음"</span> : <span class="st">"음수 사이클 없음"</span>);
+    }
+
+    <span class="kw">static boolean</span> <span class="fn">relax</span>(<span class="kw">int</span>[] d, <span class="kw">int</span>[] e) {
+        <span class="kw">if</span> (d[e[<span class="num">0</span>]] == INF || d[e[<span class="num">0</span>]] + e[<span class="num">2</span>] &gt;= d[e[<span class="num">1</span>]]) <span class="kw">return false</span>;
+        d[e[<span class="num">1</span>]] = d[e[<span class="num">0</span>]] + e[<span class="num">2</span>];
+        <span class="kw">return true</span>;
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>라운드 1: [0, 4, 5, 12, 12]
+라운드 2: [0, 4, 1, 9, 8]
+라운드 3: [0, 4, 1, 5, 8]
+라운드 4: [0, 4, 1, 5, 7]
+음수 사이클 없음</pre>
+            </div>
+            <p class="code-desc">
+                <code>edges</code>에 <code>{2, 1, 1}</code>(B에서 A, 가중치 1)을 더하면 마지막 줄이 "음수 사이클 있음"이 됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

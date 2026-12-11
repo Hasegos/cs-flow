@@ -1,0 +1,45 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 비트 연산 그대로 해 보기</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">Bits</span> {
+    <span class="kw">static void</span> <span class="fn">show</span>(String label, <span class="kw">int</span> v) {
+        String bits = String.<span class="fn">format</span>(<span class="st">"%8s"</span>, Integer.<span class="fn">toBinaryString</span>(v &amp; <span class="num">255</span>)).<span class="fn">replace</span>(<span class="st">' '</span>, <span class="st">'0'</span>);
+        System.out.<span class="fn">printf</span>(<span class="st">"%-14s %s (%d)%n"</span>, label, bits, v &amp; <span class="num">255</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> a = <span class="num">106</span>, b = <span class="num">60</span>, n = <span class="num">12</span>, mask = <span class="num">84</span>;   <span class="cm">// mask = {C, E, G}</span>
+        <span class="fn">show</span>(<span class="st">"a"</span>, a);
+        <span class="fn">show</span>(<span class="st">"b"</span>, b);
+        <span class="fn">show</span>(<span class="st">"a &amp; b"</span>, a &amp; b);
+        <span class="fn">show</span>(<span class="st">"a | b"</span>, a | b);
+        <span class="fn">show</span>(<span class="st">"a ^ b"</span>, a ^ b);
+        <span class="fn">show</span>(<span class="st">"a &lt;&lt; 1"</span>, a &lt;&lt; <span class="num">1</span>);
+        <span class="fn">show</span>(<span class="st">"n &amp; (n - 1)"</span>, n &amp; (n - <span class="num">1</span>));
+        <span class="fn">show</span>(<span class="st">"D 추가"</span>, mask | (<span class="num">1</span> &lt;&lt; <span class="num">3</span>));
+        <span class="fn">show</span>(<span class="st">"C 삭제"</span>, (mask | (<span class="num">1</span> &lt;&lt; <span class="num">3</span>)) &amp; ~(<span class="num">1</span> &lt;&lt; <span class="num">2</span>));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>a              01101010 (106)
+b              00111100 (60)
+a &amp; b          00101000 (40)
+a | b          01111110 (126)
+a ^ b          01010110 (86)
+a &lt;&lt; 1         11010100 (212)
+n &amp; (n - 1)    00001000 (8)
+D 추가           01011100 (92)
+C 삭제           01011000 (88)</pre>
+            </div>
+            <p class="code-desc">
+                자바의 <code>int</code>는 32비트라 <code>a &lt;&lt; 1</code>은 잘리지 않습니다. 그림처럼 8비트만 보려고 <code>&amp; 255</code>를 붙였습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

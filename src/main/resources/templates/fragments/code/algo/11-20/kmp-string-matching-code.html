@@ -1,0 +1,53 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: ABABABCABABC에서 ABABC 찾기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">Kmp</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        String text = <span class="st">"ABABABCABABC"</span>, pattern = <span class="st">"ABABC"</span>;
+
+        <span class="kw">int</span>[] pi = <span class="kw">new int</span>[pattern.<span class="fn">length</span>()];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>, j = <span class="num">0</span>; i &lt; pattern.<span class="fn">length</span>(); i++) {
+            <span class="kw">while</span> (j &gt; <span class="num">0</span> &amp;&amp; pattern.<span class="fn">charAt</span>(i) != pattern.<span class="fn">charAt</span>(j)) j = pi[j - <span class="num">1</span>];
+            <span class="kw">if</span> (pattern.<span class="fn">charAt</span>(i) == pattern.<span class="fn">charAt</span>(j)) pi[i] = ++j;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"π = "</span> + Arrays.<span class="fn">toString</span>(pi));
+
+        <span class="kw">int</span> compared = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>, j = <span class="num">0</span>; i &lt; text.<span class="fn">length</span>(); i++) {
+            <span class="kw">while</span> (<span class="kw">true</span>) {
+                compared++;
+                <span class="kw">if</span> (text.<span class="fn">charAt</span>(i) == pattern.<span class="fn">charAt</span>(j)) {
+                    j++;
+                    <span class="kw">break</span>;
+                }
+                <span class="kw">if</span> (j == <span class="num">0</span>) <span class="kw">break</span>;
+                j = pi[j - <span class="num">1</span>];   <span class="cm">// i 는 그대로, 패턴만 민다</span>
+            }
+            <span class="kw">if</span> (j == pattern.<span class="fn">length</span>()) {
+                System.out.<span class="fn">println</span>(<span class="st">"위치 "</span> + (i - j + <span class="num">1</span>) + <span class="st">"에서 일치"</span>);
+                j = pi[j - <span class="num">1</span>];
+            }
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"비교 "</span> + compared + <span class="st">"번"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>π = [0, 0, 1, 2, 0]
+위치 2에서 일치
+위치 7에서 일치
+비교 13번</pre>
+            </div>
+            <p class="code-desc">
+                텍스트 위치 <code>i</code>는 줄어드는 일이 없습니다. 불일치하면 <code>j</code>만 <code>π</code>를 따라 줄입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

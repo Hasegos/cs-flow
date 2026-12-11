@@ -1,0 +1,55 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 거리 행렬 채우기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">FloydWarshall</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> inf = <span class="num">1_000_000_000</span>, n = <span class="num">4</span>;
+        <span class="cm">// A=0, B=1, C=2, D=3</span>
+        <span class="kw">int</span>[][] edges = {{<span class="num">0</span>, <span class="num">1</span>, <span class="num">3</span>}, {<span class="num">0</span>, <span class="num">3</span>, <span class="num">7</span>}, {<span class="num">1</span>, <span class="num">0</span>, <span class="num">8</span>}, {<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>},
+            {<span class="num">2</span>, <span class="num">0</span>, <span class="num">5</span>}, {<span class="num">2</span>, <span class="num">3</span>, <span class="num">1</span>}, {<span class="num">3</span>, <span class="num">0</span>, <span class="num">2</span>}};
+        <span class="kw">int</span>[][] d = <span class="kw">new int</span>[n][n];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+            Arrays.<span class="fn">fill</span>(d[i], inf);
+            d[i][i] = <span class="num">0</span>;
+        }
+        <span class="kw">for</span> (<span class="kw">int</span>[] e : edges) d[e[<span class="num">0</span>]][e[<span class="num">1</span>]] = e[<span class="num">2</span>];
+
+        <span class="kw">for</span> (<span class="kw">int</span> k = <span class="num">0</span>; k &lt; n; k++) {          <span class="cm">// 경유지가 가장 바깥</span>
+            <span class="kw">int</span> updated = <span class="num">0</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+                <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; n; j++) {
+                    <span class="kw">if</span> (d[i][k] + d[k][j] &lt; d[i][j]) {
+                        d[i][j] = d[i][k] + d[k][j];
+                        updated++;
+                    }
+                }
+            }
+            System.out.<span class="fn">println</span>(<span class="st">"경유지 "</span> + <span class="st">"ABCD"</span>.<span class="fn">charAt</span>(k) + <span class="st">": "</span> + updated + <span class="st">"칸 갱신"</span>);
+        }
+        <span class="kw">for</span> (<span class="kw">int</span>[] row : d) System.out.<span class="fn">println</span>(Arrays.<span class="fn">toString</span>(row));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>경유지 A: 3칸 갱신
+경유지 B: 2칸 갱신
+경유지 C: 3칸 갱신
+경유지 D: 3칸 갱신
+[0, 3, 5, 6]
+[5, 0, 2, 3]
+[3, 6, 0, 1]
+[2, 5, 7, 0]</pre>
+            </div>
+            <p class="code-desc">
+                <code>inf</code>를 <code>Integer.MAX_VALUE</code>로 두면 <code>d[i][k] + d[k][j]</code>가 넘쳐 음수가 됩니다. 그래서 10억을 씁니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

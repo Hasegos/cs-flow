@@ -1,0 +1,54 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 배열을 재귀 병합 정렬</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">DivideAndConquer</span> {
+    <span class="kw">static int</span> comparisons = <span class="num">0</span>;
+
+    <span class="kw">static int</span>[] <span class="fn">sort</span>(<span class="kw">int</span>[] a) {
+        <span class="kw">if</span> (a.length == <span class="num">1</span>) <span class="kw">return</span> a;                       <span class="cm">// 기저 사례</span>
+
+        <span class="kw">int</span>[] left = <span class="fn">sort</span>(Arrays.<span class="fn">copyOfRange</span>(a, <span class="num">0</span>, a.length / <span class="num">2</span>));     <span class="cm">// 분할, 정복</span>
+        <span class="kw">int</span>[] right = <span class="fn">sort</span>(Arrays.<span class="fn">copyOfRange</span>(a, a.length / <span class="num">2</span>, a.length));
+
+        <span class="kw">int</span>[] out = <span class="kw">new int</span>[a.length];                     <span class="cm">// 결합</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>, j = <span class="num">0</span>, k = <span class="num">0</span>; k &lt; out.length; k++) {
+            <span class="kw">if</span> (i &lt; left.length &amp;&amp; j &lt; right.length) {
+                comparisons++;
+                out[k] = left[i] &lt;= right[j] ? left[i++] : right[j++];
+            } <span class="kw">else</span> {
+                out[k] = i &lt; left.length ? left[i++] : right[j++];
+            }
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"결합 "</span> + Arrays.<span class="fn">toString</span>(out));
+        <span class="kw">return</span> out;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">sort</span>(<span class="kw">new int</span>[]{<span class="num">38</span>, <span class="num">27</span>, <span class="num">43</span>, <span class="num">3</span>, <span class="num">9</span>, <span class="num">82</span>, <span class="num">10</span>, <span class="num">5</span>});
+        System.out.<span class="fn">println</span>(<span class="st">"비교 "</span> + comparisons + <span class="st">"번"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>결합 [27, 38]
+결합 [3, 43]
+결합 [3, 27, 38, 43]
+결합 [9, 82]
+결합 [5, 10]
+결합 [5, 9, 10, 82]
+결합 [3, 5, 9, 10, 27, 38, 43, 82]
+비교 17번</pre>
+            </div>
+            <p class="code-desc">
+                출력 순서가 그림과 다릅니다. 그림은 층마다 합치지만 재귀는 왼쪽 절반을 끝낸 뒤 오른쪽으로 갑니다. 합치는 조각과 비교 횟수는 같습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
