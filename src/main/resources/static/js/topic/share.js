@@ -145,6 +145,11 @@
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-controls', menu.id);
 
+        /**
+         * 공유 목록을 펴거나 접는다.
+         *
+         * @param open 펼지 여부
+         */
         function setOpen(open) {
             menu.hidden = !open;
             toggle.setAttribute('aria-expanded', String(open));

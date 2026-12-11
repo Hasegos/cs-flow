@@ -9,12 +9,21 @@
 
     var topicSlug = buttons[0].getAttribute('data-topic-slug');
 
+
+    /**
+     * 좋아요 단추 모두를 잠그거나 푼다.
+     *
+     * @param disabled 잠글지 여부
+     */
     function setDisabled(disabled) {
         buttons.forEach(function (btn) {
             btn.disabled = disabled;
         });
     }
 
+    /**
+     * 좋아요를 켜거나 끄고 모든 단추의 상태와 숫자를 맞춘다.
+     */
     function toggle() {
         setDisabled(true);
 

@@ -76,7 +76,7 @@ public class TopicController {
         model.addAttribute("interviewQuestions", topicService.getInterviewQuestions(topicSlug));
         model.addAttribute("liked", topicLikeService.isLiked(topicSlug, visitorId));
         long likeCount = topicLikeService.countLikes(topicSlug);
-        model.addAttribute("likeCount", likeCount > 0 ? likeCount : null);   // 0 은 화면에 쓰지 않는다
+        model.addAttribute("likeCount", likeCount > 0 ? likeCount : null);
         model.addAttribute("kakaoJsKey", kakaoJsKey);
 
         return viewPath.viewName();
