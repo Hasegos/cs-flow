@@ -216,7 +216,6 @@
 }
 
 /* === 공유 버튼 === */
-/* 첫 항목이 글자라 baseline 정렬이면 옆 단추보다 내려간다 */
 .topic-share {
   position: relative;
   display: inline-flex;
@@ -252,7 +251,6 @@
   color: var(--color-text);
 }
 
-/* .topic-hero 가 overflow: hidden 이라 아래로 펴면 잘린다. 위로 편다 */
 .topic-share__menu {
   position: absolute;
   bottom: calc(100% + 4px);
@@ -511,8 +509,7 @@
   position: relative;
 }
 
-/* === 실제 코드에서: 구역 제목, 코드 예제, 실행 결과 === */
-/* 위의 시각화 내용이 가운데라 같은 축에 둔다 */
+/* === 실제 코드에서 === */
 .code-link-divider {
   width: 100%;
   max-width: 780px;
@@ -522,7 +519,6 @@
   font-size: 1.125rem;
 }
 
-/* 실행 결과가 있는 예제를 위에 둔다 */
 .code-section {
   display: flex;
   flex-direction: column;
@@ -574,13 +570,11 @@
 [data-theme="light"] .code-block .st  { color: #a8481f; }
 [data-theme="light"] .code-block .num { color: #b3333b; }
 
-/* 코드 앞의 한 줄 요약. 코드 이름이 ':' 로 나뉘기 전에도 같은 간격 */
 .code-block-label + .code-desc,
 .code-block-label + .code-lang + .code-desc {
   margin: 0 0 12px;
 }
 
-/* 언어 이름, 코드, 접기 단추, 실행 결과를 한 틀로 잇는다 (topic-tabs.js) */
 .code-lang {
   display: flex;
   justify-content: space-between;
@@ -614,8 +608,6 @@
   border-bottom-right-radius: 0;
 }
 
-/* 줄 높이(1.8em)의 배수로 pre 를 잘라 마지막 줄이 반만 보이지 않게 한다.
-   바깥 상자를 자르면 가로 스크롤바가 마지막 줄을 덮는다 */
 .code-block--clip pre {
   max-height: calc(14 * 1.8em);
   overflow: hidden;

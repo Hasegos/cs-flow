@@ -59,7 +59,6 @@
     --subject-accent: #6fc87f;
 }
 
-/* 과목 색은 화면 조각이 --subject-raw 로 넘긴다. 라이트에서는 글자로 읽히게 어둡게 쓴다 */
 [style*="--subject-raw"] {
     --subject-accent: var(--subject-raw);
 }
@@ -135,11 +134,9 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* 기본 고정폭 글꼴에는 한글이 없어 지정한다 */
 code,
 pre {
     font-family: var(--font-code);
-    /* <= 가 ≤ 로 합쳐 보이면 따라 칠 수 없다 */
     font-variant-ligatures: none;
 }
 
