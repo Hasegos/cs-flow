@@ -216,6 +216,7 @@
 }
 
 /* === 공유 버튼 === */
+/* 첫 항목이 글자라 baseline 정렬이면 옆 단추보다 내려간다 */
 .topic-share {
   position: relative;
   display: inline-flex;
@@ -223,11 +224,11 @@
   gap: 0.4rem;
   margin-top: 1.25rem;
   margin-left: 0.6rem;
+  vertical-align: top;
 }
 
 @media (max-width: 640px) {
   .topic-share {
-    margin-top: 0.5rem;
     margin-left: 0;
   }
 }
@@ -613,9 +614,11 @@
   border-bottom-right-radius: 0;
 }
 
-.code-block--clip {
-  max-height: 360px;
-  overflow-y: hidden;
+/* 줄 높이(1.8em)의 배수로 pre 를 잘라 마지막 줄이 반만 보이지 않게 한다.
+   바깥 상자를 자르면 가로 스크롤바가 마지막 줄을 덮는다 */
+.code-block--clip pre {
+  max-height: calc(14 * 1.8em);
+  overflow: hidden;
 }
 
 .code-block__more {
