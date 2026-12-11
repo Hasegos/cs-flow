@@ -80,7 +80,7 @@
                procs[i].id, procs[i].arrival, procs[i].burst,
                procs[i].finish, waiting, tat);
     }
-    <span class="fn">printf</span>(<span class="st">"평균 대기: %.1f   평균 반환: %.1f\n"</span>, sumW / N, sumT / N);
+    <span class="fn">printf</span>(<span class="st">"평균 대기: %.2f   평균 반환: %.2f\n"</span>, sumW / N, sumT / N);
     <span class="kw">return</span> <span class="num">0</span>;
 }</pre>
             </div>
@@ -163,7 +163,7 @@
             System.out.<span class="fn">printf</span>(<span class="st">"%-4s %6d %6d %6d %6d%n"</span>,
                 p.<span class="fn">id</span>(), p.<span class="fn">arrival</span>(), p.<span class="fn">burst</span>(), wait, tat);
         }
-        System.out.<span class="fn">printf</span>(<span class="st">"평균 대기: %.1f   평균 반환: %.1f%n"</span>,
+        System.out.<span class="fn">printf</span>(<span class="st">"평균 대기: %.2f   평균 반환: %.2f%n"</span>,
             sumW / procs.<span class="fn">size</span>(), sumT / procs.<span class="fn">size</span>());
     }
 }</pre>
@@ -180,7 +180,7 @@ P1        0      6      0      6
 P2        1      3      7     10
 P3        2      4      9     13
 P4        3      2      3      5
-평균 대기: 4.8   평균 반환: 8.5</pre>
+평균 대기: 4.75   평균 반환: 8.50</pre>
             </div>
             <p class="code-desc">
                 비선점 SJF는 CPU가 비면 그 시점까지 도착한 프로세스 중 버스트가 가장 짧은 것을 선택합니다. PriorityQueue를 사용하면 O(log n)으로 최솟값을 꺼낼 수 있습니다.<br>
