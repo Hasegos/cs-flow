@@ -26,7 +26,7 @@
 
     var ITEMS = [
         { name: '실행 상태 저장 · 복원', proc: true, thr: true },
-        { name: '커널이 CPU 를 넘김', proc: true, thr: true },
+        { name: '커널이 CPU를 넘김', proc: true, thr: true },
         { name: '주소 공간 전환', proc: true, thr: false },
         { name: 'TLB 비우기 · 구분', proc: true, thr: false }
     ];
@@ -40,26 +40,26 @@
     var STEPS = [
         {
             key: 'runA', name: 'A 실행', kind: '원리', goal: 0,
-            title: '프로세스 A 가 실행 중',
-            body: 'CPU 레지스터에 A 의 실행 상태(<code>PC 0x4010</code>, <code>SP 0x7ff0</code>, '
+            title: '프로세스 A가 실행 중',
+            body: 'CPU 레지스터에 A의 실행 상태(<code>PC 0x4010</code>, <code>SP 0x7ff0</code>, '
                 + '<code>R0 5</code>)가 '
-                + '들어 있습니다. B 는 이전에 멈춘 상태가 PCB 에 저장돼 있습니다(값은 예시).',
+                + '들어 있습니다. B는 이전에 멈춘 상태가 PCB에 저장돼 있습니다(값은 예시).',
             cpu: 'A', saved: false,
             hud: [
                 ['실행 중', 'A', ''],
                 ['CPU 의 PC', '0x4010', ''],
-                ['대기', 'B (PCB 에 저장됨)', '']
+                ['대기', 'B (PCB에 저장됨)', '']
             ],
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: 'CPU 는 한 번에 한 작업만 실행합니다. 번갈아 실행하려면 멈추는 작업의 상태를 어딘가 적어 둬야 합니다.'
+                body: 'CPU는 한 번에 한 작업만 실행합니다. 번갈아 실행하려면 멈추는 작업의 상태를 어딘가 적어 둬야 합니다.'
             }
         },
         {
             key: 'irq', name: '타이머 인터럽트', kind: '원리', goal: 0,
             title: '커널이 끼어듭니다',
-            body: '할당된 시간이 끝나 타이머 인터럽트가 걸리거나 A 가 입출력을 기다리게 되면 커널이 개입해 다른 프로세스로 '
+            body: '할당된 시간이 끝나 타이머 인터럽트가 걸리거나 A가 입출력을 기다리게 되면 커널이 개입해 다른 프로세스로 '
                 + '바꿀 준비를 합니다.',
             cpu: 'A', saved: false, kernel: true,
             hud: [
@@ -74,14 +74,14 @@
         },
         {
             key: 'save', name: '저장', kind: '원리', goal: 0,
-            title: 'CPU 레지스터를 A 의 PCB 에 저장',
-            body: '커널이 CPU 레지스터의 현재 값을 A 의 PCB 에 저장합니다. 나중에 <code>PC 0x4010</code> 부터 이어서 '
+            title: 'CPU 레지스터를 A의 PCB에 저장',
+            body: '커널이 CPU 레지스터의 현재 값을 A의 PCB에 저장합니다. 나중에 <code>PC 0x4010</code>부터 이어서 '
                 + '실행할 수 있어야 하기 때문입니다.',
             cpu: 'A', saved: true, kernel: true, link: 'save',
             hud: [
                 ['PCB A', '저장됨', 'good'],
                 ['저장한 PC', '0x4010', ''],
-                ['CPU', '아직 A 의 값', '']
+                ['CPU', '아직 A의 값', '']
             ],
             deltas: [
                 ['+', 'PCB A ← PC · SP · R0']
@@ -89,13 +89,13 @@
         },
         {
             key: 'restore', name: '복원', kind: '원리', goal: 0,
-            title: 'B 의 PCB 에서 레지스터 복원',
-            body: '다음에 실행할 B 의 PCB 에서 저장된 값을 꺼내 CPU 레지스터에 채웁니다. <code>PC</code> 가 '
-                + '<code>0x8200</code> 으로 바뀝니다.',
+            title: 'B의 PCB에서 레지스터 복원',
+            body: '다음에 실행할 B의 PCB에서 저장된 값을 꺼내 CPU 레지스터에 채웁니다. <code>PC</code>가 '
+                + '<code>0x8200</code>으로 바뀝니다.',
             cpu: 'B', saved: true, kernel: true, link: 'restore',
             hud: [
                 ['CPU 의 PC', '0x4010 → 0x8200', 'good'],
-                ['복원', 'B 의 PCB', ''],
+                ['복원', 'B의 PCB', ''],
                 ['실행 준비', 'B', '']
             ],
             deltas: [
@@ -105,8 +105,8 @@
         },
         {
             key: 'runB', name: 'B 재개', kind: '원리', goal: 0,
-            title: 'B 가 멈췄던 곳부터 이어서',
-            body: 'B 가 멈췄던 지점(<code>PC 0x8200</code>)부터 이어서 실행합니다. A 도 나중에 PCB 의 값으로 같은 방식으로 '
+            title: 'B가 멈췄던 곳부터 이어서',
+            body: 'B가 멈췄던 지점(<code>PC 0x8200</code>)부터 이어서 실행합니다. A도 나중에 PCB의 값으로 같은 방식으로 '
                 + '이어집니다.',
             cpu: 'B', saved: true,
             hud: [
@@ -121,9 +121,9 @@
         {
             key: 'cost', name: '전환 비용', kind: '트레이드오프', goal: 1,
             title: '시간 조각이 짧으면 전환 비율이 커집니다',
-            body: '전환 한 번에 시간 <code>1</code> 이 들고 그동안 사용자 작업이 멈춘다고 가정합니다(설명용 값). '
-                + '시간 33 동안 사용자 작업 시간은 조각 2 에서 <code>22</code>(66.7%), 조각 5 에서 <code>28</code>'
-                + '(84.8%), 조각 10 에서 <code>30</code>(90.9%) 입니다.',
+            body: '전환 한 번에 시간 <code>1</code>이 들고 그동안 사용자 작업이 멈춘다고 가정합니다(설명용 값). '
+                + '시간 33 동안 사용자 작업 시간은 조각 2에서 <code>22</code>(66.7%), 조각 5에서 <code>28</code>'
+                + '(84.8%), 조각 10에서 <code>30</code>(90.9%)입니다.',
             cpu: 'B', saved: true, mode: 'cost',
             hud: [
                 ['조각 2', '66.7%', 'bad'],
@@ -142,8 +142,8 @@
         {
             key: 'thread', name: '프로세스 vs 스레드', kind: '트레이드오프', goal: 2,
             title: '프로세스 전환이 더 무겁습니다',
-            body: '다른 프로세스로 바꾸면 <code>페이지 테이블</code> 을 바꿔야 하고, 주소 공간이 바뀌어 이전 주소 변환 결과가 '
-                + '맞지 않으니 TLB 도 비우거나 구분해야 합니다. 같은 프로세스의 스레드는 주소 공간을 공유해 필요 없습니다.',
+            body: '다른 프로세스로 바꾸면 <code>페이지 테이블</code>을 바꿔야 하고, 주소 공간이 바뀌어 이전 주소 변환 결과가 '
+                + '맞지 않으니 TLB도 비우거나 구분해야 합니다. 같은 프로세스의 스레드는 주소 공간을 공유해 필요 없습니다.',
             cpu: 'B', saved: true, mode: 'cmp',
             hud: [
                 ['프로세스 전환', '할 일 4개', 'bad'],
@@ -290,7 +290,7 @@
             if (step.link) {
                 k.text(svg, {
                     x: 0, y: 215,
-                    text: step.link === 'save' ? 'CPU → PCB A 에 저장' : 'PCB B → CPU 로 복원',
+                    text: step.link === 'save' ? 'CPU → PCB A에 저장' : 'PCB B → CPU 로 복원',
                     size: 9.5, bold: true, tone: 'accent'
                 });
             }
