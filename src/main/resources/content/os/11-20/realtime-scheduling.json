@@ -5,7 +5,7 @@
   "templateName": "realtime-scheduling",
   "metaDescription": "실시간 스케줄링은 작업이 마감 시간(데드라인) 안에 끝나도록 실행 순서를 정하는 스케줄링입니다. Rate Monotonic과 EDF의 우선순위 결정 방식과 데드라인 만족 여부를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-11",
   "order": 19,
   "seq": 79,
   "tags": [
