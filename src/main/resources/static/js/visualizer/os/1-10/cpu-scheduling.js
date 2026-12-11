@@ -18,30 +18,8 @@
     var TONES = ['accent', 'ok', 'warn', 'calm'];
     var DEFAULTS = { arrival: [0, 1, 2, 3], burst: [6, 3, 4, 2], q: [2] };
 
-    var query = new URLSearchParams(window.location.search);
-
-    /**
-     * 주소의 쉼표 목록을 읽는다. 개수나 범위가 틀리면 기본값을 쓴다.
-     *
-     * @param name 주소 항목 이름
-     * @param min 최솟값
-     * @param max 최댓값
-     * @returns 정수 배열
-     */
-    function read(name, min, max) {
-        var list = (query.get(name) || '').split(',').map(Number);
-        var ok = list.length === DEFAULTS[name].length && list.every(function (v) {
-            return Number.isInteger(v) && v >= min && v <= max;
-        });
-        return ok ? list : DEFAULTS[name];
-    }
-
-    var arrival = read('arrival', 0, 6), burst = read('burst', 1, 8), Q = read('q', 1, 8)[0];
-    var custom = [arrival, burst, Q].join() !== [DEFAULTS.arrival, DEFAULTS.burst, 2].join();
-
-    var PROCS = TONES.map(function (tone, i) {
-        return { id: 'P' + (i + 1), arrival: arrival[i], burst: burst[i], tone: tone };
-    });
+    var arrival = DEFAULTS.arrival, burst = DEFAULTS.burst, Q = DEFAULTS.q[0];
+    var PROCS, LANES, END, UNIT, view;
 
     /**
      * 한 규칙으로 CPU 를 나눠 준 조각을 구한다.
@@ -100,14 +78,21 @@
         return slots;
     }
 
-    var LANES = [
-        { name: 'FCFS', slots: schedule('fcfs') },
-        { name: 'SJF', slots: schedule('sjf') },
-        { name: 'RR (q=' + Q + ')', slots: schedule('rr') }
-    ];
-
-    var END = LANES[0].slots[LANES[0].slots.length - 1][2];
-    var UNIT = WIDTH / END;
+    /**
+     * 지금 값으로 프로세스, 세 규칙의 조각, 눈금 폭을 구한다.
+     */
+    function compute() {
+        PROCS = TONES.map(function (tone, i) {
+            return { id: 'P' + (i + 1), arrival: arrival[i], burst: burst[i], tone: tone };
+        });
+        LANES = [
+            { name: 'FCFS', slots: schedule('fcfs') },
+            { name: 'SJF', slots: schedule('sjf') },
+            { name: 'RR (q=' + Q + ')', slots: schedule('rr') }
+        ];
+        END = LANES[0].slots[LANES[0].slots.length - 1][2];
+        UNIT = WIDTH / END;
+    }
 
     var GOALS = [
         'FCFS는 먼저 온 긴 일 때문에 뒤가 오래 기다린다는 것',
@@ -272,6 +257,8 @@
         }
     ];
 
+    var ORIGINAL = JSON.stringify(STEPS);
+
     /**
      * 한 줄에서 프로세스들의 평균 대기 시간을 구한다.
      *
@@ -356,7 +343,7 @@
     }
 
     /**
-     * 시각화 위에 값 입력 칸을 붙인다. 계산 단추는 값을 주소에 담아 다시 연다.
+     * 시각화 위에 값 입력 칸을 붙인다. 계산 단추는 화면을 다시 열지 않고 그 자리에서 다시 그린다.
      */
     function addForm() {
         var form = document.createElement('form');
@@ -386,10 +373,15 @@
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             var data = new FormData(form);
-            window.location.href = window.location.pathname
-                + '?arrival=' + data.getAll('arrival').join(',')
-                + '&burst=' + data.getAll('burst').join(',')
-                + '&q=' + data.get('q') + '#visualizer';
+            arrival = data.getAll('arrival').map(Number);
+            burst = data.getAll('burst').map(Number);
+            Q = Number(data.get('q'));
+            compute();
+            JSON.parse(ORIGINAL).forEach(function (step, i) {
+                STEPS[i] = step;
+            });
+            if ([arrival, burst, Q].join() !== [DEFAULTS.arrival, DEFAULTS.burst, DEFAULTS.q].join()) rewrite();
+            view.refresh();
         });
         form.addEventListener('keydown', function (e) {
             e.stopPropagation();
@@ -397,10 +389,10 @@
         mount.parentNode.insertBefore(form, mount);
     }
 
-    if (custom) rewrite();
+    compute();
     addForm();
 
-    window.CsFlow.viz25.stage({
+    view = window.CsFlow.viz25.stage({
         mount: mount,
         title: 'CPU 스케줄링',
         pad: 16,

@@ -202,6 +202,10 @@
             for (var k = 0; k < stepsEl.children.length; k++) {
                 stepsEl.children[k].className = k < i ? 'is-done' : (k === i ? 'is-now' : '');
             }
+            var script = env.ui.scriptList;
+            for (var m = 0; script && m < script.children.length; m++) {
+                script.children[m].classList.toggle('is-now', m === i);
+            }
             q('[data-fill]').style.width = (i / (steps.length - 1) * 94) + '%';
             q('[data-count]').textContent = steps.length + '단계 중 ' + (i + 1) + '단계';
             animate(prev, i);

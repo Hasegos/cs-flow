@@ -184,27 +184,41 @@
         mount.appendChild(root);
 
         var topicArea = mount.closest ? mount.closest('.topic-visualizer') : null;
+        var scriptList = null;
         if (topicArea) {
-            var items = steps.map(function (s) {
-                var title = h('h3', 'viz-script__title'), body = h('p', 'viz-script__text');
-                rich(title, s.title || s.name);
+            scriptList = h('ol', 'viz-script__list');
+            var heading = h('h2', 'viz-script__heading', '단계별 해설');
+            var toggle = h('span', 'viz-script__toggle', steps.length + '단계 ');
+            topicArea.appendChild(h('section', 'viz-script', [
+                h('details', null, [h('summary', 'viz-script__summary', [heading, toggle]), scriptList])
+            ]));
+        }
+
+        /**
+         * 단계별 해설 목록을 지금 단계 데이터로 쓴다. 제목을 누르면 그림이 그 단계로 간다.
+         */
+        function fillScript() {
+            if (!scriptList) return;
+            scriptList.textContent = '';
+            steps.forEach(function (s, i) {
+                var go = h('button', 'viz-script__go'), body = h('p', 'viz-script__text');
+                go.type = 'button';
+                rich(go, s.title || s.name);
+                go.addEventListener('click', function () {
+                    env.onStep(i);
+                    stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
                 rich(body, s.body);
-                var item = h('li', null, [title, body]);
+                var item = h('li', null, [h('h3', 'viz-script__title', [go]), body]);
                 if (s.callout) {
                     var note = h('p', 'viz-script__text');
                     rich(note, s.callout.title + ': ' + s.callout.body);
                     item.appendChild(note);
                 }
-                return item;
+                scriptList.appendChild(item);
             });
-            var heading = h('h2', 'viz-script__heading', '단계별 해설');
-            var toggle = h('span', 'viz-script__toggle', steps.length + '단계 ');
-            topicArea.appendChild(h('section', 'viz-script', [
-                h('details', null, [
-                    h('summary', 'viz-script__summary', [heading, toggle]), h('ol', 'viz-script__list', items)
-                ])
-            ]));
         }
+        fillScript();
 
         /**
          * 무대 안에서 선택자에 맞는 첫 요소를 찾는다.
@@ -286,7 +300,8 @@
         }
 
         return {
-            barN: barN, camG: camG, fitPaper: fitPaper, fitStage: fitStage, fitWidth: fitWidth,
+            barN: barN, camG: camG, fillScript: fillScript, fitPaper: fitPaper, fitStage: fitStage,
+            fitWidth: fitWidth, scriptList: scriptList,
             hud: hud, leftCol: leftCol, legendEl: legendEl,
             padBack: padBack, padNext: padNext, padPlay: padPlay, padReset: padReset,
             panel: panel, placePanel: placePanel, q: q, root: root, sceneG: sceneG,
