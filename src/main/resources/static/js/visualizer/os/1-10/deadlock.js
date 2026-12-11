@@ -281,7 +281,7 @@
 
             if (step.dead) {
                 k.text(svg, {
-                    x: 0, y: -15, text: '고리 완성 — 교착', size: 11, bold: true, tone: 'bad', plate: true
+                    x: 0, y: -15, text: '고리 완성: 교착', size: 11, bold: true, tone: 'bad', plate: true
                 });
             }
             if (step.fixed) {

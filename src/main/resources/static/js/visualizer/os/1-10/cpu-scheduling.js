@@ -62,7 +62,7 @@
         },
         {
             key: 'fcfs', name: 'FCFS', kind: '원리', goal: 0,
-            title: 'FCFS — 도착 순서대로 끝까지',
+            title: 'FCFS: 도착 순서대로 끝까지',
             body: '먼저 온 프로세스가 끝날 때까지 CPU 를 놓지 않습니다. P1 이 <code>0~6</code>, P2 가 <code>6~9</code>, '
                 + 'P3 가 <code>9~13</code>, P4 가 <code>13~15</code> 에 실행됩니다. 규칙이 단순하고 공평해 보이지만 선점은 '
                 + '없습니다.',
@@ -81,7 +81,7 @@
             key: 'fcfs-result', name: 'FCFS 결과', kind: '함정', goal: 0,
             title: '짧은 P4 가 10 이나 기다렸습니다',
             body: '긴 P1 이 앞에 있으니 뒤의 짧은 일이 줄줄이 기다립니다(호위 효과). 대기 시간은 P1 <code>0</code>, P2 '
-                + '<code>5</code>, P3 <code>7</code>, P4 <code>10</code> — 평균 <code>5.50</code> '
+                + '<code>5</code>, P3 <code>7</code>, P4 <code>10</code> 이고, 평균은 <code>5.50</code> '
                 + '입니다.',
             lane: 0, phase: 'res',
             hud: [
@@ -101,7 +101,7 @@
         },
         {
             key: 'sjf', name: 'SJF', kind: '원리', goal: 1,
-            title: 'SJF — 가장 짧은 일부터',
+            title: 'SJF: 가장 짧은 일부터',
             body: '도착한 프로세스 중 버스트가 가장 짧은 것을 먼저 고릅니다. P1 이 끝나는 <code>T=6</code> 에 P2 · P3 · P4 가 모두 '
                 + '기다리고 있어 가장 짧은 P4 를 먼저 실행합니다. 순서는 <code>P1 → P4 → P2 → P3</code> 입니다.',
             lane: 1, phase: 'run',
@@ -119,7 +119,7 @@
             key: 'sjf-result', name: 'SJF 결과', kind: '트레이드오프', goal: 1,
             title: '평균 대기가 가장 짧습니다',
             body: '대기 시간은 P1 <code>0</code>, P2 <code>7</code>, P3 <code>9</code>, P4 '
-                + '<code>3</code> — 평균 <code>4.75</code> 로 세 방식 중 최소입니다. 단 버스트를 미리 알아야 하고, 긴 '
+                + '<code>3</code> 입니다. 평균 <code>4.75</code> 로 세 방식 중 최소입니다. 단 버스트를 미리 알아야 하고, 긴 '
                 + '프로세스는 계속 뒤로 밀리는 기아가 생길 수 있습니다.',
             lane: 1, phase: 'res',
             hud: [
@@ -139,7 +139,7 @@
         },
         {
             key: 'rr', name: 'RR', kind: '원리', goal: 2,
-            title: 'RR — 퀀텀 2 씩 돌려 씁니다',
+            title: 'RR: 퀀텀 2 씩 돌려 씁니다',
             body: '프로세스마다 최대 <code>2</code> 단위(퀀텀)만 실행하고, 안 끝났으면 Ready Queue 맨 뒤로 보냅니다. '
                 + 'P1 은 세 번에 걸쳐(0~2, 6~8, 13~15) 나눠 실행되어 8 개의 조각이 생깁니다.',
             lane: 2, phase: 'run',
@@ -157,7 +157,7 @@
             key: 'rr-result', name: 'RR 결과', kind: '트레이드오프', goal: 2,
             title: '모두 빨리 시작하지만 평균은 늘어납니다',
             body: '대기 시간은 P1 <code>9</code>, P2 <code>7</code>, P3 <code>7</code>, P4 '
-                + '<code>5</code> — 평균 <code>7.00</code> 입니다. 첫 실행까지는 모두 짧지만, 조각내 돌리다 보니 끝나는 시각이 '
+                + '<code>5</code> 이고, 평균은 <code>7.00</code> 입니다. 첫 실행까지는 모두 짧지만, 조각내 돌리다 보니 끝나는 시각이 '
                 + '전체적으로 늦어집니다.',
             lane: 2, phase: 'res',
             hud: [
