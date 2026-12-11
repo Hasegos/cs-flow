@@ -128,6 +128,16 @@
   flex-shrink: 0;
 }
 
+.topic-like__count:empty {
+  display: none;
+}
+
+.topic-like-end {
+  display: flex;
+  justify-content: center;
+  padding: 0 2rem 1.5rem;
+}
+
 .topic-like--active {
   border-color: var(--subject-accent, var(--color-purple));
   color: var(--subject-accent, var(--color-purple));
