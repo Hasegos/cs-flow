@@ -153,7 +153,7 @@
             return '<span class="topic-card__tag">' + esc(tag) + '</span>';
         }).join('') + '</div>' : '';
         return '<a href="/' + esc(t.subjectSlug) + '/' + esc(t.slug) + '" class="topic-card"'
-            + ' style="--subject-accent: ' + esc(t.colorAccent) + '; --card-index: ' + i + '">'
+            + ' style="--subject-raw:' + esc(t.colorAccent) + '; --card-index: ' + i + '">'
             + '<div class="topic-card__number topic-card__number--slug"><span>'
             + esc(t.subjectSlug) + '</span></div>'
             + '<div class="topic-card__body">'

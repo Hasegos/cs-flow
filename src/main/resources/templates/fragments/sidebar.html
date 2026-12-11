@@ -1,7 +1,7 @@
 <th:block th:fragment="sidebar">
     <!-- 왼쪽 목차. 링크는 항상 내려보내고 좁은 화면에서는 CSS로만 숨긴다 -->
     <aside class="side-nav" th:if="${sideNavItems != null and not #lists.isEmpty(sideNavItems)}"
-           th:style="${sideNavAccent != null} ? ('--subject-accent: ' + ${sideNavAccent}) : null">
+           th:style="${sideNavAccent != null} ? ('--subject-raw: ' + ${sideNavAccent}) : null">
 
         <button type="button" class="side-nav__toggle" id="sideNavToggle"
                 aria-expanded="false" aria-controls="sideNavPanel">

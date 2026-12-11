@@ -238,7 +238,7 @@ def main() -> int:
             page = fetch("/" + sub)
         except Exception:
             continue
-        accents[sub] = hex_to_rgb(first(r"--subject-accent: ?(#[0-9a-fA-F]{6})", page))
+        accents[sub] = hex_to_rgb(first(r"--subject-raw: ?(#[0-9a-fA-F]{6})", page))
         names[sub] = first(r'<h1 class="subject-hero__title">(.*?)</h1>', page)
 
     paths = sitemap_paths()

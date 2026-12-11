@@ -59,7 +59,7 @@
                     <a th:each="topic, stat : ${topics}"
                        th:href="@{/{subjectSlug}/{topicSlug}(subjectSlug=${topic.subject.slug}, topicSlug=${topic.slug})}"
                        class="topic-card"
-                       th:style="'--subject-accent: ' + ${topic.subject.colorAccent} + '; --card-index: ' + ${stat.index}">
+                       th:style="'--subject-raw: ' + ${topic.subject.colorAccent} + '; --card-index: ' + ${stat.index}">
 
                         <div class="topic-card__number topic-card__number--slug">
                             <span th:text="${topic.subject.slug}">arch</span>

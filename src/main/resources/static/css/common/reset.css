@@ -59,6 +59,16 @@
     --subject-accent: #6fc87f;
 }
 
+/* 과목 색은 화면 조각이 --subject-raw 로 넘긴다. 라이트에서는 글자로 읽히게 어둡게 쓴다 */
+[style*="--subject-raw"] {
+    --subject-accent: var(--subject-raw);
+}
+
+[data-theme="light"][style*="--subject-raw"],
+[data-theme="light"] [style*="--subject-raw"] {
+    --subject-accent: color-mix(in srgb, var(--subject-raw) 55%, #000);
+}
+
 /* === 라이트 모드 변수 === */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -88,7 +98,8 @@
     --color-purple-dim: rgba(27, 110, 67, 0.12);
     --color-teal:       #2a6f38;
     --color-teal-dim:   rgba(42, 111, 56, 0.12);
-    --brand-soft:       rgba(27, 110, 67, 0.10);
+    --subject-accent:   #1b6e43;
+    --brand-soft:      rgba(27, 110, 67, 0.10);
     --brand-strong:     rgba(27, 110, 67, 0.30);
     --bg-blur:          rgba(246, 247, 245, 0.92);
 

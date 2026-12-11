@@ -17,11 +17,12 @@
 
 /* === .errdict-card__message — 목록 카드의 에러 메시지 한 줄 === */
 .errdict-card__message {
-  margin: 0.4rem 0 0.6rem;
+  margin: 0;
   font-family: var(--font-code);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
