@@ -2,7 +2,7 @@
     <div class="code-section">
 
         <div class="code-block-wrap">
-            <p class="code-block-label">개념 코드:상태 저장과 복원 (단순화)</p>
+            <p class="code-block-label">개념 코드: 상태 저장과 복원 (단순화)</p>
             <div class="code-block">
 <pre><span class="cm">// 실제 커널은 이 부분을 어셈블리로 구현한다. 개념만 보여 주는 단순화한 코드.</span>
 <span class="kw">struct</span> pcb {
@@ -28,7 +28,7 @@
         </div>
 
         <div class="code-block-wrap">
-            <p class="code-block-label">리눅스:컨텍스트 스위치 횟수 확인</p>
+            <p class="code-block-label">리눅스: 컨텍스트 스위치 횟수 확인</p>
             <div class="code-block">
 <pre><span class="cm"># 시스템 전체: 1초마다 출력, cs 열이 초당 컨텍스트 스위치 수</span>
 vmstat <span class="num">1</span>
@@ -46,7 +46,7 @@ grep ctxt /proc/<span class="num">1234</span>/status
         </div>
 
         <div class="code-block-wrap">
-            <p class="code-block-label">C · Python:내 프로세스의 전환 횟수</p>
+            <p class="code-block-label">C · Python: 내 프로세스의 전환 횟수</p>
             <div class="code-block">
 <pre><span class="cm">/* C: getrusage로 자발적/비자발적 전환 횟수 */</span>
 <span class="kw">#include</span> &lt;sys/resource.h&gt;
