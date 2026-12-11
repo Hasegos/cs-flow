@@ -135,6 +135,14 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* 기본 고정폭 글꼴에는 한글이 없어 지정한다 */
+code,
+pre {
+    font-family: var(--font-code);
+    /* <= 가 ≤ 로 합쳐 보이면 따라 칠 수 없다 */
+    font-variant-ligatures: none;
+}
+
 a {
     color: inherit;
     text-decoration: none;
