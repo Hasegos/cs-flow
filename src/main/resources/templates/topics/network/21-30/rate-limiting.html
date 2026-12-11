@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${topic.pageTitle()}">처리율 제한과 토큰 버킷 | CS 지식 정리 - CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
+
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main>
+        <!-- hero -->
+        <section class="topic-hero">
+            <div class="topic-hero__inner">
+
+                <nav class="topic-breadcrumb">
+                    <a th:href="@{/}" class="topic-breadcrumb__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        홈
+                    </a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <a th:href="@{/network}" class="topic-breadcrumb__link">네트워크</a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">처리율 제한과 토큰 버킷</span>
+                </nav>
+
+                <h1 class="topic-hero__title" th:text="${topic.title}">처리율 제한과 토큰 버킷</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
+
+                <div class="topic-tags">
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
+                </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
+
+                <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
+                    <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="topic-like__count" th:text="${likeCount}">0</span>
+                </button>
+                <div class="topic-share">
+                    <button type="button" class="topic-share__btn topic-share__btn--copy" aria-label="링크 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="topic-share__btn topic-share__btn--kakao" aria-label="카카오톡 공유">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="topic-tabs">
+            <div class="topic-tabs__inner">
+                <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
+                <button class="topic-tabs__btn" data-tab="visualizer">작동 원리</button>
+                <button th:if="${not #lists.isEmpty(quizQuestions)}" class="topic-tabs__btn" data-tab="quiz">퀴즈</button>
+            </div>
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
+            <div class="topic-panel is-active" id="panel-overview">
+                <div class="overview">
+
+                    <p class="overview__lead">
+                        <strong>처리율 제한(Rate Limiting)</strong>은 정해진 시간 동안 받아 줄 요청 수에 상한을 두는 기법입니다. 로그인 시도를 1분에 몇 번으로 막거나, 공개 API를 키마다 시간당 몇 번으로 묶는 것이 여기에 해당합니다. 상한을 넘긴 요청은 뒤로 넘기지 않고 입구에서 돌려보냅니다.
+                    </p>
+                    <p class="overview__lead">
+                        가장 널리 쓰는 방법 가운데 하나가 <strong>토큰 버킷</strong>입니다. 버킷에 토큰이 일정한 속도로 쌓이고, 요청 하나가 토큰 하나를 가져갑니다. 작동 원리 탭에서는 용량 5개짜리 버킷에 요청이 몰렸다가 쉬는 과정을 따라가고, 마지막에 같은 요청을 고정 윈도 방식에 넣으면 무엇이 달라지는지 비교합니다.
+                    </p>
+
+                    <div class="overview__grid">
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">토큰 버킷</h3>
+                            <p class="overview-card__desc">용량과 채우는 속도 두 값으로 동작합니다. 쉬는 동안 모인 토큰만큼은 한꺼번에 몰려도 통과시키고, 그 뒤에는 채우는 속도로만 받습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">누출 버킷</h3>
+                            <p class="overview-card__desc">요청을 대기열에 넣고 일정한 속도로 하나씩 내보냅니다. 대기열이 가득 차면 새 요청을 버립니다. 뒤쪽 서버가 받는 속도가 고르게 유지됩니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">고정 윈도 카운터</h3>
+                            <p class="overview-card__desc">시간을 같은 길이의 구간으로 자르고 구간마다 요청 수를 셉니다. 숫자 하나만 있으면 되지만 구간 경계 앞뒤에 요청이 몰리면 한도의 두 배 가까이 지나갑니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">슬라이딩 윈도</h3>
+                            <p class="overview-card__desc">지금 시각에서 거꾸로 일정 시간 안의 요청을 셉니다. 요청 시각을 모두 저장하는 로그 방식은 정확하지만 메모리를 쓰고, 이전 구간과 현재 구간의 수를 비율로 섞는 방식은 가볍지만 근삿값입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">거절을 알리는 방법</h3>
+                            <p class="overview-card__desc">HTTP에서는 429 Too Many Requests를 돌려주고 Retry-After 헤더로 기다릴 시간을 알립니다. 남은 횟수를 응답 헤더에 실어 주는 서비스도 있습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">무엇을 기준으로 세는가</h3>
+                            <p class="overview-card__desc">사용자 계정, API 키, IP 주소 가운데 하나를 고릅니다. IP는 로그인 전에도 쓸 수 있지만 같은 공유기를 쓰는 사람들이 한 몫을 나눠 갖게 됩니다.</p>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
+                        토큰 버킷과 누출 버킷은 원래 네트워크에서 패킷이 나가는 속도를 다듬는 데 쓰던 방법입니다. 지금은 API 서버, 게이트웨이, 리버스 프록시가 요청 단위로 같은 생각을 적용합니다. 429 상태 코드는 2012년 RFC 6585에서 추가됐습니다.
+                    </p>
+
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>1분 동안의 최대치</strong>: 용량 100, 초당 10개를 채우는 버킷이 가득 차 있으면 60초 동안 받을 수 있는 요청은 100 + 10 × 60 = 700개입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>다시 가득 차는 시간</strong>: 같은 버킷이 완전히 비면 100 ÷ 10 = 10초 뒤에 가득 찹니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>서버마다 따로 세면</strong>: 한도가 분당 60번인데 서버 4대가 각자 세면 한 사용자가 분당 최대 240번까지 보낼 수 있습니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>초당 10개 제한이면 어떤 1초에도 10개를 넘지 않는다</strong>: 토큰 버킷은 용량만큼 모아 두었다가 한 번에 쓰게 해 줍니다. 순간 최대치는 속도가 아니라 용량이 정합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>처리율 제한이 있으면 DDoS를 막을 수 있다</strong>: 한 곳에서 오는 과도한 호출은 줄이지만, 요청이 이미 서버까지 도착한 뒤라서 대역폭을 채우는 공격은 앞단 네트워크나 CDN에서 막아야 합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>읽고 나서 하나 줄이면 된다</strong>: 두 요청이 같은 값을 읽으면 둘 다 통과할 수 있습니다. 확인과 차감은 원자적으로 해야 합니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
+
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>nginx</strong>: limit_req 모듈이 누출 버킷 방식으로 요청 속도를 제한합니다. burst로 대기를 허용하고, 거절할 때의 기본 상태 코드는 503이라서 429를 쓰려면 limit_req_status를 지정합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>API 게이트웨이</strong>: AWS API Gateway는 토큰 버킷 알고리즘으로 요청을 제한하며, 속도와 버스트를 따로 설정합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Redis</strong>: INCR과 만료 시간을 함께 쓰면 고정 윈도 카운터가 됩니다. 토큰 버킷처럼 읽고 계산하고 쓰는 일이 이어지면 Lua 스크립트로 한 번에 실행합니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/network/load-balancer}">로드 밸런서</a>: 요청을 여러 서버로 나누는 단계입니다. 서버가 여러 대일 때 한도를 어디서 셀지와 이어집니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/network/proxy-forward-reverse}">프록시</a>: 처리율 제한을 두는 대표적인 위치인 리버스 프록시를 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/network/tcp-congestion}">TCP 혼잡 제어</a>: 보내는 쪽이 스스로 속도를 낮추는 방식과 비교해 보세요.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
+
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>표준</strong>: <a href="https://www.rfc-editor.org/rfc/rfc6585" target="_blank" rel="noopener">RFC 6585 429 Too Many Requests</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">RFC 9110 Retry-After</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>구현 문서</strong>: <a href="https://nginx.org/en/docs/http/ngx_http_limit_req_module.html" target="_blank" rel="noopener">nginx limit_req</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html" target="_blank" rel="noopener">AWS API Gateway 스로틀링</a>, <a href="https://redis.io/docs/latest/commands/incr/" target="_blank" rel="noopener">Redis INCR</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 작동 원리 -->
+            <div class="topic-panel" id="panel-visualizer">
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
+                </div>
+            </div>
+
+            <!-- 탭 3: 퀴즈 -->
+            <div class="topic-panel" id="panel-quiz" th:if="${not #lists.isEmpty(quizQuestions)}">
+                <th:block th:replace="~{fragments/quiz :: quiz}"></th:block>
+            </div>
+
+        </div>
+
+        <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
+
+        <!-- 연관 개념 -->
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">관련 개념</p>
+            <div class="related__grid">
+                <a th:each="related : ${relatedTopics}"
+                   th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
+                   class="related-card">
+                    <div>
+                        <p class="related-card__subject" th:text="${related.subject.name}">과목</p>
+                        <p class="related-card__title" th:text="${related.title}">토픽 제목</p>
+                    </div>
+                    <svg class="related-card__arrow" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/network/21-30/rate-limiting.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
+</body>
+</html>
