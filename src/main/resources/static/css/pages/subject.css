@@ -3,7 +3,7 @@
 /* === 과목 히어로 섹션 === */
 .subject-hero {
   position: relative;
-  padding-top: calc(var(--header-h) + 5rem);
+  padding-top: calc(var(--header-h) + 3rem);
   padding-bottom: 2.5rem;
   overflow: hidden;
 }
@@ -12,7 +12,7 @@
 .subject-hero__inner {
   position: relative;
   z-index: 1;
-  max-width: 1200px;
+  max-width: calc(1200px + 4rem);   /* 아래 .topic-list__inner 와 왼쪽 선을 맞춘다 */
   margin: 0 auto;
   padding: 0 2rem;
   animation: subject-fade-up 0.6s ease both;
@@ -510,7 +510,6 @@
   }
 
   .subject-hero {
-    padding-top: calc(var(--header-h) + 3rem);
     padding-bottom: 1.5rem;
   }
 }
