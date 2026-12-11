@@ -128,18 +128,7 @@
   overflow-wrap: anywhere;
 }
 
-/* === .errdict .topic-grid — 긴 메시지가 카드 폭을 밀어내지 않게 === */
-.errdict .topic-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 /* === 반응형 === */
-@media (max-width: 768px) {
-  .errdict .topic-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 480px) {
   .errdict-env__row {
     flex-direction: column;

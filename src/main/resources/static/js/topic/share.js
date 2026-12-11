@@ -18,7 +18,7 @@
     var showToast = window.CsFlow.showToast;
 
     /**
-     * 링크 복사 단추를 건다. 복사하면 단추 모양을 잠깐 바꾸고 알림을 띄운다.
+     * 링크 복사 단추를 건다. 복사하면 알림을 띄운다.
      */
     function initCopyButton() {
         var btn = document.querySelector('.topic-share__btn--copy');
@@ -28,13 +28,9 @@
             var url = window.location.href;
 
             /**
-             * 복사에 성공했을 때 단추 모양을 바꾸고 알림을 띄운다.
+             * 복사에 성공했다고 알린다.
              */
             var onCopied = function () {
-                btn.classList.add('topic-share__btn--copied');
-                setTimeout(function () {
-                    btn.classList.remove('topic-share__btn--copied');
-                }, 1500);
                 showToast('링크가 복사되었습니다');
             };
 
@@ -124,7 +120,57 @@
         box.appendChild(link);
     }
 
+    /**
+     * 공유 단추 셋을 '공유' 단추 하나 아래 목록으로 모은다.
+     */
+    function initMenu() {
+        var box = document.querySelector('.topic-share');
+        if (!box) return;
+
+        var menu = document.createElement('div');
+        menu.className = 'topic-share__menu';
+        menu.id = 'topicShareMenu';
+        menu.hidden = true;
+        Array.prototype.slice.call(box.children).forEach(function (item) {
+            var label = document.createElement('span');
+            label.textContent = item.getAttribute('aria-label');
+            item.appendChild(label);
+            menu.appendChild(item);
+        });
+
+        var toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'topic-share__toggle';
+        toggle.textContent = '공유';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', menu.id);
+
+        function setOpen(open) {
+            menu.hidden = !open;
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+
+        toggle.addEventListener('click', function () {
+            setOpen(menu.hidden);
+        });
+        menu.addEventListener('click', function () {
+            setOpen(false);
+        });
+        document.addEventListener('click', function (e) {
+            if (!box.contains(e.target)) setOpen(false);
+        });
+        box.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape' || menu.hidden) return;
+            setOpen(false);
+            toggle.focus();
+        });
+
+        box.appendChild(toggle);
+        box.appendChild(menu);
+    }
+
     initCopyButton();
     document.addEventListener('DOMContentLoaded', initKakaoButton);
     initThreadsButton();
+    initMenu();
 })();
