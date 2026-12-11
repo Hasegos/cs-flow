@@ -80,8 +80,7 @@
                         </div>
 
                         <div class="topic-card__body">
-                            <h3 class="topic-card__title" th:text="${entry.title}">에러 제목</h3>
-                            <p class="errdict-card__message" th:text="${entry.errorMessage}">에러 메시지</p>
+                            <h3 class="errdict-card__message" th:text="${entry.errorMessage}">에러 메시지</h3>
                             <div class="topic-card__tags">
                                 <span class="topic-card__tag" th:text="${entry.category}">분류</span>
                                 <span class="topic-card__tag" th:if="${entry.envDistro}" th:text="${entry.envDistro}">배포판</span>
