@@ -510,6 +510,85 @@
   position: relative;
 }
 
+/* === 실제 코드에서: 구분선, 코드 예제, 실행 결과 === */
+.code-link-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 3rem 0 2rem;
+}
+
+.code-link-divider::before,
+.code-link-divider::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.code-link-divider__label {
+  flex: 0 0 auto;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.code-section {
+  max-width: 780px;
+}
+
+.code-block-wrap {
+  margin-bottom: 2rem;
+}
+
+.code-block-label {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--subject-accent, var(--color-text));
+}
+
+.code-block {
+  padding: 1.25rem;
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.code-block pre {
+  min-width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--color-text-sub);
+  white-space: pre;
+}
+
+.code-block .kw  { color: #c792ea; }
+.code-block .fn  { color: #82aaff; }
+.code-block .cm  { color: #7c8b93; }
+.code-block .st  { color: #f78c6c; }
+.code-block .num { color: #f07178; }
+
+[data-theme="light"] .code-block .kw  { color: #7c3aad; }
+[data-theme="light"] .code-block .fn  { color: #1d5fbf; }
+[data-theme="light"] .code-block .cm  { color: #5b6b73; }
+[data-theme="light"] .code-block .st  { color: #a8481f; }
+[data-theme="light"] .code-block .num { color: #b3333b; }
+
+.code-output-label {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.code-desc {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-sub);
+}
+
 /* === 퀴즈 탭 === */
 .quiz-section {
   max-width: 780px;

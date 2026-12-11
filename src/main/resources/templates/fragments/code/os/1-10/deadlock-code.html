@@ -1,0 +1,144 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">C: 교착 상태 발생 / Lock 순서 통일로 예방</p>
+            <div class="code-block">
+<pre><span class="kw">#include</span> <span class="st">&lt;stdio.h&gt;</span>
+<span class="kw">#include</span> <span class="st">&lt;pthread.h&gt;</span>
+
+pthread_mutex_t r1 = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t r2 = PTHREAD_MUTEX_INITIALIZER;
+
+<span class="cm">/* ── 교착 상태 발생 버전 ─────────────────────────────────── */</span>
+<span class="kw">void</span> *<span class="fn">thread1_bad</span>(<span class="kw">void</span> *arg) {
+    <span class="fn">pthread_mutex_lock</span>(&amp;r1);   <span class="cm">// R1 획득</span>
+    <span class="fn">pthread_mutex_lock</span>(&amp;r2);   <span class="cm">// R2 요청 → T2가 보유 시 블로킹</span>
+    <span class="cm">/* 임계 구역 */</span>
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r2);
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r1);
+    <span class="kw">return NULL</span>;
+}
+
+<span class="kw">void</span> *<span class="fn">thread2_bad</span>(<span class="kw">void</span> *arg) {
+    <span class="fn">pthread_mutex_lock</span>(&amp;r2);   <span class="cm">// R2 획득</span>
+    <span class="fn">pthread_mutex_lock</span>(&amp;r1);   <span class="cm">// R1 요청 → T1이 보유 시 블로킹 → 교착!</span>
+    <span class="cm">/* 임계 구역 */</span>
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r1);
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r2);
+    <span class="kw">return NULL</span>;
+}
+
+<span class="cm">/* ── 예방 버전: 항상 r1 → r2 순서로 획득 ───────────────────── */</span>
+<span class="kw">void</span> *<span class="fn">thread1_safe</span>(<span class="kw">void</span> *arg) {
+    <span class="fn">pthread_mutex_lock</span>(&amp;r1);   <span class="cm">// 낮은 번호(r1) 먼저</span>
+    <span class="fn">pthread_mutex_lock</span>(&amp;r2);   <span class="cm">// 높은 번호(r2) 나중</span>
+    <span class="cm">/* 임계 구역: 순환 대기 불가 */</span>
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r2);
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r1);
+    <span class="kw">return NULL</span>;
+}
+
+<span class="kw">void</span> *<span class="fn">thread2_safe</span>(<span class="kw">void</span> *arg) {
+    <span class="fn">pthread_mutex_lock</span>(&amp;r1);   <span class="cm">// T1·T2 모두 r1 먼저 → 순환 없음</span>
+    <span class="fn">pthread_mutex_lock</span>(&amp;r2);
+    <span class="cm">/* 임계 구역 */</span>
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r2);
+    <span class="fn">pthread_mutex_unlock</span>(&amp;r1);
+    <span class="kw">return NULL</span>;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    pthread_t t1, t2;
+    <span class="cm">/* safe 버전 실행 */</span>
+    <span class="fn">pthread_create</span>(&amp;t1, <span class="kw">NULL</span>, thread1_safe, <span class="kw">NULL</span>);
+    <span class="fn">pthread_create</span>(&amp;t2, <span class="kw">NULL</span>, thread2_safe, <span class="kw">NULL</span>);
+    <span class="fn">pthread_join</span>(t1, <span class="kw">NULL</span>);
+    <span class="fn">pthread_join</span>(t2, <span class="kw">NULL</span>);
+    <span class="fn">printf</span>(<span class="st">"완료: 교착 상태 없음\n"</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+            <p class="code-desc">
+                교착 상태는 Lock 획득 순서를 정반대로 할 때 발생합니다. T1이 r1→r2, T2가 r2→r1 순서로 획득하면 각자 첫 번째 Lock을 보유한 채 두 번째 Lock을 기다리는 순환 대기가 형성됩니다.<br>
+                예방책: 모든 스레드에서 Lock 번호 오름차순(r1 → r2)으로만 획득합니다. 이렇게 하면 순환 대기 조건이 성립할 수 없어 교착 상태가 발생하지 않습니다.<br>
+                pthread_mutex_trylock()은 Lock이 이미 잠겨 있으면 즉시 EBUSY로 실패하는 비블로킹(non-blocking) 함수입니다. 시간 제한 대기가 필요하면 pthread_mutex_timedlock()을 사용합니다. trylock 실패 시 보유한 Lock을 풀고 재시도하는 방식으로 교착을 회피할 수 있지만, 라이브락 가능성이 있으므로 재시도 간격에 지수 백오프(Exponential Backoff)를 적용해야 합니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 교착 상태를 만들고 JVM으로 탐지하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.lang.management.ManagementFactory;
+<span class="kw">import</span> java.lang.management.ThreadInfo;
+<span class="kw">import</span> java.lang.management.ThreadMXBean;
+<span class="kw">import</span> java.util.Arrays;
+<span class="kw">import</span> java.util.Comparator;
+<span class="kw">import</span> java.util.concurrent.CountDownLatch;
+
+<span class="kw">public class</span> <span class="fn">DeadlockDemo</span> {
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> InterruptedException {
+        Object r1 = <span class="kw">new</span> Object(), r2 = <span class="kw">new</span> Object();
+
+        <span class="cm">// 두 스레드가 첫 락을 모두 잡은 뒤에 두 번째 락을 요청하게 한다</span>
+        CountDownLatch both = <span class="kw">new</span> CountDownLatch(<span class="num">2</span>);
+        <span class="fn">start</span>(<span class="st">"T1"</span>, r1, r2, both);
+        <span class="fn">start</span>(<span class="st">"T2"</span>, r2, r1, both);
+        Thread.<span class="fn">sleep</span>(<span class="num">500</span>);
+
+        ThreadMXBean bean = ManagementFactory.<span class="fn">getThreadMXBean</span>();
+        ThreadInfo[] stuck = bean.<span class="fn">getThreadInfo</span>(bean.<span class="fn">findDeadlockedThreads</span>());
+        Arrays.<span class="fn">sort</span>(stuck, Comparator.<span class="fn">comparing</span>(ThreadInfo::getThreadName));
+        System.out.<span class="fn">println</span>(<span class="st">"교착 상태 스레드: "</span> + stuck.length + <span class="st">"개"</span>);
+        <span class="kw">for</span> (ThreadInfo t : stuck) {
+            System.out.<span class="fn">println</span>(t.<span class="fn">getThreadName</span>() + <span class="st">" "</span> + t.<span class="fn">getThreadState</span>()
+                    + <span class="st">", 락 주인: "</span> + t.<span class="fn">getLockOwnerName</span>());
+        }
+
+        <span class="cm">// 같은 순서(a → b)로 잡으면 둘 다 끝난다</span>
+        Object a = <span class="kw">new</span> Object(), b = <span class="kw">new</span> Object();
+        CountDownLatch none = <span class="kw">new</span> CountDownLatch(<span class="num">0</span>);
+        Thread t3 = <span class="fn">start</span>(<span class="st">"T3"</span>, a, b, none);
+        t3.<span class="fn">join</span>();
+        Thread t4 = <span class="fn">start</span>(<span class="st">"T4"</span>, a, b, none);
+        t4.<span class="fn">join</span>();
+    }
+
+    <span class="kw">static</span> Thread <span class="fn">start</span>(String name, Object first, Object second, CountDownLatch both) {
+        Thread t = <span class="kw">new</span> Thread(() -&gt; {
+            <span class="kw">synchronized</span> (first) {
+                both.<span class="fn">countDown</span>();
+                <span class="kw">try</span> {
+                    both.<span class="fn">await</span>();
+                } <span class="kw">catch</span> (InterruptedException e) {
+                    <span class="kw">return</span>;
+                }
+                <span class="kw">synchronized</span> (second) {
+                    System.out.<span class="fn">println</span>(name + <span class="st">" 완료"</span>);
+                }
+            }
+        }, name);
+        t.<span class="fn">setDaemon</span>(<span class="kw">true</span>);
+        t.<span class="fn">start</span>();
+        <span class="kw">return</span> t;
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>교착 상태 스레드: 2개
+T1 BLOCKED, 락 주인: T2
+T2 BLOCKED, 락 주인: T1
+T3 완료
+T4 완료</pre>
+            </div>
+            <p class="code-desc">
+                T1은 r1을, T2는 r2를 잡은 상태에서 서로의 락을 요청해 둘 다 BLOCKED가 됩니다. ThreadMXBean.findDeadlockedThreads()는 이렇게 고리를 이룬 스레드를 찾아 줍니다.<br>
+                같은 순서로 잡는 T3 · T4는 고리가 생길 수 없어 끝까지 실행됩니다. 교착 상태에 빠진 T1 · T2는 풀 방법이 없으므로 데몬 스레드로 만들어, 프로그램이 끝날 때 함께 사라지게 했습니다.<br>
+                실행 중인 프로세스라면 jstack &lt;PID&gt;가 출력하는 스레드 덤프에서도 같은 고리를 확인할 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
