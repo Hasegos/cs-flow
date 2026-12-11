@@ -510,41 +510,35 @@
   position: relative;
 }
 
-/* === 실제 코드에서: 구분선, 코드 예제, 실행 결과 === */
+/* === 실제 코드에서: 구역 제목, 코드 예제, 실행 결과 === */
 .code-link-divider {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin: 3rem 0 2rem;
+  max-width: 780px;
+  margin: 32px 0 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.125rem;
 }
 
-.code-link-divider::before,
-.code-link-divider::after {
-  content: '';
-  flex: 1 1 auto;
-  height: 1px;
-  background: var(--color-border);
-}
-
-.code-link-divider__label {
-  flex: 0 0 auto;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
+/* 실행 결과가 있는 예제를 위에 둔다 */
 .code-section {
+  display: flex;
+  flex-direction: column;
   max-width: 780px;
 }
 
 .code-block-wrap {
-  margin-bottom: 2rem;
+  margin-bottom: 48px;
+}
+
+.code-block-wrap:has(.code-output-label) {
+  order: -1;
 }
 
 .code-block-label {
-  margin-bottom: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: var(--subject-accent, var(--color-text));
+  margin-bottom: 12px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .code-block {
@@ -557,7 +551,6 @@
 
 .code-block pre {
   min-width: max-content;
-  font-family: var(--font-mono);
   font-size: 0.82rem;
   line-height: 1.8;
   color: var(--color-text-sub);
@@ -576,16 +569,83 @@
 [data-theme="light"] .code-block .st  { color: #a8481f; }
 [data-theme="light"] .code-block .num { color: #b3333b; }
 
-.code-output-label {
-  margin: 0.75rem 0 0.4rem;
-  font-size: 0.85rem;
+/* 코드 앞의 한 줄 요약. 코드 이름이 ':' 로 나뉘기 전에도 같은 간격 */
+.code-block-label + .code-desc,
+.code-block-label + .code-lang + .code-desc {
+  margin: 0 0 12px;
+}
+
+/* 언어 이름, 코드, 접기 단추, 실행 결과를 한 틀로 잇는다 (topic-tabs.js) */
+.code-lang {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
   color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.code-lang__copy {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.code-lang__copy:hover {
+  color: var(--color-text);
+}
+
+.code-lang + .code-block {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.code-block:has(+ .code-block__more),
+.code-block:has(+ .code-output-label) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.code-block--clip {
+  max-height: 360px;
+  overflow-y: hidden;
+}
+
+.code-block__more {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  color: var(--color-text-sub);
+  font-size: 0.85rem;
+}
+
+.code-block__more:has(+ .code-output-label) {
+  border-radius: 0;
+}
+
+.code-output-label {
+  padding: 8px 20px;
+  border: 1px solid var(--color-border);
+  border-width: 0 1px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.code-output-label + .code-block {
+  border-top-style: dashed;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 .code-desc {
   margin-top: 0.75rem;
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--color-text-sub);
 }
 
