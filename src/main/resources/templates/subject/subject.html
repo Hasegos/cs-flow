@@ -12,7 +12,7 @@
 
     <main>
         <!-- 과목 히어로 -->
-        <section class="subject-hero" th:style="'--subject-accent: ' + ${subject.colorAccent}">
+        <section class="subject-hero" th:style="'--subject-raw: ' + ${subject.colorAccent}">
 
             <div class="subject-hero__inner">
                 <div class="subject-hero__breadcrumb">
@@ -43,7 +43,7 @@
 
                 <!-- 검색 + 태그 필터 -->
                 <div class="topic-filter" th:if="${filtered or not #lists.isEmpty(topics)}"
-                     th:style="'--subject-accent: ' + ${subject.colorAccent}">
+                     th:style="'--subject-raw: ' + ${subject.colorAccent}">
                     <form class="topic-filter__form" role="search" method="get"
                           th:action="@{/{slug}(slug=${subject.slug})}">
                         <input type="search" name="q" class="topic-filter__input"
@@ -58,7 +58,7 @@
                 <!-- 결과 (입력 중 실시간 검색 시 이 영역만 교체) -->
                 <div class="topic-results" id="topic-results" th:attr="data-filtered=${filtered}">
                 <div class="topic-filter__meta" th:if="${filtered or not #lists.isEmpty(tags)}"
-                     th:style="'--subject-accent: ' + ${subject.colorAccent}">
+                     th:style="'--subject-raw: ' + ${subject.colorAccent}">
                     <div class="topic-filter__tags" th:if="${not #lists.isEmpty(tags)}">
                         <a th:href="@{/{slug}(slug=${subject.slug}, sort=${currentSort})} + ${condition.queryParam()}"
                            th:classappend="${tag == null} ? ' is-active' : ''"
@@ -100,7 +100,7 @@
 
                 <!-- 토픽 있을 때 -->
                 <div class="topic-grid" th:if="${not #lists.isEmpty(topics)}"
-                     th:style="'--subject-accent: ' + ${subject.colorAccent}">
+                     th:style="'--subject-raw: ' + ${subject.colorAccent}">
                     <a th:each="topic, stat : ${topics}"
                        th:href="@{/{subjectSlug}/{topicSlug}(subjectSlug=${subject.slug}, topicSlug=${topic.slug})}"
                        class="topic-card"
