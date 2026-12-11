@@ -33,9 +33,9 @@
     var ROW_DY = 106, ROW_Y0 = -185;
 
     var GOALS = [
-        '경로 탐색이 항상 루트 inode 에서 시작한다는 것',
-        'inode 가 파일 크기와 데이터 블록 위치를 담는 방식',
-        'FAT 이 클러스터를 연결 리스트로 잇는다는 것',
+        '경로 탐색이 항상 루트 inode에서 시작한다는 것',
+        'inode가 파일 크기와 데이터 블록 위치를 담는 방식',
+        'FAT이 클러스터를 연결 리스트로 잇는다는 것',
         '두 방식에서 원하는 데이터까지 가는 비용이 다른 이유'
     ];
 
@@ -43,8 +43,8 @@
         {
             key: 'root', name: '루트 inode', kind: '원리', goal: 0,
             title: '탐색은 항상 루트에서 시작합니다',
-            body: '<code>open("/home/user/hello.txt")</code> 를 부르면 OS 는 루트 디렉터리의 inode(번호 '
-                + '<code>2</code>)부터 읽습니다. 경로가 어디를 가리키든 루트 inode 가 출발점입니다.',
+            body: '<code>open("/home/user/hello.txt")</code>를 부르면 OS는 루트 디렉터리의 inode(번호 '
+                + '<code>2</code>)부터 읽습니다. 경로가 어디를 가리키든 루트 inode가 출발점입니다.',
             top: 0, topNow: [0], fat: false, fatNow: [], fatSeen: -1,
             hud: [
                 ['읽은 inode', '1 개', ''],
@@ -59,9 +59,9 @@
         },
         {
             key: 'home', name: 'home 디렉터리', kind: '원리', goal: 0,
-            title: '"home" 항목에서 inode 7 을 찾습니다',
-            body: '루트 inode 가 가리키는 데이터 블록에서 <code>home</code> 항목을 찾고, 거기 적힌 inode 번호 '
-                + '<code>7</code> 을 inode 테이블에서 읽습니다.',
+            title: '"home" 항목에서 inode 7을 찾습니다',
+            body: '루트 inode가 가리키는 데이터 블록에서 <code>home</code> 항목을 찾고, 거기 적힌 inode 번호 '
+                + '<code>7</code>을 inode 테이블에서 읽습니다.',
             top: 1, topNow: [1], fat: false, fatNow: [], fatSeen: -1,
             hud: [
                 ['읽은 inode', '2 개', ''],
@@ -75,8 +75,8 @@
         },
         {
             key: 'user', name: 'user 디렉터리', kind: '원리', goal: 0,
-            title: '"user" 항목에서 inode 23 을 찾습니다',
-            body: 'inode 7(home)의 데이터 블록에서 <code>user</code> 항목을 찾아 inode <code>23</code> 을 읽습니다. '
+            title: '"user" 항목에서 inode 23을 찾습니다',
+            body: 'inode 7(home)의 데이터 블록에서 <code>user</code> 항목을 찾아 inode <code>23</code>을 읽습니다. '
                 + '경로 한 마디마다 inode 읽기와 블록 읽기가 한 번씩 필요합니다.',
             top: 2, topNow: [2], fat: false, fatNow: [], fatSeen: -1,
             hud: [
@@ -91,9 +91,9 @@
         },
         {
             key: 'file', name: '파일 inode', kind: '원리', goal: 1,
-            title: 'hello.txt 의 inode 가 데이터 블록을 가리킵니다',
-            body: 'inode 23 의 항목에서 <code>hello.txt → inode 91</code> 을 얻습니다. inode 91 에는 크기 · 권한과 '
-                + '블록 포인터가 들어 있고, 직접 포인터가 데이터 블록 <code>#142</code> · <code>#143</code> 을 가리킵니다.',
+            title: 'hello.txt의 inode가 데이터 블록을 가리킵니다',
+            body: 'inode 23의 항목에서 <code>hello.txt → inode 91</code>을 얻습니다. inode 91에는 크기 · 권한과 '
+                + '블록 포인터가 들어 있고, 직접 포인터가 데이터 블록 <code>#142</code> · <code>#143</code>을 가리킵니다.',
             top: 4, topNow: [3, 4], fat: false, fatNow: [], fatSeen: -1,
             hud: [
                 ['읽은 inode', '4 개', ''],
@@ -107,13 +107,13 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'inode 에는 파일 이름이 없습니다. 이름은 디렉터리 항목이 가지고 있습니다.'
+                body: 'inode에는 파일 이름이 없습니다. 이름은 디렉터리 항목이 가지고 있습니다.'
             }
         },
         {
             key: 'fat-start', name: 'FAT 시작', kind: '원리', goal: 2,
-            title: 'FAT 은 시작 클러스터에서 출발합니다',
-            body: 'FAT 방식은 디렉터리 항목에서 <code>hello.txt</code> 의 시작 클러스터 <code>3</code> 을 얻습니다. '
+            title: 'FAT은 시작 클러스터에서 출발합니다',
+            body: 'FAT 방식은 디렉터리 항목에서 <code>hello.txt</code>의 시작 클러스터 <code>3</code>을 얻습니다. '
                 + '그 클러스터의 데이터를 읽고, FAT 표의 3 번 칸에서 다음 클러스터 번호를 찾습니다.',
             top: 4, topNow: [], fat: true, fatNow: [3], fatSeen: 0,
             hud: [
@@ -128,14 +128,14 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: 'FAT 은 파일마다 클러스터를 연결 리스트로 이어 둔 표입니다.'
+                body: 'FAT은 파일마다 클러스터를 연결 리스트로 이어 둔 표입니다.'
             }
         },
         {
             key: 'fat-next', name: 'FAT 다음', kind: '트레이드오프', goal: 2,
-            title: '표를 따라 클러스터 7 로 갑니다',
-            body: 'FAT[3] = 7 이므로 다음 클러스터는 <code>7</code> 입니다. 클러스터 7 을 읽고 FAT[7] 을 보니 '
-                + '<code>12</code> 입니다. 다음 위치는 현재 칸을 읽어야만 알 수 있습니다.',
+            title: '표를 따라 클러스터 7로 갑니다',
+            body: 'FAT[3] = 7이므로 다음 클러스터는 <code>7</code>입니다. 클러스터 7을 읽고 FAT[7]을 보니 '
+                + '<code>12</code>입니다. 다음 위치는 현재 칸을 읽어야만 알 수 있습니다.',
             top: 4, topNow: [], fat: true, fatNow: [7], fatSeen: 1,
             hud: [
                 ['읽은 클러스터', '2 개', ''],
@@ -149,8 +149,8 @@
         },
         {
             key: 'fat-end', name: 'FAT 끝', kind: '함정', goal: 3,
-            title: 'EOF 에서 사슬이 끝납니다',
-            body: 'FAT[12] = <code>EOF</code> 로 마지막 클러스터입니다. 사슬 <code>3 → 7 → 12</code> 세 클러스터를 '
+            title: 'EOF에서 사슬이 끝납니다',
+            body: 'FAT[12] = <code>EOF</code>로 마지막 클러스터입니다. 사슬 <code>3 → 7 → 12</code> 세 클러스터를 '
                 + '읽었습니다. 파일 중간의 한 곳만 읽고 싶어도 처음부터 사슬을 따라가야 합니다.',
             top: 4, topNow: [], fat: true, fatNow: [12], fatSeen: 2,
             hud: [
@@ -171,7 +171,7 @@
         {
             key: 'summary', name: '정리', kind: '트레이드오프', goal: 3,
             title: '찾아가는 길이 다릅니다',
-            body: 'inode 방식은 경로를 따라 디렉터리 inode 를 거치고, inode 의 포인터로 어느 블록이든 바로 갑니다. '
+            body: 'inode 방식은 경로를 따라 디렉터리 inode를 거치고, inode의 포인터로 어느 블록이든 바로 갑니다. '
                 + 'FAT 방식은 표 한 장으로 단순하지만 사슬을 따라가야 합니다. 파일 중간을 자주 읽는다면 inode 쪽이 유리합니다.',
             top: 4, topNow: [], fat: true, fatNow: [], fatSeen: 2,
             hud: [
@@ -186,7 +186,7 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'ext4 같은 리눅스 파일 시스템은 inode 를, USB 와 SD 카드는 FAT 계열을 흔히 씁니다.'
+                body: 'ext4 같은 리눅스 파일 시스템은 inode를, USB와 SD 카드는 FAT 계열을 흔히 씁니다.'
             }
         }
     ];
@@ -273,7 +273,7 @@
                 return;
             } else {
                 k.text(svg, {
-                    x: 0, y: -240, text: 'FAT · hello.txt 의 시작은 클러스터 3', size: 9.5, bold: true,
+                    x: 0, y: -240, text: 'FAT · hello.txt의 시작은 클러스터 3', size: 9.5, bold: true,
                     wrap: 550
                 });
                 k.text(svg, { x: 0, y: -140, text: '현재 칸을 읽어야 다음 위치를 압니다', size: 9, wrap: 550 });

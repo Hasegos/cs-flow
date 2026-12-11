@@ -22,18 +22,18 @@
 
     var GOALS = [
         '프로세스가 가질 수 있는 다섯 가지 상태',
-        '입출력을 요청하면 WAITING 으로 가는 이유',
-        'READY 와 RUNNING 사이를 스케줄러가 오가게 하는 것',
-        'PCB 가 상태 전이마다 갱신되는 정보'
+        '입출력을 요청하면 WAITING으로 가는 이유',
+        'READY와 RUNNING 사이를 스케줄러가 오가게 하는 것',
+        'PCB가 상태 전이마다 갱신되는 정보'
     ];
 
     var STEPS = [
         {
             key: 'start', name: '생성 전', kind: '원리', goal: 0,
             title: '프로세스는 다섯 상태를 오갑니다',
-            body: '프로그램이 실행되면 OS 가 프로세스를 만들고 상태를 관리합니다. 상태는 <code>NEW</code> · <code>READY</code> '
+            body: '프로그램이 실행되면 OS가 프로세스를 만들고 상태를 관리합니다. 상태는 <code>NEW</code> · <code>READY</code> '
                 + '· <code>RUNNING</code> · <code>WAITING</code> · <code>TERMINATED</code> 다섯이고, '
-                + '상태마다 CPU 를 쓸 수 있는지가 정해집니다.',
+                + '상태마다 CPU를 쓸 수 있는지가 정해집니다.',
             now: ['NEW'], edge: -1,
             pcb: ['PID -', '상태 IDLE', 'PC -', 'CPU -'],
             hud: [
@@ -44,14 +44,14 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: '프로세스는 실행 중에도 CPU 를 쓰는 때보다 기다리는 때가 훨씬 많습니다.'
+                body: '프로세스는 실행 중에도 CPU를 쓰는 때보다 기다리는 때가 훨씬 많습니다.'
             }
         },
         {
             key: 'new-ready', name: 'NEW → READY', kind: '원리', goal: 0,
-            title: 'fork() 로 만들어져 줄을 섭니다',
-            body: '<code>fork()</code> 로 프로세스가 생성(New)되고 OS 가 PCB 를 초기화합니다. 메모리 할당이 끝나면 Ready '
-                + 'Queue 에 들어가 <code>Ready</code> 상태로 전이합니다.',
+            title: 'fork()로 만들어져 줄을 섭니다',
+            body: '<code>fork()</code>로 프로세스가 생성(New)되고 OS가 PCB를 초기화합니다. 메모리 할당이 끝나면 Ready '
+                + 'Queue에 들어가 <code>Ready</code> 상태로 전이합니다.',
             now: ['READY'], edge: 0,
             pcb: ['PID 1024', '상태 READY', 'PC 0x0040', 'CPU 0ms'],
             hud: [
@@ -61,13 +61,13 @@
             ],
             deltas: [
                 ['+', 'PCB 생성 · PID 1024'],
-                ['~', 'Ready Queue 에 삽입']
+                ['~', 'Ready Queue에 삽입']
             ]
         },
         {
             key: 'ready-running', name: 'READY → RUNNING', kind: '원리', goal: 0,
-            title: '스케줄러가 CPU 를 줍니다',
-            body: 'CPU 스케줄러가 Ready Queue 에서 이 프로세스를 고르고, 디스패처가 컨텍스트 스위칭으로 CPU 를 넘깁니다. '
+            title: '스케줄러가 CPU를 줍니다',
+            body: 'CPU 스케줄러가 Ready Queue에서 이 프로세스를 고르고, 디스패처가 컨텍스트 스위칭으로 CPU를 넘깁니다. '
                 + '프로세스는 <code>Running</code> 상태가 되어 명령어를 실행합니다.',
             now: ['RUNNING'], edge: 1,
             pcb: ['PID 1024', '상태 RUNNING', 'PC 0x0048', 'CPU 12ms'],
@@ -78,18 +78,18 @@
             ],
             deltas: [
                 ['~', '컨텍스트 스위칭으로 CPU 할당'],
-                ['+', 'PC 가 앞으로 나아감']
+                ['+', 'PC가 앞으로 나아감']
             ],
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: '단일 코어에서는 한 순간에 하나의 프로세스만 RUNNING 입니다.'
+                body: '단일 코어에서는 한 순간에 하나의 프로세스만 RUNNING입니다.'
             }
         },
         {
             key: 'running-waiting', name: 'RUNNING → WAITING', kind: '트레이드오프', goal: 1,
-            title: 'I/O 를 기다리며 CPU 를 내놓습니다',
-            body: '프로세스가 <code>read()</code> 시스템 콜로 디스크 I/O 를 요청합니다. 끝날 때까지 CPU 를 쓸 수 없으니 반납하고 '
+            title: 'I/O를 기다리며 CPU를 내놓습니다',
+            body: '프로세스가 <code>read()</code> 시스템 콜로 디스크 I/O를 요청합니다. 끝날 때까지 CPU를 쓸 수 없으니 반납하고 '
                 + '<code>Waiting</code>(Blocked) 상태로 들어갑니다.',
             now: ['WAITING'], edge: 3,
             pcb: ['PID 1024', '상태 WAITING', 'PC 0x0060', 'CPU 12ms'],
@@ -105,9 +105,9 @@
         },
         {
             key: 'waiting-ready', name: 'WAITING → READY', kind: '원리', goal: 1,
-            title: 'I/O 가 끝나면 다시 줄을 섭니다',
-            body: '디스크 I/O 가 끝나 인터럽트가 발생하면 OS 가 이 프로세스를 대기 큐에서 Ready Queue 로 옮깁니다. '
-                + '곧바로 실행되는 것이 아니라 CPU 를 다시 기다립니다.',
+            title: 'I/O가 끝나면 다시 줄을 섭니다',
+            body: '디스크 I/O가 끝나 인터럽트가 발생하면 OS가 이 프로세스를 대기 큐에서 Ready Queue로 옮깁니다. '
+                + '곧바로 실행되는 것이 아니라 CPU를 다시 기다립니다.',
             now: ['READY'], edge: 4,
             pcb: ['PID 1024', '상태 READY', 'PC 0x0060', 'CPU 12ms'],
             hud: [
@@ -117,19 +117,19 @@
             ],
             deltas: [
                 ['+', '인터럽트로 I/O 완료 통지'],
-                ['~', 'WAITING → READY (RUNNING 으로 바로 가지 않음)']
+                ['~', 'WAITING → READY (RUNNING으로 바로 가지 않음)']
             ],
             callout: {
                 kind: 'warn',
                 title: '주의',
-                body: 'WAITING 에서 RUNNING 으로 바로 가는 길은 없습니다. 반드시 READY 를 거칩니다.'
+                body: 'WAITING에서 RUNNING으로 바로 가는 길은 없습니다. 반드시 READY를 거칩니다.'
             }
         },
         {
             key: 'running-ready', name: 'RUNNING → READY', kind: '트레이드오프', goal: 2,
             title: '퀀텀이 끝나면 선점됩니다',
-            body: '다시 CPU 를 받은 프로세스가 타임 퀀텀을 다 쓰면 타이머 인터럽트가 발생하고, OS 가 <code>선점(Preempt)</code> 해 '
-                + '현재 프로세스를 Ready Queue 로 되돌립니다.',
+            body: '다시 CPU를 받은 프로세스가 타임 퀀텀을 다 쓰면 타이머 인터럽트가 발생하고, OS가 <code>선점(Preempt)</code>해 '
+                + '현재 프로세스를 Ready Queue로 되돌립니다.',
             now: ['READY'], edge: 2,
             pcb: ['PID 1024', '상태 READY', 'PC 0x0074', 'CPU 24ms'],
             hud: [
@@ -144,9 +144,9 @@
         },
         {
             key: 'running-terminated', name: 'RUNNING → TERMINATED', kind: '원리', goal: 3,
-            title: 'exit() 으로 끝납니다',
-            body: '프로세스가 <code>exit()</code> 를 부르거나 main() 에서 반환하면 OS 가 자원을 해제하고 부모에게 종료를 알립니다. '
-                + 'PCB 는 부모가 <code>wait()</code> 로 수거하기 전까지 남습니다.',
+            title: 'exit()으로 끝납니다',
+            body: '프로세스가 <code>exit()</code>를 부르거나 main()에서 반환하면 OS가 자원을 해제하고 부모에게 종료를 알립니다. '
+                + 'PCB는 부모가 <code>wait()</code>로 수거하기 전까지 남습니다.',
             now: ['TERMINATED'], edge: 5,
             pcb: ['PID 1024', '상태 TERMINATED', 'PC 0x00FF', 'CPU 36ms'],
             hud: [
@@ -156,19 +156,19 @@
             ],
             deltas: [
                 ['-', '메모리 · 열린 파일 해제'],
-                ['~', 'PCB 는 부모의 wait() 까지 잔류']
+                ['~', 'PCB는 부모의 wait()까지 잔류']
             ],
             callout: {
                 kind: 'warn',
                 title: '함정',
-                body: '부모가 wait() 를 부르지 않으면 종료된 PCB 가 남아 좀비 프로세스가 됩니다.'
+                body: '부모가 wait()를 부르지 않으면 종료된 PCB가 남아 좀비 프로세스가 됩니다.'
             }
         },
         {
             key: 'summary', name: '정리', kind: '원리', goal: 3,
             title: '상태 전이는 한 줄로 이어집니다',
-            body: '생성 → 준비 → 실행 → (대기 → 준비 → 실행) → 종료로 이어지며, 전이마다 PCB 의 상태 · PC · CPU 시간이 바뀝니다. '
-                + 'CPU 를 쓰는 RUNNING 은 전체 시간의 일부일 뿐입니다.',
+            body: '생성 → 준비 → 실행 → (대기 → 준비 → 실행) → 종료로 이어지며, 전이마다 PCB의 상태 · PC · CPU 시간이 바뀝니다. '
+                + 'CPU를 쓰는 RUNNING은 전체 시간의 일부일 뿐입니다.',
             now: [], edge: -1,
             pcb: ['PID 1024', '상태 TERMINATED', 'PC 0x00FF', 'CPU 36ms'],
             hud: [
@@ -177,8 +177,8 @@
                 ['마지막', 'TERMINATED', 'bad']
             ],
             deltas: [
-                ['~', '전이마다 PCB 가 갱신된다'],
-                ['+', 'READY ↔ RUNNING 은 스케줄러가 정한다']
+                ['~', '전이마다 PCB가 갱신된다'],
+                ['+', 'READY ↔ RUNNING은 스케줄러가 정한다']
             ]
         }
     ];
