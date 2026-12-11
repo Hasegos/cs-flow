@@ -109,13 +109,15 @@
 
         window.addEventListener('popstate', function () {
             const hash = window.location.hash.replace('#', '');
-            activateTab(TAB_ALIAS[hash] || hash || tabBtns[0].dataset.tab, { scroll: false });
+            activateTab(TAB_ALIAS[hash] || hash || 'visualizer', { scroll: false });
         });
 
         syncTabState();
 
         const initial = window.location.hash.replace('#', '');
-        if (initial) {
+        if (!initial) {
+            activateTab('visualizer', { scroll: false });
+        } else {
             const target = TAB_ALIAS[initial] || initial;
             activateTab(target, { scroll: false });
             if (target !== initial && window.history.replaceState) {
