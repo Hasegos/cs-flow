@@ -1,5 +1,4 @@
 <th:block th:fragment="next">
-    <!-- 다 읽은 자리의 좋아요. 제목 아래 단추와 like.js 가 같이 갱신한다 -->
     <div class="topic-like-end">
         <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
             <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

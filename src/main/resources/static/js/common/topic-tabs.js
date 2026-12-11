@@ -169,7 +169,6 @@
     }
 
     /* ===================== 코드 예제: 설명 문단 ===================== */
-    // 원본의 줄 하나가 문단 하나다
     document.querySelectorAll('.code-desc').forEach(function (desc) {
         const lines = desc.innerHTML.split(/<br\s*\/?>|\n/).map(l => l.trim()).filter(Boolean);
         if (lines.length < 2) return;
@@ -182,12 +181,10 @@
 
     /* ===================== 코드 예제: 언어 이름, 복사, 긴 코드 접기 ===================== */
     document.querySelectorAll('.code-block-wrap').forEach(function (wrap) {
-        // 첫 번째 블록이 소스 코드다. 그다음은 실행 결과다
         const box = wrap.querySelector('.code-block');
         const label = wrap.querySelector('.code-block-label');
         if (!box || !label) return;
 
-        // 'Java: 제목' 을 제목과 코드 틀의 언어 이름으로 나눈다
         const at = label.textContent.indexOf(': ');
         if (at > 0) {
             const lang = document.createElement('div');
@@ -213,7 +210,6 @@
             lang.append(copy);
             box.before(lang);
         }
-        // 몇 줄 숨기자고 접지 않는다. 긴 코드만 접는다
         if (box.textContent.trim().split('\n').length <= 40) return;
 
         box.classList.add('code-block--clip');

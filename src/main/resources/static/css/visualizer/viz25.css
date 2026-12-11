@@ -52,7 +52,7 @@
   margin-bottom: 2px;
 }
 
-/* 단계 해설 전체 목록. 무대 밖이라 .viz 색 대신 사이트 색을 쓴다 */
+/* === 단계별 해설 === */
 .viz-script {
   width: 100%;
   max-width: 780px;
@@ -109,7 +109,6 @@ details[open] .viz-script__toggle::after {
   line-height: 1.7;
 }
 
-/* 해설의 code 는 한글 용어 강조에도 쓴다. 고정폭이면 한글 간격이 벌어진다 */
 .viz-script__text code {
   font-family: inherit;
   font-weight: 700;
