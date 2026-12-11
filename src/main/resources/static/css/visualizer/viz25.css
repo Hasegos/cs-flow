@@ -52,6 +52,30 @@
   margin-bottom: 2px;
 }
 
+/* 단계 해설 전체 목록. 무대 밖이라 .viz 색 대신 사이트 색을 쓴다 */
+.viz-script__heading {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.viz-script__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+
+.viz-script__title {
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.viz-script__text {
+  color: var(--color-text-sub);
+  line-height: 1.7;
+}
+
 .viz-tag {
   display: inline-flex;
   align-items: center;

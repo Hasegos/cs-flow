@@ -183,6 +183,25 @@
         root.appendChild(cols);
         mount.appendChild(root);
 
+        var topicArea = mount.closest ? mount.closest('.topic-visualizer') : null;
+        if (topicArea) {
+            var items = steps.map(function (s) {
+                var title = h('h3', 'viz-script__title'), body = h('p', 'viz-script__text');
+                rich(title, s.title || s.name);
+                rich(body, s.body);
+                var item = h('li', null, [title, body]);
+                if (s.callout) {
+                    var note = h('p', 'viz-script__text');
+                    rich(note, s.callout.title + ': ' + s.callout.body);
+                    item.appendChild(note);
+                }
+                return item;
+            });
+            topicArea.appendChild(h('section', 'viz-script', [
+                h('h2', 'viz-script__heading', '단계별 해설'), h('ol', 'viz-script__list', items)
+            ]));
+        }
+
         /**
          * 무대 안에서 선택자에 맞는 첫 요소를 찾는다.
          *
