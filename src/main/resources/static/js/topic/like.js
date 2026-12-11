@@ -1,29 +1,42 @@
 /**
- * 토픽 추천(좋아요) 버튼
+ * 토픽 좋아요 버튼. 제목 아래와 본문 끝에 하나씩 있어 상태를 같이 바꾼다.
  */
 (function () {
     'use strict';
 
-    var btn = document.querySelector('.topic-like');
-    if (!btn) return;
+    var buttons = document.querySelectorAll('.topic-like');
+    if (!buttons.length) return;
 
-    var countEl = btn.querySelector('.topic-like__count');
-    var topicSlug = btn.getAttribute('data-topic-slug');
+    var topicSlug = buttons[0].getAttribute('data-topic-slug');
 
-    btn.addEventListener('click', function () {
-        btn.disabled = true;
+    function setDisabled(disabled) {
+        buttons.forEach(function (btn) {
+            btn.disabled = disabled;
+        });
+    }
+
+    function toggle() {
+        setDisabled(true);
 
         window.CsFlow.postJson('/api/topic/' + topicSlug + '/like')
             .then(function (data) {
-                btn.classList.toggle('topic-like--active', data.liked === true);
-                if (countEl
-                    && typeof data.count === 'number') countEl.textContent = String(data.count);
+                buttons.forEach(function (btn) {
+                    var countEl = btn.querySelector('.topic-like__count');
+                    btn.classList.toggle('topic-like--active', data.liked === true);
+                    if (countEl && typeof data.count === 'number') {
+                        countEl.textContent = data.count > 0 ? String(data.count) : '';
+                    }
+                });
             })
             .catch(function () {
-                window.CsFlow.showToast('지금은 추천을 반영할 수 없습니다. 잠시 후 다시 시도해 주세요');
+                window.CsFlow.showToast('지금은 좋아요를 반영할 수 없습니다. 잠시 후 다시 시도해 주세요');
             })
             .finally(function () {
-                btn.disabled = false;
+                setDisabled(false);
             });
+    }
+
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', toggle);
     });
 })();

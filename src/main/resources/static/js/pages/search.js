@@ -162,7 +162,7 @@
             + '<div class="topic-card__stats">'
             + '<span class="topic-card__stat">조회 ' + t.viewCount + '</span> '
             + (t.likeCount > 0
-                ? '<span class="topic-card__stat">추천 ' + t.likeCount + '</span>' : '')
+                ? '<span class="topic-card__stat">좋아요 ' + t.likeCount + '</span>' : '')
             + '</div></div>'
             + '<div class="topic-card__arrow">' + ARROW_SVG + '</div></a>';
     }
