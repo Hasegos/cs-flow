@@ -48,9 +48,9 @@
     var STEPS = [
         {
             key: 'init', name: '시작', kind: '원리', goal: 0,
-            title: '출발 정점의 거리만 0 입니다',
-            body: '벨만-포드는 모든 간선을 한 번씩 <code>완화(relax)</code> 하는 라운드를 V-1번 반복합니다. 간선 u → v 의 완화는 '
-                + '<code>d[u] + 가중치</code> 가 <code>d[v]</code> 보다 작으면 d[v] 를 그 값으로 줄이는 일입니다. 정점이 '
+            title: '출발 정점의 거리만 0입니다',
+            body: '벨만-포드는 모든 간선을 한 번씩 <code>완화(relax)</code>하는 라운드를 V-1번 반복합니다. 간선 u → v의 완화는 '
+                + '<code>d[u] + 가중치</code>가 <code>d[v]</code>보다 작으면 d[v]를 그 값으로 줄이는 일입니다. 정점이 '
                 + '5개라 라운드는 4번이고, 5번째로 한 번 더 확인합니다.',
             st: { d: [0, INF, INF, INF, INF], prev: [0, INF, INF, INF, INF], upd: [] },
             edges: EDGES, hot: [0],
@@ -67,7 +67,7 @@
         },
         {
             key: 'round1', name: '라운드 1', kind: '원리', goal: 0,
-            title: '첫 라운드 — S 에서 뻗어 나갑니다',
+            title: '첫 라운드: S에서 뻗어 나갑니다',
             body: '간선을 목록 순서(C → D, B → C, A → B, S → A, S → B, A → C, B → D)대로 한 번씩 완화했습니다. '
                 + relaxText(R[0]) + '. 앞쪽 간선은 출발 쪽이 아직 ∞ 라 건너뛰었습니다.',
             st: R[0], edges: EDGES, hot: hotOf(R[0]),
@@ -80,9 +80,9 @@
         },
         {
             key: 'round2', name: '라운드 2', kind: '원리', goal: 1,
-            title: '음수 간선이 B 를 끌어내립니다',
-            body: '이번에는 ' + relaxText(R[1]) + '. 음수 가중치 A → B(-3) 덕에 B 가 5 에서 1 로 크게 줄었습니다. '
-                + '그런데 B → C 는 목록에서 A → B 보다 앞이라 아직 옛 값 5 로 C 를 9 까지만 줄였습니다.',
+            title: '음수 간선이 B를 끌어내립니다',
+            body: '이번에는 ' + relaxText(R[1]) + '. 음수 가중치 A → B(-3) 덕에 B가 5에서 1로 크게 줄었습니다. '
+                + '그런데 B → C는 목록에서 A → B보다 앞이라 아직 옛 값 5로 C를 9까지만 줄였습니다.',
             st: R[1], edges: EDGES, hot: hotOf(R[1]),
             hud: [
                 ['라운드', '2 / 4', 'good'],
@@ -93,8 +93,8 @@
         },
         {
             key: 'round3', name: '라운드 3', kind: '원리', goal: 1,
-            title: '줄어든 B 가 C 에 닿습니다',
-            body: '이번에야 B 의 새 값 1 이 B → C 로 전해져 C 가 9 에서 5 로 줄었습니다. '
+            title: '줄어든 B가 C에 닿습니다',
+            body: '이번에야 B의 새 값 1이 B → C로 전해져 C가 9에서 5로 줄었습니다. '
                 + '간선 순서가 불리해서 한 라운드에는 앞 정점의 변화가 한 걸음씩만 퍼집니다.',
             st: R[2], edges: EDGES, hot: hotOf(R[2]),
             hud: [
@@ -106,9 +106,9 @@
         },
         {
             key: 'round4', name: '라운드 4', kind: '원리', goal: 2,
-            title: '마지막 라운드 — D 가 7 로 정해집니다',
-            body: '새 값 5 가 C → D 로 전해져 D 가 8 에서 7 로 줄었습니다. 최단 거리는 <code>' + dText(R[3].d)
-                + '</code> 입니다. 음수 간선이 있어도 정답이 나옵니다. 음수 사이클만 없다면 '
+            title: '마지막 라운드: D가 7로 정해집니다',
+            body: '새 값 5가 C → D로 전해져 D가 8에서 7로 줄었습니다. 최단 거리는 <code>' + dText(R[3].d)
+                + '</code>입니다. 음수 간선이 있어도 정답이 나옵니다. 음수 사이클만 없다면 '
                 + '최단 경로는 간선이 많아야 V-1개이므로 V-1번이면 충분합니다.',
             st: R[3], edges: EDGES, hot: hotOf(R[3]),
             hud: [
@@ -141,10 +141,10 @@
         {
             key: 'negcycle', name: '음수 사이클', kind: '함정', goal: 3,
             title: '음수 사이클이 있으면 확인 라운드에서도 줄어듭니다',
-            body: 'B → A(1) 간선을 더하면 A → B → A 한 바퀴의 합이 -3 + 1 = <code>-2</code> 로 음수입니다. '
+            body: 'B → A(1) 간선을 더하면 A → B → A 한 바퀴의 합이 -3 + 1 = <code>-2</code>로 음수입니다. '
                 + '돌 때마다 거리가 2 씩 줄어 최단 거리가 정해지지 않습니다. 같은 방식으로 4번 돌린 뒤에도 확인 라운드에서 '
-                + '<code>' + eText(CYC[NG[4].upd[0]]) + '</code> 가 '
-                + 'd[' + NAMES[CYC[NG[4].upd[0]][1]] + '] 를 또 줄입니다.',
+                + '<code>' + eText(CYC[NG[4].upd[0]]) + '</code>가 '
+                + 'd[' + NAMES[CYC[NG[4].upd[0]][1]] + ']를 또 줄입니다.',
             st: { d: NG[3].d, prev: NG[3].d, upd: [] },
             edges: CYC, hot: [1, 2], cycle: true, verdict: 'bad',
             hud: [
@@ -227,7 +227,7 @@
     function relaxText(r) {
         return r.upd.map(function (i) {
             var e = EDGES[i];
-            return eText(e) + ' 로 d[' + NAMES[e[1]] + '] ' + fmt(r.prev[e[1]]) + ' → ' + r.d[e[1]];
+            return eText(e) + '로 d[' + NAMES[e[1]] + '] ' + fmt(r.prev[e[1]]) + ' → ' + r.d[e[1]];
         }).join(', ');
     }
 
@@ -296,7 +296,7 @@
         ],
 
         /**
-         * 정점 S A B C D 와 가중치 간선을 그린다. 이번 라운드에 줄어든 간선은 초록으로 이어지고
+         * 정점 S A B C D와 가중치 간선을 그린다. 이번 라운드에 줄어든 간선은 초록으로 이어지고
          * 거리가 바뀐 정점이 밝아진다. 아래 확인 블록은 확인 라운드의 결과를 알린다.
          *
          * @param svg 그릴 SVG 루트
