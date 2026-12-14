@@ -1,0 +1,77 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: union으로 만든 긴 사슬과 경로 압축</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">UnionFind</span> {
+    <span class="kw">static int</span>[] parent = <span class="kw">new int</span>[<span class="num">7</span>];
+    <span class="kw">static int</span> hops;
+
+    <span class="kw">static int</span> <span class="fn">find</span>(<span class="kw">int</span> x) {
+        hops = <span class="num">0</span>;
+        <span class="kw">while</span> (parent[x] != x) {
+            x = parent[x];
+            hops++;
+        }
+        <span class="kw">return</span> x;
+    }
+
+    <span class="kw">static int</span> <span class="fn">findCompress</span>(<span class="kw">int</span> x) {
+        hops = <span class="num">0</span>;
+        <span class="kw">int</span> root = x;
+        <span class="kw">while</span> (parent[root] != root) {
+            root = parent[root];
+            hops++;
+        }
+        <span class="kw">while</span> (parent[x] != root) {
+            <span class="kw">int</span> next = parent[x];
+            parent[x] = root;
+            x = next;
+        }
+        <span class="kw">return</span> root;
+    }
+
+    <span class="kw">static void</span> <span class="fn">union</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+        parent[<span class="fn">find</span>(a)] = <span class="fn">find</span>(b);
+    }
+
+    <span class="kw">static</span> String <span class="fn">parents</span>() {
+        <span class="kw">return</span> Arrays.<span class="fn">toString</span>(Arrays.<span class="fn">copyOfRange</span>(parent, <span class="num">1</span>, <span class="num">7</span>));
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">6</span>; i++) parent[i] = i;
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt; <span class="num">6</span>; i++) <span class="fn">union</span>(i, i + <span class="num">1</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"parent[1..6] = "</span> + <span class="fn">parents</span>());
+
+        <span class="kw">int</span> root = <span class="fn">find</span>(<span class="num">1</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"find(1) = "</span> + root + <span class="st">", 이동 "</span> + hops + <span class="st">"번"</span>);
+
+        root = <span class="fn">findCompress</span>(<span class="num">1</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"경로 압축 find(1) = "</span> + root + <span class="st">", 이동 "</span> + hops + <span class="st">"번"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"parent[1..6] = "</span> + <span class="fn">parents</span>());
+
+        root = <span class="fn">find</span>(<span class="num">1</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"다시 find(1) = "</span> + root + <span class="st">", 이동 "</span> + hops + <span class="st">"번"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>parent[1..6] = [2, 3, 4, 5, 6, 6]
+find(1) = 6, 이동 5번
+경로 압축 find(1) = 6, 이동 5번
+parent[1..6] = [6, 6, 6, 6, 6, 6]
+다시 find(1) = 6, 이동 1번</pre>
+            </div>
+            <p class="code-desc">
+                <code>union(1, 2)</code>부터 <code>union(5, 6)</code>까지 루트를 바로 뒤 원소 밑에 붙이면 6개가 한 줄로 이어지고, find(1)은 부모를 5번 따라가야 루트 6에 닿습니다. 합치는 순서에 따라 이렇게 길어지면 find가 최악에 O(n)입니다.
+                경로 압축은 루트를 찾은 뒤 지나온 노드의 부모를 모두 루트로 바꿉니다. 첫 find는 여전히 5번 움직이지만 parent가 [6, 6, 6, 6, 6, 6]이 되어서, 같은 find(1)이 1번 만에 끝납니다. 크기가 작은 쪽을 큰 쪽 밑에 붙이는 union by size까지 함께 쓰면 거의 O(1)로 볼 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

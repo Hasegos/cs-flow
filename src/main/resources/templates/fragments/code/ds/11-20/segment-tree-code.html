@@ -1,0 +1,56 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 구간 합 세그먼트 트리를 만들고 구간 [2, 5]의 합 구하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">SegmentTree</span> {
+    <span class="kw">static int</span>[] tree = <span class="kw">new int</span>[<span class="num">16</span>];
+
+    <span class="kw">static void</span> <span class="fn">build</span>(<span class="kw">int</span>[] a, <span class="kw">int</span> node, <span class="kw">int</span> lo, <span class="kw">int</span> hi) {
+        <span class="kw">if</span> (lo == hi) {
+            tree[node] = a[lo];
+            <span class="kw">return</span>;
+        }
+        <span class="kw">int</span> mid = (lo + hi) / <span class="num">2</span>;
+        <span class="fn">build</span>(a, node * <span class="num">2</span>, lo, mid);
+        <span class="fn">build</span>(a, node * <span class="num">2</span> + <span class="num">1</span>, mid + <span class="num">1</span>, hi);
+        tree[node] = tree[node * <span class="num">2</span>] + tree[node * <span class="num">2</span> + <span class="num">1</span>];
+    }
+
+    <span class="kw">static int</span> <span class="fn">query</span>(<span class="kw">int</span> node, <span class="kw">int</span> lo, <span class="kw">int</span> hi, <span class="kw">int</span> l, <span class="kw">int</span> r) {
+        <span class="kw">if</span> (r &lt; lo || hi &lt; l) <span class="kw">return</span> <span class="num">0</span>;
+        <span class="kw">if</span> (l &lt;= lo &amp;&amp; hi &lt;= r) <span class="kw">return</span> tree[node];
+        <span class="kw">int</span> mid = (lo + hi) / <span class="num">2</span>;
+        <span class="kw">return</span> <span class="fn">query</span>(node * <span class="num">2</span>, lo, mid, l, r) + <span class="fn">query</span>(node * <span class="num">2</span> + <span class="num">1</span>, mid + <span class="num">1</span>, hi, l, r);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] a = {<span class="num">5</span>, <span class="num">8</span>, <span class="num">6</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">7</span>, <span class="num">1</span>, <span class="num">4</span>};
+        <span class="fn">build</span>(a, <span class="num">1</span>, <span class="num">0</span>, <span class="num">7</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"리프(8~15): "</span> + Arrays.<span class="fn">toString</span>(Arrays.<span class="fn">copyOfRange</span>(tree, <span class="num">8</span>, <span class="num">16</span>)));
+        System.out.<span class="fn">println</span>(<span class="st">"길이 2(4~7): "</span> + Arrays.<span class="fn">toString</span>(Arrays.<span class="fn">copyOfRange</span>(tree, <span class="num">4</span>, <span class="num">8</span>)));
+        System.out.<span class="fn">println</span>(<span class="st">"길이 4(2~3): "</span> + Arrays.<span class="fn">toString</span>(Arrays.<span class="fn">copyOfRange</span>(tree, <span class="num">2</span>, <span class="num">4</span>)));
+        System.out.<span class="fn">println</span>(<span class="st">"루트(1): "</span> + tree[<span class="num">1</span>] + <span class="st">" (노드 15개)"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"구간 [2, 5]의 합: "</span> + <span class="fn">query</span>(<span class="num">1</span>, <span class="num">0</span>, <span class="num">7</span>, <span class="num">2</span>, <span class="num">5</span>));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>리프(8~15): [5, 8, 6, 3, 2, 7, 1, 4]
+길이 2(4~7): [13, 9, 9, 5]
+길이 4(2~3): [22, 14]
+루트(1): 36 (노드 15개)
+구간 [2, 5]의 합: 18</pre>
+            </div>
+            <p class="code-desc">
+                노드 번호 n의 자식은 2n과 2n + 1이라서 배열 하나에 트리를 담습니다. 리프 8개에 원소를 두고, 위로 올라가며 두 자식의 합을 저장하면 13 · 9 · 9 · 5, 22 · 14, 마지막으로 루트에 전체 합 36이 놓입니다. 만드는 데 O(n)입니다.
+                구간 질의는 구간이 노드의 담당 구간을 완전히 덮을 때만 그 노드의 합을 쓰고, 걸치면 아래로 내려갑니다. [2, 5]는 6 + 3 + 2 + 7 = 18이고, 층이 log n개라서 이렇게 모으는 노드도 O(log n)개입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
