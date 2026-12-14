@@ -1,0 +1,77 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 비트 16칸, 해시 3개짜리 블룸 필터</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">Bloom</span> {
+    <span class="kw">static final int</span> M = <span class="num">16</span>, K = <span class="num">3</span>;
+    <span class="kw">static boolean</span>[] bits = <span class="kw">new boolean</span>[M];
+
+    <span class="kw">static long</span> <span class="fn">djb2</span>(String s) {
+        <span class="kw">int</span> h = <span class="num">5381</span>;
+        <span class="kw">for</span> (<span class="kw">char</span> c : s.<span class="fn">toCharArray</span>()) h = h * <span class="num">33</span> + c;
+        <span class="kw">return</span> h &amp; <span class="num">0xFFFFFFFFL</span>;
+    }
+
+    <span class="kw">static long</span> <span class="fn">fnv</span>(String s) {
+        <span class="kw">int</span> h = <span class="num">0x811c9dc5</span>;
+        <span class="kw">for</span> (<span class="kw">char</span> c : s.<span class="fn">toCharArray</span>()) h = (h ^ c) * <span class="num">0x01000193</span>;
+        <span class="kw">return</span> h &amp; <span class="num">0xFFFFFFFFL</span>;
+    }
+
+    <span class="kw">static int</span>[] <span class="fn">positions</span>(String w) {
+        <span class="kw">long</span> a = <span class="fn">djb2</span>(w), b = (<span class="fn">fnv</span>(w) | <span class="num">1</span>) &amp; <span class="num">0xFFFFFFFFL</span>;
+        <span class="kw">int</span>[] out = <span class="kw">new int</span>[K];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; K; i++) out[i] = (<span class="kw">int</span>) ((a + i * b) % M);
+        <span class="kw">return</span> out;
+    }
+
+    <span class="kw">static void</span> <span class="fn">add</span>(String w) {
+        <span class="kw">for</span> (<span class="kw">int</span> p : <span class="fn">positions</span>(w)) bits[p] = <span class="kw">true</span>;
+    }
+
+    <span class="kw">static boolean</span> <span class="fn">mightContain</span>(String w) {
+        <span class="kw">for</span> (<span class="kw">int</span> p : <span class="fn">positions</span>(w)) <span class="kw">if</span> (!bits[p]) <span class="kw">return false</span>;
+        <span class="kw">return true</span>;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (String w : <span class="kw">new</span> String[] {<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>}) {
+            <span class="fn">add</span>(w);
+            System.out.<span class="fn">println</span>(<span class="st">"add "</span> + w + <span class="st">" -&gt; 칸 "</span> + Arrays.<span class="fn">toString</span>(<span class="fn">positions</span>(w)));
+        }
+        <span class="kw">int</span> on = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">boolean</span> b : bits) <span class="kw">if</span> (b) on++;
+        System.out.<span class="fn">println</span>(<span class="st">"켜진 칸 "</span> + on + <span class="st">" / "</span> + M);
+        <span class="kw">for</span> (String w : <span class="kw">new</span> String[] {<span class="st">"mango"</span>, <span class="st">"grape"</span>, <span class="st">"banana"</span>}) {
+            System.out.<span class="fn">println</span>(<span class="st">"query "</span> + w + <span class="st">" "</span> + Arrays.<span class="fn">toString</span>(<span class="fn">positions</span>(w))
+                    + <span class="st">" -&gt; "</span> + (<span class="fn">mightContain</span>(w) ? <span class="st">"있을 수도 있음"</span> : <span class="st">"확실히 없음"</span>));
+        }
+        <span class="kw">for</span> (<span class="kw">int</span> p : <span class="fn">positions</span>(<span class="st">"apple"</span>)) bits[p] = <span class="kw">false</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"apple 삭제 뒤 banana 조회: "</span> + (<span class="fn">mightContain</span>(<span class="st">"banana"</span>) ? <span class="st">"있을 수도 있음"</span> : <span class="st">"확실히 없음"</span>));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>add apple -> 칸 [7, 6, 5]
+add banana -> 칸 [6, 7, 8]
+add cherry -> 칸 [2, 11, 4]
+켜진 칸 7 / 16
+query mango [7, 12, 1] -> 확실히 없음
+query grape [4, 5, 6] -> 있을 수도 있음
+query banana [6, 7, 8] -> 있을 수도 있음
+apple 삭제 뒤 banana 조회: 확실히 없음</pre>
+            </div>
+            <p class="code-desc">
+                두 해시(djb2, FNV)를 섞어 원소마다 칸 세 개를 정하고, 추가하면 그 칸을 켜고 조회하면 세 칸이 모두 켜졌는지 봅니다. 칸 하나라도 꺼져 있으면(mango) 확실히 없다고 단정할 수 있습니다.
+                grape는 추가한 적이 없는데 칸 4, 5, 6이 cherry와 apple이 켠 칸이라 모두 1이어서 있을 수도 있다고 답합니다. 이것이 거짓 양성입니다.
+                apple의 칸 5, 6, 7을 끄면 칸 6, 7을 함께 쓰던 banana까지 없다고 나옵니다. 칸을 공유하기 때문에 지울 수 없고, 삭제가 필요하면 칸마다 카운터를 두는 Counting Bloom filter를 씁니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

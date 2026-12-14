@@ -1,0 +1,86 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 그래프 색칠 그리디의 순서 차이와 백트래킹</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">GraphColoring</span> {
+    <span class="kw">static final</span> String NAMES = <span class="st">"ABCDEF"</span>;
+    <span class="kw">static final</span> String[] EDGES = {<span class="st">"AB"</span>, <span class="st">"AC"</span>, <span class="st">"BC"</span>, <span class="st">"BD"</span>, <span class="st">"BF"</span>, <span class="st">"CE"</span>, <span class="st">"CF"</span>, <span class="st">"EF"</span>};
+
+    <span class="kw">static boolean</span> <span class="fn">adjacent</span>(<span class="kw">char</span> a, <span class="kw">char</span> b) {
+        <span class="kw">for</span> (String e : EDGES) {
+            <span class="kw">if</span> (e.<span class="fn">indexOf</span>(a) &gt;= <span class="num">0</span> &amp;&amp; e.<span class="fn">indexOf</span>(b) &gt;= <span class="num">0</span>) <span class="kw">return true</span>;
+        }
+        <span class="kw">return false</span>;
+    }
+
+    <span class="kw">static</span> Map&lt;Character, Integer&gt; <span class="fn">greedy</span>(String order) {
+        Map&lt;Character, Integer&gt; color = <span class="kw">new</span> TreeMap&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">char</span> v : order.<span class="fn">toCharArray</span>()) {
+            <span class="kw">int</span> c = <span class="num">1</span>;
+            <span class="kw">while</span> (<span class="kw">true</span>) {
+                <span class="kw">boolean</span> used = <span class="kw">false</span>;
+                <span class="kw">for</span> (Map.Entry&lt;Character, Integer&gt; e : color.<span class="fn">entrySet</span>()) {
+                    <span class="kw">if</span> (<span class="fn">adjacent</span>(v, e.<span class="fn">getKey</span>()) &amp;&amp; e.<span class="fn">getValue</span>() == c) used = <span class="kw">true</span>;
+                }
+                <span class="kw">if</span> (!used) <span class="kw">break</span>;
+                c++;
+            }
+            color.<span class="fn">put</span>(v, c);
+        }
+        <span class="kw">return</span> color;
+    }
+
+    <span class="kw">static int</span> backtracks;
+
+    <span class="kw">static boolean</span> <span class="fn">solve</span>(<span class="kw">int</span> i, <span class="kw">int</span> k, <span class="kw">int</span>[] color) {
+        <span class="kw">if</span> (i == NAMES.<span class="fn">length</span>()) <span class="kw">return true</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> c = <span class="num">1</span>; c &lt;= k; c++) {
+            <span class="kw">boolean</span> ok = <span class="kw">true</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">0</span>; j &lt; i; j++) {
+                <span class="kw">if</span> (<span class="fn">adjacent</span>(NAMES.<span class="fn">charAt</span>(i), NAMES.<span class="fn">charAt</span>(j)) &amp;&amp; color[j] == c) ok = <span class="kw">false</span>;
+            }
+            <span class="kw">if</span> (!ok) <span class="kw">continue</span>;
+            color[i] = c;
+            <span class="kw">if</span> (<span class="fn">solve</span>(i + <span class="num">1</span>, k, color)) <span class="kw">return true</span>;
+        }
+        backtracks++;
+        <span class="kw">return false</span>;
+    }
+
+    <span class="kw">static int</span> <span class="fn">max</span>(Map&lt;Character, Integer&gt; m) { <span class="kw">return</span> Collections.<span class="fn">max</span>(m.<span class="fn">values</span>()); }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Map&lt;Character, Integer&gt; a = <span class="fn">greedy</span>(<span class="st">"BCFAED"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"그리디 B C F A E D: "</span> + a + <span class="st">" -&gt; 색 "</span> + <span class="fn">max</span>(a) + <span class="st">"개"</span>);
+        Map&lt;Character, Integer&gt; b = <span class="fn">greedy</span>(<span class="st">"ABCDEF"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"그리디 A B C D E F: "</span> + b + <span class="st">" -&gt; 색 "</span> + <span class="fn">max</span>(b) + <span class="st">"개"</span>);
+
+        <span class="kw">for</span> (<span class="kw">int</span> k = <span class="num">2</span>; k &lt;= <span class="num">3</span>; k++) {
+            <span class="kw">int</span>[] color = <span class="kw">new int</span>[<span class="num">6</span>];
+            backtracks = <span class="num">0</span>;
+            <span class="kw">boolean</span> ok = <span class="fn">solve</span>(<span class="num">0</span>, k, color);
+            System.out.<span class="fn">println</span>(k + <span class="st">"색 백트래킹: "</span> + (ok ? Arrays.<span class="fn">toString</span>(color) : <span class="st">"불가능"</span>)
+                    + <span class="st">", 되돌아간 횟수 "</span> + backtracks);
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>그리디 B C F A E D: {A=3, B=1, C=2, D=2, E=1, F=3} -> 색 3개
+그리디 A B C D E F: {A=1, B=2, C=3, D=1, E=1, F=4} -> 색 4개
+2색 백트래킹: 불가능, 되돌아간 횟수 5
+3색 백트래킹: [1, 2, 3, 1, 2, 1], 되돌아간 횟수 1</pre>
+            </div>
+            <p class="code-desc">
+                그리디는 정점을 정한 순서로 보며 이웃이 쓰지 않는 가장 작은 색을 칠합니다. 이웃이 많은 B, C, F 순으로 보면 색 3개로 끝나지만, 알파벳 순서로 보면 F의 이웃 B, C, E가 색 1 ~ 3을 모두 써서 4개가 필요합니다. 같은 그래프라도 순서에 따라 색의 수가 달라집니다.
+                A, B, C가 서로 이웃(삼각형)이라 최소 3색이 필요합니다. 백트래킹은 막히면 앞 정점의 색을 바꿔 다시 시도하는데, 2색으로는 끝내 불가능해서 5번 되돌아간 뒤 실패하고, 3색으로는 한 번 되돌아간 뒤 칠할 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

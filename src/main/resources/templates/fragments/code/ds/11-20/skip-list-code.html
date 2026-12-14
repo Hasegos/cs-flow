@@ -1,0 +1,79 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 스킵 리스트에 키 10개를 넣고 층별 분포와 탐색 보기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">SkipList</span> {
+    <span class="kw">static final int</span> MAX = <span class="num">3</span>;
+
+    <span class="kw">static class</span> Node {
+        <span class="kw">int</span> key;
+        Node[] next;
+        <span class="fn">Node</span>(<span class="kw">int</span> key, <span class="kw">int</span> height) { <span class="kw">this</span>.key = key; next = <span class="kw">new</span> Node[height]; }
+    }
+
+    <span class="kw">static</span> Node head = <span class="kw">new</span> <span class="fn">Node</span>(Integer.MIN_VALUE, MAX);
+
+    <span class="kw">static void</span> <span class="fn">insert</span>(<span class="kw">int</span> key, <span class="kw">int</span> height) {
+        Node[] update = <span class="kw">new</span> Node[MAX];
+        Node cur = head;
+        <span class="kw">for</span> (<span class="kw">int</span> lv = MAX - <span class="num">1</span>; lv &gt;= <span class="num">0</span>; lv--) {
+            <span class="kw">while</span> (cur.next[lv] != <span class="kw">null</span> &amp;&amp; cur.next[lv].key &lt; key) cur = cur.next[lv];
+            update[lv] = cur;
+        }
+        Node n = <span class="kw">new</span> <span class="fn">Node</span>(key, height);
+        <span class="kw">for</span> (<span class="kw">int</span> lv = <span class="num">0</span>; lv &lt; height; lv++) {
+            n.next[lv] = update[lv].next[lv];
+            update[lv].next[lv] = n;
+        }
+    }
+
+    <span class="kw">static int</span> steps;
+
+    <span class="kw">static boolean</span> <span class="fn">contains</span>(<span class="kw">int</span> key) {
+        Node cur = head;
+        steps = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> lv = MAX - <span class="num">1</span>; lv &gt;= <span class="num">0</span>; lv--) {
+            <span class="kw">while</span> (cur.next[lv] != <span class="kw">null</span> &amp;&amp; cur.next[lv].key &lt; key) {
+                cur = cur.next[lv];
+                steps++;
+            }
+        }
+        cur = cur.next[<span class="num">0</span>];
+        <span class="kw">return</span> cur != <span class="kw">null</span> &amp;&amp; cur.key == key;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] keys    = {<span class="num">3</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">9</span>, <span class="num">12</span>, <span class="num">17</span>, <span class="num">19</span>, <span class="num">21</span>, <span class="num">25</span>, <span class="num">26</span>};
+        <span class="kw">int</span>[] heights = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">3</span>};
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; keys.length; i++) <span class="fn">insert</span>(keys[i], heights[i]);
+
+        <span class="kw">for</span> (<span class="kw">int</span> lv = MAX - <span class="num">1</span>; lv &gt;= <span class="num">0</span>; lv--) {
+            List&lt;Integer&gt; row = <span class="kw">new</span> ArrayList&lt;&gt;();
+            <span class="kw">for</span> (Node n = head.next[lv]; n != <span class="kw">null</span>; n = n.next[lv]) row.<span class="fn">add</span>(n.key);
+            System.out.<span class="fn">println</span>(<span class="st">"층 "</span> + (lv + <span class="num">1</span>) + <span class="st">" ("</span> + row.<span class="fn">size</span>() + <span class="st">"개): "</span> + row);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"contains(21) = "</span> + <span class="fn">contains</span>(<span class="num">21</span>) + <span class="st">", 오른쪽으로 건너뛴 횟수 "</span> + steps);
+        System.out.<span class="fn">println</span>(<span class="st">"contains(20) = "</span> + <span class="fn">contains</span>(<span class="num">20</span>) + <span class="st">", 오른쪽으로 건너뛴 횟수 "</span> + steps);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>층 3 (2개): [9, 26]
+층 2 (5개): [6, 9, 17, 21, 26]
+층 1 (10개): [3, 6, 7, 9, 12, 17, 19, 21, 25, 26]
+contains(21) = true, 오른쪽으로 건너뛴 횟수 3
+contains(20) = false, 오른쪽으로 건너뛴 횟수 3</pre>
+            </div>
+            <p class="code-desc">
+                노드마다 높이만큼의 <code>next</code> 포인터를 가집니다. 시각화와 같은 결과를 보이려고 동전 던지기 대신 높이를 직접 정해 주었고, 실제로는 앞면이 나오는 동안 높이를 1씩 올립니다. 그 결과 층이 올라갈수록 노드가 10개, 5개, 2개로 대략 절반씩 줄어듭니다.
+                탐색은 맨 위층에서 시작해 목표보다 작은 동안 오른쪽으로 가고, 더 갈 수 없으면 한 층 내려갑니다. 21은 9 → 17 → 19로 세 번만 건너뛰어 찾고, 없는 20도 같은 경로로 19에서 멈춥니다. 층 수가 log n이면 평균 O(log n)에 찾습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
