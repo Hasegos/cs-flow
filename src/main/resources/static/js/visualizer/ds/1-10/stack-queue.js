@@ -2,7 +2,7 @@
  * 스택 / 큐 — 2.5D 시각화
  *
  * 왼쪽에 위로 쌓는 스택 기둥, 오른쪽에 가로로 놓인 큐 한 줄을 둔다.
- * 스택은 맨 위에서만 넣고 빼고, 큐는 rear 로 넣고 front 로 뺀다. 끝에서는 원형 큐로 앞 칸을 되살린다.
+ * 스택은 맨 위에서만 넣고 빼고, 큐는 rear로 넣고 front로 뺀다. 끝에서는 원형 큐로 앞 칸을 되살린다.
  */
 (function () {
     'use strict';
@@ -19,9 +19,9 @@
     var E = null;
 
     var GOALS = [
-        '스택은 맨 위에서만 넣고 빼는 LIFO 라는 것',
-        '넣기 · 빼기가 모두 O(1) 이라는 것',
-        '큐는 rear 로 넣고 front 로 빼는 FIFO 라는 것',
+        '스택은 맨 위에서만 넣고 빼는 LIFO라는 것',
+        '넣기 · 빼기가 모두 O(1)이라는 것',
+        '큐는 rear로 넣고 front로 빼는 FIFO라는 것',
         '배열 끝에 닿은 큐를 원형으로 되살리는 방법'
     ];
 
@@ -35,14 +35,14 @@
             hud: [
                 ['스택 top', '-1', ''],
                 ['큐 front / rear', '0 / 0', ''],
-                ['저장된 값', '0 개', '']
+                ['저장된 값', '0개', '']
             ]
         },
         {
             key: 'push', name: 'Push 세 번', kind: '원리', goal: 0,
             title: 'Push 10, 20, 30',
-            body: '<code>Push</code> 는 top 을 한 칸 올리고 그 칸에 값을 둡니다. 세 번 하면 top 은 <code>2</code>, '
-                + '맨 위는 30 입니다. 한 번에 한 칸이라 시간은 O(1) 입니다. <code>Peek</code> 는 30 을 읽기만 합니다.',
+            body: '<code>Push</code>는 top을 한 칸 올리고 그 칸에 값을 둡니다. 세 번 하면 top은 <code>2</code>, '
+                + '맨 위는 30입니다. 한 번에 한 칸이라 시간은 O(1)입니다. <code>Peek</code>는 30을 읽기만 합니다.',
             s: ['10', '20', '30'], ns: 2, q: [E, E, E, E, E, E], nq: -1, front: 0, rear: 0,
             out: null,
             hud: [
@@ -51,14 +51,14 @@
                 ['맨 위', '30', '']
             ],
             deltas: [
-                ['+', '값 10, 20, 30 을 차례로 쌓음'],
+                ['+', '값 10, 20, 30을 차례로 쌓음'],
                 ['~', 'top: -1 → 2']
             ]
         },
         {
             key: 'pop', name: 'Pop', kind: '원리', goal: 0,
-            title: 'Pop — 가장 나중 값이 먼저',
-            body: '<code>Pop</code> 은 top 의 값 30 을 꺼내 돌려주고 top 을 <code>1</code> 로 내립니다. '
+            title: 'Pop: 가장 나중 값이 먼저',
+            body: '<code>Pop</code>은 top의 값 30을 꺼내 돌려주고 top을 <code>1</code>로 내립니다. '
                 + '가장 나중에 넣은 값이 가장 먼저 나옵니다. 이것이 LIFO(Last In, First Out)입니다.',
             s: ['10', '20'], ns: 1, q: [E, E, E, E, E, E], nq: -1, front: 0, rear: 0,
             out: { side: 's', v: '30', i: 2 },
@@ -80,8 +80,8 @@
         {
             key: 'push2', name: 'Push 40', kind: '원리', goal: 1,
             title: 'Pop 한 자리에 다시 Push',
-            body: '다시 <code>Push(40)</code> 하면 방금 비워 둔 칸 2 에 40 이 들어옵니다. 값은 지워 두지 않아도 '
-                + 'top 만 옮기면 되니 Push, Pop, Peek 모두 O(1) 입니다. 값을 찾는 Search 만 O(n) 입니다.',
+            body: '다시 <code>Push(40)</code> 하면 방금 비워 둔 칸 2에 40이 들어옵니다. 값은 지워 두지 않아도 '
+                + 'top만 옮기면 되니 Push, Pop, Peek 모두 O(1)입니다. 값을 찾는 Search만 O(n)입니다.',
             s: ['10', '20', '40'], ns: 2, q: [E, E, E, E, E, E], nq: -1, front: 0, rear: 0,
             out: null,
             hud: [
@@ -90,15 +90,15 @@
                 ['맨 위', '40', '']
             ],
             deltas: [
-                ['+', '40 을 칸 2 에 저장'],
+                ['+', '40을 칸 2에 저장'],
                 ['~', 'top: 1 → 2']
             ]
         },
         {
             key: 'enqueue', name: 'Enqueue 세 번', kind: '원리', goal: 2,
             title: 'Enqueue 10, 20, 30',
-            body: '<code>Enqueue</code> 는 rear 가 가리키는 칸에 값을 두고 rear 를 한 칸 옮깁니다. '
-                + '세 번 하면 <code>front = 0, rear = 3</code> 입니다. 값은 들어온 순서대로 줄을 섭니다.',
+            body: '<code>Enqueue</code>는 rear가 가리키는 칸에 값을 두고 rear를 한 칸 옮깁니다. '
+                + '세 번 하면 <code>front = 0, rear = 3</code>입니다. 값은 들어온 순서대로 줄을 섭니다.',
             s: ['10', '20', '40'], ns: -1, q: ['10', '20', '30', E, E, E], nq: 2, front: 0, rear: 3,
             out: null,
             hud: [
@@ -107,14 +107,14 @@
                 ['큐 크기', '3', '']
             ],
             deltas: [
-                ['+', '10, 20, 30 이 줄을 섬'],
+                ['+', '10, 20, 30이 줄을 섬'],
                 ['~', 'rear: 0 → 3']
             ]
         },
         {
             key: 'dequeue', name: 'Dequeue', kind: '원리', goal: 2,
-            title: 'Dequeue — 가장 먼저 온 값이 먼저',
-            body: '<code>Dequeue</code> 는 front 의 값 10 을 꺼내 돌려주고 front 를 <code>1</code> 로 옮깁니다. '
+            title: 'Dequeue: 가장 먼저 온 값이 먼저',
+            body: '<code>Dequeue</code>는 front의 값 10을 꺼내 돌려주고 front를 <code>1</code>로 옮깁니다. '
                 + '먼저 넣은 값이 먼저 나옵니다. 이것이 FIFO(First In, First Out)입니다.',
             s: ['10', '20', '40'], ns: -1, q: [E, '20', '30', E, E, E], nq: 1, front: 1, rear: 3,
             out: { side: 'q', v: '10', i: 0 },
@@ -136,18 +136,18 @@
         {
             key: 'end', name: '끝에 닿음', kind: '함정', goal: 3,
             title: '배열 끝까지 채우면',
-            body: '40, 50, 60 을 더 넣으면 <code>rear = 6</code> 으로 배열 끝에 닿습니다. 앞의 칸 0 은 비어 있지만 '
-                + 'rear 는 뒤로만 가니 더 넣을 곳이 없습니다. 앞 공간이 낭비됩니다.',
+            body: '40, 50, 60을 더 넣으면 <code>rear = 6</code>으로 배열 끝에 닿습니다. 앞의 칸 0은 비어 있지만 '
+                + 'rear는 뒤로만 가니 더 넣을 곳이 없습니다. 앞 공간이 낭비됩니다.',
             s: ['10', '20', '40'], ns: -1, q: [E, '20', '30', '40', '50', '60'], nq: 5, front: 1,
             rear: 6, out: null,
             hud: [
                 ['front / rear', '1 / 6', 'bad'],
                 ['큐 크기', '5', 'warn'],
-                ['빈 칸', '앞 1 칸', 'bad']
+                ['빈 칸', '앞 1칸', 'bad']
             ],
             deltas: [
-                ['+', '40, 50, 60 을 enqueue'],
-                ['-', '칸 0 은 비었는데 쓸 수 없음']
+                ['+', '40, 50, 60을 enqueue'],
+                ['-', '칸 0은 비었는데 쓸 수 없음']
             ],
             callout: {
                 kind: 'warn',
@@ -158,8 +158,8 @@
         {
             key: 'ring', name: '원형 큐', kind: '트레이드오프', goal: 3,
             title: '원형으로 앞 칸 되살리기',
-            body: 'rear 를 <code>(rear + 1) % 6</code> 으로 옮기면 끝에서 다시 0 으로 돌아옵니다. '
-                + '70 이 빈 칸 0 에 들어갑니다. 이 구조가 원형 큐(Circular Queue)이고, 앞 공간을 재활용합니다.',
+            body: 'rear를 <code>(rear + 1) % 6</code>으로 옮기면 끝에서 다시 0으로 돌아옵니다. '
+                + '70이 빈 칸 0에 들어갑니다. 이 구조가 원형 큐(Circular Queue)이고, 앞 공간을 재활용합니다.',
             s: ['10', '20', '40'], ns: -1, q: ['70', '20', '30', '40', '50', '60'], nq: 0, front: 1,
             rear: 1, wrap: true, out: null,
             hud: [
@@ -168,19 +168,19 @@
                 ['연산', '(rear + 1) % 6', 'good']
             ],
             deltas: [
-                ['+', '70 을 칸 0 에 저장'],
+                ['+', '70을 칸 0에 저장'],
                 ['~', 'rear: 6 → 0 → 1']
             ],
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'front 와 rear 가 같아지면 비었는지 가득 찼는지 헷갈리니, 크기를 따로 세거나 한 칸을 비워 둡니다.'
+                body: 'front와 rear가 같아지면 비었는지 가득 찼는지 헷갈리니, 크기를 따로 세거나 한 칸을 비워 둡니다.'
             }
         }
     ];
 
     /**
-     * 스택 칸 j 의 자리.
+     * 스택 칸 j의 자리.
      *
      * @param j 아래에서 센 칸 번호
      * @returns 블록 자리 { cx, cy, hw, hh, body }
@@ -190,7 +190,7 @@
     }
 
     /**
-     * 큐 칸 i 의 자리. 가로 간격 64 는 두 블록 폭의 합(60)보다 커서 겹치지 않는다.
+     * 큐 칸 i의 자리. 가로 간격 64는 두 블록 폭의 합(60)보다 커서 겹치지 않는다.
      *
      * @param i 왼쪽에서 센 칸 번호
      * @returns 블록 자리 { cx, cy, hw, hh, body }
@@ -242,7 +242,7 @@
 
         /**
          * 스택 여섯 칸과 큐 여섯 칸을 그리고, 이번 단계에 값이 들어오거나 나가는 칸을 밝힌다.
-         * 꺼낸 값은 칸 옆에 반환값으로 남고, 원형 큐 단계에서는 rear 가 끝에서 앞으로 돌아오는 선을 보인다.
+         * 꺼낸 값은 칸 옆에 반환값으로 남고, 원형 큐 단계에서는 rear가 끝에서 앞으로 돌아오는 선을 보인다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계
@@ -301,7 +301,7 @@
                     tone: 'ok', w: 2, op: 0.7, dash: '7 6', head: 8
                 });
                 k.text(svg, {
-                    x: QX + 2.5 * QGAP, y: wy + 20, text: '끝에서 다시 0 으로', size: 10, bold: true,
+                    x: QX + 2.5 * QGAP, y: wy + 20, text: '끝에서 다시 0으로', size: 10, bold: true,
                     tone: 'ok',
                     plate: true
                 });
