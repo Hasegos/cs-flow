@@ -45,7 +45,7 @@
         {
             key: 'cpu', name: 'CPU', kind: '원리', goal: 1,
             title: 'CPU: 크고 영리한 코어 몇 개',
-            body: '코어 <code>4</code> 개가 한 번에 4 개씩 맡으면 <code>8</code> 번 돌아야 끝납니다. '
+            body: '코어 <code>4</code>개가 한 번에 4개씩 맡으면 <code>8</code>번 돌아야 끝납니다. '
                 + '대신 코어마다 큰 캐시와 복잡한 제어 장치가 있어 한 코어가 빠르고 영리합니다.',
             cpu: true, gpu: false,
             hud: [
@@ -55,7 +55,7 @@
             ],
             deltas: [
                 ['+', '코어 하나가 빠르고 똑똑하다'],
-                ['-', '한 번에 4 개씩 — 8번 반복']
+                ['-', '한 번에 4개씩 — 8번 반복']
             ],
             value: 8
         },
@@ -186,7 +186,7 @@
             }
             k.text(svg, {
                 x: 0, y: -230 - k.u(20),
-                text: '할 일 — 원소 ' + elems + ' 개를 더한다', size: 10.5, bold: true
+                text: '할 일 — 원소 ' + elems + '개를 더한다', size: 10.5, bold: true
             });
 
             [
@@ -210,7 +210,7 @@
 
                 var gy = b.cy + b.hh + b.body + k.u(50);
                 var gh = grid(k, svg, b.cx, gy, cores, cols, size, tone, busy);
-                var lines = ['코어 ' + cores + ' 개'].concat(on ? [busy + ' 개가 일하는 중'] : []);
+                var lines = ['코어 ' + cores + '개'].concat(on ? [busy + '개가 일하는 중'] : []);
                 lines.forEach(function (line, li) {
                     k.text(svg, {
                         x: b.cx, y: gy + gh / 2 + k.u(20 + li * 22), text: line,
@@ -222,7 +222,7 @@
                     var rounds = Math.ceil(elems / cores);
                     k.text(svg, {
                         x: b.cx, y: gy + gh / 2 + k.u(68),
-                        text: rounds + ' 번에 끝남', size: 11, bold: true,
+                        text: rounds + '번에 끝남', size: 11, bold: true,
                         tone: rounds === 1 ? 'ok' : 'warn', plate: true
                     });
                 }

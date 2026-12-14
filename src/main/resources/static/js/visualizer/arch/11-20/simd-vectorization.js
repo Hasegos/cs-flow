@@ -63,7 +63,7 @@
         {
             key: 'scalar8', name: '스칼라 8', kind: '함정', goal: 1,
             title: '여덟 번 되풀이해야 끝납니다',
-            body: '원소가 8개이므로 덧셈 명령도 <code>8</code> 개 필요합니다. 하는 일은 똑같은데 '
+            body: '원소가 8개이므로 덧셈 명령도 <code>8</code>개 필요합니다. 하는 일은 똑같은데 '
                 + '명령어만 여덟 번 반복됩니다.',
             sc: N, vc: 0,
             hud: [
@@ -214,7 +214,7 @@
             var ex = step.vc > 0 ? (colX(gi0) + colX(gi1)) / 2 : (gi0 >= 0 ? colX(gi0) : 0);
             var ew = step.vc > 0
                 ? Math.max((colX(gi1) - colX(gi0)) / 2 + CELL / 2 + k.u(10),
-                    k.textW('벡터 덧셈 — 레인 ' + LANES + ' 개', 10) / 2 + k.u(34))
+                    k.textW('벡터 덧셈 — 레인 ' + LANES + '개', 10) / 2 + k.u(34))
                 : Math.max(CELL / 2 + k.u(10), k.textW('덧셈 — 한 쌍', 10) / 2 + k.u(34));
             var active = gi0 >= 0;
             k.box(svg, {
@@ -223,7 +223,7 @@
             });
             k.text(svg, {
                 x: active ? ex : 0, y: 10 + k.u(2),
-                text: step.vc > 0 ? '벡터 덧셈 — 레인 ' + LANES + ' 개' : (active ? '덧셈 — 한 쌍' : '덧셈 장치'),
+                text: step.vc > 0 ? '벡터 덧셈 — 레인 ' + LANES + '개' : (active ? '덧셈 — 한 쌍' : '덧셈 장치'),
                 size: 10, bold: true, dim: !active
             });
 
@@ -259,8 +259,8 @@
 
             k.text(svg, {
                 x: 0, y: ROW_C + k.u(44),
-                text: step.vc > 0 ? '벡터 덧셈 ' + step.vc + ' 번 · 원소 ' + done + ' 개 끝'
-                    : (step.sc > 0 ? '덧셈 명령 ' + step.sc + ' 번 · 원소 ' + done + ' 개 끝'
+                text: step.vc > 0 ? '벡터 덧셈 ' + step.vc + '번 · 원소 ' + done + '개 끝'
+                    : (step.sc > 0 ? '덧셈 명령 ' + step.sc + '번 · 원소 ' + done + '개 끝'
                         : '아직 시작 전'),
                 size: 10.5, bold: true,
                 tone: step.vc > 0 ? 'ok' : (step.sc >= N ? 'warn' : undefined), plate: true

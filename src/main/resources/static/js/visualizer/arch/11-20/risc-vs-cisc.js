@@ -229,7 +229,7 @@
                 if (on) {
                     k.text(svg, {
                         x: B.cx, y: y0 + list.length * k.u(64) + k.u(list.length === 1 ? 14 : 4),
-                        text: isa + ' · 명령어 ' + n + ' 개', size: 10, bold: true, tone: tone,
+                        text: isa + ' · 명령어 ' + n + '개', size: 10, bold: true, tone: tone,
                         plate: true
                     });
                 }

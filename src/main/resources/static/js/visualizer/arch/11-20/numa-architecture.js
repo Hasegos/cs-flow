@@ -88,7 +88,7 @@
             key: 'local', name: '로컬', kind: '원리', goal: 2,
             title: '로컬 접근: 바로 옆 메모리',
             body: '노드 0의 CPU가 노드 0의 메모리를 읽습니다. 자기 옆에 붙어 있어 길이 짧습니다. '
-                + '거리 <code>' + LOCAL + '</code>로 가장 빠릅니다.',
+                + '거리 <code>' + LOCAL + '</code>으로 가장 빠릅니다.',
             mode: 'numa', hit: 0, busy: false,
             hud: [
                 ['구조', 'NUMA', 'good'],
