@@ -107,7 +107,208 @@
         }
     ];
 
-    window.CsFlow.viz25.stage({
+    var ORIGINAL = JSON.stringify(STEPS);
+    var DEFAULT_REF = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2];
+    var REF = DEFAULT_REF.slice();
+    var view;
+
+    /**
+     * 교체할 프레임을 고른다.
+     *
+     * @param policy 'fifo' · 'lru' · 'opt'
+     * @param frames 지금 프레임에 담긴 페이지
+     * @param loaded 프레임마다 적재된 시점
+     * @param used 프레임마다 마지막으로 쓰인 시점
+     * @param now 지금 참조 번호
+     * @returns 교체할 프레임 번호
+     */
+    function pick(policy, frames, loaded, used, now) {
+        var best = 0, score = [];
+        frames.forEach(function (page, slot) {
+            if (policy === 'fifo') score[slot] = -loaded[slot];
+            else if (policy === 'lru') score[slot] = -used[slot];
+            else {
+                var at = REF.indexOf(page, now + 1);
+                score[slot] = at < 0 ? Infinity : at;
+            }
+            if (score[slot] > score[best]) best = slot;
+        });
+        return best;
+    }
+
+    /**
+     * 참조열을 정책대로 돌려 참조마다 상태를 기록한다.
+     *
+     * @param policy 'fifo' · 'lru' · 'opt'
+     * @returns 참조마다 { page, frames, slot, fault, victim, faults } 배열
+     */
+    function simulate(policy) {
+        var frames = [null, null, null], loaded = [], used = [], faults = 0, log = [];
+        REF.forEach(function (page, i) {
+            var slot = frames.indexOf(page), fault = slot < 0, victim = null;
+            if (fault) {
+                faults++;
+                slot = frames.indexOf(null);
+                if (slot < 0) {
+                    slot = pick(policy, frames, loaded, used, i);
+                    victim = frames[slot];
+                }
+                frames[slot] = page;
+                loaded[slot] = i;
+            }
+            used[slot] = i;
+            log.push({
+                page: page, frames: frames.slice(), slot: slot, fault: fault, victim: victim,
+                faults: faults
+            });
+        });
+        return log;
+    }
+
+    /**
+     * 참조 하나의 FIFO 상태를 단계 데이터로 옮긴다.
+     *
+     * @param step 고칠 단계
+     * @param s simulate 가 기록한 참조 하나
+     * @param body 해설
+     */
+    function put(step, s, body) {
+        var hit = !s.fault;
+        step.title = '참조 ' + s.page;
+        step.name = '참조 ' + s.page;
+        step.body = body;
+        step.from = s.slot;
+        step.to = -1;
+        step.values = s.frames.map(function (page, slot) {
+            if (page === null) return '비어 있음';
+            return slot === s.slot && hit ? page + ' · HIT' : String(page);
+        });
+        step.flow = hit ? 'page ' + s.page + ' · HIT'
+            : s.victim !== null ? s.victim + ' → ' + s.page + ' 교체' : 'page ' + s.page + ' · FAULT';
+        step.hud = [
+            ['현재', '프레임 ' + s.slot, ''],
+            ['프레임', s.frames.map(function (page) {
+                return page === null ? '—' : page;
+            }).join(' · ') + (hit ? ' (HIT)' : ''), hit ? 'good' : s.victim !== null ? 'warn' : ''],
+            ['페이지 폴트', String(s.faults), '']
+        ];
+    }
+
+    /**
+     * 넣은 참조열로 세 정책을 돌려 해설을 바꾼다.
+     */
+    function rewrite() {
+        var fifo = simulate('fifo'), lru = simulate('lru'), opt = simulate('opt');
+        var last = REF.length - 1;
+
+        /**
+         * 조건에 처음 맞는 참조 번호를 찾는다.
+         *
+         * @param test 참조 번호를 받아 맞으면 true 를 돌려주는 함수
+         * @returns 참조 번호, 없으면 -1
+         */
+        function first(test) {
+            for (var i = 0; i <= last; i++) if (test(i)) return i;
+            return -1;
+        }
+
+        var full = first(function (i) {
+            return fifo[i].frames.indexOf(null) < 0;
+        });
+        var swap = first(function (i) {
+            return fifo[i].victim !== null;
+        });
+        var hit = first(function (i) {
+            return !fifo[i].fault;
+        });
+        var split = first(function (i) {
+            return fifo[i].fault !== lru[i].fault || fifo[i].victim !== lru[i].victim;
+        });
+        var counts = [fifo, lru, opt].map(function (log) {
+            return log[last].faults;
+        });
+
+        put(STEPS[0], fifo[0], '참조열: <code>' + REF.join(', ')
+            + '</code>, 프레임 3개를 사용합니다. 프레임이 모두 비어 있어 첫 참조는 폴트입니다.');
+        STEPS[0].title = '참조 ' + REF[0];
+        if (full >= 0) {
+            put(STEPS[1], fifo[full], '빈 프레임이 모두 차서 누적 폴트가 ' + fifo[full].faults + '번이 됩니다.');
+        } else {
+            put(STEPS[1], fifo[last], '서로 다른 페이지가 3개보다 적어 프레임이 끝까지 차지 않습니다. 교체는 일어나지 않습니다.');
+        }
+        if (swap >= 0) {
+            var l = lru[swap];
+            put(STEPS[2], fifo[swap], '프레임이 가득 찬 뒤 처음 나온 폴트입니다. FIFO가 내보내는 페이지: <code>'
+                + fifo[swap].victim + '</code> (가장 먼저 들어옴). LRU가 내보내는 페이지: <code>'
+                + (l.victim === null ? '-' : l.victim) + '</code> (가장 오래 안 씀).');
+        } else {
+            put(STEPS[2], fifo[last], '이 참조열에서는 페이지 교체가 한 번도 일어나지 않습니다.');
+        }
+        if (hit >= 0) {
+            put(STEPS[3], fifo[hit], '이미 적재된 페이지이므로 히트입니다. FIFO 포인터는 움직이지 않고 LRU는 사용 시각을 갱신합니다.');
+        } else {
+            put(STEPS[3], fifo[last], '이 참조열에는 히트가 없습니다. 참조마다 폴트입니다.');
+        }
+        if (split >= 0) {
+            var f = fifo[split], g = lru[split];
+            var text = f.fault && g.fault
+                ? 'FIFO가 내보내는 페이지: <code>' + f.victim + '</code>, LRU가 내보내는 페이지: <code>' + g.victim + '</code>.'
+                : f.fault ? 'FIFO는 폴트, LRU는 히트입니다.' : 'FIFO는 히트, LRU는 폴트입니다.';
+            put(STEPS[4], f, '두 정책이 처음으로 다르게 움직이는 지점입니다. ' + text + ' 아래는 FIFO 상태입니다.');
+        } else {
+            put(STEPS[4], fifo[last], '이 참조열에서는 FIFO와 LRU가 끝까지 같은 선택을 합니다. 아래는 FIFO의 마지막 상태입니다.');
+        }
+        STEPS[5].body = '같은 전체 참조열에서 FIFO ' + counts[0] + '회, LRU ' + counts[1] + '회, Optimal '
+            + counts[2] + '회 폴트입니다. Optimal은 미래 참조를 사용합니다.';
+        STEPS[5].values = counts.map(function (n) {
+            return n + ' faults';
+        });
+        STEPS[5].hud[2] = ['페이지 폴트', 'FIFO ' + counts[0] + ' · LRU ' + counts[1] + ' · OPT ' + counts[2], ''];
+    }
+
+    /**
+     * 시각화 위에 참조열 입력 칸을 붙인다. 계산 단추는 화면을 다시 열지 않고 그 자리에서 다시 그린다.
+     */
+    function addForm() {
+        var form = document.createElement('form');
+        form.className = 'viz-input';
+        var set = document.createElement('fieldset');
+        var legend = document.createElement('legend');
+        legend.textContent = '참조열';
+        set.appendChild(legend);
+        REF.forEach(function (value, i) {
+            var input = document.createElement('input');
+            input.type = 'number';
+            input.name = 'ref';
+            input.value = value;
+            input.min = 0;
+            input.max = 9;
+            input.required = true;
+            input.setAttribute('aria-label', '참조 ' + (i + 1));
+            set.appendChild(input);
+        });
+        form.appendChild(set);
+        var button = document.createElement('button');
+        button.textContent = '이 값으로 계산';
+        form.appendChild(button);
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            REF = new FormData(form).getAll('ref').map(Number);
+            JSON.parse(ORIGINAL).forEach(function (step, i) {
+                STEPS[i] = step;
+            });
+            if (REF.join() !== DEFAULT_REF.join()) rewrite();
+            view.refresh();
+        });
+        form.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+        });
+        mount.parentNode.insertBefore(form, mount);
+    }
+
+    addForm();
+
+    view = window.CsFlow.viz25.stage({
         mount: mount,
         title: '페이지 교체',
         goals: GOALS,
