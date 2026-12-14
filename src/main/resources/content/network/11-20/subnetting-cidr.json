@@ -5,7 +5,7 @@
   "templateName": "subnetting-cidr",
   "metaDescription": "서브네팅은 IP 주소를 서브넷 마스크로 네트워크 부분과 호스트 부분으로 나누는 것이고, CIDR은 그 경계를 /24처럼 표기하는 방식입니다. 네트워크 · 호스트 주소 계산을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-14",
   "order": 14,
   "seq": 84,
   "searchTerms": ["서브넷 마스크"],
@@ -37,7 +37,7 @@
     {
       "id": "network.subnetting-cidr.quiz2",
       "displayOrder": 2,
-      "prompt": "CIDR 표기 /26 에 해당하는 서브넷 마스크는?",
+      "prompt": "CIDR 표기 /26에 해당하는 서브넷 마스크는?",
       "options": [
         "255.255.255.0",
         "255.255.255.192",
@@ -51,7 +51,7 @@
     {
       "id": "network.subnetting-cidr.quiz3",
       "displayOrder": 3,
-      "prompt": "CIDR 표기 10.0.0.0/16 에서 /16의 의미는?",
+      "prompt": "CIDR 표기 10.0.0.0/16에서 /16의 의미는?",
       "options": [
         "호스트가 16개라는 뜻",
         "서브넷이 16개라는 뜻",

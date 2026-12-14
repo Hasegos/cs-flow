@@ -1,0 +1,53 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: cwnd 변화 시뮬레이션</p>
+            <div class="code-block">
+<pre>cwnd, ssthresh = <span class="num">1</span>, <span class="num">16</span>
+events = {<span class="num">9</span>: <span class="st">"3 중복 ACK"</span>, <span class="num">14</span>: <span class="st">"타임아웃"</span>}
+
+<span class="kw">for</span> rtt <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">20</span>):
+    phase = <span class="st">"slow start"</span> <span class="kw">if</span> cwnd &lt; ssthresh <span class="kw">else</span> <span class="st">"혼잡 회피"</span>
+    event = events.<span class="fn">get</span>(rtt, <span class="st">""</span>)
+    <span class="fn">print</span>(<span class="st">"RTT %2d | cwnd %2d | ssthresh %2d | %-10s %s"</span> % (rtt, cwnd, ssthresh, phase, event))
+    <span class="kw">if</span> event == <span class="st">"3 중복 ACK"</span>:
+        ssthresh = cwnd // <span class="num">2</span>
+        cwnd = ssthresh
+    <span class="kw">elif</span> event == <span class="st">"타임아웃"</span>:
+        ssthresh = cwnd // <span class="num">2</span>
+        cwnd = <span class="num">1</span>
+    <span class="kw">elif</span> cwnd &lt; ssthresh:
+        cwnd = <span class="fn">min</span>(cwnd * <span class="num">2</span>, ssthresh)
+    <span class="kw">else</span>:
+        cwnd += <span class="num">1</span></pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>RTT  1 | cwnd  1 | ssthresh 16 | slow start 
+RTT  2 | cwnd  2 | ssthresh 16 | slow start 
+RTT  3 | cwnd  4 | ssthresh 16 | slow start 
+RTT  4 | cwnd  8 | ssthresh 16 | slow start 
+RTT  5 | cwnd 16 | ssthresh 16 | 혼잡 회피      
+RTT  6 | cwnd 17 | ssthresh 16 | 혼잡 회피      
+RTT  7 | cwnd 18 | ssthresh 16 | 혼잡 회피      
+RTT  8 | cwnd 19 | ssthresh 16 | 혼잡 회피      
+RTT  9 | cwnd 20 | ssthresh 16 | 혼잡 회피      3 중복 ACK
+RTT 10 | cwnd 10 | ssthresh 10 | 혼잡 회피      
+RTT 11 | cwnd 11 | ssthresh 10 | 혼잡 회피      
+RTT 12 | cwnd 12 | ssthresh 10 | 혼잡 회피      
+RTT 13 | cwnd 13 | ssthresh 10 | 혼잡 회피      
+RTT 14 | cwnd 14 | ssthresh 10 | 혼잡 회피      타임아웃
+RTT 15 | cwnd  1 | ssthresh  7 | slow start 
+RTT 16 | cwnd  2 | ssthresh  7 | slow start 
+RTT 17 | cwnd  4 | ssthresh  7 | slow start 
+RTT 18 | cwnd  7 | ssthresh  7 | 혼잡 회피      
+RTT 19 | cwnd  8 | ssthresh  7 | 혼잡 회피      </pre>
+            </div>
+            <p class="code-desc">
+                초기 cwnd 1에서 RTT마다 두 배로 늘리는 slow start로 시작해 ssthresh 16에 닿으면 RTT마다 1씩 늘리는 혼잡 회피로 바뀝니다(1, 2, 4, 8, 16, 17, 18, 19, 20). RTT 9에 중복 ACK 세 번을 만났다고 가정하면 ssthresh와 cwnd를 절반인 10으로 줄이고 다시 1씩 늘립니다. RTT 14에 타임아웃이 나면 ssthresh를 7로, cwnd를 1로 낮춰 slow start를 다시 시작하고, 7에 닿으면 혼잡 회피로 바뀝니다. 손실이 일어나는 RTT는 직접 정해 준 단순화된 모델이고, 실제 패킷 전송이나 Reno의 세부 규칙은 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

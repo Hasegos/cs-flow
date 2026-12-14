@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
 <head>
     <th:block th:replace="~{fragments/head :: head}"></th:block>
-    <title th:text="${topic.pageTitle()}">HTTP/3와 QUIC | CS 지식 정리 - CS Flow</title>
+    <title th:text="${topic.pageTitle()}">HTTP/3과 QUIC | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
 </head>
@@ -27,10 +27,10 @@
                     <span class="topic-breadcrumb__sep">/</span>
                     <a th:href="@{/network}" class="topic-breadcrumb__link">네트워크</a>
                     <span class="topic-breadcrumb__sep">/</span>
-                    <span class="topic-breadcrumb__current" th:text="${topic.title}">HTTP/3와 QUIC</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">HTTP/3과 QUIC</span>
                 </nav>
 
-                <h1 class="topic-hero__title" th:text="${topic.title}">HTTP/3와 QUIC</h1>
+                <h1 class="topic-hero__title" th:text="${topic.title}">HTTP/3과 QUIC</h1>
                 <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
                    th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
 
@@ -83,7 +83,7 @@
                         HTTP/1.1과 HTTP/2는 TCP 위에서 동작합니다. TCP는 데이터를 순서대로, 빠짐없이 전달해 주는 믿을 만한 프로토콜이지만, 이 성질이 웹 성능에는 걸림돌이 되기도 합니다. 연결을 맺는 데 왕복이 여러 번 필요하고, 패킷 하나가 유실되면 그 뒤의 데이터가 모두 기다려야 하며, 네트워크가 바뀌면 연결이 끊어집니다. <strong>HTTP/3</strong>는 이런 문제를 줄이려고 TCP 대신 UDP 위에서 동작하는 <strong>QUIC</strong>을 전송 프로토콜로 씁니다.
                     </p>
                     <p class="overview__lead">
-                        QUIC은 UDP를 바탕으로 신뢰성 있는 전달, 혼잡 제어, 암호화(TLS 1.3), 여러 스트림의 다중화를 직접 제공하는 전송 프로토콜이며, 대부분의 구현이 운영체제 커널이 아니라 사용자 공간 라이브러리로 동작합니다. HTTP/3는 이 QUIC 위에서 HTTP의 의미(메서드, 헤더, 상태 코드)를 그대로 쓰는 새 매핑입니다. 이 토픽에서는 연결 수립에 걸리는 시간, 패킷 유실이 스트림에 미치는 영향, 네트워크가 바뀔 때의 연결 유지를 단계별로 봅니다.
+                        QUIC은 UDP를 바탕으로 신뢰성 있는 전달, 혼잡 제어, 암호화(TLS 1.3), 여러 스트림의 다중화를 직접 제공하는 전송 프로토콜이며, 대부분의 구현이 운영체제 커널이 아니라 사용자 공간 라이브러리로 동작합니다. HTTP/3은 이 QUIC 위에서 HTTP의 의미(메서드, 헤더, 상태 코드)를 그대로 쓰는 새 매핑입니다. 이 토픽에서는 연결 수립에 걸리는 시간, 패킷 유실이 스트림에 미치는 영향, 네트워크가 바뀔 때의 연결 유지를 단계별로 봅니다.
                     </p>
 
                     <div class="overview__grid">
@@ -124,21 +124,21 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>항상 암호화됩니다</strong>: QUIC은 TLS 1.3을 통합해 HTTP 헤더와 본문을 포함한 애플리케이션 데이터를 암호화하고 패킷 번호 같은 일부 헤더 필드도 보호합니다. 연결 ID 같은 최소한의 필드는 평문입니다. 암호화 없는 HTTP/3는 없습니다.</span>
+                            <span><strong>항상 암호화됩니다</strong>: QUIC은 TLS 1.3을 통합해 HTTP 헤더와 본문을 포함한 애플리케이션 데이터를 암호화하고 패킷 번호 같은 일부 헤더 필드도 보호합니다. 연결 ID 같은 최소한의 필드는 평문입니다. 암호화 없는 HTTP/3은 없습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>UDP가 막히면 TCP로 돌아갑니다</strong>: 일부 네트워크는 UDP를 막거나 제한하므로, 브라우저는 HTTP/3가 안 되면 HTTP/2나 HTTP/1.1로 접속합니다. 서버는 TCP도 계속 열어 두어야 합니다.</span>
+                            <span><strong>UDP가 막히면 TCP로 돌아갑니다</strong>: 일부 네트워크는 UDP를 막거나 제한하므로, 브라우저는 HTTP/3이 안 되면 HTTP/2나 HTTP/1.1로 접속합니다. 서버는 TCP도 계속 열어 두어야 합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 연결 방식에 따라 첫 응답까지 걸리는 RTT 수가 달라지는 것<br>② TCP 위의 HTTP/2 에서 패킷 유실이 다른 스트림까지 막는 이유<br>③ QUIC 이 스트림마다 독립적으로 순서를 관리하는 방식<br>④ 연결 ID 로 네트워크가 바뀌어도 연결이 유지되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 연결 방식에 따라 첫 응답까지 걸리는 RTT 수가 달라지는 것을 봅니다. TCP 위의 HTTP/2는 패킷 유실이 다른 스트림까지 막지만, QUIC은 스트림마다 순서를 독립적으로 관리하고 연결 ID로 네트워크가 바뀌어도 연결을 유지합니다.</span>
                         </div>
                     </div>
 
                     <h2 class="overview__heading">HTTP/3의 배경</h2>
                     <p class="overview__lead">
-                        QUIC은 구글이 실험하던 프로토콜에서 출발해 IETF에서 표준화되었고, 2021년 5월에 RFC 9000(QUIC 전송), RFC 9001(TLS 통합), RFC 9002(유실 감지와 혼잡 제어)로 발표되었습니다. HTTP/3는 2022년 6월 RFC 9114로 표준이 되었습니다. TCP는 운영체제 커널과 중간 장비에 깊이 박혀 있어 고치기 어렵지만, QUIC은 UDP 위에서 대부분 사용자 공간 라이브러리로 구현되어 애플리케이션 업데이트만으로 개선할 수 있다는 점도 도입 이유의 하나입니다.
+                        QUIC은 구글이 실험하던 프로토콜에서 출발해 IETF에서 표준화되었고, 2021년 5월에 RFC 9000(QUIC 전송), RFC 9001(TLS 통합), RFC 9002(유실 감지와 혼잡 제어)로 발표되었습니다. HTTP/3은 2022년 6월 RFC 9114로 표준이 되었습니다. TCP는 운영체제 커널과 중간 장비에 깊이 박혀 있어 고치기 어렵지만, QUIC은 UDP 위에서 대부분 사용자 공간 라이브러리로 구현되어 애플리케이션 업데이트만으로 개선할 수 있다는 점도 도입 이유의 하나입니다.
                     </p>
 
                     <h2 class="overview__heading">숫자로 확인하기</h2>
@@ -157,7 +157,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>포트</strong>: HTTP/3는 보통 UDP 443을 쓰고, HTTP/2는 TCP 443을 씁니다. 방화벽에서 두 포트를 모두 열어야 합니다.</span>
+                            <span><strong>포트</strong>: HTTP/3은 보통 UDP 443을 쓰고, HTTP/2는 TCP 443을 씁니다. 방화벽에서 두 포트를 모두 열어야 합니다.</span>
                         </div>
                     </div>
 
@@ -169,11 +169,11 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/3는 항상 더 빠르다</strong>: 유실이 많거나 RTT가 긴 환경에서 이점이 크지만, 네트워크가 안정적이면 차이가 작을 수 있습니다. 암호화와 패킷 처리를 사용자 공간에서 하므로 CPU 비용이 TCP보다 커지는 경우도 있습니다.</span>
+                            <span><strong>HTTP/3은 항상 더 빠르다</strong>: 유실이 많거나 RTT가 긴 환경에서 이점이 크지만, 네트워크가 안정적이면 차이가 작을 수 있습니다. 암호화와 패킷 처리를 사용자 공간에서 하므로 CPU 비용이 TCP보다 커지는 경우도 있습니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>HTTP/3는 HTTP를 새로 설계한 것이다</strong>: 메서드, 헤더, 상태 코드의 의미는 HTTP/2와 같고, 달라진 것은 이 의미를 실어 나르는 전송 방식입니다.</span>
+                            <span><strong>HTTP/3은 HTTP를 새로 설계한 것이다</strong>: 메서드, 헤더, 상태 코드의 의미는 HTTP/2와 같고, 달라진 것은 이 의미를 실어 나르는 전송 방식입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -187,11 +187,11 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>브라우저와 CDN</strong>: 많은 CDN과 클라우드 로드 밸런서가 HTTP/3를 제공하고, 브라우저는 서버가 알려 주면 HTTP/3로 접속합니다. 사용자는 별다른 설정 없이 쓰게 됩니다.</span>
+                            <span><strong>브라우저와 CDN</strong>: 많은 CDN과 클라우드 로드 밸런서가 HTTP/3을 제공하고, 브라우저는 서버가 알려 주면 HTTP/3으로 접속합니다. 사용자는 별다른 설정 없이 쓰게 됩니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>서버 소프트웨어</strong>: nginx, Caddy, 여러 CDN 엣지 등이 HTTP/3를 지원합니다. nginx는 QUIC을 지원하게 빌드한 버전에서 listen 지시문의 quic 옵션으로 켭니다.</span>
+                            <span><strong>서버 소프트웨어</strong>: nginx, Caddy, 여러 CDN 엣지 등이 HTTP/3을 지원합니다. nginx는 QUIC을 지원하게 빌드한 버전에서 listen 지시문의 quic 옵션으로 켭니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>

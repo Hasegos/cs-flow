@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 서버가 세션을 저장하고 번호표를 쿠키로 보내는 과정<br>② 세션 조회 방식과 서명된 토큰(JWT) 발급의 차이<br>③ JWT 를 검증하는 항목과 쿠키 · 세션 · JWT 의 구분<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 서버가 세션을 저장하고 번호표(sid)를 쿠키로 보내는 과정과, 세션 조회 방식이 서명된 토큰(JWT) 발급과 어떻게 다른지 봅니다. JWT는 서명, 알고리즘, 만료, 발급자, 대상을 검증합니다.</span>
                         </div>
                     </div>
 
@@ -253,6 +253,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/21-30/cookie-session-jwt-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

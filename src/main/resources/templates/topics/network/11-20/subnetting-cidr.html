@@ -134,7 +134,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① IP 와 마스크의 AND 로 네트워크 주소를 구하는 것<br>② 호스트 범위를 구하고 네트워크를 서브넷으로 나누는 것<br>③ 연속한 서브넷을 하나로 요약하는 조건<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 192.168.1.130/26을 예로 IP와 마스크의 AND로 네트워크 주소를 구하고, 호스트 범위를 구한 뒤 /24를 /26 네 개로 나눕니다. 연속한 두 /24를 /23 하나로 요약하는 조건도 확인합니다.</span>
                         </div>
                     </div>
 
@@ -254,6 +254,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/11-20/subnetting-cidr-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

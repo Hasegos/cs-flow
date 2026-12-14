@@ -35,12 +35,12 @@
         {
             key: 'intro', name: '구조', kind: '원리', goal: 0,
             title: '사용자와 오리진 사이에 엣지를 둡니다',
-            body: 'CDN 은 전 세계에 흩어진 <code>엣지 서버</code>가 오리진의 콘텐츠를 사본으로 들고 있다가 '
+            body: 'CDN은 전 세계에 흩어진 <code>엣지 서버</code>가 오리진의 콘텐츠를 사본으로 들고 있다가 '
                 + '사용자에게 가장 가까운 곳에서 대신 응답합니다. 처음에 엣지의 캐시 칸은 비어 있습니다.',
             now: ['USER', 'EDGE', 'ORIGIN'], flow: [], cache: 0, fx: null,
             hud: [
                 ['엣지 캐시', '비어 있음', ''],
-                ['오리진 요청', '0 회', ''],
+                ['오리진 요청', '0회', ''],
                 ['응답 위치', '—', '']
             ],
             callout: {
@@ -52,14 +52,14 @@
         {
             key: 'user_to_edge', name: '사용자 요청', kind: '원리', goal: 0,
             title: '요청은 가장 가까운 엣지로 갑니다',
-            body: '브라우저가 <code>image.png</code> 를 요청합니다. DNS 응답이나 애니캐스트 라우팅이 '
+            body: '브라우저가 <code>image.png</code>를 요청합니다. DNS 응답이나 애니캐스트 라우팅이 '
                 + '사용자를 가장 가까운 엣지 서버로 이끕니다.',
             now: ['EDGE'],
             flow: [['USER', 'EDGE', 'GET /image.png', 'accent', 0, 0.8]],
             cache: 0, fx: null,
             hud: [
                 ['엣지 캐시', '비어 있음', ''],
-                ['오리진 요청', '0 회', ''],
+                ['오리진 요청', '0회', ''],
                 ['응답 위치', '—', '']
             ],
             deltas: [
@@ -69,12 +69,12 @@
         {
             key: 'miss', name: '캐시 미스', kind: '트레이드오프', goal: 1,
             title: '엣지에 사본이 없습니다 (MISS)',
-            body: '엣지가 캐시 칸을 찾아보니 비어 있습니다. 사본이 없거나 TTL 이 지난 경우입니다. '
-                + '이 요청은 오리진까지 가야 하고, 응답에는 <code>X-Cache: MISS</code> 가 붙습니다.',
+            body: '엣지가 캐시 칸을 찾아보니 비어 있습니다. 사본이 없거나 TTL이 지난 경우입니다. '
+                + '이 요청은 오리진까지 가야 하고, 응답에는 <code>X-Cache: MISS</code>가 붙습니다.',
             now: ['EDGE', 'SLOT'], flow: [], cache: 0, fx: 'miss',
             hud: [
                 ['엣지 캐시', '없음 (MISS)', 'warn'],
-                ['오리진 요청', '0 회', ''],
+                ['오리진 요청', '0회', ''],
                 ['응답 위치', '—', '']
             ],
             deltas: [
@@ -83,7 +83,7 @@
             callout: {
                 kind: 'warn',
                 title: '주의',
-                body: '미스는 엣지를 한 번 더 거치는 길이라 CDN 을 안 쓸 때보다 오히려 늦을 수 있습니다.'
+                body: '미스는 엣지를 한 번 더 거치는 길이라 CDN을 안 쓸 때보다 오히려 늦을 수 있습니다.'
             }
         },
         {
@@ -96,24 +96,24 @@
             cache: 0, fx: null,
             hud: [
                 ['엣지 캐시', '없음 (MISS)', 'warn'],
-                ['오리진 요청', '1 회', 'warn'],
+                ['오리진 요청', '1회', 'warn'],
                 ['응답 위치', '—', '']
             ],
             deltas: [
-                ['~', '오리진 요청: 0 → 1 회']
+                ['~', '오리진 요청: 0 → 1회']
             ]
         },
         {
             key: 'origin_to_edge', name: '오리진 응답', kind: '원리', goal: 1,
-            title: '오리진이 콘텐츠와 TTL 을 돌려줍니다',
-            body: '오리진이 <code>200 OK</code> 와 함께 <code>Cache-Control: max-age=86400</code> 를 보냅니다. '
+            title: '오리진이 콘텐츠와 TTL을 돌려줍니다',
+            body: '오리진이 <code>200 OK</code>와 함께 <code>Cache-Control: max-age=86400</code>를 보냅니다. '
                 + '이 헤더가 엣지가 사본을 얼마나 들고 있을지(TTL)를 정합니다.',
             now: ['EDGE'],
             flow: [['ORIGIN', 'EDGE', '200 OK + max-age=86400', 'ok', 0, 0.8]],
             cache: 0, fx: null,
             hud: [
                 ['엣지 캐시', '받는 중', 'warn'],
-                ['오리진 요청', '1 회', 'warn'],
+                ['오리진 요청', '1회', 'warn'],
                 ['응답 위치', '오리진', '']
             ],
             deltas: [
@@ -123,11 +123,11 @@
         {
             key: 'edge_cache', name: '캐싱', kind: '원리', goal: 1,
             title: '엣지가 사본을 캐시 칸에 저장합니다',
-            body: '엣지가 받은 콘텐츠를 캐시 칸에 넣습니다. TTL 이 지날 때까지 같은 요청은 이 사본으로 답합니다.',
+            body: '엣지가 받은 콘텐츠를 캐시 칸에 넣습니다. TTL이 지날 때까지 같은 요청은 이 사본으로 답합니다.',
             now: ['SLOT'], flow: [], cache: 1, fx: 'store',
             hud: [
                 ['엣지 캐시', 'image.png', 'good'],
-                ['오리진 요청', '1 회', 'warn'],
+                ['오리진 요청', '1회', 'warn'],
                 ['응답 위치', '엣지', '']
             ],
             deltas: [
@@ -137,25 +137,25 @@
         {
             key: 'edge_to_user', name: '첫 응답', kind: '원리', goal: 1,
             title: '첫 사용자에게 응답합니다',
-            body: '엣지가 콘텐츠를 사용자에게 보냅니다. 첫 요청이라 헤더는 <code>X-Cache: MISS</code> 입니다. '
+            body: '엣지가 콘텐츠를 사용자에게 보냅니다. 첫 요청이라 헤더는 <code>X-Cache: MISS</code>입니다. '
                 + '이 한 번의 느린 응답이 다음 사용자들의 속도를 만듭니다.',
             now: ['USER'],
             flow: [['EDGE', 'USER', '200 OK (X-Cache: MISS)', 'accent', 0, 0.8]],
             cache: 1, fx: null,
             hud: [
                 ['엣지 캐시', 'image.png', 'good'],
-                ['오리진 요청', '1 회', 'warn'],
+                ['오리진 요청', '1회', 'warn'],
                 ['응답 위치', '엣지', '']
             ],
             deltas: [
-                ['~', '첫 요청은 MISS 로 끝남']
+                ['~', '첫 요청은 MISS로 끝남']
             ]
         },
         {
             key: 'hit', name: '캐시 히트', kind: '원리', goal: 2,
             title: '다음 요청은 엣지에서 끝납니다 (HIT)',
             body: '같은 파일을 요청하면 엣지가 캐시 칸의 사본으로 바로 답합니다. 오리진 요청은 늘지 않고 '
-                + '헤더는 <code>X-Cache: HIT</code> 가 됩니다. 히트율이 높을수록 CDN 효율이 좋습니다.',
+                + '헤더는 <code>X-Cache: HIT</code>가 됩니다. 히트율이 높을수록 CDN 효율이 좋습니다.',
             now: ['USER', 'EDGE'],
             flow: [
                 ['USER', 'EDGE', 'GET /image.png', 'accent', 0, 0.4],
@@ -164,7 +164,7 @@
             cache: 1, fx: 'hit',
             hud: [
                 ['엣지 캐시', 'image.png', 'good'],
-                ['오리진 요청', '1 회 (그대로)', 'good'],
+                ['오리진 요청', '1회 (그대로)', 'good'],
                 ['응답 위치', '엣지', 'good']
             ],
             deltas: [
@@ -174,7 +174,7 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: '콘텐츠가 바뀌면 TTL 을 기다리거나 퍼지(purge), 해시 파일명으로 사본을 바꿔야 합니다.'
+                body: '콘텐츠가 바뀌면 TTL을 기다리거나 퍼지(purge), 해시 파일명으로 사본을 바꿔야 합니다.'
             }
         }
     ];

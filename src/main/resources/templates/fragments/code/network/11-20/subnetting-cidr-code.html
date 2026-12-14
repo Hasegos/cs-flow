@@ -1,0 +1,41 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: CIDR 네트워크 주소 · 호스트 범위 · 분할 · 요약</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> ipaddress
+
+host = ipaddress.<span class="fn">ip_interface</span>(<span class="st">"192.168.1.130/26"</span>)
+net = host.network
+<span class="fn">print</span>(<span class="st">"네트워크"</span>, net.network_address, <span class="st">"| 마스크"</span>, net.netmask)
+<span class="fn">print</span>(<span class="st">"브로드캐스트"</span>, net.broadcast_address)
+hosts = <span class="fn">list</span>(net.<span class="fn">hosts</span>())
+<span class="fn">print</span>(<span class="st">"호스트"</span>, hosts[<span class="num">0</span>], <span class="st">"~"</span>, hosts[-<span class="num">1</span>], <span class="st">"|"</span>, <span class="fn">len</span>(hosts), <span class="st">"개"</span>)
+
+<span class="fn">print</span>(<span class="st">"192.168.1.0/24를 /26으로 나누면"</span>)
+<span class="kw">for</span> sub <span class="kw">in</span> ipaddress.<span class="fn">ip_network</span>(<span class="st">"192.168.1.0/24"</span>).<span class="fn">subnets</span>(new_prefix=<span class="num">26</span>):
+    <span class="fn">print</span>(<span class="st">" "</span>, sub, <span class="st">"| 주소"</span>, sub.num_addresses, <span class="st">"| 호스트"</span>, sub.num_addresses - <span class="num">2</span>)
+
+pair = [ipaddress.<span class="fn">ip_network</span>(<span class="st">"192.168.0.0/24"</span>), ipaddress.<span class="fn">ip_network</span>(<span class="st">"192.168.1.0/24"</span>)]
+<span class="fn">print</span>(<span class="st">"요약"</span>, *ipaddress.<span class="fn">collapse_addresses</span>(pair))</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>네트워크 192.168.1.128 | 마스크 255.255.255.192
+브로드캐스트 192.168.1.191
+호스트 192.168.1.129 ~ 192.168.1.190 | 62 개
+192.168.1.0/24를 /26으로 나누면
+  192.168.1.0/26 | 주소 64 | 호스트 62
+  192.168.1.64/26 | 주소 64 | 호스트 62
+  192.168.1.128/26 | 주소 64 | 호스트 62
+  192.168.1.192/26 | 주소 64 | 호스트 62
+요약 192.168.0.0/23</pre>
+            </div>
+            <p class="code-desc">
+                <code>192.168.1.130/26</code>에서 마스크는 앞 26비트가 1인 <code>255.255.255.192</code>이고, 주소와 AND한 네트워크 주소가 .128, 모든 호스트 비트를 1로 채운 브로드캐스트가 .191입니다. 호스트는 .129부터 .190까지 62개로, 네트워크 주소와 브로드캐스트 두 개를 뺀 값입니다. <code>/24</code>를 <code>/26</code>으로 나누면 .0, .64, .128, .192 네 개이고 각각 64주소에 호스트 62개입니다. 정렬된 연속 범위인 <code>192.168.0.0/24</code>와 <code>192.168.1.0/24</code>는 <code>192.168.0.0/23</code> 하나로 요약됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

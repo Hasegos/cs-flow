@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① Slow Start 의 지수 증가와 혼잡 회피의 선형 증가<br>② 중복 ACK 세 번을 받았을 때 윈도를 줄이고 회복하는 과정<br>③ 타임아웃의 대응과 혼잡 윈도 · 수신 윈도의 역할 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 Slow Start의 지수 증가와 혼잡 회피의 선형 증가를 봅니다. 중복 ACK 세 번을 받으면 윈도를 줄여 회복하고, 타임아웃이 나면 cwnd를 1로 낮추며, 혼잡 윈도와 수신 윈도가 보호하는 대상이 다릅니다.</span>
                         </div>
                     </div>
 
@@ -257,6 +257,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/1-10/tcp-congestion-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

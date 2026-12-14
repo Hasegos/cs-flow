@@ -1,0 +1,68 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 프리플라이트 응답 헤더와 브라우저의 허용 판단</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> http.client
+<span class="kw">from</span> http.server <span class="kw">import</span> BaseHTTPRequestHandler, HTTPServer
+<span class="kw">import</span> threading
+
+<span class="kw">class</span> <span class="fn">Api</span>(BaseHTTPRequestHandler):
+    <span class="kw">def</span> <span class="fn">do_OPTIONS</span>(self):
+        self.<span class="fn">send_response</span>(<span class="num">204</span>)
+        self.<span class="fn">send_header</span>(<span class="st">"Access-Control-Allow-Origin"</span>, <span class="st">"https://app.example"</span>)
+        self.<span class="fn">send_header</span>(<span class="st">"Access-Control-Allow-Methods"</span>, <span class="st">"PUT"</span>)
+        self.<span class="fn">send_header</span>(<span class="st">"Access-Control-Allow-Headers"</span>, <span class="st">"Content-Type"</span>)
+        self.<span class="fn">end_headers</span>()
+
+    <span class="kw">def</span> <span class="fn">log_message</span>(self, *args):
+        <span class="kw">pass</span>
+
+server = <span class="fn">HTTPServer</span>((<span class="st">"127.0.0.1"</span>, <span class="num">0</span>), Api)
+threading.<span class="fn">Thread</span>(target=server.serve_forever, daemon=<span class="kw">True</span>).<span class="fn">start</span>()
+
+<span class="kw">def</span> <span class="fn">preflight</span>(origin, method):
+    conn = http.client.<span class="fn">HTTPConnection</span>(<span class="st">"127.0.0.1"</span>, server.server_port)
+    conn.<span class="fn">request</span>(<span class="st">"OPTIONS"</span>, <span class="st">"/items/1"</span>, headers={
+        <span class="st">"Origin"</span>: origin,
+        <span class="st">"Access-Control-Request-Method"</span>: method,
+        <span class="st">"Access-Control-Request-Headers"</span>: <span class="st">"Content-Type"</span>,
+    })
+    res = conn.<span class="fn">getresponse</span>()
+    res.<span class="fn">read</span>()
+    <span class="kw">return</span> res
+
+<span class="kw">def</span> <span class="fn">browser_decides</span>(origin, method):
+    res = <span class="fn">preflight</span>(origin, method)
+    same_origin = res.<span class="fn">getheader</span>(<span class="st">"Access-Control-Allow-Origin"</span>) == origin
+    method_ok = method <span class="kw">in</span> (res.<span class="fn">getheader</span>(<span class="st">"Access-Control-Allow-Methods"</span>) <span class="kw">or</span> <span class="st">""</span>)
+    <span class="kw">return</span> <span class="st">"실제 요청 전송"</span> <span class="kw">if</span> same_origin <span class="kw">and</span> method_ok <span class="kw">else</span> <span class="st">"전송 전에 차단"</span>
+
+res = <span class="fn">preflight</span>(<span class="st">"https://app.example"</span>, <span class="st">"PUT"</span>)
+<span class="fn">print</span>(<span class="st">"OPTIONS 응답"</span>, res.status)
+<span class="kw">for</span> name, value <span class="kw">in</span> res.<span class="fn">getheaders</span>():
+    <span class="kw">if</span> name.<span class="fn">startswith</span>(<span class="st">"Access-Control"</span>):
+        <span class="fn">print</span>(<span class="st">" "</span>, name + <span class="st">":"</span>, value)
+<span class="fn">print</span>(<span class="st">"app.example 의 PUT    -&gt;"</span>, <span class="fn">browser_decides</span>(<span class="st">"https://app.example"</span>, <span class="st">"PUT"</span>))
+<span class="fn">print</span>(<span class="st">"app.example 의 DELETE -&gt;"</span>, <span class="fn">browser_decides</span>(<span class="st">"https://app.example"</span>, <span class="st">"DELETE"</span>))
+<span class="fn">print</span>(<span class="st">"evil.example 의 PUT   -&gt;"</span>, <span class="fn">browser_decides</span>(<span class="st">"https://evil.example"</span>, <span class="st">"PUT"</span>))
+server.<span class="fn">shutdown</span>()</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>OPTIONS 응답 204
+  Access-Control-Allow-Origin: https://app.example
+  Access-Control-Allow-Methods: PUT
+  Access-Control-Allow-Headers: Content-Type
+app.example 의 PUT    -&gt; 실제 요청 전송
+app.example 의 DELETE -&gt; 전송 전에 차단
+evil.example 의 PUT   -&gt; 전송 전에 차단</pre>
+            </div>
+            <p class="code-desc">
+                서버는 <code>OPTIONS</code> 사전 요청에 허용할 출처와 메서드, 헤더만 응답 헤더로 적어 줍니다. 서버가 요청을 막는 것이 아니라, 그 헤더를 읽고 실제 요청을 보낼지 정하는 쪽은 브라우저입니다. 이 정책을 흉내 낸 <code>browser_decides</code> 함수로 보면 허용된 출처의 PUT은 전송되고, 허용 목록에 없는 DELETE나 다른 출처는 전송하기 전에 차단됩니다. 실제 브라우저는 실행하지 않았고 브라우저의 판단 규칙 일부(출처, 메서드)만 직접 구현했습니다. 쿠키를 싣는 요청에서 <code>Allow-Origin: *</code>가 막히는 경우와 응답 본문 공개 규칙은 다루지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
