@@ -5,7 +5,7 @@
   "templateName": "rate-limiting",
   "metaDescription": "처리율 제한(Rate Limiting)은 정해진 시간에 받아 줄 요청 수를 묶는 기법입니다. 토큰 버킷이 토큰을 쓰고 채우는 과정, 429 응답, 고정 윈도의 경계 문제를 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-11",
+  "updatedOn": "2026-12-14",
   "order": 24,
   "seq": 129,
   "searchTerms": ["rate limiting", "레이트 리밋", "스로틀링"],
