@@ -10,9 +10,11 @@
     var mount = document.getElementById('visualizer-container');
     if (!mount || !window.CsFlow || !window.CsFlow.viz25) return;
 
-    var HEAD = 53;
-    var REQ = [98, 183, 37, 122, 14, 124, 65, 67];
+    var DEFAULTS = { head: 53, req: [98, 183, 37, 122, 14, 124, 65, 67] };
+    var HEAD = DEFAULTS.head;
+    var REQ = DEFAULTS.req.slice();
     var MAX = 199;
+    var view;
     var COL = 200;
     var ROW = 125;
     var TOP = -185;
@@ -36,7 +38,7 @@
     var STEPS = [
         {
             key: 'start', name: '초기 상태', kind: '원리', goal: 0,
-            title: '헤드는 53 번 트랙, 요청은 여덟 개',
+            title: '헤드는 53번 트랙, 요청은 여덟 개',
             body: '헤드가 트랙 <code>53</code>에 있고 요청 큐에는 <code>98, 183, 37, 122, 14, 124, 65, '
                 + '67</code>이 들어 있습니다. 헤드가 움직인 거리만큼 시간이 들기 때문에, 어떤 순서로 처리하느냐가 성능을 가릅니다.',
             algo: -1,
@@ -192,7 +194,123 @@
         }));
     }
 
-    window.CsFlow.viz25.stage({
+    var ORIGINAL = JSON.stringify(STEPS);
+
+    /**
+     * 방문 순서의 총 이동 거리를 구한다.
+     *
+     * @param seq 방문 순서 (첫 값은 시작 위치)
+     * @returns 트랙 수
+     */
+    function distance(seq) {
+        var sum = 0;
+        for (var i = 1; i < seq.length; i++) sum += Math.abs(seq[i] - seq[i - 1]);
+        return sum;
+    }
+
+    /**
+     * 지금 값으로 네 알고리즘의 총 이동 거리를 구한다.
+     *
+     * @returns FCFS · SSTF · SCAN · C-SCAN 순서의 거리 배열
+     */
+    function totals() {
+        return [0, 1, 2, 3].map(function (i) {
+            return distance(route(i));
+        });
+    }
+
+    /**
+     * 넣은 값이 기본값과 다르면 값이 들어간 해설로 바꾼다.
+     */
+    function rewrite() {
+        var total = totals();
+        var most = Math.max.apply(null, total), least = Math.min.apply(null, total);
+        var order = [0, 1, 2, 3].sort(function (a, b) {
+            return total[b] - total[a];
+        });
+        STEPS[0].title = '헤드는 ' + HEAD + '번 트랙, 요청은 여덟 개';
+        STEPS[0].body = '헤드가 트랙 <code>' + HEAD + '</code>에 있고 요청 큐에는 다음 값이 들어 있습니다: <code>'
+            + REQ.join(', ') + '</code>. 헤드가 움직인 거리만큼 시간이 들기 때문에, 어떤 순서로 처리하느냐가 성능을 가릅니다.';
+        [0, 1, 2, 3].forEach(function (i) {
+            var step = STEPS[i + 1];
+            var tone = total[i] === most ? 'bad' : total[i] === least ? 'good' : 'warn';
+            step.value = total[i];
+            step.hud[1] = ['총 이동 거리', total[i] + ' 트랙', tone];
+        });
+        STEPS[1].body = '큐의 순서대로 처리하니 헤드가 <code>' + route(0).slice(0, 6).join(' → ')
+            + ' …</code>로 움직입니다. 총 <code>' + total[0] + '</code> 트랙을 움직입니다.';
+        STEPS[1].deltas = [['+', '순서가 단순하고 공평하다'], ['-', '요청 순서에 따라 먼 트랙을 오가야 한다']];
+        STEPS[2].body = '매번 지금 위치에서 가장 가까운 요청을 고릅니다. <code>' + route(1).slice(0, 6).join(' → ')
+            + ' …</code>처럼 가까운 곳부터 정리하고 총 <code>' + total[1] + '</code> 트랙을 움직입니다. 대신 먼 요청은 계속 밀려 굶을 수 있습니다.';
+        STEPS[2].deltas[0] = ['~', '총 이동 거리: ' + total[0] + ' → ' + total[1]];
+        STEPS[3].body = '헤드가 한 방향(바깥쪽)으로 가며 만나는 요청을 모두 처리하고, 끝(<code>' + MAX
+            + '</code>)에 닿으면 방향을 바꿔 돌아옵니다. 총 <code>' + total[2] + '</code> 트랙입니다.';
+        STEPS[4].body = '바깥쪽으로 갈 때만 처리하고, 끝에 닿으면 처리 없이 <code>0</code>번으로 되돌아가 다시 같은 방향으로 훑습니다. '
+            + '복귀 이동 ' + MAX + '를 포함해 <code>' + total[3] + '</code> 트랙입니다.';
+        STEPS[5].body = '같은 요청을 처리하는 데 ' + order.map(function (i) {
+            return '<code>' + ALGOS[i].name + ' ' + total[i] + '</code>';
+        }).join(', ') + ' 트랙이 듭니다. 이 값에서 가장 짧은 것은 <code>' + ALGOS[order[3]].name
+            + '</code>입니다. 굶음까지 막으려면 SCAN 계열이 균형 잡힌 선택입니다.';
+        STEPS[5].hud = [
+            ['가장 긴 이동', ALGOS[order[0]].name + ' ' + most + ' 트랙', 'bad'],
+            ['가장 짧은 이동', least + ' 트랙 (' + ALGOS[order[3]].name + ')', 'good'],
+            ['굶음 없음', 'SCAN 계열', '']
+        ];
+        STEPS[5].deltas = [
+            ['~', ALGOS[order[0]].name + ' ' + most + ' → ' + ALGOS[order[3]].name + ' ' + least
+                + (most ? ' (' + Math.round((most - least) / most * 100) + '% 감소)' : '')],
+            ['+', '굶음까지 막으려면 SCAN 계열']
+        ];
+        STEPS[5].value = least;
+    }
+
+    /**
+     * 시각화 위에 값 입력 칸을 붙인다. 계산 단추는 화면을 다시 열지 않고 그 자리에서 다시 그린다.
+     */
+    function addForm() {
+        var form = document.createElement('form');
+        form.className = 'viz-input';
+        [['head', '헤드 위치', [HEAD]], ['req', '요청 트랙', REQ]].forEach(function (row) {
+            var set = document.createElement('fieldset');
+            var legend = document.createElement('legend');
+            legend.textContent = row[1];
+            set.appendChild(legend);
+            row[2].forEach(function (value, i) {
+                var input = document.createElement('input');
+                input.type = 'number';
+                input.name = row[0];
+                input.value = value;
+                input.min = 0;
+                input.max = MAX;
+                input.required = true;
+                input.setAttribute('aria-label', row[0] === 'head' ? row[1] : row[1] + ' ' + (i + 1));
+                set.appendChild(input);
+            });
+            form.appendChild(set);
+        });
+        var button = document.createElement('button');
+        button.textContent = '이 값으로 계산';
+        form.appendChild(button);
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var data = new FormData(form);
+            HEAD = Number(data.get('head'));
+            REQ = data.getAll('req').map(Number);
+            JSON.parse(ORIGINAL).forEach(function (step, i) {
+                STEPS[i] = step;
+            });
+            if ([HEAD].concat(REQ).join() !== [DEFAULTS.head].concat(DEFAULTS.req).join()) rewrite();
+            view.refresh();
+        });
+        form.addEventListener('keydown', function (e) {
+            e.stopPropagation();
+        });
+        mount.parentNode.insertBefore(form, mount);
+    }
+
+    addForm();
+
+    view = window.CsFlow.viz25.stage({
         mount: mount,
         title: '디스크 스케줄링',
         pad: 16,
@@ -223,7 +341,8 @@
         scene: function (svg, step, prev, t, k) {
             var i, x, y;
             if (step.algo === 4) {
-                var totals = [640, 236, 331, 382];
+                var sums = totals();
+                var scale = 192 / Math.max(1, Math.max.apply(null, sums));
                 k.text(svg, { x: 0, y: -270, text: '같은 요청의 총 이동 거리', size: 10, bold: true });
                 for (i = 0; i < 4; i++) {
                     y = -190 + i * 125;
@@ -232,12 +351,12 @@
                         anchor: 'start'
                     });
                     k.box(svg, {
-                        cx: -260 + totals[i] * 0.30, cy: y + 20, hw: totals[i] * 0.30, hh: 18,
+                        cx: -260 + sums[i] * scale, cy: y + 20, hw: Math.max(2, sums[i] * scale), hh: 18,
                         body: 22,
                         tone: ALGOS[i].tone, state: 'done'
                     });
                     k.text(svg, {
-                        x: 255, y: y + 20, text: String(totals[i]), size: 10, bold: true
+                        x: 255, y: y + 20, text: String(sums[i]), size: 10, bold: true
                     });
                 }
                 return;
@@ -247,7 +366,7 @@
                 k.box(svg, {
                     cx: 0, cy: -140, hw: 110, hh: 40, body: 44, tone: 'warn', state: 'done'
                 });
-                k.text(svg, { x: 0, y: -140, text: '53', size: 14, bold: true });
+                k.text(svg, { x: 0, y: -140, text: String(HEAD), size: 14, bold: true });
                 k.text(svg, { x: 0, y: 0, text: '도착한 요청 8개', size: 10, bold: true });
                 k.text(svg, { x: 0, y: 90, text: REQ.slice(0, 4).join(' · '), size: 10 });
                 k.text(svg, { x: 0, y: 140, text: REQ.slice(4).join(' · '), size: 10 });
