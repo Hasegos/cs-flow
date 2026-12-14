@@ -1,0 +1,57 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 인덱스 2에 20을 배열과 연결 리스트로 끼워 넣기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">ArrayLinkedList</span> {
+    <span class="kw">static class</span> <span class="fn">Node</span> {
+        <span class="kw">int</span> value;
+        Node next;
+
+        <span class="fn">Node</span>(<span class="kw">int</span> value, Node next) {
+            <span class="kw">this</span>.value = value;
+            <span class="kw">this</span>.next = next;
+        }
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] array = {<span class="num">10</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>, <span class="num">0</span>};
+        <span class="kw">int</span> size = <span class="num">4</span>, moves = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> i = size; i &gt; <span class="num">2</span>; i--) {
+            array[i] = array[i - <span class="num">1</span>];
+            moves++;
+        }
+        array[<span class="num">2</span>] = <span class="num">20</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"배열: "</span> + Arrays.<span class="fn">toString</span>(array) + <span class="st">", 이동 "</span> + moves + <span class="st">"회"</span>);
+
+        Node head = <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">10</span>, <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">30</span>, <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">40</span>, <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">50</span>, <span class="kw">null</span>))));
+        Node prev = head;
+        <span class="kw">int</span> visited = <span class="num">1</span>;
+        <span class="kw">while</span> (visited &lt; <span class="num">2</span>) {
+            prev = prev.next;
+            visited++;
+        }
+        prev.next = <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">20</span>, prev.next);
+        StringBuilder sb = <span class="kw">new</span> StringBuilder();
+        <span class="kw">for</span> (Node n = head; n != <span class="kw">null</span>; n = n.next) sb.<span class="fn">append</span>(n.value).<span class="fn">append</span>(<span class="st">" -&gt; "</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"리스트: "</span> + sb + <span class="st">"null, 찾느라 지난 노드 "</span> + visited + <span class="st">"개, 이동 0회"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>배열: [10, 30, 20, 40, 50], 이동 2회
+리스트: 10 -> 30 -> 20 -> 40 -> 50 -> null, 찾느라 지난 노드 2개, 이동 0회</pre>
+            </div>
+            <p class="code-desc">
+                배열은 자리를 비우려고 뒤에서부터 한 칸씩 두 번 밀고서야 20을 씁니다. 앞에서부터 밀면 값을 덮어쓰므로 반드시 뒤에서부터 밉니다.
+                연결 리스트는 인덱스가 없어 head에서 두 노드를 지나 자리를 찾지만, 끼워 넣을 때는 새 노드를 만들어 <code>next</code> 하나만 바꿉니다. 원소는 하나도 움직이지 않습니다.
+                그래서 배열은 접근이 O(1)이고 삽입이 O(n), 연결 리스트는 접근이 O(n)이고 삽입(자리를 찾은 뒤)이 O(1)입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

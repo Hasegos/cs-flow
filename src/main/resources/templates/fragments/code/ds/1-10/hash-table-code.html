@@ -1,0 +1,66 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 버킷 7개에 체이닝과 오픈 어드레싱(묘비 포함) 구현</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">HashTable</span> {
+    <span class="kw">static final int</span> SIZE = <span class="num">7</span>;
+    <span class="kw">static final int</span> TOMB = -<span class="num">1</span>;
+
+    <span class="kw">static int</span> <span class="fn">hash</span>(<span class="kw">int</span> key) { <span class="kw">return</span> key % SIZE; }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        List&lt;List&lt;Integer&gt;&gt; buckets = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; SIZE; i++) buckets.<span class="fn">add</span>(<span class="kw">new</span> ArrayList&lt;&gt;());
+        <span class="kw">int</span> collisions = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> key : <span class="kw">new int</span>[] {<span class="num">10</span>, <span class="num">22</span>, <span class="num">4</span>, <span class="num">31</span>}) {
+            List&lt;Integer&gt; bucket = buckets.<span class="fn">get</span>(<span class="fn">hash</span>(key));
+            <span class="kw">if</span> (!bucket.<span class="fn">isEmpty</span>()) collisions++;
+            bucket.<span class="fn">add</span>(key);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"체이닝: "</span> + buckets + <span class="st">", 충돌 "</span> + collisions + <span class="st">"회"</span>);
+        <span class="kw">int</span> compares = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> k : buckets.<span class="fn">get</span>(<span class="fn">hash</span>(<span class="num">31</span>))) {
+            compares++;
+            <span class="kw">if</span> (k == <span class="num">31</span>) <span class="kw">break</span>;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"체이닝 31 탐색: 버킷 "</span> + <span class="fn">hash</span>(<span class="num">31</span>) + <span class="st">", 비교 "</span> + compares + <span class="st">"회"</span>);
+
+        Integer[] slots = <span class="kw">new</span> Integer[SIZE];
+        <span class="kw">for</span> (<span class="kw">int</span> key : <span class="kw">new int</span>[] {<span class="num">10</span>, <span class="num">22</span>, <span class="num">31</span>, <span class="num">4</span>}) {
+            <span class="kw">int</span> i = <span class="fn">hash</span>(key);
+            <span class="kw">while</span> (slots[i] != <span class="kw">null</span>) i = (i + <span class="num">1</span>) % SIZE;
+            slots[i] = key;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"오픈 어드레싱: "</span> + Arrays.<span class="fn">toString</span>(slots));
+
+        slots[Arrays.<span class="fn">asList</span>(slots).<span class="fn">indexOf</span>(<span class="num">31</span>)] = TOMB;
+        System.out.<span class="fn">println</span>(<span class="st">"31 삭제 뒤(-1은 묘비): "</span> + Arrays.<span class="fn">toString</span>(slots));
+        <span class="kw">int</span> i = <span class="fn">hash</span>(<span class="num">4</span>), probes = <span class="num">1</span>;
+        <span class="kw">while</span> (slots[i] != <span class="kw">null</span> &amp;&amp; slots[i] != <span class="num">4</span>) {
+            i = (i + <span class="num">1</span>) % SIZE;
+            probes++;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"4 탐색: 슬롯 "</span> + i + <span class="st">"에서 발견, 탐사 "</span> + probes + <span class="st">"번"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>체이닝: &#91;[], [22], [], [10, 31], [4], [], []], 충돌 1회
+체이닝 31 탐색: 버킷 3, 비교 2회
+오픈 어드레싱: [null, 22, null, 10, 31, 4, null]
+31 삭제 뒤(-1은 묘비): [null, 22, null, 10, -1, 4, null]
+4 탐색: 슬롯 5에서 발견, 탐사 2번</pre>
+            </div>
+            <p class="code-desc">
+                해시 함수 <code>key % 7</code>이 키를 바로 버킷 번호로 바꿉니다. 10과 31은 모두 3번이라 체이닝은 같은 버킷 줄 뒤에 31을 붙이고, 31을 찾을 때는 줄을 처음부터 2번 비교합니다.
+                오픈 어드레싱은 줄 없이 다음 빈 칸을 찾아서 31은 4번에, 4는 5번에 들어가 3 ~ 5번이 연달아 찹니다. 31을 지울 때 4번 칸을 그냥 비우면 그 뒤에 있는 4를 찾는 탐사가 끊기므로 묘비(-1)를 남기고, 4를 찾을 때는 묘비를 건너 5번에서 찾습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
