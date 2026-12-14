@@ -1,0 +1,42 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): OFFSET과 커서 방식의 읽는 양 비교</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+c.<span class="fn">execute</span>(<span class="st">"CREATE TABLE posts(id INTEGER PRIMARY KEY, title TEXT)"</span>)
+c.<span class="fn">executemany</span>(<span class="st">"INSERT INTO posts VALUES (?, ?)"</span>, ((i, <span class="st">"글"</span>) <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">1000001</span>)))
+
+steps = [<span class="num">0</span>]
+<span class="kw">def</span> <span class="fn">tick</span>():
+    steps[<span class="num">0</span>] += <span class="num">1</span>
+    <span class="kw">return</span> <span class="num">0</span>
+c.<span class="fn">set_progress_handler</span>(tick, <span class="num">1</span>)
+
+<span class="kw">def</span> <span class="fn">run</span>(label, sql):
+    steps[<span class="num">0</span>] = <span class="num">0</span>
+    rows = c.<span class="fn">execute</span>(sql).<span class="fn">fetchall</span>()
+    <span class="fn">print</span>(label, <span class="st">"| 첫 id"</span>, rows[<span class="num">0</span>][<span class="num">0</span>], <span class="st">"| 행"</span>, <span class="fn">len</span>(rows), <span class="st">"| VM 명령"</span>, steps[<span class="num">0</span>])
+
+<span class="fn">run</span>(<span class="st">"첫 페이지 OFFSET"</span>, <span class="st">"SELECT * FROM posts ORDER BY id LIMIT 10 OFFSET 0"</span>)
+<span class="fn">run</span>(<span class="st">"첫 페이지 커서  "</span>, <span class="st">"SELECT * FROM posts WHERE id &gt; 0 ORDER BY id LIMIT 10"</span>)
+<span class="fn">run</span>(<span class="st">"뒤 페이지 OFFSET"</span>, <span class="st">"SELECT * FROM posts ORDER BY id LIMIT 10 OFFSET 999990"</span>)
+<span class="fn">run</span>(<span class="st">"뒤 페이지 커서  "</span>, <span class="st">"SELECT * FROM posts WHERE id &gt; 999990 ORDER BY id LIMIT 10"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>첫 페이지 OFFSET | 첫 id 1 | 행 10 | VM 명령 70
+첫 페이지 커서   | 첫 id 1 | 행 10 | VM 명령 59
+뒤 페이지 OFFSET | 첫 id 999991 | 행 10 | VM 명령 2000050
+뒤 페이지 커서   | 첫 id 999991 | 행 10 | VM 명령 59</pre>
+            </div>
+            <p class="code-desc">
+                100만 행 표에서 한 페이지 10행을 읽을 때 SQLite가 실행한 가상 머신 명령 수를 비교합니다. 첫 페이지는 두 방식 모두 60~70개로 비슷하지만, <code>OFFSET 999990</code>은 앞의 999,990행을 지나가야 해서 약 200만 개로 늘어납니다. 마지막으로 본 id를 넘기는 <code>id &gt; 999990</code> 방식은 인덱스(여기서는 기본키)로 그 위치를 바로 찾아 첫 페이지와 같은 59개를 유지합니다. 반환하는 행은 10개로 같은데 거치는 행 수가 크게 다른 것이 시각화의 핵심입니다. 커서 방식은 임의 페이지로 건너뛰지 못하고 다음 구간만 이어서 읽는 데 맞습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

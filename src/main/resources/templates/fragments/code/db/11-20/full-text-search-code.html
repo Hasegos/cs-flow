@@ -1,0 +1,46 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): FTS5 역색인 검색과 LIKE의 비교</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+docs = [<span class="st">"fat cat"</span>, <span class="st">"fat rat"</span>, <span class="st">"cat ate rat"</span>, <span class="st">"big fat cat"</span>, <span class="st">"dog ran"</span>, <span class="st">"big dog"</span>]
+c.<span class="fn">execute</span>(<span class="st">"CREATE VIRTUAL TABLE index_docs USING fts5(body)"</span>)
+c.<span class="fn">execute</span>(<span class="st">"CREATE TABLE plain_docs(id INTEGER PRIMARY KEY, body TEXT)"</span>)
+<span class="kw">for</span> i, body <span class="kw">in</span> <span class="fn">enumerate</span>(docs, start=<span class="num">1</span>):
+    c.<span class="fn">execute</span>(<span class="st">"INSERT INTO index_docs(rowid, body) VALUES (?, ?)"</span>, (i, body))
+    c.<span class="fn">execute</span>(<span class="st">"INSERT INTO plain_docs VALUES (?, ?)"</span>, (i, body))
+
+<span class="kw">def</span> <span class="fn">search</span>(query):
+    sql = <span class="st">"SELECT rowid FROM index_docs WHERE index_docs MATCH ? ORDER BY rowid"</span>
+    <span class="fn">print</span>(<span class="st">"MATCH"</span>, <span class="fn">repr</span>(query), <span class="st">"-&gt;"</span>, [r[<span class="num">0</span>] <span class="kw">for</span> r <span class="kw">in</span> c.<span class="fn">execute</span>(sql, (query,))])
+
+<span class="fn">search</span>(<span class="st">"cat"</span>)
+<span class="fn">search</span>(<span class="st">"fat AND cat"</span>)
+<span class="fn">search</span>(<span class="st">"big OR dog"</span>)
+
+like = <span class="st">"SELECT id FROM plain_docs WHERE body LIKE '%cat%'"</span>
+<span class="fn">print</span>(<span class="st">"LIKE 결과"</span>, [r[<span class="num">0</span>] <span class="kw">for</span> r <span class="kw">in</span> c.<span class="fn">execute</span>(like)])
+<span class="fn">print</span>(<span class="st">"LIKE 계획"</span>, [r[<span class="num">3</span>] <span class="kw">for</span> r <span class="kw">in</span> c.<span class="fn">execute</span>(<span class="st">"EXPLAIN QUERY PLAN "</span> + like)])
+match = <span class="st">"SELECT rowid FROM index_docs WHERE index_docs MATCH 'cat'"</span>
+<span class="fn">print</span>(<span class="st">"MATCH 계획"</span>, [r[<span class="num">3</span>] <span class="kw">for</span> r <span class="kw">in</span> c.<span class="fn">execute</span>(<span class="st">"EXPLAIN QUERY PLAN "</span> + match)])</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>MATCH 'cat' -&gt; [1, 3, 4]
+MATCH 'fat AND cat' -&gt; [1, 4]
+MATCH 'big OR dog' -&gt; [4, 5, 6]
+LIKE 결과 [1, 3, 4]
+LIKE 계획 ['SCAN plain_docs']
+MATCH 계획 ['SCAN index_docs VIRTUAL TABLE INDEX 0:M1']</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 문서 여섯 개를 SQLite의 FTS5 전문 검색 표에 넣었습니다. <code>cat</code>은 문서 1, 3, 4, <code>fat AND cat</code>은 두 단어가 모두 든 1, 4를 돌려줍니다. 시각화에서 본 역색인의 교집합과 같은 결과입니다. 반면 <code>LIKE '%cat%'</code>은 계획이 <code>SCAN</code>이라 문서를 모두 검사하고, <code>MATCH</code>는 가상 표의 색인을 통해 찾습니다. PostgreSQL의 tsvector와 GIN 인덱스는 여기서 실행하지 않았고, FTS5가 같은 역색인 방식이라 대신 썼습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
