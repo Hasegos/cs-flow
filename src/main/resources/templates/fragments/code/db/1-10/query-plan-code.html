@@ -1,0 +1,47 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): 찾는 행 수에 따른 인덱스와 풀 스캔 비교</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+c.<span class="fn">execute</span>(<span class="st">"CREATE TABLE members(id INTEGER PRIMARY KEY, grade TEXT)"</span>)
+rows = []
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000</span>):
+    grade = <span class="st">"VIP"</span> <span class="kw">if</span> i &lt; <span class="num">10</span> <span class="kw">else</span> (<span class="st">"NORMAL"</span> <span class="kw">if</span> i &lt; <span class="num">810</span> <span class="kw">else</span> <span class="st">"GOLD"</span>)
+    rows.<span class="fn">append</span>((i + <span class="num">1</span>, grade))
+c.<span class="fn">executemany</span>(<span class="st">"INSERT INTO members VALUES (?, ?)"</span>, rows)
+c.<span class="fn">execute</span>(<span class="st">"CREATE INDEX idx_grade ON members(grade)"</span>)
+
+steps = [<span class="num">0</span>]
+<span class="kw">def</span> <span class="fn">tick</span>():
+    steps[<span class="num">0</span>] += <span class="num">1</span>
+    <span class="kw">return</span> <span class="num">0</span>
+c.<span class="fn">set_progress_handler</span>(tick, <span class="num">1</span>)
+
+<span class="kw">def</span> <span class="fn">run</span>(label, sql):
+    steps[<span class="num">0</span>] = <span class="num">0</span>
+    found = <span class="fn">len</span>(c.<span class="fn">execute</span>(sql).<span class="fn">fetchall</span>())
+    <span class="fn">print</span>(label, <span class="st">"| 행"</span>, found, <span class="st">"| VM 명령"</span>, steps[<span class="num">0</span>])
+
+<span class="fn">run</span>(<span class="st">"VIP, 인덱스    "</span>, <span class="st">"SELECT * FROM members WHERE grade = 'VIP'"</span>)
+<span class="fn">run</span>(<span class="st">"VIP, 풀 스캔   "</span>, <span class="st">"SELECT * FROM members NOT INDEXED WHERE grade = 'VIP'"</span>)
+<span class="fn">run</span>(<span class="st">"NORMAL, 인덱스 "</span>, <span class="st">"SELECT * FROM members WHERE grade = 'NORMAL'"</span>)
+<span class="fn">run</span>(<span class="st">"NORMAL, 풀 스캔"</span>, <span class="st">"SELECT * FROM members NOT INDEXED WHERE grade = 'NORMAL'"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>VIP, 인덱스     | 행 10 | VM 명령 57
+VIP, 풀 스캔    | 행 10 | VM 명령 3038
+NORMAL, 인덱스  | 행 800 | VM 명령 4008
+NORMAL, 풀 스캔 | 행 800 | VM 명령 5408</pre>
+            </div>
+            <p class="code-desc">
+                1000행 표에서 VIP는 10행, NORMAL은 800행입니다. 같은 조건을 인덱스로 찾을 때와 <code>NOT INDEXED</code>로 풀 스캔할 때, SQLite가 실행한 가상 머신 명령 수를 셉니다. VIP는 57개와 3038개로 약 53배 차이가 나지만, NORMAL은 4008개와 5408개로 1.35배까지 줄어듭니다. 찾는 행이 많아질수록 인덱스의 이점이 사라지는 방향은 시각화와 같습니다. 다만 이 숫자는 디스크 읽기를 세지 않는 명령 수라서 시각화의 비용(1000, 60, 3220)과 단위가 다르고, 풀 스캔이 더 싸지는 역전은 일어나지 않았습니다. 통계를 보고 풀 스캔을 고르는 PostgreSQL의 실행 계획은 여기서 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

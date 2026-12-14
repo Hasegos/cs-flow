@@ -128,7 +128,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 사용자 키와 주문 키의 대응<br>② INNER와 LEFT의 결과 차이<br>③ 1:N 중복과 CROSS의 행 수<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 사용자와 주문을 키로 연결하고 INNER JOIN, LEFT JOIN, CROSS JOIN의 결과 행 수(3, 4, 9)를 비교합니다. 1:N 관계에서는 부모 행이 반복됩니다.</span>
                         </div>
                     </div>
 
@@ -241,6 +241,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/1-10/sql-join-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

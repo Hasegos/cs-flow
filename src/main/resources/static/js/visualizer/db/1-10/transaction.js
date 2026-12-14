@@ -48,7 +48,7 @@
         {
             key: 'begin', name: 'BEGIN', kind: '원리', goal: 0,
             title: '송금 하나를 트랜잭션으로 묶습니다',
-            body: '김민준이 이서연에게 20,000원을 보냅니다. <code>BEGIN</code> 으로 트랜잭션을 시작합니다. '
+            body: '김민준이 이서연에게 20,000원을 보냅니다. <code>BEGIN</code>으로 트랜잭션을 시작합니다. '
                 + '이 시점부터 <code>COMMIT</code> 전까지의 변경은 임시 상태입니다.',
             now: ['r0'], bal: [50000, 30000], temp: [false, false], tok: null,
             hud: [
@@ -59,13 +59,13 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: '여러 SQL 문을 하나의 작업 단위로 묶은 것이 트랜잭션입니다. 지켜야 할 성질이 ACID 입니다.'
+                body: '여러 SQL 문을 하나의 작업 단위로 묶은 것이 트랜잭션입니다. 지켜야 할 성질이 ACID입니다.'
             }
         },
         {
             key: 'debit', name: '출금', kind: '원리', goal: 0,
             title: '출금만 끝난 중간 상태',
-            body: '<code>UPDATE</code> 로 김민준 잔액이 50,000 에서 30,000 으로 줄었습니다(임시 반영). '
+            body: '<code>UPDATE</code>로 김민준 잔액이 50,000에서 30,000으로 줄었습니다(임시 반영). '
                 + '빠진 20,000원은 아직 누구의 잔액도 아니라 공중에 떠 있습니다.',
             now: ['A', 'r1'], bal: [30000, 30000], temp: [true, false],
             tok: { from: 'A', to: 'AIR' },
@@ -82,24 +82,24 @@
         {
             key: 'isolation', name: '고립', kind: '원리', goal: 1,
             title: '다른 트랜잭션은 중간 상태를 못 봅니다',
-            body: '이때 다른 트랜잭션 B 가 김민준 잔액을 읽으면 임시값 30,000 이 아니라 '
-                + '<code>커밋된 값 50,000</code> 이 보입니다. 이것이 고립성(Isolation) 입니다.',
+            body: '이때 다른 트랜잭션 B가 김민준 잔액을 읽으면 임시값 30,000이 아니라 '
+                + '<code>커밋된 값 50,000</code>이 보입니다. 이것이 고립성(Isolation)입니다.',
             now: ['rd'], bal: [30000, 30000], temp: [true, false], tok: { from: 'AIR', to: 'AIR' },
             reader: true,
             hud: [
-                ['김민준 (A 의 시점)', '30,000 (임시)', 'warn'],
-                ['김민준 (B 가 읽음)', '50,000', 'good'],
+                ['김민준 (A의 시점)', '30,000 (임시)', 'warn'],
+                ['김민준 (B가 읽음)', '50,000', 'good'],
                 ['공중의 돈', '20,000', 'warn']
             ],
             deltas: [
-                ['+', 'B 가 읽은 값: 50,000'],
+                ['+', 'B가 읽은 값: 50,000'],
                 ['-', '커밋 전 값은 보이지 않음']
             ]
         },
         {
             key: 'fail', name: '입금 실패', kind: '함정', goal: 2,
-            title: '두 번째 UPDATE 가 실패합니다',
-            body: '이서연의 계좌가 정지 상태라 입금할 수 없습니다. 첫 번째 UPDATE 는 이미 반영됐는데 '
+            title: '두 번째 UPDATE가 실패합니다',
+            body: '이서연의 계좌가 정지 상태라 입금할 수 없습니다. 첫 번째 UPDATE는 이미 반영됐는데 '
                 + '돈이 갈 곳이 없어졌습니다. 이대로 끝내면 20,000원이 사라집니다.',
             now: ['B', 'r2'], fail: true, bal: [30000, 30000], temp: [true, false],
             tok: { from: 'AIR', to: 'AIR' },
@@ -115,14 +115,14 @@
             callout: {
                 kind: 'warn',
                 title: '함정',
-                body: '트랜잭션이 없으면 앞의 UPDATE 만 남아 돈이 사라집니다. 전부 성공하거나 전부 취소돼야 합니다.'
+                body: '트랜잭션이 없으면 앞의 UPDATE만 남아 돈이 사라집니다. 전부 성공하거나 전부 취소돼야 합니다.'
             }
         },
         {
             key: 'rollback', name: 'ROLLBACK', kind: '원리', goal: 2,
-            title: 'ROLLBACK — 이미 한 일도 되돌립니다',
-            body: '<code>ROLLBACK</code> 으로 김민준의 변경도 전부 취소합니다. 잔액은 시작 전과 같습니다. '
-                + '이것이 원자성(Atomicity) 입니다.',
+            title: 'ROLLBACK: 이미 한 일도 되돌립니다',
+            body: '<code>ROLLBACK</code>으로 김민준의 변경도 전부 취소합니다. 잔액은 시작 전과 같습니다. '
+                + '이것이 원자성(Atomicity)입니다.',
             now: ['A', 'rr'], fail: true, bal: [50000, 30000], temp: [false, false],
             tok: { from: 'AIR', to: 'A' }, undo: true,
             hud: [
@@ -138,8 +138,8 @@
         {
             key: 'commit', name: 'COMMIT', kind: '원리', goal: 3,
             title: '정상 계좌로 다시 하면 COMMIT',
-            body: '계좌가 풀린 뒤 같은 송금을 다시 하면 두 UPDATE 가 모두 성공하고 <code>COMMIT</code> 으로 확정됩니다. '
-                + '합계는 송금 전과 같은 80,000 이라 규칙이 지켜집니다(일관성).',
+            body: '계좌가 풀린 뒤 같은 송금을 다시 하면 두 UPDATE가 모두 성공하고 <code>COMMIT</code>으로 확정됩니다. '
+                + '합계는 송금 전과 같은 80,000이라 규칙이 지켜집니다(일관성).',
             now: ['B', 'rc'], committed: true, bal: [30000, 50000], temp: [false, false],
             tok: { from: 'A', to: 'B' },
             hud: [
@@ -157,7 +157,7 @@
             key: 'durable', name: '정전', kind: '원리', goal: 3,
             title: '정전이 나도 커밋은 남습니다',
             body: '커밋이 끝난 뒤 시스템이 내려가 메모리의 잔액이 사라져도, 커밋된 결과는 디스크에 기록돼 있어 '
-                + '다시 올리면 그대로 복구됩니다. 지속성(Durability) 입니다.',
+                + '다시 올리면 그대로 복구됩니다. 지속성(Durability)입니다.',
             now: ['disk'], committed: true, lost: true, bal: [30000, 50000], temp: [false, false],
             tok: null,
             hud: [
@@ -183,7 +183,7 @@
                 ['합계', '80,000', 'good']
             ],
             deltas: [
-                ['+', 'A · C · I · D 가 함께 지켜져야 안전한 송금']
+                ['+', 'A · C · I · D가 함께 지켜져야 안전한 송금']
             ]
         }
     ];

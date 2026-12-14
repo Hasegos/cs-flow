@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 역색인이 단어에서 문서 목록을 찾는 구조라는 것<br>② 검색이 색인 조회와 목록 교집합으로 끝나는 과정<br>③ LIKE 가 문서를 모두 훑는 것과의 차이<br>④ 토큰 · 불용어 · 어간 추출을 거쳐 tsvector 가 되는 과정<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 문서 여섯 개로 단어마다 문서 목록을 모은 역색인을 만들고, cat 검색이 목록 하나를 읽는 것으로 끝나는 것을 봅니다. 두 단어 검색은 목록의 교집합이고, LIKE는 문서를 모두 훑습니다.</span>
                         </div>
                     </div>
 
@@ -259,6 +259,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/11-20/full-text-search-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

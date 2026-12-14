@@ -1,0 +1,53 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): 송금 트랜잭션의 ROLLBACK과 COMMIT</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>, isolation_level=<span class="kw">None</span>)
+c.<span class="fn">executescript</span>(<span class="st">'''
+CREATE TABLE accounts(name TEXT PRIMARY KEY, balance INT, frozen INT);
+INSERT INTO accounts VALUES ('김민준', 50000, 0), ('이서연', 10000, 1);
+'''</span>)
+
+<span class="kw">def</span> <span class="fn">balances</span>():
+    <span class="kw">return</span> c.<span class="fn">execute</span>(<span class="st">"SELECT name, balance FROM accounts ORDER BY name"</span>).<span class="fn">fetchall</span>()
+
+<span class="kw">def</span> <span class="fn">transfer</span>():
+    c.<span class="fn">execute</span>(<span class="st">"BEGIN"</span>)
+    c.<span class="fn">execute</span>(<span class="st">"UPDATE accounts SET balance = balance - 20000 WHERE name = '김민준'"</span>)
+    c.<span class="fn">execute</span>(<span class="st">"UPDATE accounts SET balance = balance + 20000"</span>
+              <span class="st">" WHERE name = '이서연' AND frozen = 0"</span>)
+    changed = c.<span class="fn">execute</span>(<span class="st">"SELECT changes()"</span>).<span class="fn">fetchone</span>()[<span class="num">0</span>]
+    <span class="fn">print</span>(<span class="st">"  입금 UPDATE가 바꾼 행:"</span>, changed, <span class="st">"| 커밋 전"</span>, <span class="fn">balances</span>())
+    <span class="kw">if</span> changed == <span class="num">0</span>:
+        c.<span class="fn">execute</span>(<span class="st">"ROLLBACK"</span>)
+        <span class="fn">print</span>(<span class="st">"  ROLLBACK 뒤"</span>, <span class="fn">balances</span>())
+    <span class="kw">else</span>:
+        c.<span class="fn">execute</span>(<span class="st">"COMMIT"</span>)
+        <span class="fn">print</span>(<span class="st">"  COMMIT 뒤"</span>, <span class="fn">balances</span>())
+
+<span class="fn">print</span>(<span class="st">"계좌가 정지된 상태"</span>)
+<span class="fn">transfer</span>()
+c.<span class="fn">execute</span>(<span class="st">"UPDATE accounts SET frozen = 0 WHERE name = '이서연'"</span>)
+<span class="fn">print</span>(<span class="st">"정지를 푼 뒤 같은 송금"</span>)
+<span class="fn">transfer</span>()</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>계좌가 정지된 상태
+  입금 UPDATE가 바꾼 행: 0 | 커밋 전 &#91;('김민준', 30000), ('이서연', 10000)]
+  ROLLBACK 뒤 &#91;('김민준', 50000), ('이서연', 10000)]
+정지를 푼 뒤 같은 송금
+  입금 UPDATE가 바꾼 행: 1 | 커밋 전 &#91;('김민준', 30000), ('이서연', 30000)]
+  COMMIT 뒤 &#91;('김민준', 30000), ('이서연', 30000)]</pre>
+            </div>
+            <p class="code-desc">
+                김민준이 이서연에게 20,000원을 보내는 송금을 <code>BEGIN</code>으로 묶었습니다. 이서연 계좌가 정지돼 있으면 입금 UPDATE가 바꾼 행이 0개라서 <code>ROLLBACK</code>하고, 이미 줄어든 김민준의 잔액도 50,000으로 돌아옵니다. 정지를 푼 뒤 같은 송금을 하면 두 UPDATE가 모두 성공해 <code>COMMIT</code>으로 확정됩니다. 전부 성공하거나 전부 취소되는 원자성이 여기서 보입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
