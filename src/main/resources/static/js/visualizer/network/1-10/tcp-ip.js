@@ -18,9 +18,9 @@
     var LINKS = [[0, 1]];
 
     var GOALS = [
-        '3-way handshake 에서 순서 번호와 ack 가 맞물리는 방식',
-        '한쪽이 FIN 을 보내도 반대 방향은 아직 열려 있다는 것',
-        '양쪽 종료 뒤 TIME_WAIT 와 CLOSED 로 가는 마지막 확인'
+        '3-way handshake에서 순서 번호와 ack가 맞물리는 방식',
+        '한쪽이 FIN을 보내도 반대 방향은 아직 열려 있다는 것',
+        '양쪽 종료 뒤 TIME_WAIT와 CLOSED로 가는 마지막 확인'
     ];
 
     var STEPS = [

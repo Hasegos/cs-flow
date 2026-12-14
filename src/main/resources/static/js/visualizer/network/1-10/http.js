@@ -2,7 +2,7 @@
  * HTTP/1.1 vs HTTP/2 — 2.5D 시각화
  *
  * 클라이언트와 서버 사이에 한 TCP 연결을 가로로 놓고 리소스 세 개의 차선을 깐다.
- * HTTP/1.1 은 한 차선씩 왕복하고, HTTP/2 는 세 차선이 동시에 오가 왕복 횟수가 줄어든다.
+ * HTTP/1.1은 한 차선씩 왕복하고, HTTP/2는 세 차선이 동시에 오가 왕복 횟수가 줄어든다.
  */
 (function () {
     'use strict';
@@ -22,8 +22,8 @@
     ];
 
     var GOALS = [
-        'HTTP/1.1 이 요청과 응답을 한 줄로 처리해 생기는 대기',
-        'HTTP/2 가 한 연결에서 스트림을 동시에 보내는 방식',
+        'HTTP/1.1이 요청과 응답을 한 줄로 처리해 생기는 대기',
+        'HTTP/2가 한 연결에서 스트림을 동시에 보내는 방식',
         '같은 리소스 세 개가 3 왕복에서 1 왕복으로 줄어드는 차이'
     ];
 
@@ -31,12 +31,12 @@
         {
             key: 'init', name: '준비', kind: '원리', goal: 0,
             title: '페이지 하나에 리소스 세 개가 필요합니다',
-            body: '브라우저가 HTML 을 받으면 CSS 와 JS 도 필요합니다. 클라이언트와 서버는 TCP 연결 하나로 이어져 있고, '
+            body: '브라우저가 HTML을 받으면 CSS와 JS도 필요합니다. 클라이언트와 서버는 TCP 연결 하나로 이어져 있고, '
                 + '이 연결에서 세 리소스를 어떻게 주고받느냐가 두 버전의 차이입니다.',
             proto: 'HTTP/1.1', now: ['CLIENT', 'SERVER'], legs: [], have: [0, 0, 0], rtt: 0,
             hud: [
                 ['프로토콜', 'HTTP/1.1', ''],
-                ['왕복 횟수', '0 회', ''],
+                ['왕복 횟수', '0회', ''],
                 ['받은 리소스', '0 / 3', '']
             ],
             callout: {
@@ -47,15 +47,15 @@
         },
         {
             key: 'h1_html', name: '1.1 · HTML', kind: '원리', goal: 0,
-            title: 'HTTP/1.1 — 첫 요청과 응답',
-            body: '<code>GET /index.html</code> 을 보내고 <code>200 OK</code> 를 받습니다. '
-                + 'HTTP/1.1 은 한 연결에서 응답이 끝나야 다음 요청을 보낼 수 있습니다.',
+            title: 'HTTP/1.1: 첫 요청과 응답',
+            body: '<code>GET /index.html</code>을 보내고 <code>200 OK</code>를 받습니다. '
+                + 'HTTP/1.1은 한 연결에서 응답이 끝나야 다음 요청을 보낼 수 있습니다.',
             proto: 'HTTP/1.1', now: ['CLIENT'],
             legs: [[0, 'req', 0, 0.4], [0, 'res', 0.5, 0.9]],
             have: [1, 0, 0], rtt: 1,
             hud: [
                 ['프로토콜', 'HTTP/1.1', ''],
-                ['왕복 횟수', '1 회', ''],
+                ['왕복 횟수', '1회', ''],
                 ['받은 리소스', '1 / 3', '']
             ],
             deltas: [
@@ -65,19 +65,19 @@
         },
         {
             key: 'h1_css', name: '1.1 · CSS', kind: '함정', goal: 0,
-            title: 'HTTP/1.1 — 앞 응답이 끝난 뒤에야 다음 요청',
-            body: 'HTML 을 읽고 나서야 <code>GET /style.css</code> 를 보냅니다. 앞 응답이 막히면 뒤 요청이 전부 기다리는 '
+            title: 'HTTP/1.1: 앞 응답이 끝난 뒤에야 다음 요청',
+            body: 'HTML을 읽고 나서야 <code>GET /style.css</code>를 보냅니다. 앞 응답이 막히면 뒤 요청이 전부 기다리는 '
                 + '것을 HOL(Head-of-Line) 블로킹이라고 합니다.',
             proto: 'HTTP/1.1', now: ['CLIENT'],
             legs: [[1, 'req', 0, 0.4], [1, 'res', 0.5, 0.9]],
             have: [1, 1, 0], rtt: 2,
             hud: [
                 ['프로토콜', 'HTTP/1.1', ''],
-                ['왕복 횟수', '2 회', 'warn'],
+                ['왕복 횟수', '2회', 'warn'],
                 ['받은 리소스', '2 / 3', '']
             ],
             deltas: [
-                ['~', '왕복: 1 → 2 회'],
+                ['~', '왕복: 1 → 2회'],
                 ['-', '차례를 기다리는 요청이 생김']
             ],
             callout: {
@@ -88,42 +88,42 @@
         },
         {
             key: 'h1_js', name: '1.1 · JS', kind: '함정', goal: 0,
-            title: 'HTTP/1.1 — 세 번째도 차례대로',
-            body: '<code>GET /script.js</code> 도 같은 순서로 처리합니다. 리소스 세 개를 받는 데 '
+            title: 'HTTP/1.1: 세 번째도 차례대로',
+            body: '<code>GET /script.js</code>도 같은 순서로 처리합니다. 리소스 세 개를 받는 데 '
                 + '요청 → 응답 왕복이 총 <code>3</code> 번 필요했습니다.',
             proto: 'HTTP/1.1', now: ['CLIENT'],
             legs: [[2, 'req', 0, 0.4], [2, 'res', 0.5, 0.9]],
             have: [1, 1, 1], rtt: 3,
             hud: [
                 ['프로토콜', 'HTTP/1.1', ''],
-                ['왕복 횟수', '3 회', 'bad'],
+                ['왕복 횟수', '3회', 'bad'],
                 ['받은 리소스', '3 / 3', 'good']
             ],
             deltas: [
-                ['~', '왕복: 2 → 3 회']
+                ['~', '왕복: 2 → 3회']
             ]
         },
         {
             key: 'h2_req', name: '2 · 동시 요청', kind: '원리', goal: 1,
-            title: 'HTTP/2 — 요청 세 개를 한꺼번에 보냅니다',
-            body: '같은 TCP 연결에서 스트림 ID <code>1</code> · <code>3</code> · <code>5</code> 로 세 요청을 '
-                + '동시에 보냅니다. 스트림 ID 로 요청을 구분하므로 앞 응답을 기다릴 필요가 없습니다.',
+            title: 'HTTP/2: 요청 세 개를 한꺼번에 보냅니다',
+            body: '같은 TCP 연결에서 스트림 ID <code>1</code> · <code>3</code> · <code>5</code>로 세 요청을 '
+                + '동시에 보냅니다. 스트림 ID로 요청을 구분하므로 앞 응답을 기다릴 필요가 없습니다.',
             proto: 'HTTP/2', now: ['SERVER'],
             legs: [[0, 'req', 0, 0.8], [1, 'req', 0, 0.8], [2, 'req', 0, 0.8]],
             have: [0, 0, 0], rtt: 0, streams: true,
             hud: [
                 ['프로토콜', 'HTTP/2', 'good'],
-                ['왕복 횟수', '0 회', ''],
+                ['왕복 횟수', '0회', ''],
                 ['받은 리소스', '0 / 3', '']
             ],
             deltas: [
-                ['+', '스트림 1 · 3 · 5 를 동시에 전송'],
+                ['+', '스트림 1 · 3 · 5를 동시에 전송'],
                 ['+', 'HOL 블로킹 없음']
             ]
         },
         {
             key: 'h2_res', name: '2 · 동시 응답', kind: '원리', goal: 1,
-            title: 'HTTP/2 — 응답도 섞여서 돌아옵니다',
+            title: 'HTTP/2: 응답도 섞여서 돌아옵니다',
             body: '서버가 준비된 순서대로 응답합니다. 스트림이 독립이라 한 응답이 느려도 나머지는 영향받지 않습니다. '
                 + '세 리소스가 <code>1</code> 번의 왕복으로 끝났습니다.',
             proto: 'HTTP/2', now: ['CLIENT'],
@@ -131,18 +131,18 @@
             have: [1, 1, 1], rtt: 1, streams: true,
             hud: [
                 ['프로토콜', 'HTTP/2', 'good'],
-                ['왕복 횟수', '1 회', 'good'],
+                ['왕복 횟수', '1회', 'good'],
                 ['받은 리소스', '3 / 3', 'good']
             ],
             deltas: [
-                ['~', '왕복: 3 → 1 회'],
+                ['~', '왕복: 3 → 1회'],
                 ['+', '한 연결로 세 리소스']
             ]
         },
         {
             key: 'compare', name: '비교', kind: '트레이드오프', goal: 2,
             title: '같은 일이 3 왕복에서 1 왕복으로',
-            body: 'HTTP/1.1 은 리소스마다 왕복이 하나씩 쌓입니다. HTTP/2 는 한 번의 왕복에 모두 실립니다. '
+            body: 'HTTP/1.1은 리소스마다 왕복이 하나씩 쌓입니다. HTTP/2는 한 번의 왕복에 모두 실립니다. '
                 + '다만 두 버전 모두 TCP 위라서 패킷 하나가 손실되면 그 연결 전체가 잠깐 멈춥니다.',
             proto: 'HTTP/2', now: ['CLIENT', 'SERVER'], legs: [], have: [1, 1, 1], rtt: 1,
             streams: true, bars: true,
@@ -158,13 +158,13 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'HTTP/3 는 TCP 대신 QUIC(UDP)을 써서 이 마지막 약점까지 줄입니다.'
+                body: 'HTTP/3는 TCP 대신 QUIC(UDP)을 써서 이 마지막 약점까지 줄입니다.'
             }
         }
     ];
 
     /**
-     * 이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
+     *이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
      *
      * @param id 블록 이름 (CLIENT · SERVER)
      * @param step 지금 단계
@@ -195,7 +195,7 @@
 
     window.CsFlow.viz25.stage({
         mount: mount,
-        title: 'HTTP/1.1 와 HTTP/2',
+        title: 'HTTP/1.1와 HTTP/2',
         pad: 16,
         aspect: 1.62,
         goals: GOALS,

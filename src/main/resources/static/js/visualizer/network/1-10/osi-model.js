@@ -52,7 +52,7 @@
         {
             key: 'app', name: '응용 계층', kind: '원리', goal: 0,
             title: '응용 계층에서 순수한 데이터가 만들어집니다',
-            body: '사용자가 HTTP 요청을 만듭니다. 아직 헤더가 하나도 없는 <code>DATA</code> 입니다. '
+            body: '사용자가 HTTP 요청을 만듭니다. 아직 헤더가 하나도 없는 <code>DATA</code>입니다. '
                 + '송신 호스트는 이 데이터를 7 계층에서 1 계층까지 내려보내며 계층마다 헤더를 붙입니다.',
             now: ['S7', 'R7'], at: 7, has: ['DATA'], pdu: 'Message',
             hud: [
@@ -70,7 +70,7 @@
             key: 'transport', name: '전송 계층', kind: '원리', goal: 0,
             title: 'TCP 헤더가 붙어 세그먼트가 됩니다',
             body: '4 계층이 출발지 · 목적지 포트와 시퀀스 번호를 담은 <code>TCP</code> 헤더를 앞에 붙입니다. '
-                + '데이터 단위가 <code>세그먼트</code> 가 됩니다.',
+                + '데이터 단위가 <code>세그먼트</code>가 됩니다.',
             now: ['S4'], at: 4, has: ['TCP', 'DATA'], pdu: 'Segment',
             hud: [
                 ['계층', 'L4 Transport', ''],
@@ -84,8 +84,8 @@
         {
             key: 'network', name: '네트워크 계층', kind: '원리', goal: 0,
             title: 'IP 헤더가 붙어 패킷이 됩니다',
-            body: '3 계층이 출발지 · 목적지 IP 주소와 TTL 을 담은 <code>IP</code> 헤더를 붙입니다. '
-                + '데이터 단위가 <code>패킷</code> 이 되고, 라우터는 이 헤더만 보고 길을 정합니다.',
+            body: '3 계층이 출발지 · 목적지 IP 주소와 TTL을 담은 <code>IP</code> 헤더를 붙입니다. '
+                + '데이터 단위가 <code>패킷</code>이 되고, 라우터는 이 헤더만 보고 길을 정합니다.',
             now: ['S3'], at: 3, has: ['IP', 'TCP', 'DATA'], pdu: 'Packet',
             hud: [
                 ['계층', 'L3 Network', ''],
@@ -100,7 +100,7 @@
             key: 'link', name: '데이터 링크 계층', kind: '원리', goal: 0,
             title: 'Ethernet 헤더와 트레일러가 감쌉니다',
             body: '2 계층이 앞에 MAC 주소를 담은 <code>ETH</code> 헤더, 뒤에 오류 검사용 <code>FCS</code> 트레일러를 '
-                + '붙입니다. 데이터 단위가 <code>프레임</code> 이 됩니다. 앞뒤 둘 다 붙는 계층은 여기뿐입니다.',
+                + '붙입니다. 데이터 단위가 <code>프레임</code>이 됩니다. 앞뒤 둘 다 붙는 계층은 여기뿐입니다.',
             now: ['S2'], at: 2, has: ['ETH', 'IP', 'TCP', 'DATA', 'FCS'], pdu: 'Frame',
             hud: [
                 ['계층', 'L2 Data Link', ''],
@@ -144,7 +144,7 @@
         {
             key: 'rx_link', name: '수신 · 하위 계층', kind: '원리', goal: 2,
             title: '아래에서부터 헤더를 벗겨 올라갑니다',
-            body: '수신 쪽 2 계층은 <code>FCS</code> 로 오류를 검사하고 ETH 헤더 · 트레일러를 벗깁니다. '
+            body: '수신 쪽 2 계층은 <code>FCS</code>로 오류를 검사하고 ETH 헤더 · 트레일러를 벗깁니다. '
                 + '3 계층이 <code>IP</code> 헤더를 벗기면 세그먼트가 4 계층에 올라갑니다. 송신의 역순입니다.',
             now: ['R2', 'R3'], at: 4, has: ['TCP', 'DATA'], pdu: 'Segment', strip: true,
             hud: [
@@ -159,7 +159,7 @@
         },
         {
             key: 'rx_app', name: '수신 · 응용', kind: '원리', goal: 2,
-            title: 'TCP 를 벗기면 데이터가 응용 계층에 닿습니다',
+            title: 'TCP를 벗기면 데이터가 응용 계층에 닿습니다',
             body: '4 계층이 순서를 맞추고 신뢰성을 확인한 뒤 <code>TCP</code> 헤더를 벗겨 데이터를 위로 올립니다. '
                 + '응용 계층이 받은 것은 송신 쪽이 처음 만든 <code>DATA</code> 그대로입니다. 역캡슐화가 끝났습니다.',
             now: ['R4', 'R7'], at: 7, has: ['DATA'], pdu: 'Message', strip: true,
@@ -191,9 +191,9 @@
     }
 
     /**
-     * 이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
+     *이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
      *
-     * @param id 블록 이름 (S7 · R4 처럼 송신 · 수신 + 계층 번호)
+     * @param id 블록 이름 (S7 · R4처럼 송신 · 수신 + 계층 번호)
      * @param step 지금 단계
      * @param prev 이전 단계 (없으면 null)
      * @returns now · done · idle
@@ -232,7 +232,7 @@
     }
 
     /**
-     * 꺾인 길에서 길이 비율 f 에 해당하는 점.
+     * 꺾인 길에서 길이 비율 f에 해당하는 점.
      *
      * @param pts 꺾이는 점 목록 [[x, y], …]
      * @param f 길 전체에서의 비율 0~1

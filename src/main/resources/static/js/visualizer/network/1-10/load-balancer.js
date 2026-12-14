@@ -2,7 +2,7 @@
  * 로드 밸런서 — 2.5D 시각화
  *
  * 클라이언트 요청이 로드 밸런서를 지나 서버 풀 세 대로 갈라진다. Round Robin · Least Connection ·
- * IP Hash 가 어느 서버를 고르는지 서버 옆 연결 칸으로 견주고, 헬스 체크로 죽은 서버를 빼는 것까지 본다.
+ * IP Hash가 어느 서버를 고르는지 서버 옆 연결 칸으로 견주고, 헬스 체크로 죽은 서버를 빼는 것까지 본다.
  */
 (function () {
     'use strict';
@@ -46,7 +46,7 @@
 
     var GOALS = [
         '로드 밸런서가 서버 앞에서 요청을 나눠 주는 구조',
-        'Round Robin · Least Connection · IP Hash 가 서버를 고르는 기준의 차이',
+        'Round Robin · Least Connection · IP Hash가 서버를 고르는 기준의 차이',
         '헬스 체크가 죽은 서버를 풀에서 빼고 요청을 우회시키는 것'
     ];
 
@@ -71,7 +71,7 @@
         {
             key: 'forward', name: '첫 요청', kind: '원리', goal: 0,
             title: '로드 밸런서가 서버 하나를 골라 전달합니다',
-            body: '첫 요청 <code>req 1</code> 이 들어오면 풀의 첫 서버 <code>S1</code> 로 보냅니다. '
+            body: '첫 요청 <code>req 1</code>이 들어오면 풀의 첫 서버 <code>S1</code>로 보냅니다. '
                 + '서버 옆 칸은 그 서버가 지금 붙들고 있는 연결 수입니다.',
             now: ['LB', 'S1'],
             legs: [[0, 'req 1', 'accent', 0.25, 0.85, 'req']],
@@ -87,8 +87,8 @@
         },
         {
             key: 'round_robin', name: 'Round Robin', kind: '원리', goal: 1,
-            title: 'Round Robin — 순서대로 돌아가며 보냅니다',
-            body: '다음 요청은 <code>S2</code>, 그다음은 <code>S3</code> 로 가고, 끝까지 가면 다시 <code>S1</code> '
+            title: 'Round Robin: 순서대로 돌아가며 보냅니다',
+            body: '다음 요청은 <code>S2</code>, 그다음은 <code>S3</code>로 가고, 끝까지 가면 다시 <code>S1</code> '
                 + '입니다. 구현이 단순하고 서버 성능이 같고 요청이 비슷할 때 잘 맞습니다.',
             now: ['S2', 'S3'],
             legs: [
@@ -107,12 +107,12 @@
             ]
         },
         {
-            key: 'rr_limit', name: 'RR 의 한계', kind: '함정', goal: 1,
-            title: 'Round Robin 은 서버가 바쁜지 모릅니다',
-            body: 'S1 이 아직 긴 요청을 처리하고 있어도 순서가 오면 <code>req 4</code> 를 또 보냅니다. '
+            key: 'rr_limit', name: 'RR의 한계', kind: '함정', goal: 1,
+            title: 'Round Robin은 서버가 바쁜지 모릅니다',
+            body: 'S1이 아직 긴 요청을 처리하고 있어도 순서가 오면 <code>req 4</code>를 또 보냅니다. '
                 + '요청마다 처리 시간이 다르면 한 서버에 연결이 쌓입니다.',
             now: ['S1'],
-            legs: [[0, 'req 4 · S1 은 아직 처리 중', 'bad', 0.25, 0.85, 'req']],
+            legs: [[0, 'req 4 · S1은 아직 처리 중', 'bad', 0.25, 0.85, 'req']],
             conns: [2, 1, 1], alive: [1, 1, 1], algo: 'rr', fx: 'busy',
             hud: [
                 ['알고리즘', 'Round Robin', ''],
@@ -126,14 +126,14 @@
             callout: {
                 kind: 'warn',
                 title: '함정',
-                body: '서버 성능이 다르면 Weighted Round Robin 으로 가중치를 줍니다.'
+                body: '서버 성능이 다르면 Weighted Round Robin으로 가중치를 줍니다.'
             }
         },
         {
             key: 'least_conn', name: 'Least Connection', kind: '트레이드오프', goal: 1,
-            title: 'Least Connection — 연결이 가장 적은 서버로',
-            body: '로드 밸런서가 서버별 활성 연결 수를 보고 가장 적은 서버를 고릅니다. S2 와 S3 이 1 로 같아 '
-                + '앞선 <code>S2</code> 로 보냅니다. 처리 시간이 들쭉날쭉한 요청에 잘 맞습니다.',
+            title: 'Least Connection: 연결이 가장 적은 서버로',
+            body: '로드 밸런서가 서버별 활성 연결 수를 보고 가장 적은 서버를 고릅니다. S2와 S3이 1로 같아 '
+                + '앞선 <code>S2</code>로 보냅니다. 처리 시간이 들쭉날쭉한 요청에 잘 맞습니다.',
             now: ['LB', 'S2'],
             legs: [[1, 'req 5 · 연결이 가장 적은 서버', 'ok', 0.25, 0.85, 'req']],
             conns: [2, 2, 1], alive: [1, 1, 1], algo: 'lc',
@@ -143,19 +143,19 @@
                 ['풀 상태', '3 / 3 정상', 'good']
             ],
             deltas: [
-                ['+', '바쁜 S1 을 피해서 보냄'],
+                ['+', '바쁜 S1을 피해서 보냄'],
                 ['-', '연결 수를 계속 세야 함']
             ]
         },
         {
             key: 'ip_hash', name: 'IP Hash', kind: '트레이드오프', goal: 1,
-            title: 'IP Hash — 같은 클라이언트는 같은 서버로',
-            body: '클라이언트 IP 를 해시해 서버를 정하므로 같은 사용자는 항상 같은 서버로 갑니다. 세션 상태를 서버에 두는 '
+            title: 'IP Hash: 같은 클라이언트는 같은 서버로',
+            body: '클라이언트 IP를 해시해 서버를 정하므로 같은 사용자는 항상 같은 서버로 갑니다. 세션 상태를 서버에 두는 '
                 + '경우에 쓰지만, 부하는 보지 않아 특정 서버로 몰릴 수 있습니다.',
             now: [SERVERS[PICK]],
             legs: [
                 [PICK, 'req 6 · hash(' + CLIENT_IP + ') % 3 = ' + PICK, 'warn', 0.25, 0.55, 'req'],
-                [PICK, 'req 7 · 같은 IP 는 같은 서버', 'warn', 0.6, 0.9, 'req']
+                [PICK, 'req 7 · 같은 IP는 같은 서버', 'warn', 0.6, 0.9, 'req']
             ],
             conns: [2, 4, 1], alive: [1, 1, 1], algo: 'ih',
             hud: [
@@ -165,14 +165,14 @@
             ],
             deltas: [
                 ['+', '세션 유지(스티키)'],
-                ['-', '연결이 S2 로 쏠림']
+                ['-', '연결이 S2로 쏠림']
             ]
         },
         {
             key: 'health_check', name: '헬스 체크', kind: '원리', goal: 2,
             title: '헬스 체크가 죽은 서버를 풀에서 뺍니다',
-            body: '로드 밸런서는 주기적으로 <code>GET /health</code> 를 보냅니다. S2 가 응답하지 않아 풀에서 제외되고, '
-                + '해시가 가리키던 요청도 살아 있는 <code>S3</code> 로 우회됩니다. 이 서버의 세션은 잃습니다.',
+            body: '로드 밸런서는 주기적으로 <code>GET /health</code>를 보냅니다. S2가 응답하지 않아 풀에서 제외되고, '
+                + '해시가 가리키던 요청도 살아 있는 <code>S3</code>로 우회됩니다. 이 서버의 세션은 잃습니다.',
             now: [SERVERS[PICK], SERVERS[NEXT]],
             legs: [
                 [PICK, 'GET /health 응답 없음', 'bad', 0.05, 0.4, 'health'],
@@ -185,8 +185,8 @@
                 ['풀 상태', '2 / 3 정상', 'bad']
             ],
             deltas: [
-                ['-', 'S2 가 풀에서 제외됨'],
-                ['+', '요청이 S3 로 우회']
+                ['-', 'S2가 풀에서 제외됨'],
+                ['+', '요청이 S3로 우회']
             ],
             callout: {
                 kind: 'tip',
@@ -212,7 +212,7 @@
     ];
 
     /**
-     * 클라이언트 IP 를 해시해 서버 번호(0~2)로 바꾼다.
+     * 클라이언트 IP를 해시해 서버 번호(0~2)로 바꾼다.
      *
      * @param ip 클라이언트 IP
      * @returns 서버 번호
@@ -224,7 +224,7 @@
     }
 
     /**
-     * 이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
+     *이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
      *
      * @param id 블록 이름
      * @param step 지금 단계

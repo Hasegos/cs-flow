@@ -19,8 +19,8 @@
 
     var GOALS = [
         'HTTP 요청이 101 응답으로 WebSocket 연결이 되는 과정',
-        '서버 푸시와 Ping · Pong 으로 연결을 쓰고 확인하는 방식',
-        '바이너리 프레임과 Close 로 연결을 닫는 절차'
+        '서버 푸시와 Ping · Pong으로 연결을 쓰고 확인하는 방식',
+        '바이너리 프레임과 Close로 연결을 닫는 절차'
     ];
 
     var STEPS = [

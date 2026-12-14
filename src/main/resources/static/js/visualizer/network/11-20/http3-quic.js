@@ -1,8 +1,8 @@
 /**
- * HTTP/3 와 QUIC — 2.5D 시각화
+ * HTTP/3와 QUIC — 2.5D 시각화
  *
- * 연결 수립 시간을 상자 줄로 견주고, 패킷 하나가 유실됐을 때 TCP 와 QUIC 의 대기를 나란히 놓고,
- * 네트워크가 바뀔 때 연결 ID 가 연결을 지키는 모습을 차례로 보인다.
+ * 연결 수립 시간을 상자 줄로 견주고, 패킷 하나가 유실됐을 때 TCP와 QUIC의 대기를 나란히 놓고,
+ * 네트워크가 바뀔 때 연결 ID가 연결을 지키는 모습을 차례로 보인다.
  */
 (function () {
     'use strict';
@@ -27,18 +27,18 @@
 
     var GOALS = [
         '연결 방식에 따라 첫 응답까지 걸리는 RTT 수가 달라지는 것',
-        'TCP 위의 HTTP/2 에서 패킷 유실이 다른 스트림까지 막는 이유',
-        'QUIC 이 스트림마다 독립적으로 순서를 관리하는 방식',
-        '연결 ID 로 네트워크가 바뀌어도 연결이 유지되는 것'
+        'TCP 위의 HTTP/2에서 패킷 유실이 다른 스트림까지 막는 이유',
+        'QUIC이 스트림마다 독립적으로 순서를 관리하는 방식',
+        '연결 ID로 네트워크가 바뀌어도 연결이 유지되는 것'
     ];
 
     var STEPS = [
         {
             key: 'intro', name: '개요', kind: '원리', goal: 0,
-            title: 'HTTP/3 는 TCP 대신 QUIC 위에서 동작합니다',
-            body: 'HTTP/3 는 UDP 위에 만든 전송 프로토콜 QUIC 을 씁니다. RTT(왕복 시간)를 <code>50ms</code> 로 가정하고 '
+            title: 'HTTP/3는 TCP 대신 QUIC 위에서 동작합니다',
+            body: 'HTTP/3는 UDP 위에 만든 전송 프로토콜 QUIC을 씁니다. RTT(왕복 시간)를 <code>50ms</code>로 가정하고 '
                 + '서버 처리 시간은 뺀 채, 연결 방식에 따라 첫 응답이 도착할 때까지 걸리는 시간을 견줍니다.',
-            mode: 'hs', now: -1, upto: -1, cap: 'RTT 50ms 로 가정',
+            mode: 'hs', now: -1, upto: -1, cap: 'RTT 50ms로 가정',
             frame: '연결을 맺는 방식에 따라 첫 응답 시각이 달라진다',
             hud: [
                 ['첫 응답까지', '비교 전', ''],
@@ -48,8 +48,8 @@
         },
         {
             key: 'tcp-tls', name: 'TCP + TLS', kind: '원리', goal: 0,
-            title: 'TCP 와 TLS 가 각각 1 RTT 를 씁니다',
-            body: 'TCP 핸드셰이크에 1 RTT, TLS 1.3 핸드셰이크에 1 RTT 가 필요해 요청은 <code>100ms</code> 뒤에야 보낼 수 '
+            title: 'TCP와 TLS가 각각 1 RTT를 씁니다',
+            body: 'TCP 핸드셰이크에 1 RTT, TLS 1.3 핸드셰이크에 1 RTT가 필요해 요청은 <code>100ms</code> 뒤에야 보낼 수 '
                 + '있고, 첫 응답은 <code>150ms</code> 뒤에 도착합니다.',
             mode: 'hs', now: 0, upto: 0, cap: 'TCP + TLS 1.3 : 첫 응답 150ms',
             frame: '연결 2 RTT + 요청 · 응답 1 RTT',
@@ -65,9 +65,9 @@
         },
         {
             key: 'quic', name: 'QUIC', kind: '원리', goal: 0,
-            title: 'QUIC 은 둘을 하나로 합칩니다',
-            body: '전송 연결과 TLS 1.3 핸드셰이크를 하나로 합쳐 <code>1 RTT</code> 에 끝냅니다. 요청은 50ms 에 보내고 첫 응답은 '
-                + '<code>100ms</code> 에 도착합니다.',
+            title: 'QUIC은 둘을 하나로 합칩니다',
+            body: '전송 연결과 TLS 1.3 핸드셰이크를 하나로 합쳐 <code>1 RTT</code>에 끝냅니다. 요청은 50ms에 보내고 첫 응답은 '
+                + '<code>100ms</code>에 도착합니다.',
             mode: 'hs', now: 1, upto: 1, cap: 'QUIC : 첫 응답 100ms',
             frame: '연결 1 RTT + 요청 · 응답 1 RTT',
             hud: [
@@ -82,7 +82,7 @@
         {
             key: 'zero-rtt', name: '0-RTT', kind: '트레이드오프', goal: 0,
             title: '다시 접속하면 첫 패킷에 요청을 싣습니다',
-            body: '전에 접속한 서버와는 저장해 둔 정보로 첫 패킷에 요청 데이터를 실어 보냅니다. 첫 응답은 <code>50ms</code> 에 '
+            body: '전에 접속한 서버와는 저장해 둔 정보로 첫 패킷에 요청 데이터를 실어 보냅니다. 첫 응답은 <code>50ms</code>에 '
                 + '도착합니다. 0-RTT 데이터는 재전송 공격에 노출될 수 있어 안전한 요청에만 쓰는 것이 일반적입니다.',
             mode: 'hs', now: 2, upto: 2, cap: 'QUIC 0-RTT : 첫 응답 50ms', frame: '핸드셰이크 대기 없이 바로 요청',
             hud: [
@@ -97,43 +97,43 @@
         },
         {
             key: 'loss', name: '패킷 유실', kind: '함정', goal: 1,
-            title: 'A2 가 사라지면 TCP 는 모두 멈춥니다',
-            body: '스트림마다 패킷 3 개를 보내다 A2 가 유실됐습니다. TCP 는 바이트 순서를 연결 전체로 보장하므로 A2 를 받을 때까지 '
-                + '이미 도착한 B2 · C2 도 애플리케이션에 주지 못하고 기다립니다. QUIC 은 스트림별로 순서를 지켜 B2 · C2 를 바로 전달합니다.',
+            title: 'A2가 사라지면 TCP는 모두 멈춥니다',
+            body: '스트림마다 패킷 3개를 보내다 A2가 유실됐습니다. TCP는 바이트 순서를 연결 전체로 보장하므로 A2를 받을 때까지 '
+                + '이미 도착한 B2 · C2도 애플리케이션에 주지 못하고 기다립니다. QUIC은 스트림별로 순서를 지켜 B2 · C2를 바로 전달합니다.',
             mode: 'loss', lvl: 1, now: -1, upto: -1, cap: 'A2 유실',
-            frame: 'TCP : B2 · C2 가 A2 를 기다림 / QUIC : 바로 전달',
+            frame: 'TCP : B2 · C2가 A2를 기다림 / QUIC : 바로 전달',
             hud: [
-                ['TCP 대기', '2 개', 'bad'],
-                ['QUIC 대기', '0 개', 'good'],
+                ['TCP 대기', '2개', 'bad'],
+                ['QUIC 대기', '0개', 'good'],
                 ['유실', 'A2', 'warn']
             ],
             deltas: [
-                ['-', 'TCP 는 다른 스트림 B · C 도 지연'],
-                ['+', 'QUIC 은 A 스트림만 영향']
+                ['-', 'TCP는 다른 스트림 B · C도 지연'],
+                ['+', 'QUIC은 A 스트림만 영향']
             ]
         },
         {
             key: 'hol', name: 'HOL 블로킹', kind: '함정', goal: 2,
             title: '대기가 쌓이는 폭이 다릅니다',
-            body: 'A3 · B3 · C3 이 도착합니다. TCP 에서는 유실 뒤에 도착한 패킷 5 개가 모두 대기하고, QUIC 에서는 같은 스트림 A 의 '
-                + 'A3 한 개만 대기합니다. 이것이 TCP 위의 HTTP/2 에서 생기는 HOL(Head-of-Line) 블로킹입니다.',
-            mode: 'loss', lvl: 2, now: -1, upto: -1, cap: 'TCP 대기 5 개 · QUIC 대기 1 개',
-            frame: 'A2 가 재전송되면 대기하던 패킷이 한꺼번에 전달된다',
+            body: 'A3 · B3 · C3이 도착합니다. TCP에서는 유실 뒤에 도착한 패킷 5개가 모두 대기하고, QUIC에서는 같은 스트림 A의 '
+                + 'A3 한 개만 대기합니다. 이것이 TCP 위의 HTTP/2에서 생기는 HOL(Head-of-Line) 블로킹입니다.',
+            mode: 'loss', lvl: 2, now: -1, upto: -1, cap: 'TCP 대기 5개 · QUIC 대기 1개',
+            frame: 'A2가 재전송되면 대기하던 패킷이 한꺼번에 전달된다',
             hud: [
-                ['TCP 대기', '5 개', 'bad'],
-                ['QUIC 대기', '1 개', 'good'],
+                ['TCP 대기', '5개', 'bad'],
+                ['QUIC 대기', '1개', 'good'],
                 ['지연된 스트림', 'TCP 3 / QUIC 1', 'warn']
             ],
             deltas: [
-                ['~', 'TCP 대기: 2 → 5 개'],
-                ['~', 'QUIC 대기: 0 → 1 개']
+                ['~', 'TCP 대기: 2 → 5개'],
+                ['~', 'QUIC 대기: 0 → 1개']
             ]
         },
         {
             key: 'migrate', name: '연결 이동', kind: '원리', goal: 3,
-            title: '네트워크가 바뀌어도 연결 ID 가 지킵니다',
-            body: 'TCP 연결은 주소와 포트 4 개 값으로, QUIC 연결은 연결 ID(<code>0xA1B2</code>)로 식별됩니다. 스마트폰이 '
-                + 'Wi-Fi 에서 모바일 네트워크로 옮겨 가면 TCP 는 새 주소의 패킷을 같은 연결로 못 찾아 끊기고, QUIC 은 같은 연결로 계속합니다.',
+            title: '네트워크가 바뀌어도 연결 ID가 지킵니다',
+            body: 'TCP 연결은 주소와 포트 4개 값으로, QUIC 연결은 연결 ID(<code>0xA1B2</code>)로 식별됩니다. 스마트폰이 '
+                + 'Wi-Fi에서 모바일 네트워크로 옮겨 가면 TCP는 새 주소의 패킷을 같은 연결로 못 찾아 끊기고, QUIC은 같은 연결로 계속합니다.',
             mode: 'mig', now: -1, upto: -1, cap: 'Wi-Fi → 모바일 : 주소가 바뀜', frame: '',
             hud: [
                 ['TCP', '연결 끊김', 'bad'],
@@ -148,10 +148,10 @@
         {
             key: 'summary', name: '정리', kind: '원리', goal: 3,
             title: '전송 계층에서 막힘과 끊김을 줄입니다',
-            body: '정리 — 첫 응답까지 TCP + TLS 1.3 은 150ms, QUIC 은 100ms, 0-RTT 는 50ms 입니다. 유실은 해당 '
-                + '스트림에만 영향을 주고 연결은 주소가 아닌 연결 ID 로 식별해 네트워크 이동에도 유지됩니다. RTT 가 길수록 차이가 커집니다.',
+            body: '정리 — 첫 응답까지 TCP + TLS 1.3은 150ms, QUIC은 100ms, 0-RTT는 50ms입니다. 유실은 해당 '
+                + '스트림에만 영향을 주고 연결은 주소가 아닌 연결 ID로 식별해 네트워크 이동에도 유지됩니다. RTT가 길수록 차이가 커집니다.',
             mode: 'hs', now: -1, upto: 2, cap: '150ms → 100ms → 50ms',
-            frame: '유실은 스트림 단위로, 연결은 연결 ID 로',
+            frame: '유실은 스트림 단위로, 연결은 연결 ID로',
             hud: [
                 ['첫 응답', '150 → 100 → 50 ms', 'good'],
                 ['유실 영향', '스트림 단위', 'good'],
@@ -168,8 +168,8 @@
      *
      * @param lane tcp 또는 quic
      * @param lvl 지금까지 보낸 패킷 열 수 − 1
-     * @param s 스트림 번호 (0 부터)
-     * @param p 패킷 번호 (0 부터)
+     * @param s 스트림 번호 (0부터)
+     * @param p 패킷 번호 (0부터)
      * @returns pending · lost · wait · ok
      */
     function pktState(lane, lvl, s, p) {
@@ -196,7 +196,7 @@
 
     window.CsFlow.viz25.stage({
         mount: mount,
-        title: 'HTTP/3 와 QUIC',
+        title: 'HTTP/3와 QUIC',
         pad: 16,
         aspect: 1.25,
         goals: GOALS,
