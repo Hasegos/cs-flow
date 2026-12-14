@@ -38,23 +38,23 @@
 
     var GOALS = [
         '경유지를 하나씩 허용하며 모든 쌍을 한꺼번에 갱신하는 것',
-        '한 칸이 "직접 가기" 와 "경유지를 거쳐 가기" 중 작은 값으로 정해지는 것',
-        '경유지 k 를 가장 바깥 반복문에 두는 이유',
-        '정점 쌍마다 최단 거리가 나오고 시간은 O(V³) 인 것'
+        '한 칸이 "직접 가기"와 "경유지를 거쳐 가기" 중 작은 값으로 정해지는 것',
+        '경유지 k를 가장 바깥 반복문에 두는 이유',
+        '정점 쌍마다 최단 거리가 나오고 시간은 O(V³)인 것'
     ];
 
     var STEPS = [
         {
             key: 'start', name: '시작', kind: '원리', goal: 0,
             title: '직접 이어진 거리만 들어 있습니다',
-            body: '플로이드-워셜은 모든 정점 쌍 사이의 최단 거리를 한 번에 구합니다. 거리 행렬 <code>d[i][j]</code> 에서 시작해 경유지 k '
-                + '를 A, B, C, D 순서로 하나씩 허용하며 "i 에서 j 로 바로 가는 것보다 k 를 거쳐 가는 것이 짧은가" 를 모든 칸에서 '
-                + '확인합니다. 이어지지 않은 칸은 ∞, 자기 자신은 0 입니다.',
+            body: '플로이드-워셜은 모든 정점 쌍 사이의 최단 거리를 한 번에 구합니다. 거리 행렬 <code>d[i][j]</code>에서 시작해 경유지 k'
+                + '를 A, B, C, D 순서로 하나씩 허용하며 "i에서 j로 바로 가는 것보다 k를 거쳐 가는 것이 짧은가"를 모든 칸에서 '
+                + '확인합니다. 이어지지 않은 칸은 ∞, 자기 자신은 0입니다.',
             mat: M0, before: M0, upd: [], k: -1,
             hud: [
                 ['허용한 경유지', '없음', ''],
                 ['갱신된 칸', '0 개', ''],
-                ['∞ 로 남은 칸', infCount(M0) + ' 개', 'warn']
+                ['∞로 남은 칸', infCount(M0) + ' 개', 'warn']
             ],
             callout: {
                 kind: 'insight',
@@ -64,42 +64,42 @@
         },
         {
             key: 'viaA', name: '경유지 A', kind: '원리', goal: 0,
-            title: '경유지 A 를 허용합니다',
+            title: '경유지 A를 허용합니다',
             body: 'A 행과 A 열의 값을 더해 모든 칸과 견줍니다. ' + SNAP[0].upd.length
-                + '칸이 줄었습니다. 예를 들어 D → B 는 D → A(2) + A → B(3) = <code>5</code> 라 ∞ 에서 5 가 됩니다. '
-                + 'A 가 출발이나 도착인 칸은 A 를 거칠 일이 없어 바뀌지 않습니다.',
+                + '칸이 줄었습니다. 예를 들어 D → B는 D → A(2) + A → B(3) = <code>5</code>라 ∞에서 5가 됩니다. '
+                + 'A가 출발이나 도착인 칸은 A를 거칠 일이 없어 바뀌지 않습니다.',
             mat: SNAP[0].after, before: SNAP[0].before, upd: SNAP[0].upd, k: 0,
             hud: [
                 ['허용한 경유지', 'A', 'good'],
                 ['갱신된 칸', SNAP[0].upd.length + ' 개', 'good'],
-                ['∞ 로 남은 칸', infCount(SNAP[0].after) + ' 개', 'warn']
+                ['∞로 남은 칸', infCount(SNAP[0].after) + ' 개', 'warn']
             ],
             deltas: deltaOf(SNAP[0].upd)
         },
         {
             key: 'viaB', name: '경유지 B', kind: '원리', goal: 0,
-            title: '경유지 B 를 더 허용합니다',
-            body: '이제 A, B 를 거치는 경로까지 봅니다. A → B → C 는 3 + 2 = <code>5</code> 라 A → C 가 ∞ 에서 5 로 '
+            title: '경유지 B를 더 허용합니다',
+            body: '이제 A, B를 거치는 경로까지 봅니다. A → B → C는 3 + 2 = <code>5</code>라 A → C가 ∞에서 5로 '
                 + '줄었습니다. 앞 단계에서 갱신된 값이 이번 단계의 재료로 쓰입니다.',
             mat: SNAP[1].after, before: SNAP[1].before, upd: SNAP[1].upd, k: 1,
             hud: [
                 ['허용한 경유지', 'A, B', 'good'],
                 ['갱신된 칸', SNAP[1].upd.length + ' 개', 'good'],
-                ['∞ 로 남은 칸', infCount(SNAP[1].after) + ' 개', 'warn']
+                ['∞로 남은 칸', infCount(SNAP[1].after) + ' 개', 'warn']
             ],
             deltas: deltaOf(SNAP[1].upd)
         },
         {
             key: 'cell', name: '한 칸 계산', kind: '원리', goal: 1,
-            title: '한 칸을 계산해 봅니다 — A → D',
-            body: '경유지 C 를 허용하기 직전의 A → D 는 직접 간선 <code>7</code> 입니다. C 를 거치면 d[A][C] + d[C][D] = '
-                + '5 + 1 = <code>6</code> 이고 6 &lt; 7 이므로 바꿀 후보입니다. 칸 하나는 기존 값과 경유한 합 중 작은 값으로 '
+            title: '한 칸을 계산해 봅니다: A → D',
+            body: '경유지 C를 허용하기 직전의 A → D는 직접 간선 <code>7</code>입니다. C를 거치면 d[A][C] + d[C][D] = '
+                + '5 + 1 = <code>6</code>이고 6 &lt; 7이므로 바꿀 후보입니다. 칸 하나는 기존 값과 경유한 합 중 작은 값으로 '
                 + '정해집니다.',
             mat: SNAP[2].before, before: SNAP[2].before, upd: [], k: 2, cell: [0, 3, 0, 2, 2, 3],
             hud: [
                 ['허용한 경유지', 'A, B', ''],
                 ['d[A][D] 직접', '7', ''],
-                ['C 를 거치면', '5 + 1 = 6', 'good']
+                ['C를 거치면', '5 + 1 = 6', 'good']
             ],
             deltas: [
                 ['+', 'd[A][C] + d[C][D] = 6'],
@@ -108,31 +108,31 @@
         },
         {
             key: 'viaC', name: '경유지 C', kind: '원리', goal: 2,
-            title: '경유지 C — 돌아가던 길이 지름길로',
-            body: 'A → D 가 7 에서 <code>6</code> 으로 줄어 A → B → C → D 경로가 되었습니다. B → D 도 15 에서 3 으로 '
+            title: '경유지 C: 돌아가던 길이 지름길로',
+            body: 'A → D가 7에서 <code>6</code>으로 줄어 A → B → C → D 경로가 되었습니다. B → D도 15에서 3으로 '
                 + '크게 줄었습니다. 경유지를 앞에서부터 하나씩 늘리기 때문에 각 칸에는 "허용된 경유지만 거쳐서" 가장 짧은 값이 남습니다.',
             mat: SNAP[2].after, before: SNAP[2].before, upd: SNAP[2].upd, k: 2,
             hud: [
                 ['허용한 경유지', 'A, B, C', 'good'],
                 ['갱신된 칸', SNAP[2].upd.length + ' 개', 'good'],
-                ['∞ 로 남은 칸', infCount(SNAP[2].after) + ' 개', 'warn']
+                ['∞로 남은 칸', infCount(SNAP[2].after) + ' 개', 'warn']
             ],
             deltas: deltaOf(SNAP[2].upd),
             callout: {
                 kind: 'warn',
                 title: '주의',
-                body: '경유지 k 는 가장 바깥 반복문이어야 합니다. 순서를 바꾸면 결과가 틀릴 수 있습니다.'
+                body: '경유지 k는 가장 바깥 반복문이어야 합니다. 순서를 바꾸면 결과가 틀릴 수 있습니다.'
             }
         },
         {
             key: 'viaD', name: '경유지 D', kind: '원리', goal: 2,
             title: '마지막 경유지 D',
-            body: 'D → A(2) 를 거치는 경로로 B → A 가 7 에서 5, C → A 가 5 에서 3, C → B 가 8 에서 6 으로 줄었습니다.',
+            body: 'D → A(2)를 거치는 경로로 B → A가 7에서 5, C → A가 5에서 3, C → B가 8에서 6으로 줄었습니다.',
             mat: SNAP[3].after, before: SNAP[3].before, upd: SNAP[3].upd, k: 3,
             hud: [
                 ['허용한 경유지', 'A, B, C, D', 'good'],
                 ['갱신된 칸', SNAP[3].upd.length + ' 개', 'good'],
-                ['∞ 로 남은 칸', infCount(SNAP[3].after) + ' 개', 'good']
+                ['∞로 남은 칸', infCount(SNAP[3].after) + ' 개', 'good']
             ],
             deltas: deltaOf(SNAP[3].upd)
         },
@@ -140,8 +140,8 @@
             key: 'done', name: '정리', kind: '트레이드오프', goal: 3,
             title: '모든 쌍의 최단 거리가 한꺼번에 나옵니다',
             body: '경유지 4 개를 모두 허용한 행렬이 모든 정점 쌍의 최단 거리입니다. 경유지 N 개, 출발지 N 개, 도착지 N 개의 삼중 반복이라 '
-                + '<code>O(V³)</code> 입니다. A → D 는 직접 7 이지만 A → B → C → D 로 3 + 2 + 1 = 6 입니다. '
-                + '거리를 바꿀 때 next[i][j] 도 함께 바꿔 두면 경로를 복원할 수 있습니다.',
+                + '<code>O(V³)</code>입니다. A → D는 직접 7이지만 A → B → C → D로 3 + 2 + 1 = 6입니다. '
+                + '거리를 바꿀 때 next[i][j]도 함께 바꿔 두면 경로를 복원할 수 있습니다.',
             mat: SNAP[3].after, before: SNAP[3].after, upd: [], k: -1, final: true,
             hud: [
                 ['경유지', '4 개 모두', 'good'],
@@ -188,7 +188,7 @@
     }
 
     /**
-     * 경유지 k 를 허용해 모든 칸을 한 번 갱신한다.
+     * 경유지 k를 허용해 모든 칸을 한 번 갱신한다.
      *
      * @param d 거리 행렬 (제자리에서 바뀐다)
      * @param k 경유지 번호
@@ -260,12 +260,12 @@
         steps: STEPS,
         legend: [
             { tone: 'accent', text: '지금까지의 최단 거리' },
-            { tone: 'warn', text: '경유지 k 의 행 · 열' },
+            { tone: 'warn', text: '경유지 k의 행 · 열' },
             { tone: 'ok', text: '이번에 갱신된 칸' }
         ],
 
         /**
-         * 4×4 거리 행렬을 그린다. 경유지 k 의 행과 열은 노란 톤, 이번에 갱신된 칸은 초록으로 밝아지며
+         * 4×4 거리 행렬을 그린다. 경유지 k의 행과 열은 노란 톤, 이번에 갱신된 칸은 초록으로 밝아지며
          * 옛 값이 새 값으로 바뀐다. 한 칸 계산 단계에서는 견주는 세 칸을 밝히고 합을 옆에 적는다.
          *
          * @param svg 그릴 SVG 루트
