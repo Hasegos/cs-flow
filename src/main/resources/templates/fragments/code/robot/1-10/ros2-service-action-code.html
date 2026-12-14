@@ -1,0 +1,77 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 서비스와 액션 서버</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> time
+<span class="kw">import</span> rclpy
+<span class="kw">from</span> rclpy.action <span class="kw">import</span> ActionServer, CancelResponse
+<span class="kw">from</span> rclpy.executors <span class="kw">import</span> MultiThreadedExecutor
+<span class="kw">from</span> rclpy.node <span class="kw">import</span> Node
+<span class="kw">from</span> example_interfaces.action <span class="kw">import</span> Fibonacci
+<span class="kw">from</span> example_interfaces.srv <span class="kw">import</span> AddTwoInts
+
+
+<span class="kw">class</span> <span class="fn">Server</span>(Node):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(<span class="st">'server_node'</span>)
+        self.<span class="fn">create_service</span>(AddTwoInts, <span class="st">'add_two_ints'</span>, self.add)
+        <span class="fn">ActionServer</span>(self, Fibonacci, <span class="st">'fibonacci'</span>, self.run,
+                     cancel_callback=<span class="kw">lambda</span> goal: CancelResponse.ACCEPT)
+
+    <span class="kw">def</span> <span class="fn">add</span>(self, request, response):
+        response.sum = request.a + request.b
+        <span class="kw">return</span> response
+
+    <span class="kw">def</span> <span class="fn">run</span>(self, goal):
+        seq = [<span class="num">0</span>, <span class="num">1</span>]
+        feedback = Fibonacci.<span class="fn">Feedback</span>()
+        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, goal.request.order):
+            <span class="kw">if</span> goal.is_cancel_requested:
+                goal.<span class="fn">canceled</span>()
+                <span class="kw">return</span> Fibonacci.<span class="fn">Result</span>(sequence=seq)
+            seq.<span class="fn">append</span>(seq[i] + seq[i - <span class="num">1</span>])
+            feedback.sequence = <span class="fn">list</span>(seq)
+            goal.<span class="fn">publish_feedback</span>(feedback)
+            time.<span class="fn">sleep</span>(<span class="num">0.5</span>)
+        goal.<span class="fn">succeed</span>()
+        <span class="kw">return</span> Fibonacci.<span class="fn">Result</span>(sequence=seq)
+
+
+rclpy.<span class="fn">init</span>()
+rclpy.<span class="fn">spin</span>(<span class="fn">Server</span>(), executor=<span class="fn">MultiThreadedExecutor</span>())</pre>
+            </div>
+            <p class="code-desc">
+                서비스는 <code>a + b</code>를 곧바로 응답으로 돌려주고, 액션은 피보나치 수열을 한 항씩 만들면서 피드백을 보냅니다. 취소 콜백이 <code>ACCEPT</code>를 돌려줘야 취소가 받아들여지고,
+                기본 콜백은 취소를 거절합니다. 실행 중 취소 요청을 확인하면 <code>canceled()</code>로 끝내고, 끝까지 가면 <code>succeed()</code>로 끝냅니다. 오래 걸리는 작업이 다른 콜백을 막지 않도록 <code>MultiThreadedExecutor</code>로 돌립니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 서비스 요청과 액션 목표 보내기</p>
+            <div class="code-block">
+<pre><span class="kw">from</span> rclpy.action <span class="kw">import</span> ActionClient
+
+client = <span class="fn">Node</span>(<span class="st">'client_node'</span>)
+
+<span class="cm"># 서비스: 요청 한 번에 응답 한 번</span>
+add = client.<span class="fn">create_client</span>(AddTwoInts, <span class="st">'add_two_ints'</span>)
+reply = add.<span class="fn">call_async</span>(AddTwoInts.<span class="fn">Request</span>(a=<span class="num">2</span>, b=<span class="num">3</span>))
+
+<span class="cm"># 액션: 목표를 보내고 수락, 피드백, 결과를 차례로 받는다</span>
+fib = <span class="fn">ActionClient</span>(client, Fibonacci, <span class="st">'fibonacci'</span>)
+sent = fib.<span class="fn">send_goal_async</span>(
+    Fibonacci.<span class="fn">Goal</span>(order=<span class="num">5</span>),
+    feedback_callback=<span class="kw">lambda</span> fb: <span class="fn">print</span>(fb.feedback.sequence))
+<span class="cm"># 수락된 핸들 handle 로 취소: handle.cancel_goal_async()</span>
+<span class="cm"># 최종 상태와 결과:        handle.get_result_async()</span></pre>
+            </div>
+            <p class="code-desc">
+                <code>call_async</code>와 <code>send_goal_async</code>는 future를 돌려줍니다. 결과를 받으려면 executor가 다른 스레드에서 돌고 있어야 합니다. 값은 시각화와 같은 <code>a=2, b=3</code>, <code>order=5</code>입니다.
+                ROS 2 환경이 없어 두 코드 모두 실행하지 못했고, 그래서 실행 결과를 싣지 않았습니다. 실행하려면 ROS 2 Jazzy와 <code>example_interfaces</code> 패키지가 필요합니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

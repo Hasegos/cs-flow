@@ -1,0 +1,48 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: lidar_node가 /scan으로 발행하고 slam_node가 구독</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> rclpy
+<span class="kw">from</span> rclpy.node <span class="kw">import</span> Node
+<span class="kw">from</span> rclpy.executors <span class="kw">import</span> SingleThreadedExecutor
+<span class="kw">from</span> sensor_msgs.msg <span class="kw">import</span> LaserScan
+
+
+<span class="kw">class</span> <span class="fn">LidarNode</span>(Node):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(<span class="st">'lidar_node'</span>)
+        self.pub = self.<span class="fn">create_publisher</span>(LaserScan, <span class="st">'/scan'</span>, <span class="num">10</span>)
+        self.<span class="fn">create_timer</span>(<span class="num">0.5</span>, self.tick)
+
+    <span class="kw">def</span> <span class="fn">tick</span>(self):
+        scan = <span class="fn">LaserScan</span>()
+        scan.ranges = [<span class="num">1.2</span>, <span class="num">0.8</span>, <span class="num">2.5</span>]
+        self.pub.<span class="fn">publish</span>(scan)
+
+
+<span class="kw">class</span> <span class="fn">SlamNode</span>(Node):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(<span class="st">'slam_node'</span>)
+        self.<span class="fn">create_subscription</span>(LaserScan, <span class="st">'/scan'</span>, self.on_scan, <span class="num">10</span>)
+
+    <span class="kw">def</span> <span class="fn">on_scan</span>(self, msg):
+        self.<span class="fn">get_logger</span>().<span class="fn">info</span>(<span class="st">f'scan 수신: {list(msg.ranges)}'</span>)
+
+
+rclpy.<span class="fn">init</span>()
+executor = <span class="fn">SingleThreadedExecutor</span>()
+executor.<span class="fn">add_node</span>(<span class="fn">LidarNode</span>())
+executor.<span class="fn">add_node</span>(<span class="fn">SlamNode</span>())
+executor.<span class="fn">spin</span>()</pre>
+            </div>
+            <p class="code-desc">
+                시각화와 같은 이름, 타입, 큐 크기로 만든 두 노드입니다. 발행자는 <code>create_publisher(LaserScan, '/scan', 10)</code>로, 구독자는 같은 이름과 타입에 콜백 <code>on_scan</code>을 붙여 만듭니다.
+                타이머가 0.5초마다 <code>publish</code>를 부르면 DDS가 이어 준 구독자의 콜백이 호출됩니다. 두 노드가 서로의 존재를 직접 참조하지 않는다는 점이 핵심입니다.
+                ROS 2 환경이 없어 이 코드는 실행하지 못했고, 그래서 실행 결과를 싣지 않았습니다. 실행하려면 ROS 2 Jazzy와 rclpy가 필요합니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

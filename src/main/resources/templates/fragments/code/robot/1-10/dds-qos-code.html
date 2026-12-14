@@ -1,0 +1,42 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 발행자 QoS와 구독자 QoS 맞추기</p>
+            <div class="code-block">
+<pre><span class="kw">from</span> rclpy.qos <span class="kw">import</span> (QoSProfile, ReliabilityPolicy, DurabilityPolicy,
+                       qos_profile_sensor_data)
+<span class="kw">from</span> sensor_msgs.msg <span class="kw">import</span> LaserScan
+<span class="kw">from</span> nav_msgs.msg <span class="kw">import</span> OccupancyGrid
+
+<span class="cm"># 숫자만 주면 RELIABLE, VOLATILE, KEEP_LAST 가 기본으로 적용된다</span>
+node.<span class="fn">create_publisher</span>(LaserScan, <span class="st">'/scan'</span>, <span class="num">10</span>)
+
+<span class="cm"># 센서 드라이버: BEST_EFFORT, depth 5</span>
+sensor = <span class="fn">QoSProfile</span>(depth=<span class="num">5</span>, reliability=ReliabilityPolicy.BEST_EFFORT)
+node.<span class="fn">create_publisher</span>(LaserScan, <span class="st">'/scan'</span>, sensor)
+
+<span class="cm"># 기본값(RELIABLE) 구독자: 요청이 제공보다 강해 연결되지 않는다</span>
+node.<span class="fn">create_subscription</span>(LaserScan, <span class="st">'/scan'</span>, callback, <span class="num">10</span>)
+
+<span class="cm"># 센서용 프로파일로 낮추면 호환된다</span>
+node.<span class="fn">create_subscription</span>(LaserScan, <span class="st">'/scan'</span>, callback, qos_profile_sensor_data)
+
+<span class="cm"># 지도 서버: 마지막 map 하나를 보관하는 TRANSIENT_LOCAL, depth 1</span>
+keep = <span class="fn">QoSProfile</span>(depth=<span class="num">1</span>, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+node.<span class="fn">create_publisher</span>(OccupancyGrid, <span class="st">'/map'</span>, keep)
+
+<span class="cm"># 늦게 시작한 구독자: VOLATILE 이면 지난 map 을 못 받고, TRANSIENT_LOCAL 이면 받는다</span>
+node.<span class="fn">create_subscription</span>(OccupancyGrid, <span class="st">'/map'</span>, callback, <span class="num">1</span>)
+node.<span class="fn">create_subscription</span>(OccupancyGrid, <span class="st">'/map'</span>, callback, keep)</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 시나리오를 <code>rclpy.qos</code>로 옮긴 것입니다. 발행자가 제공하는 값과 구독자가 요청하는 값을 항목별로 비교해서, 요청이 제공으로 충족될 때만 연결됩니다.
+                <code>BEST_EFFORT</code> 제공에 <code>RELIABLE</code>을 요청하면 오류 없이 데이터만 오지 않고, 이때는 구독자 쪽을 <code>BEST_EFFORT</code>로 낮춥니다.
+                <code>TRANSIENT_LOCAL</code> 발행자는 마지막 메시지를 보관하다가 같은 내구성을 요청한 늦은 구독자에게 전달합니다. 코드에서 <code>node</code>는 <code>rclpy.node.Node</code>이고, <code>callback</code>은 메시지를 받는 함수입니다.
+                ROS 2 환경이 없어 실행하지 못했고, 그래서 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
