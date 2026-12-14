@@ -78,8 +78,8 @@
         },
         {
             key: 'diverge', name: '값이 갈라짐', kind: '함정', goal: 1,
-            title: 'A 에만 x = 3이 쓰입니다',
-            body: '분할된 동안 A가 <code>x = 3</code>을 받아 저장했지만 B 에는 전달되지 않습니다. '
+            title: 'A에만 x = 3이 쓰입니다',
+            body: '분할된 동안 A가 <code>x = 3</code>을 받아 저장했지만 B에는 전달되지 않습니다. '
                 + '이제 두 노드의 값이 다르고, B의 <code>x = 2</code>는 오래된 값입니다.',
             hot: 'A', a: 3, b: 2, link: false, req: { to: 'A', text: '쓰기 x = 3' }, resp: null,
             stale: 'B',

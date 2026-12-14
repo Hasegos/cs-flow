@@ -137,8 +137,8 @@
         },
         {
             key: 'nf2', name: '2NF', kind: '원리', goal: 1,
-            title: 'order_id 에만 의존하는 열을 분리',
-            body: 'order_id 에만 의존하는 열을 <code>ORDERS</code>로 떼어 냈습니다. <code>ORDER_ITEMS</code>는 '
+            title: 'order_id에만 의존하는 열을 분리',
+            body: 'order_id에만 의존하는 열을 <code>ORDERS</code>로 떼어 냈습니다. <code>ORDER_ITEMS</code>는 '
                 + '주문과 상품의 관계만 담습니다. 이제 모든 일반 열이 각 표의 기본키 전체에 의존해 <code>2NF</code>입니다.',
             now: ['ord2', 'items'], at: ['ord2', 'items'], bad: [],
             tags: { ord2: ['✓ 2NF', 'ok'], items: ['✓ 2NF', 'ok'] },

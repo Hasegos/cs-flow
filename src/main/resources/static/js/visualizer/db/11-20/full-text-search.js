@@ -68,7 +68,7 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'PostgreSQL 에서는 tsvector 열에 GIN 인덱스를 만들면 이런 역색인이 만들어집니다.'
+                body: 'PostgreSQL에서는 tsvector 열에 GIN 인덱스를 만들면 이런 역색인이 만들어집니다.'
             }
         },
         {
