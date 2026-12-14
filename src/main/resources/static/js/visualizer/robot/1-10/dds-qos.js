@@ -1,7 +1,7 @@
 /**
  * DDS QoS — 2.5D 시각화
  *
- * 발행자가 제공하는 QoS 와 구독자가 요청하는 QoS 를 칩으로 맞대고, 가운데 DDS 가 항목마다 호환 여부를 판정한다. 맞지 않으면 연결이 조용히 끊기고, 내구성은 늦게
+ * 발행자가 제공하는 QoS와 구독자가 요청하는 QoS를 칩으로 맞대고, 가운데 DDS가 항목마다 호환 여부를 판정한다. 맞지 않으면 연결이 조용히 끊기고, 내구성은 늦게
  * 온 구독자가 지난 값을 받는지를 가른다.
  */
 (function () {
@@ -30,7 +30,7 @@
     var LATE = ['RELIABLE', 'VOLATILE', 'KEEP_LAST 1'];
 
     var GOALS = [
-        'QoS 가 발행자는 제공하고 구독자는 요청하는 약속이라는 것',
+        'QoS가 발행자는 제공하고 구독자는 요청하는 약속이라는 것',
         '요청이 제공으로 충족돼야 연결된다는 규칙',
         '맞지 않으면 오류 없이 데이터만 끊긴다는 것',
         '내구성이 늦게 온 구독자의 지난 값 수신을 가르는 방식'
@@ -39,9 +39,9 @@
     var STEPS = [
         {
             key: 'intro', name: '개요', kind: '원리', goal: 0,
-            title: 'QoS 는 품질 약속입니다',
+            title: 'QoS는 품질 약속입니다',
             body: 'QoS(Quality of Service)는 발행자와 구독자가 데이터를 어떤 품질 규칙으로 주고받을지 정하는 설정입니다. '
-                + '발행자는 <code>제공(offered)</code>, 구독자는 <code>요청(requested)</code> 을 내고, '
+                + '발행자는 <code>제공(offered)</code>, 구독자는 <code>요청(requested)</code>을 내고, '
                 + '요청이 제공으로 충족돼야 둘이 연결됩니다.',
             on: [], pub: null, sub: null, link: '', verdict: ['요청 ≤ 제공 이면 연결', 'accent'],
             hud: [
@@ -52,13 +52,13 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: '발행자는 "이 품질로 줄 수 있다", 구독자는 "이 품질로 받고 싶다" 를 말하고 DDS 가 둘을 맞춰 봅니다.'
+                body: '발행자는 "이 품질로 줄 수 있다", 구독자는 "이 품질로 받고 싶다"를 말하고 DDS가 둘을 맞춰 봅니다.'
             }
         },
         {
             key: 'offer', name: '제공', kind: '원리', goal: 0,
-            title: '발행자가 제공할 QoS 를 정합니다',
-            body: 'depth 만 정수로 주고 발행자를 만들면 나머지는 기본 프로필이 적용됩니다. 기본값은 신뢰성 <code>RELIABLE</code>, '
+            title: '발행자가 제공할 QoS를 정합니다',
+            body: 'depth만 정수로 주고 발행자를 만들면 나머지는 기본 프로필이 적용됩니다. 기본값은 신뢰성 <code>RELIABLE</code>, '
                 + '내구성 <code>VOLATILE</code>, 이력 최근 10개(<code>KEEP_LAST</code>, depth 10)입니다.',
             on: ['P'], pub: DEF, sub: null, link: '', verdict: ['발행자가 제공할 품질을 정했습니다', 'warn'],
             hud: [
@@ -73,8 +73,8 @@
         {
             key: 'match', name: '호환', kind: '원리', goal: 1,
             title: '요청이 제공으로 충족되면 연결됩니다',
-            body: '구독자도 기본 QoS 로 만들면 같은 값을 요청합니다. DDS 가 두 설정을 항목별로 비교해 '
-                + '요청이 제공으로 충족되므로 연결합니다. 신뢰성이 <code>RELIABLE</code> 이라 유실되면 다시 보내 줍니다.',
+            body: '구독자도 기본 QoS로 만들면 같은 값을 요청합니다. DDS가 두 설정을 항목별로 비교해 '
+                + '요청이 제공으로 충족되므로 연결합니다. 신뢰성이 <code>RELIABLE</code>이라 유실되면 다시 보내 줍니다.',
             on: ['M', 'S'], pub: DEF, sub: DEF, link: 'ok', flow: true,
             verdict: ['신뢰성 · 내구성 모두 호환 → 연결됨', 'ok'],
             hud: [
@@ -83,14 +83,14 @@
                 ['연결', '연결됨', 'good']
             ],
             deltas: [
-                ['+', 'DDS 가 두 설정을 비교'],
+                ['+', 'DDS가 두 설정을 비교'],
                 ['+', '호환 → 연결됨']
             ]
         },
         {
             key: 'besteffort', name: 'BEST_EFFORT', kind: '원리', goal: 1,
             title: '약한 요청은 강한 제공으로 충족됩니다',
-            body: '센서 값을 받는 구독자는 <code>BEST_EFFORT</code> 를 요청하기도 합니다. 유실돼도 다시 보내지 않고 최신 값을 '
+            body: '센서 값을 받는 구독자는 <code>BEST_EFFORT</code>를 요청하기도 합니다. 유실돼도 다시 보내지 않고 최신 값을 '
                 + '빨리 받겠다는 뜻입니다. 발행자의 RELIABLE 제공은 BEST_EFFORT 요청보다 강한 약속이라 호환됩니다. '
                 + '다만 이 구독자에게는 유실돼도 재전송이 없습니다.',
             on: ['S'], pub: DEF, sub: FAST, link: 'ok', flow: true,
@@ -111,7 +111,7 @@
             title: '요청이 제공보다 강하면 연결되지 않습니다',
             body: '센서 드라이버는 센서용 프로파일(<code>BEST_EFFORT</code>, depth 5)로 발행하는 경우가 많습니다. '
                 + '구독 노드가 기본값(RELIABLE)으로 구독하면 요청이 제공보다 강해 호환되지 않고 연결을 맺지 않습니다. '
-                + '오류로 멈추지 않고 데이터만 오지 않으며, 경고 로그와 <code>ros2 topic info --verbose</code> 가 단서입니다.',
+                + '오류로 멈추지 않고 데이터만 오지 않으며, 경고 로그와 <code>ros2 topic info --verbose</code>가 단서입니다.',
             on: ['P', 'M'], pub: SENSOR, sub: DEF, link: 'bad',
             verdict: ['BEST_EFFORT < RELIABLE → 연결 안 됨', 'bad'],
             warn: 'WARN: incompatible QoS … RELIABILITY',
@@ -128,18 +128,18 @@
             callout: {
                 kind: 'warn',
                 title: '주의',
-                body: '고치려면 구독자의 QoS 를 BEST_EFFORT 로 낮춥니다. rclpy 에는 센서용 '
-                    + 'qos_profile_sensor_data 가 있습니다.'
+                body: '고치려면 구독자의 QoS를 BEST_EFFORT로 낮춥니다. rclpy에는 센서용 '
+                    + 'qos_profile_sensor_data가 있습니다.'
             }
         },
         {
             key: 'keep', name: '늦은 구독자', kind: '함정', goal: 3,
             title: 'VOLATILE 구독자는 지난 값을 못 받습니다',
-            body: '지도 서버가 <code>TRANSIENT_LOCAL</code>, depth 1 로 발행하면 마지막 메시지 <code>map '
-                + '#1</code> 을 발행자가 보관합니다. 나중에 시작한 구독자가 기본 내구성(VOLATILE)이면 연결은 되지만 이미 발행된 map #1 '
+            body: '지도 서버가 <code>TRANSIENT_LOCAL</code>, depth 1로 발행하면 마지막 메시지 <code>map '
+                + '#1</code>을 발행자가 보관합니다. 나중에 시작한 구독자가 기본 내구성(VOLATILE)이면 연결은 되지만 이미 발행된 map #1 '
                 + '을 요청하지 않아 받지 못합니다.',
             on: ['S'], pub: MAPQ, sub: LATE, link: 'ok', slots: true, mem: true, got: false,
-            verdict: ['연결은 됐지만 지난 map #1 은 받지 못함', 'bad'],
+            verdict: ['연결은 됐지만 지난 map #1은 받지 못함', 'bad'],
             spot: [-250, SLOT_Y, 'warn'],
             hud: [
                 ['제공', 'TRANSIENT_LOCAL', ''],
@@ -147,18 +147,18 @@
                 ['받은 값', '없음', 'bad']
             ],
             deltas: [
-                ['+', '발행자가 map #1 을 보관'],
+                ['+', '발행자가 map #1을 보관'],
                 ['-', '늦게 온 구독자는 받지 못함']
             ]
         },
         {
             key: 'transient', name: '지난 값 수신', kind: '원리', goal: 3,
             title: 'TRANSIENT_LOCAL 구독자는 지난 값을 받습니다',
-            body: '구독자도 <code>TRANSIENT_LOCAL</code> 로 만들면 연결되는 순간 발행자가 보관하던 map #1 을 전달합니다. '
-                + '늦게 시작한 노드도 현재 지도를 바로 받습니다. 보관은 발행자가 살아 있는 동안만 유효하고 보관 개수는 depth 가 정합니다.',
+            body: '구독자도 <code>TRANSIENT_LOCAL</code>로 만들면 연결되는 순간 발행자가 보관하던 map #1을 전달합니다. '
+                + '늦게 시작한 노드도 현재 지도를 바로 받습니다. 보관은 발행자가 살아 있는 동안만 유효하고 보관 개수는 depth가 정합니다.',
             on: ['M'], pub: MAPQ, sub: MAPQ, link: 'ok', slots: true, mem: true, got: true,
             xfer: true,
-            verdict: ['연결되는 순간 보관된 map #1 을 전달', 'ok'],
+            verdict: ['연결되는 순간 보관된 map #1을 전달', 'ok'],
             spot: [250, SLOT_Y, 'ok'],
             hud: [
                 ['제공', 'TRANSIENT_LOCAL', ''],
@@ -175,7 +175,7 @@
             title: '요청이 제공으로 충족될 때만 연결됩니다',
             body: '신뢰성과 내구성 모두 <code>BEST_EFFORT &lt; RELIABLE</code>, <code>VOLATILE &lt; '
                 + 'TRANSIENT_LOCAL</code> 순으로 강한 약속입니다. 제공이 요청 이상이면 연결되고, 아니면 아무 알림 없이 끊깁니다. 지도 · '
-                + '정적 설정은 TRANSIENT_LOCAL, 계속 흐르는 센서 값은 VOLATILE 이 맞습니다.',
+                + '정적 설정은 TRANSIENT_LOCAL, 계속 흐르는 센서 값은 VOLATILE이 맞습니다.',
             on: [], pub: MAPQ, sub: MAPQ, link: 'ok', slots: true, mem: true, got: true,
             verdict: ['요청이 제공으로 충족돼야 연결됩니다', 'accent'],
             rank: 'BEST_EFFORT < RELIABLE · VOLATILE < TRANSIENT_LOCAL',
@@ -192,7 +192,7 @@
     ];
 
     /**
-     * 블록의 상태. 이번 단계에 나서면 now, 앞에서 나선 적이 있으면 done, 아직이면 idle 이다.
+     * 블록의 상태. 이번 단계에 나서면 now, 앞에서 나선 적이 있으면 done, 아직이면 idle이다.
      *
      * @param step 지금 단계
      * @param id 블록 이름
@@ -233,7 +233,7 @@
     }
 
     /**
-     * 0 과 1 사이에서만 진행도를 돌려준다. 시작 전이나 끝난 뒤에는 고리를 그리지 않는다.
+     * 0과 1 사이에서만 진행도를 돌려준다. 시작 전이나 끝난 뒤에는 고리를 그리지 않는다.
      *
      * @param p 진행도
      * @returns 진행 중이면 p, 아니면 undefined

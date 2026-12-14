@@ -1,0 +1,40 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 코어 수에 따른 속도 향상 계산</p>
+            <div class="code-block">
+<pre><span class="kw">public</span> <span class="kw">class</span> <span class="fn">Amdahl</span> {
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">row</span>(String label, <span class="kw">double</span> serial, <span class="kw">double</span> parallel, <span class="kw">double</span> cores) {
+        <span class="kw">double</span> time = serial + parallel / cores;
+        System.out.<span class="fn">printf</span>(<span class="st">"코어 %-3s 병렬 %5.1f + 직렬 %4.1f = %5.1f, 속도 향상 %.2f배%n"</span>,
+                label, parallel / cores, serial, time, (serial + parallel) / time);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">double</span> serial = <span class="num">20</span>, parallel = <span class="num">80</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> cores : <span class="kw">new</span> <span class="kw">int</span>[] {<span class="num">1</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">8</span>, <span class="num">16</span>}) {
+            <span class="fn">row</span>(String.<span class="fn">valueOf</span>(cores), serial, parallel, cores);
+        }
+        <span class="fn">row</span>(<span class="st">"무한"</span>, serial, parallel, Double.POSITIVE_INFINITY);
+        System.out.<span class="fn">printf</span>(<span class="st">"직렬 5%%이면 천장은 %.0f배%n"</span>, <span class="num">100</span> / <span class="num">5.0</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>코어 1   병렬  80.0 + 직렬 20.0 = 100.0, 속도 향상 1.00배
+코어 2   병렬  40.0 + 직렬 20.0 =  60.0, 속도 향상 1.67배
+코어 4   병렬  20.0 + 직렬 20.0 =  40.0, 속도 향상 2.50배
+코어 8   병렬  10.0 + 직렬 20.0 =  30.0, 속도 향상 3.33배
+코어 16  병렬   5.0 + 직렬 20.0 =  25.0, 속도 향상 4.00배
+코어 무한  병렬   0.0 + 직렬 20.0 =  20.0, 속도 향상 5.00배
+직렬 5%이면 천장은 20배</pre>
+            </div>
+            <p class="code-desc">
+                실행 시간 100 가운데 직렬 20, 병렬 80인 작업입니다. 코어를 2개로 늘리면 병렬 구간이 40이 되어 60(1.67배), 4개면 40(2.50배), 16개면 25(4.00배)입니다. 코어를 늘릴 때마다 줄어드는 시간이 반씩 작아지고, 무한히 늘려도 직렬 20이 남아 5배를 넘지 못합니다. 직렬 구간이 5%뿐이어도 천장은 20배입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

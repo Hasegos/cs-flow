@@ -44,8 +44,8 @@
 
     var GOALS = [
         '인출 → 해독 → 실행이 끝없이 반복된다는 것',
-        'PC · MAR · MDR · IR 이 인출에서 하는 일',
-        'CU 가 명령어를 가르는 해독 단계',
+        'PC · MAR · MDR · IR이 인출에서 하는 일',
+        'CU가 명령어를 가르는 해독 단계',
         '실행이 끝난 뒤 다음 사이클로 넘어가는 지점'
     ];
 
@@ -53,14 +53,14 @@
         {
             key: 'cycle', name: '사이클', kind: '원리', goal: 0,
             title: '명령어 하나를 처리하는 세 단계',
-            body: 'CPU 는 인출 → 해독 → 실행을 끊임없이 반복합니다. 이 반복이 프로그램이 실행된다는 말의 '
+            body: 'CPU는 인출 → 해독 → 실행을 끊임없이 반복합니다. 이 반복이 프로그램이 실행된다는 말의 '
                 + '실제 내용입니다.',
             at: null, edge: null, cell: -1,
             regs: { PC: '0x00', MAR: '—', MDR: '—', IR: '—', ACC: '—' },
             hud: [
                 ['지금 단계', '시작 전', ''],
                 ['IR', '—', ''],
-                ['끝낸 명령어', '0 개', '']
+                ['끝낸 명령어', '0개', '']
             ],
             callout: {
                 kind: 'insight',
@@ -72,15 +72,15 @@
         },
         {
             key: 'fetch-addr', name: '주소', kind: '원리', goal: 1,
-            title: 'PC 의 주소를 메모리에 보냅니다',
-            body: 'PC 가 가리키는 주소 <code>0x00</code> 이 MAR 로 옮겨 가고, 주소 버스를 타고 메모리에 '
-                + '전해집니다. 메모리에 접근하는 모든 길은 MAR 에서 시작합니다.',
+            title: 'PC의 주소를 메모리에 보냅니다',
+            body: 'PC가 가리키는 주소 <code>0x00</code>이 MAR로 옮겨 가고, 주소 버스를 타고 메모리에 '
+                + '전해집니다. 메모리에 접근하는 모든 길은 MAR에서 시작합니다.',
             at: 'fetch', edge: null, cell: 0, dir: 'out', reg: 1, carry: '0x00',
             regs: { PC: '0x00', MAR: '0x00', MDR: '—', IR: '—', ACC: '—' },
             hud: [
                 ['지금 단계', '인출', 'good'],
                 ['IR', '—', ''],
-                ['끝낸 명령어', '0 개', '']
+                ['끝낸 명령어', '0개', '']
             ],
             deltas: [
                 ['~', 'MAR: — → 0x00']
@@ -89,15 +89,15 @@
         },
         {
             key: 'fetch-get', name: '명령어', kind: '원리', goal: 1,
-            title: '명령어를 받아 IR 에 담습니다',
-            body: '메모리 <code>0x00</code> 칸의 <code>LOAD [0x05]</code> 가 MDR 을 거쳐 IR 로 들어옵니다. '
-                + '명령어를 읽는 즉시 PC 는 다음 명령어를 가리킵니다.',
+            title: '명령어를 받아 IR에 담습니다',
+            body: '메모리 <code>0x00</code> 칸의 <code>LOAD [0x05]</code>가 MDR을 거쳐 IR로 들어옵니다. '
+                + '명령어를 읽는 즉시 PC는 다음 명령어를 가리킵니다.',
             at: 'fetch', edge: null, cell: 0, dir: 'in', reg: 2, carry: 'LOAD',
             regs: { PC: '0x01', MAR: '0x00', MDR: 'LOAD', IR: 'LOAD', ACC: '—' },
             hud: [
                 ['지금 단계', '인출', 'good'],
                 ['IR', 'LOAD', 'good'],
-                ['끝낸 명령어', '0 개', '']
+                ['끝낸 명령어', '0개', '']
             ],
             deltas: [
                 ['~', 'PC: 0x00 → 0x01'],
@@ -106,22 +106,22 @@
             callout: {
                 kind: 'warn',
                 title: '주의',
-                body: 'PC 가 1 씩 늘어나는 것은 명령어 하나가 주소 한 칸을 쓰는 단순 모델이라서입니다. '
+                body: 'PC가 1씩 늘어나는 것은 명령어 하나가 주소 한 칸을 쓰는 단순 모델이라서입니다. '
                     + '실제로는 방금 읽은 명령어의 길이만큼 늘어납니다.'
             },
             value: 0
         },
         {
             key: 'decode', name: '해독', kind: '원리', goal: 2,
-            title: 'CU 가 명령어를 가릅니다',
-            body: '제어 장치가 IR 의 값에서 연산 코드 <code>LOAD</code> 와 피연산자 주소 <code>0x05</code> 를 '
+            title: 'CU가 명령어를 가릅니다',
+            body: '제어 장치가 IR의 값에서 연산 코드 <code>LOAD</code>와 피연산자 주소 <code>0x05</code>를 '
                 + '가릅니다. 무엇을 할지가 여기서 정해집니다.',
             at: 'decode', edge: 0, cell: 0,
             regs: { PC: '0x01', MAR: '0x00', MDR: 'LOAD', IR: 'LOAD', ACC: '—' },
             hud: [
                 ['지금 단계', '해독', 'good'],
                 ['IR', 'LOAD', 'good'],
-                ['끝낸 명령어', '0 개', '']
+                ['끝낸 명령어', '0개', '']
             ],
             deltas: [
                 ['+', '연산 코드와 피연산자 주소를 나눴습니다']
@@ -130,15 +130,15 @@
         },
         {
             key: 'execute', name: '실행', kind: '원리', goal: 3,
-            title: '피연산자를 읽어 ACC 에 넣습니다',
-            body: '피연산자 주소 <code>0x05</code> 를 MAR 에 싣고, 그 칸의 값 <code>10</code> 을 MDR 로 받아 '
-                + 'ACC 에 넣습니다. 명령어 하나가 끝났습니다.',
+            title: '피연산자를 읽어 ACC에 넣습니다',
+            body: '피연산자 주소 <code>0x05</code>를 MAR에 싣고, 그 칸의 값 <code>10</code>을 MDR로 받아 '
+                + 'ACC에 넣습니다. 명령어 하나가 끝났습니다.',
             at: 'exec', edge: 1, cell: 4, dir: 'in', reg: 2, carry: '10',
             regs: { PC: '0x01', MAR: '0x05', MDR: '10', IR: 'LOAD', ACC: '10' },
             hud: [
                 ['지금 단계', '실행', 'good'],
                 ['IR', 'LOAD', ''],
-                ['끝낸 명령어', '1 개', 'good']
+                ['끝낸 명령어', '1개', 'good']
             ],
             deltas: [
                 ['~', 'MAR: 0x00 → 0x05'],
@@ -149,14 +149,14 @@
         {
             key: 'again', name: '반복', kind: '원리', goal: 3,
             title: '다음 명령어로 돌아갑니다',
-            body: 'PC 가 가리키는 <code>0x01</code> 의 <code>ADD [0x06]</code> 도 같은 세 단계를 거치고, '
-                + 'ACC 는 <code>30</code> 이 됩니다. 사이클은 <code>HALT</code> 를 만날 때까지 돕니다.',
+            body: 'PC가 가리키는 <code>0x01</code>의 <code>ADD [0x06]</code>도 같은 세 단계를 거치고, '
+                + 'ACC는 <code>30</code>이 됩니다. 사이클은 <code>HALT</code>를 만날 때까지 돕니다.',
             at: 'fetch', edge: 2, cell: 5, dir: 'in', reg: 2, carry: '20',
             regs: { PC: '0x02', MAR: '0x06', MDR: '20', IR: 'ADD', ACC: '30' },
             hud: [
                 ['지금 단계', '인출로 되돌아감', 'good'],
                 ['IR', 'ADD', 'good'],
-                ['끝낸 명령어', '2 개', 'good']
+                ['끝낸 명령어', '2개', 'good']
             ],
             deltas: [
                 ['~', 'ACC: 10 → 30'],
@@ -167,14 +167,14 @@
         {
             key: 'interrupt', name: '인터럽트', kind: '정리', goal: 3,
             title: '한 바퀴가 끝나면 확인합니다',
-            body: '실행이 끝난 뒤 인터럽트 요청이 있으면 지금 상태를 저장하고 ISR 로 넘어갑니다. '
+            body: '실행이 끝난 뒤 인터럽트 요청이 있으면 지금 상태를 저장하고 ISR로 넘어갑니다. '
                 + '명령어와 명령어 사이에서 확인하기 때문에, 저장되는 상태는 늘 깔끔합니다.',
             at: 'exec', edge: null, cell: -1, isr: true,
             regs: { PC: '0x02', MAR: '0x06', MDR: '20', IR: 'ADD', ACC: '30' },
             hud: [
                 ['지금 단계', '사이클 사이', 'warn'],
                 ['IR', 'ADD', ''],
-                ['끝낸 명령어', '2 개', '']
+                ['끝낸 명령어', '2개', '']
             ],
             callout: {
                 kind: 'insight',
@@ -186,7 +186,7 @@
     ];
 
     /**
-     * 레지스터 칸 i 의 왼쪽 x. 다섯 칸을 가운데에 맞춰 늘어놓는다.
+     * 레지스터 칸 i의 왼쪽 x. 다섯 칸을 가운데에 맞춰 늘어놓는다.
      *
      * @param i 레지스터 칸 번호
      * @returns 왼쪽 x
@@ -197,7 +197,7 @@
 
     /**
      * 메모리 칸 하나의 높이. 글자 크기를 따라간다. 폰에서는 글자에 최소 크기가 걸려
-     * k.u 보다 커지므로, 글자 폭(textW)으로 잰다.
+     * k.u보다 커지므로, 글자 폭(textW)으로 잰다.
      *
      * @param k 그리기 도구 묶음(kit)
      * @returns 높이
@@ -217,7 +217,7 @@
     }
 
     /**
-     * 메모리 칸 i 의 위쪽 y.
+     * 메모리 칸 i의 위쪽 y.
      *
      * @param k 그리기 도구 묶음(kit)
      * @param i 메모리 칸 번호
@@ -233,7 +233,7 @@
      * @param k 그리기 도구 묶음(kit)
      * @param regIdx 레지스터 칸 번호
      * @param cellIdx 메모리 칸 번호
-     * @param dir out 이면 레지스터에서 메모리로, in 이면 반대로 간다
+     * @param dir out이면 레지스터에서 메모리로, in이면 반대로 간다
      * @returns 꺾이는 점 목록 [[x, y], …]
      */
     function railPath(k, regIdx, cellIdx, dir) {
@@ -310,7 +310,7 @@
 
         /**
          * 인출 · 해독 · 실행 삼각형과 레지스터, 메모리 칸을 그린다.
-         * 명령어 하나가 현재 단계에서 부품 사이를 오가고, 인터럽트 단계는 ISR 로 빠지는 길을 보인다.
+         * 명령어 하나가 현재 단계에서 부품 사이를 오가고, 인터럽트 단계는 ISR로 빠지는 길을 보인다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계
@@ -435,7 +435,7 @@
                     tone: 'warn', w: 2.4, op: op * 0.9, dash: '8 5', arrow: 'end', head: 9
                 });
                 k.text(svg, {
-                    x: 136, y: 118, text: 'ISR 로', size: 9.5, bold: true, tone: 'warn', op: op
+                    x: 136, y: 118, text: 'ISR로', size: 9.5, bold: true, tone: 'warn', op: op
                 });
                 k.mark(k.circle(svg, {
                     cx: 70, cy: 132, r: 5, tone: 'warn', w: 1.6, op: op

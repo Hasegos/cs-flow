@@ -128,7 +128,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 인출 → 해독 → 실행이 끝없이 반복된다는 것<br>② PC · MAR · MDR · IR 이 인출에서 하는 일<br>③ CU 가 명령어를 가르는 해독 단계<br>④ 실행이 끝난 뒤 다음 사이클로 넘어가는 지점<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 LOAD [0x05]와 ADD [0x06]을 예로 인출, 해독, 실행이 끝없이 반복되는 것을 따라갑니다. PC, MAR, MDR, IR이 인출에서 하는 일, CU가 명령어를 가르는 해독, ACC가 10에서 30이 되는 실행을 확인합니다.</span>
                         </div>
                     </div>
 
@@ -240,6 +240,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/arch/1-10/instruction-cycle-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

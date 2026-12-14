@@ -1,0 +1,54 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 페이지 테이블과 TLB를 거친 주소 변환</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.HashMap;
+<span class="kw">import</span> java.util.Map;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="fn">PageTable</span> {
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> PAGE_SIZE = 0x1000;
+    <span class="kw">static</span> Map&lt;Integer, Integer&gt; pageTable = <span class="kw">new</span> HashMap&lt;&gt;(Map.<span class="fn">of</span>(<span class="num">1</span>, <span class="num">5</span>, <span class="num">2</span>, <span class="num">8</span>));
+    <span class="kw">static</span> Map&lt;Integer, Integer&gt; tlb = <span class="kw">new</span> HashMap&lt;&gt;(Map.<span class="fn">of</span>(<span class="num">1</span>, <span class="num">5</span>));
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">translate</span>(<span class="kw">int</span> virtual) {
+        <span class="kw">int</span> vpn = virtual / PAGE_SIZE;
+        <span class="kw">int</span> offset = virtual % PAGE_SIZE;
+        String how;
+        Integer pfn = tlb.<span class="fn">get</span>(vpn);
+        <span class="kw">if</span> (pfn != <span class="kw">null</span>) {
+            how = <span class="st">"TLB 히트"</span>;
+        } <span class="kw">else</span> <span class="kw">if</span> ((pfn = pageTable.<span class="fn">get</span>(vpn)) != <span class="kw">null</span>) {
+            tlb.<span class="fn">put</span>(vpn, pfn);
+            how = <span class="st">"TLB 미스, 페이지 테이블에서 찾아 TLB에 채움"</span>;
+        } <span class="kw">else</span> {
+            System.out.<span class="fn">printf</span>(<span class="st">"0x%04x: VPN %d, 매핑 없음 -&gt; 페이지 폴트%n"</span>, virtual, vpn);
+            <span class="kw">return</span>;
+        }
+        System.out.<span class="fn">printf</span>(<span class="st">"0x%04x: VPN %d -&gt; PFN %d, 물리 0x%04x (%s)%n"</span>,
+                virtual, vpn, pfn, pfn * PAGE_SIZE + offset, how);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (<span class="kw">int</span> address : <span class="kw">new</span> <span class="kw">int</span>[] {0x1000, 0x2000, 0x2000, 0x1234, 0x3000}) {
+            <span class="fn">translate</span>(address);
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>0x1000: VPN 1 -&gt; PFN 5, 물리 0x5000 (TLB 히트)
+0x2000: VPN 2 -&gt; PFN 8, 물리 0x8000 (TLB 미스, 페이지 테이블에서 찾아 TLB에 채움)
+0x2000: VPN 2 -&gt; PFN 8, 물리 0x8000 (TLB 히트)
+0x1234: VPN 1 -&gt; PFN 5, 물리 0x5234 (TLB 히트)
+0x3000: VPN 3, 매핑 없음 -&gt; 페이지 폴트</pre>
+            </div>
+            <p class="code-desc">
+                페이지 크기 0x1000에서 가상 주소를 페이지 번호(VPN)와 오프셋으로 나눕니다. TLB에 VPN 1이 있으면 바로 PFN 5를 얻어 <code>0x1000</code>이 <code>0x5000</code>이 됩니다. <code>0x2000</code>은 TLB에 없어서 페이지 테이블에서 VPN 2 → PFN 8을 찾아 TLB에 채우고, 같은 주소를 다시 요청하면 히트입니다. 오프셋은 그대로라서 <code>0x1234</code>는 <code>0x5234</code>가 됩니다. <code>0x3000</code>은 매핑이 없어 페이지 폴트입니다. 폴트 뒤의 디스크 읽기는 구현하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

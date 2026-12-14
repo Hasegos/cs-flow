@@ -1,7 +1,7 @@
 /**
  * CPU 구성 요소 — 2.5D 시각화
  *
- * 레지스터 다섯 칸과 ALU · CU 를 등각 블록으로 깔고, 명령어 하나가 부품 사이를 옮겨 다닌다.
+ * 레지스터 다섯 칸과 ALU · CU를 등각 블록으로 깔고, 명령어 하나가 부품 사이를 옮겨 다닌다.
  */
 (function () {
     'use strict';
@@ -70,16 +70,16 @@
 
     var GOALS = [
         'ALU · CU · 레지스터가 각각 맡은 일',
-        'PC · MAR · MDR · IR 이 명령어를 옮기는 순서',
-        'CU 가 제어 신호로 다른 부품을 움직이는 방식',
-        'ALU 와 ACC 가 연산 결과를 주고받는 방식'
+        'PC · MAR · MDR · IR이 명령어를 옮기는 순서',
+        'CU가 제어 신호로 다른 부품을 움직이는 방식',
+        'ALU와 ACC가 연산 결과를 주고받는 방식'
     ];
 
     var STEPS = [
         {
             key: 'parts', name: '구성', kind: '원리', goal: 0,
-            title: 'CPU 는 세 부분으로 나뉩니다',
-            body: 'ALU 는 계산하고, CU 는 명령어를 해석해 제어 신호를 보내고, 레지스터는 값을 붙잡아 둡니다. '
+            title: 'CPU는 세 부분으로 나뉩니다',
+            body: 'ALU는 계산하고, CU는 명령어를 해석해 제어 신호를 보내고, 레지스터는 값을 붙잡아 둡니다. '
                 + '셋이 함께 있어야 명령어 하나가 처리됩니다.',
             regs: { PC: '0x04', IR: '—', MAR: '—', MDR: '—', ACC: '5' },
             hud: [
@@ -90,14 +90,14 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: 'ALU 가 곧 CPU 는 아닙니다. 무엇을 계산할지 정하는 것은 CU 입니다.'
+                body: 'ALU가 곧 CPU는 아닙니다. 무엇을 계산할지 정하는 것은 CU입니다.'
             },
             value: 5
         },
         {
             key: 'pc', name: 'PC', kind: '원리', goal: 1,
-            title: 'PC 가 다음 주소를 내놓습니다',
-            body: 'PC 는 다음에 실행할 명령어의 주소 <code>0x04</code> 를 담고 있습니다. 이 값이 MAR 로 넘어갑니다.',
+            title: 'PC가 다음 주소를 내놓습니다',
+            body: 'PC는 다음에 실행할 명령어의 주소 <code>0x04</code>를 담고 있습니다. 이 값이 MAR로 넘어갑니다.',
             hot: ['PC', 'MAR'], flow: ['PC', 'MAR'], chip: '0x04',
             regs: { PC: '0x04', IR: '—', MAR: '0x04', MDR: '—', ACC: '5' },
             hud: [
@@ -112,8 +112,8 @@
         },
         {
             key: 'mar', name: 'MAR', kind: '원리', goal: 1,
-            title: 'MAR 이 주소를 메모리에 건넵니다',
-            body: 'MAR 은 메모리에 접근할 주소를 담는 칸입니다. 주소 버스로 이어져 있어, 여기에 값이 놓이면 '
+            title: 'MAR이 주소를 메모리에 건넵니다',
+            body: 'MAR은 메모리에 접근할 주소를 담는 칸입니다. 주소 버스로 이어져 있어, 여기에 값이 놓이면 '
                 + '메모리가 그 칸을 고릅니다.',
             hot: ['MAR', 'MEM'], flow: ['MAR', 'MEM'], chip: '0x04',
             regs: { PC: '0x04', IR: '—', MAR: '0x04', MDR: '—', ACC: '5' },
@@ -124,14 +124,14 @@
                 ['ACC', '5', '']
             ],
             deltas: [
-                ['+', '메모리가 0x04 칸을 고릅니다']
+                ['+', '메모리가 0x04칸을 고릅니다']
             ],
             value: 5
         },
         {
             key: 'mdr', name: 'MDR', kind: '원리', goal: 1,
-            title: '읽어 온 값은 MDR 에 담깁니다',
-            body: '메모리 <code>0x04</code> 칸의 <code>ADD 0x10</code> 이 데이터 버스를 타고 MDR 에 들어옵니다. '
+            title: '읽어 온 값은 MDR에 담깁니다',
+            body: '메모리 <code>0x04</code> 칸의 <code>ADD 0x10</code>이 데이터 버스를 타고 MDR에 들어옵니다. '
                 + '메모리와 주고받는 값은 모두 이 칸을 거칩니다.',
             hot: ['MEM', 'MDR'], flow: ['MEM', 'MDR'], chip: 'ADD 0x10',
             regs: { PC: '0x04', IR: '—', MAR: '0x04', MDR: 'ADD 0x10', ACC: '5' },
@@ -148,9 +148,9 @@
         },
         {
             key: 'ir', name: 'IR', kind: '원리', goal: 2,
-            title: 'IR 에 담고 CU 가 해석합니다',
-            body: '명령어는 IR 로 옮겨 가고, CU 가 연산 코드 <code>ADD</code> 와 피연산자 주소 <code>0x10</code> 을 '
-                + '가릅니다. PC 는 이미 다음 주소를 가리킵니다.',
+            title: 'IR에 담고 CU가 해석합니다',
+            body: '명령어는 IR로 옮겨 가고, CU가 연산 코드 <code>ADD</code>와 피연산자 주소 <code>0x10</code>을 '
+                + '가릅니다. PC는 이미 다음 주소를 가리킵니다.',
             hot: ['MDR', 'IR', 'CU'], flow: ['MDR', 'IR'], chip: 'ADD 0x10',
             regs: { PC: '0x05', IR: 'ADD 0x10', MAR: '0x04', MDR: 'ADD 0x10', ACC: '5' },
             mem: '0x04 : ADD 0x10',
@@ -167,9 +167,9 @@
         },
         {
             key: 'operand', name: '피연산자', kind: '원리', goal: 2,
-            title: 'CU 가 피연산자 주소를 보냅니다',
-            body: 'CU 가 제어 신호로 MAR 에 <code>0x10</code> 을 싣고, 메모리는 그 칸의 값 <code>3</code> 을 '
-                + 'MDR 로 돌려줍니다. CU 는 계산하지 않고 다른 부품을 움직이기만 합니다.',
+            title: 'CU가 피연산자 주소를 보냅니다',
+            body: 'CU가 제어 신호로 MAR에 <code>0x10</code>을 싣고, 메모리는 그 칸의 값 <code>3</code>을 '
+                + 'MDR로 돌려줍니다. CU는 계산하지 않고 다른 부품을 움직이기만 합니다.',
             hot: ['CU', 'MAR', 'MEM', 'MDR'], flow: ['CU', 'MAR'], chip: '0x10',
             regs: { PC: '0x05', IR: 'ADD 0x10', MAR: '0x10', MDR: '3', ACC: '5' },
             mem: '0x10 : 3',
@@ -186,9 +186,9 @@
         },
         {
             key: 'alu', name: 'ALU', kind: '정리', goal: 3,
-            title: 'ALU 가 더하고 ACC 에 담습니다',
-            body: 'ALU 가 ACC 의 <code>5</code> 와 MDR 의 <code>3</code> 을 더해 <code>8</code> 을 만들고, '
-                + '결과는 ACC 에 들어갑니다. 결과의 성질(0 인가, 음수인가)은 상태 레지스터의 플래그에 따로 적힙니다.',
+            title: 'ALU가 더하고 ACC에 담습니다',
+            body: 'ALU가 ACC의 <code>5</code>와 MDR의 <code>3</code>을 더해 <code>8</code>을 만들고, '
+                + '결과는 ACC에 들어갑니다. 결과의 성질(0 인가, 음수인가)은 상태 레지스터의 플래그에 따로 적힙니다.',
             hot: ['MDR', 'ALU', 'ACC'], flow: ['ALU', 'ACC'], chip: '8',
             regs: { PC: '0x05', IR: 'ADD 0x10', MAR: '0x10', MDR: '3', ACC: '8' },
             mem: '0x10 : 3',

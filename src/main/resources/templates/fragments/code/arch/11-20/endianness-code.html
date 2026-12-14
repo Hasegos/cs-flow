@@ -1,0 +1,48 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 같은 값을 빅 엔디언과 리틀 엔디언으로 놓기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.nio.ByteBuffer;
+<span class="kw">import</span> java.nio.ByteOrder;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="fn">Endianness</span> {
+    <span class="kw">static</span> byte[] <span class="fn">encode</span>(<span class="kw">int</span> value, ByteOrder order) {
+        <span class="kw">return</span> ByteBuffer.<span class="fn">allocate</span>(<span class="num">4</span>).<span class="fn">order</span>(order).<span class="fn">putInt</span>(value).<span class="fn">array</span>();
+    }
+
+    <span class="kw">static</span> String <span class="fn">hex</span>(byte[] bytes) {
+        StringBuilder sb = <span class="kw">new</span> <span class="fn">StringBuilder</span>();
+        <span class="kw">for</span> (byte b : bytes) sb.<span class="fn">append</span>(String.<span class="fn">format</span>(<span class="st">"%02x "</span>, b));
+        <span class="kw">return</span> sb.<span class="fn">toString</span>().<span class="fn">trim</span>();
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> value = 0x12345678;
+        ByteOrder[] orders = {ByteOrder.BIG_ENDIAN, ByteOrder.LITTLE_ENDIAN};
+        <span class="kw">for</span> (ByteOrder order : orders) {
+            System.out.<span class="fn">println</span>(order + <span class="st">": 낮은 주소부터 "</span> + <span class="fn">hex</span>(<span class="fn">encode</span>(value, order)));
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"이 PC의 바이트 순서: "</span> + ByteOrder.<span class="fn">nativeOrder</span>());
+
+        byte[] little = <span class="fn">encode</span>(value, ByteOrder.LITTLE_ENDIAN);
+        <span class="kw">int</span> wrong = ByteBuffer.<span class="fn">wrap</span>(little).<span class="fn">order</span>(ByteOrder.BIG_ENDIAN).<span class="fn">getInt</span>();
+        System.out.<span class="fn">printf</span>(<span class="st">"리틀 엔디언 바이트를 빅 엔디언으로 읽으면 0x%08x%n"</span>, wrong);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>BIG_ENDIAN: 낮은 주소부터 12 34 56 78
+LITTLE_ENDIAN: 낮은 주소부터 78 56 34 12
+이 PC의 바이트 순서: LITTLE_ENDIAN
+리틀 엔디언 바이트를 빅 엔디언으로 읽으면 0x78563412</pre>
+            </div>
+            <p class="code-desc">
+                <code>0x12345678</code>을 <code>ByteBuffer</code>에 빅 엔디언과 리틀 엔디언으로 넣고 낮은 주소부터 바이트를 읽으면 각각 <code>12 34 56 78</code>과 <code>78 56 34 12</code>입니다. 값은 같고 놓는 순서만 다릅니다. 이 PC는 리틀 엔디언이라고 나옵니다. 리틀 엔디언으로 놓인 바이트를 빅 엔디언으로 읽으면 <code>0x78563412</code>가 되어 값이 달라지므로, 파일이나 네트워크로 여러 바이트 값을 주고받을 때는 순서를 맞춰야 합니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

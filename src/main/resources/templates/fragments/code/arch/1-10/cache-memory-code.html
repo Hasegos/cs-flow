@@ -1,0 +1,57 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 슬롯 4개 LRU 캐시의 히트와 미스</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.ArrayList;
+<span class="kw">import</span> java.util.List;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="fn">CacheLru</span> {
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> SLOTS = <span class="num">4</span>;
+    <span class="kw">static</span> List&lt;String&gt; cache = <span class="kw">new</span> ArrayList&lt;&gt;();
+    <span class="kw">static</span> <span class="kw">int</span> hits, misses;
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">access</span>(String block) {
+        String result;
+        <span class="kw">if</span> (cache.<span class="fn">remove</span>(block)) {
+            hits++;
+            result = <span class="st">"히트"</span>;
+        } <span class="kw">else</span> {
+            misses++;
+            result = <span class="st">"미스"</span>;
+            <span class="kw">if</span> (cache.<span class="fn">size</span>() == SLOTS) {
+                result += <span class="st">", "</span> + cache.<span class="fn">remove</span>(<span class="num">0</span>) + <span class="st">" 내보냄"</span>;
+            }
+        }
+        cache.<span class="fn">add</span>(block);
+        System.out.<span class="fn">println</span>(block + <span class="st">" "</span> + result + <span class="st">" | 오래된 순 "</span> + cache);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (String block : <span class="kw">new</span> String[] {<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>, <span class="st">"B"</span>, <span class="st">"E"</span>, <span class="st">"A"</span>}) {
+            <span class="fn">access</span>(block);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"히트 "</span> + hits + <span class="st">", 미스 "</span> + misses);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>A 미스 | 오래된 순 [A]
+B 미스 | 오래된 순 [A, B]
+A 히트 | 오래된 순 [B, A]
+C 미스 | 오래된 순 [B, A, C]
+D 미스 | 오래된 순 [B, A, C, D]
+B 히트 | 오래된 순 [A, C, D, B]
+E 미스, A 내보냄 | 오래된 순 [C, D, B, E]
+A 미스, C 내보냄 | 오래된 순 [D, B, E, A]
+히트 2, 미스 6</pre>
+            </div>
+            <p class="code-desc">
+                슬롯 4개인 캐시에 블록 A, B, A, C, D, B, E를 차례로 요청한 시각화에 마지막 A를 한 번 더 요청했습니다. 처음 A, B는 미스이고 다시 찾은 A는 히트입니다. C, D까지 올라가면 네 칸이 다 차고, B를 다시 찾으면 히트이면서 B가 가장 최근 블록이 되어 A가 가장 오래된 블록이 됩니다. E는 빈 슬롯이 없어 LRU인 A를 내보내고 들어옵니다. 쫓겨난 A를 다시 찾으면 미스(용량 미스)입니다. 직접 사상이나 연관도는 다루지 않고 LRU 교체만 구현했습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
