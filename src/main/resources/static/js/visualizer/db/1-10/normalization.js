@@ -1,7 +1,7 @@
 /**
  * 정규화 — 2.5D 시각화
  *
- * 주문 표 하나를 열 머리 칸과 값 줄로 놓고, 1NF → 2NF → 3NF 로 쪼개 가며 위반한 열이 어디인지,
+ * 주문 표 하나를 열 머리 칸과 값 줄로 놓고, 1NF → 2NF → 3NF로 쪼개 가며 위반한 열이 어디인지,
  * 어떻게 갈라지는지를 따라간다. 마지막에는 갈라진 표를 잇는 JOIN 선이 보인다.
  */
 (function () {
@@ -61,7 +61,7 @@
         '한 칸에는 값이 하나만 들어야 한다는 것(1NF)',
         '기본키 일부에만 종속되는 열을 떼어 내는 이유(2NF)',
         '이행 종속을 끊어 같은 사실을 한 곳에만 두는 것(3NF)',
-        '정규화의 대가로 조회할 때 JOIN 이 늘어난다는 것'
+        '정규화의 대가로 조회할 때 JOIN이 늘어난다는 것'
     ];
 
     var STEPS = [
@@ -73,7 +73,7 @@
             now: ['raw'], at: ['raw'], bad: [], tags: {},
             hud: [
                 ['정규형', '비정규', 'bad'],
-                ['테이블', '1 개', ''],
+                ['테이블', '1개', ''],
                 ['행', '2', '']
             ],
             callout: {
@@ -85,8 +85,8 @@
         {
             key: 'violate1', name: '1NF 위반', kind: '함정', goal: 0,
             title: 'products 한 칸에 값이 둘',
-            body: '<code>노트북, 마우스</code> 처럼 한 칸에 여러 값이 들어 있습니다. '
-                + '한 칸에는 값 하나만 있어야 한다는 원자성 규칙(1NF) 을 어겼습니다.',
+            body: '<code>노트북, 마우스</code>처럼 한 칸에 여러 값이 들어 있습니다. '
+                + '한 칸에는 값 하나만 있어야 한다는 원자성 규칙(1NF)을 어겼습니다.',
             now: ['raw.products'], at: ['raw'], bad: ['raw.products'],
             tags: { raw: ['✕ 한 칸에 값이 여러 개', 'bad'] },
             hud: [
@@ -95,18 +95,18 @@
                 ['행', '2', '']
             ],
             deltas: [
-                ['-', 'products 에 값이 둘인 행이 있음']
+                ['-', 'products에 값이 둘인 행이 있음']
             ]
         },
         {
             key: 'nf1', name: '1NF', kind: '원리', goal: 0,
             title: '상품 하나에 한 행',
-            body: 'products 를 쪼개 상품 하나당 한 행으로 나눴습니다(2행 → 3행). 모든 칸에 값이 하나뿐이라 '
-                + '<code>1NF</code> 를 만족합니다. 기본키는 <code>(order_id, product)</code> 복합키입니다.',
+            body: 'products를 쪼개 상품 하나당 한 행으로 나눴습니다(2행 → 3행). 모든 칸에 값이 하나뿐이라 '
+                + '<code>1NF</code>를 만족합니다. 기본키는 <code>(order_id, product)</code> 복합키입니다.',
             now: ['nf1'], at: ['nf1'], bad: [], tags: { nf1: ['✓ 1NF', 'ok'] },
             hud: [
                 ['정규형', '1NF', 'good'],
-                ['테이블', '1 개', ''],
+                ['테이블', '1개', ''],
                 ['행', '3', 'warn']
             ],
             deltas: [
@@ -117,8 +117,8 @@
         {
             key: 'violate2', name: '2NF 위반', kind: '함정', goal: 1,
             title: '키의 일부에만 매달린 열',
-            body: '<code>user_name</code> 과 <code>user_grade</code> 는 product 와 상관없이 order_id 만으로 '
-                + '정해집니다. 복합키의 일부에만 종속되는 <code>부분 함수 종속</code> 입니다. 그래서 김민준 · VIP 가 두 번 반복됩니다.',
+            body: '<code>user_name</code>과 <code>user_grade</code>는 product와 상관없이 order_id 만으로 '
+                + '정해집니다. 복합키의 일부에만 종속되는 <code>부분 함수 종속</code>입니다. 그래서 김민준 · VIP가 두 번 반복됩니다.',
             now: ['nf1.user_name', 'nf1.user_grade'], at: ['nf1'],
             bad: ['nf1.user_name', 'nf1.user_grade'], tags: { nf1: ['✕ 부분 함수 종속', 'bad'] },
             hud: [
@@ -127,7 +127,7 @@
                 ['반복', '김민준 · VIP ×2', 'warn']
             ],
             deltas: [
-                ['-', '김민준 · VIP 가 행마다 반복']
+                ['-', '김민준 · VIP가 행마다 반복']
             ],
             callout: {
                 kind: 'warn',
@@ -137,26 +137,26 @@
         },
         {
             key: 'nf2', name: '2NF', kind: '원리', goal: 1,
-            title: 'order_id 에만 의존하는 열을 분리',
-            body: 'order_id 에만 의존하는 열을 <code>ORDERS</code> 로 떼어 냈습니다. <code>ORDER_ITEMS</code> 는 '
-                + '주문과 상품의 관계만 담습니다. 이제 모든 일반 열이 각 표의 기본키 전체에 의존해 <code>2NF</code> 입니다.',
+            title: 'order_id에만 의존하는 열을 분리',
+            body: 'order_id에만 의존하는 열을 <code>ORDERS</code>로 떼어 냈습니다. <code>ORDER_ITEMS</code>는 '
+                + '주문과 상품의 관계만 담습니다. 이제 모든 일반 열이 각 표의 기본키 전체에 의존해 <code>2NF</code>입니다.',
             now: ['ord2', 'items'], at: ['ord2', 'items'], bad: [],
             tags: { ord2: ['✓ 2NF', 'ok'], items: ['✓ 2NF', 'ok'] },
             hud: [
                 ['정규형', '2NF', 'good'],
-                ['테이블', '2 개', 'good'],
+                ['테이블', '2개', 'good'],
                 ['반복', '해소', 'good']
             ],
             deltas: [
-                ['+', 'ORDERS · ORDER_ITEMS 로 분리'],
+                ['+', 'ORDERS · ORDER_ITEMS로 분리'],
                 ['-', '김민준 · VIP 반복이 사라짐']
             ]
         },
         {
             key: 'violate3', name: '3NF 위반', kind: '함정', goal: 2,
-            title: 'user_grade 는 사실 user_name 에 의존',
-            body: '<code>user_grade</code> 는 주문이 아니라 사용자에 달린 값입니다. <code>order_id → user_name → '
-                + 'user_grade</code> 로 돌아서 이어지는 <code>이행 종속</code> 입니다.',
+            title: 'user_grade는 사실 user_name에 의존',
+            body: '<code>user_grade</code>는 주문이 아니라 사용자에 달린 값입니다. <code>order_id → user_name → '
+                + 'user_grade</code>로 돌아서 이어지는 <code>이행 종속</code>입니다.',
             now: ['ord2.user_grade'], at: ['ord2', 'items'], bad: ['ord2.user_grade'],
             tags: { ord2: ['✕ 이행 종속', 'bad'] },
             hud: [
@@ -170,35 +170,35 @@
         },
         {
             key: 'nf3', name: '3NF', kind: '원리', goal: 2,
-            title: '사용자 정보를 USERS 로 분리',
-            body: '<code>ORDERS</code> 는 누가 주문했는지만, <code>USERS</code> 는 등급 정보를 담습니다. '
-                + '모든 일반 열이 기본키에 직접 의존하니 <code>3NF</code> 입니다. 등급을 바꿀 때 한 곳만 고치면 됩니다.',
+            title: '사용자 정보를 USERS로 분리',
+            body: '<code>ORDERS</code>는 누가 주문했는지만, <code>USERS</code>는 등급 정보를 담습니다. '
+                + '모든 일반 열이 기본키에 직접 의존하니 <code>3NF</code>입니다. 등급을 바꿀 때 한 곳만 고치면 됩니다.',
             now: ['users', 'ord3'], at: ['ord3', 'users', 'items'], bad: [],
             tags: { ord3: ['✓ 3NF', 'ok'], users: ['✓ 3NF', 'ok'] },
             hud: [
                 ['정규형', '3NF', 'good'],
-                ['테이블', '3 개', 'good'],
+                ['테이블', '3개', 'good'],
                 ['등급 저장', '한 곳', 'good']
             ],
             deltas: [
                 ['+', 'USERS 분리'],
-                ['~', 'ORDERS 는 user_name 으로 참조']
+                ['~', 'ORDERS는 user_name으로 참조']
             ]
         },
         {
             key: 'summary', name: '정리', kind: '트레이드오프', goal: 3,
             title: '대가는 JOIN',
             body: '표가 잘게 나뉠수록 같은 사실이 한 곳에만 남아 고치기 쉬워집니다. 대신 주문 한 건을 보려면 '
-                + '<code>JOIN</code> 으로 표를 다시 이어야 합니다. 정규화와 조회 성능 사이의 트레이드오프입니다.',
+                + '<code>JOIN</code>으로 표를 다시 이어야 합니다. 정규화와 조회 성능 사이의 트레이드오프입니다.',
             now: [], at: ['ord3', 'users', 'items'], bad: [], tags: {}, join: true,
             hud: [
                 ['정규형', '3NF', 'good'],
-                ['테이블', '3 개', ''],
-                ['조회 시 JOIN', '2 번', 'warn']
+                ['테이블', '3개', ''],
+                ['조회 시 JOIN', '2번', 'warn']
             ],
             deltas: [
                 ['+', '갱신 이상이 사라짐'],
-                ['-', '조회할 때 JOIN 이 늘어남']
+                ['-', '조회할 때 JOIN이 늘어남']
             ],
             callout: {
                 kind: 'tip',

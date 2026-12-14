@@ -116,7 +116,7 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>락 대기는 정상, 데드락은 비정상</strong>: "S 와 X 충돌" 단계처럼 한쪽이 끝날 때까지 기다리는 건 정상적인 동시성 제어입니다. 문제는 서로가 서로를 기다려 아무도 끝날 수 없을 때입니다.</span>
+                            <span><strong>락 대기는 정상, 데드락은 비정상</strong>: "S와 X 충돌" 단계처럼 한쪽이 끝날 때까지 기다리는 건 정상적인 동시성 제어입니다. 문제는 서로가 서로를 기다려 아무도 끝날 수 없을 때입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -128,7 +128,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 공유락과 배타락이 각각 무엇을 위한 락인지<br>② 어떤 락끼리 함께 쓸 수 있고 어떤 락끼리 충돌하는지<br>③ 충돌하면 한쪽이 대기했다가 순서대로 진행한다는 것<br>④ 서로 기다리는 데드락이 생기는 이유와 DB 가 푸는 방법<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 공유락(S)과 배타락(X)이 어떤 짝끼리 충돌하는지 보고, 충돌하면 한쪽이 기다렸다가 이어받는 순서를 따라갑니다. 서로의 행을 기다리는 데드락이 생기면 DB가 한쪽을 롤백해 푸는 것도 확인합니다.</span>
                         </div>
                     </div>
 
@@ -236,6 +236,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/1-10/lock-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

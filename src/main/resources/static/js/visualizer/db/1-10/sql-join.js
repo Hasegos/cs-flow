@@ -1,8 +1,8 @@
 /**
  * SQL JOIN — 2.5D 시각화
  *
- * USERS 와 ORDERS 두 표의 행을 user_id 로 잇고, 아래 결과 표에 INNER · LEFT · CROSS 결과가
- * 어떻게 쌓이는지 본다. 마지막에 세 JOIN 의 결과 행 수를 막대로 비교한다.
+ * USERS와 ORDERS 두 표의 행을 user_id로 잇고, 아래 결과 표에 INNER · LEFT · CROSS 결과가
+ * 어떻게 쌓이는지 본다. 마지막에 세 JOIN의 결과 행 수를 막대로 비교한다.
  */
 (function () {
     'use strict';
@@ -157,8 +157,8 @@
         ],
 
         /**
-         * 위쪽에 USERS · ORDERS 표를 놓고 user_id 가 같은 행끼리 선으로 잇는다. 아래 결과 표는
-         * 단계마다 INNER · LEFT 의 행, CROSS 의 9칸 격자, JOIN 별 행 수 막대 중 하나를 보인다.
+         * 위쪽에 USERS · ORDERS 표를 놓고 user_id가 같은 행끼리 선으로 잇는다. 아래 결과 표는
+         * 단계마다 INNER · LEFT의 행, CROSS의 9칸 격자, JOIN 별 행 수 막대 중 하나를 보인다.
          *
          * @param svg 그릴 SVG 루트
          * @param s 지금 단계
