@@ -1,0 +1,70 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 코어 두 개의 MESI 상태 변화</p>
+            <div class="code-block">
+<pre><span class="kw">public</span> <span class="kw">class</span> <span class="fn">Mesi</span> {
+    <span class="kw">static</span> String[] state = {<span class="st">"I"</span>, <span class="st">"I"</span>};
+    <span class="kw">static</span> <span class="kw">int</span>[] value = {<span class="num">0</span>, <span class="num">0</span>};
+    <span class="kw">static</span> <span class="kw">int</span> memory = <span class="num">10</span>;
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">show</span>(String what) {
+        System.out.<span class="fn">printf</span>(<span class="st">"%s | 코어0 %s(%s) 코어1 %s(%s) 메모리 %d%n"</span>, what,
+                state[<span class="num">0</span>], state[<span class="num">0</span>].<span class="fn">equals</span>(<span class="st">"I"</span>) ? <span class="st">"-"</span> : String.<span class="fn">valueOf</span>(value[<span class="num">0</span>]),
+                state[<span class="num">1</span>], state[<span class="num">1</span>].<span class="fn">equals</span>(<span class="st">"I"</span>) ? <span class="st">"-"</span> : String.<span class="fn">valueOf</span>(value[<span class="num">1</span>]), memory);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">read</span>(<span class="kw">int</span> core) {
+        <span class="kw">int</span> other = <span class="num">1</span> - core;
+        <span class="kw">if</span> (!state[core].<span class="fn">equals</span>(<span class="st">"I"</span>)) <span class="kw">return</span>;
+        <span class="kw">if</span> (state[other].<span class="fn">equals</span>(<span class="st">"M"</span>)) {
+            memory = value[other];
+            state[other] = <span class="st">"S"</span>;
+            value[core] = value[other];
+            state[core] = <span class="st">"S"</span>;
+        } <span class="kw">else</span> <span class="kw">if</span> (state[other].<span class="fn">equals</span>(<span class="st">"E"</span>) || state[other].<span class="fn">equals</span>(<span class="st">"S"</span>)) {
+            state[other] = <span class="st">"S"</span>;
+            value[core] = memory;
+            state[core] = <span class="st">"S"</span>;
+        } <span class="kw">else</span> {
+            value[core] = memory;
+            state[core] = <span class="st">"E"</span>;
+        }
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">write</span>(<span class="kw">int</span> core, <span class="kw">int</span> v) {
+        <span class="kw">int</span> other = <span class="num">1</span> - core;
+        <span class="kw">if</span> (state[core].<span class="fn">equals</span>(<span class="st">"S"</span>) || state[core].<span class="fn">equals</span>(<span class="st">"I"</span>)) state[other] = <span class="st">"I"</span>;
+        value[core] = v;
+        state[core] = <span class="st">"M"</span>;
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">show</span>(<span class="st">"처음"</span>);
+        <span class="fn">read</span>(<span class="num">0</span>);
+        <span class="fn">show</span>(<span class="st">"코어 0 읽기"</span>);
+        <span class="fn">write</span>(<span class="num">0</span>, <span class="num">20</span>);
+        <span class="fn">show</span>(<span class="st">"코어 0 쓰기 20 (신호 없음)"</span>);
+        <span class="fn">read</span>(<span class="num">1</span>);
+        <span class="fn">show</span>(<span class="st">"코어 1 읽기"</span>);
+        <span class="fn">write</span>(<span class="num">0</span>, <span class="num">30</span>);
+        <span class="fn">show</span>(<span class="st">"코어 0 쓰기 30 (무효화)"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>처음 | 코어0 I(-) 코어1 I(-) 메모리 10
+코어 0 읽기 | 코어0 E(10) 코어1 I(-) 메모리 10
+코어 0 쓰기 20 (신호 없음) | 코어0 M(20) 코어1 I(-) 메모리 10
+코어 1 읽기 | 코어0 S(20) 코어1 S(20) 메모리 20
+코어 0 쓰기 30 (무효화) | 코어0 M(30) 코어1 I(-) 메모리 20</pre>
+            </div>
+            <p class="code-desc">
+                변수 X(처음 10)를 두 코어가 캐시에 올립니다. 코어 0이 읽으면 다른 복사본이 없어 단독(E)이고, 20을 쓰면 신호 없이 수정됨(M)이 됩니다. 코어 1이 읽으면 최신 값 20이 코어 0에서 와서 둘 다 공유(S)가 되고 메모리도 20으로 갱신됩니다. 코어 0이 30을 쓰려면 먼저 코어 1의 복사본을 무효(I)로 만들고 M이 됩니다. 한 라인의 상태만 흉내 낸 단순 모델이라 버스 신호와 쓰기 정책의 세부는 다루지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

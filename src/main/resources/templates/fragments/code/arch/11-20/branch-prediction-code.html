@@ -1,0 +1,42 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 1비트와 2비트 분기 예측기의 틀린 횟수</p>
+            <div class="code-block">
+<pre><span class="kw">public</span> <span class="kw">class</span> <span class="fn">BranchPredict</span> {
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> PENALTY = <span class="num">2</span>;
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">boolean</span>[] outcomes = <span class="kw">new</span> <span class="kw">boolean</span>[<span class="num">100</span>];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; outcomes.length; i++) outcomes[i] = i % <span class="num">4</span> != <span class="num">3</span>;
+
+        <span class="kw">int</span> oneBit = <span class="num">0</span>, twoBit = <span class="num">0</span>;
+        <span class="kw">boolean</span> last = <span class="kw">true</span>;
+        <span class="kw">int</span> counter = <span class="num">3</span>;
+        <span class="kw">for</span> (<span class="kw">boolean</span> taken : outcomes) {
+            <span class="kw">if</span> (last != taken) oneBit++;
+            last = taken;
+
+            <span class="kw">if</span> ((counter &gt;= <span class="num">2</span>) != taken) twoBit++;
+            counter = taken ? Math.<span class="fn">min</span>(<span class="num">3</span>, counter + <span class="num">1</span>) : Math.<span class="fn">max</span>(<span class="num">0</span>, counter - <span class="num">1</span>);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"분기 "</span> + outcomes.length + <span class="st">"번 (T T T N 반복)"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"1비트 예측기: 틀림 "</span> + oneBit + <span class="st">"번, 잃은 사이클 "</span> + oneBit * PENALTY);
+        System.out.<span class="fn">println</span>(<span class="st">"2비트 예측기: 틀림 "</span> + twoBit + <span class="st">"번, 잃은 사이클 "</span> + twoBit * PENALTY);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>분기 100번 (T T T N 반복)
+1비트 예측기: 틀림 49번, 잃은 사이클 98
+2비트 예측기: 틀림 25번, 잃은 사이클 50</pre>
+            </div>
+            <p class="code-desc">
+                분기 결과가 taken 세 번과 not-taken 한 번(T T T N)을 100번 반복하는 상황입니다. 마지막 결과만 기억하는 1비트 예측기는 N에서 한 번, 그다음 T에서 한 번 틀려서 49번 틀리고, 포화 카운터를 쓰는 2비트 예측기는 N에서만 틀려 25번 틀립니다. 틀릴 때마다 시각화처럼 2사이클을 잃는다고 가정하면 잃은 사이클이 98과 50입니다. 실제 파이프라인을 실행한 것이 아니라 예측기의 판단만 계산했고, 잃는 사이클은 파이프라인 깊이에 따라 달라집니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

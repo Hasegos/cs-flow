@@ -1,0 +1,48 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 장난감 CPU의 인출 · 해독 · 실행 반복</p>
+            <div class="code-block">
+<pre><span class="kw">public</span> <span class="kw">class</span> <span class="fn">ToyCpu</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        String[] memory = <span class="kw">new</span> String[<span class="num">8</span>];
+        memory[<span class="num">0</span>] = <span class="st">"LOAD 5"</span>;
+        memory[<span class="num">1</span>] = <span class="st">"ADD 6"</span>;
+        memory[<span class="num">2</span>] = <span class="st">"STORE 7"</span>;
+        memory[<span class="num">3</span>] = <span class="st">"HALT"</span>;
+        memory[<span class="num">5</span>] = <span class="st">"10"</span>;
+        memory[<span class="num">6</span>] = <span class="st">"20"</span>;
+
+        <span class="kw">int</span> pc = <span class="num">0</span>, acc = <span class="num">0</span>;
+        <span class="kw">while</span> (<span class="kw">true</span>) {
+            String ir = memory[pc];
+            pc++;
+            String[] part = ir.<span class="fn">split</span>(<span class="st">" "</span>);
+            String op = part[<span class="num">0</span>];
+            <span class="kw">int</span> addr = part.length &gt; <span class="num">1</span> ? Integer.<span class="fn">parseInt</span>(part[<span class="num">1</span>]) : -<span class="num">1</span>;
+            <span class="kw">if</span> (op.<span class="fn">equals</span>(<span class="st">"LOAD"</span>)) acc = Integer.<span class="fn">parseInt</span>(memory[addr]);
+            <span class="kw">else</span> <span class="kw">if</span> (op.<span class="fn">equals</span>(<span class="st">"ADD"</span>)) acc += Integer.<span class="fn">parseInt</span>(memory[addr]);
+            <span class="kw">else</span> <span class="kw">if</span> (op.<span class="fn">equals</span>(<span class="st">"STORE"</span>)) memory[addr] = String.<span class="fn">valueOf</span>(acc);
+            System.out.<span class="fn">printf</span>(<span class="st">"IR=%-8s 실행 뒤 PC=0x%02x ACC=%d%n"</span>, ir, pc, acc);
+            <span class="kw">if</span> (op.<span class="fn">equals</span>(<span class="st">"HALT"</span>)) <span class="kw">break</span>;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"메모리 0x07 = "</span> + memory[<span class="num">7</span>]);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>IR=LOAD 5   실행 뒤 PC=0x01 ACC=10
+IR=ADD 6    실행 뒤 PC=0x02 ACC=30
+IR=STORE 7  실행 뒤 PC=0x03 ACC=30
+IR=HALT     실행 뒤 PC=0x04 ACC=30
+메모리 0x07 = 30</pre>
+            </div>
+            <p class="code-desc">
+                시각화와 같은 메모리(<code>LOAD 5</code>, <code>ADD 6</code>, <code>STORE 7</code>, <code>HALT</code>, 5번지 10, 6번지 20)를 PC가 가리키는 칸부터 하나씩 읽어 실행합니다. 명령어를 읽으면 PC가 바로 1 늘고, 연산 코드와 주소를 나눠 실행해 ACC가 10, 30으로 바뀝니다. <code>STORE</code>가 7번지에 30을 쓰고 <code>HALT</code>를 만나면 멈춥니다. 레지스터 MAR, MDR와 버스 전송은 구현하지 않은 단순 모델입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
