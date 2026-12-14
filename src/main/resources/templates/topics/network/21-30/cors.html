@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 다른 출처로 보내는 요청은 브라우저가 먼저 검사한다는 것<br>② 서버가 허용 헤더를 보내야 브라우저가 응답을 읽게 해 준다는 것<br>③ 쿠키를 실은 요청에는 Origin * 를 쓸 수 없다는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 다른 출처로 보내는 요청을 브라우저가 OPTIONS로 먼저 묻는 것을 봅니다. 서버가 허용 헤더를 보내야 브라우저가 응답을 읽게 해 주고, 쿠키를 실은 요청에는 Origin *를 쓸 수 없습니다.</span>
                         </div>
                     </div>
 
@@ -253,6 +253,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/21-30/cors-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->
