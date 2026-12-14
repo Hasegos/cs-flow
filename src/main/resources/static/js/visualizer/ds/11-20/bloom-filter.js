@@ -19,7 +19,7 @@
 
     var GOALS = [
         '원소를 넣으면 해시 위치의 칸 세 개가 켜진다는 것',
-        '"확실히 없다" 와 "있을 수도 있다" 가 갈리는 기준',
+        '"확실히 없다"와 "있을 수도 있다"가 갈리는 기준',
         '다른 원소가 켠 칸과 겹쳐 생기는 거짓 양성',
         '칸을 공유하기 때문에 삭제가 안 되는 이유'
     ];
@@ -28,13 +28,13 @@
         {
             key: 'empty', name: '빈 필터', kind: '원리', goal: 0,
             title: '비트 16칸, 해시 함수 3개',
-            body: '블룸 필터는 원소가 "있을 수도 있다" 와 "확실히 없다" 만 알려 주는 대신 메모리를 아주 적게 쓰는 확률적 자료구조입니다. '
-                + '처음에는 모든 칸이 <code>0</code> 입니다.',
+            body: '블룸 필터는 원소가 "있을 수도 있다"와 "확실히 없다"만 알려 주는 대신 메모리를 아주 적게 쓰는 확률적 자료구조입니다. '
+                + '처음에는 모든 칸이 <code>0</code>입니다.',
             mode: 'none', pos: [], on: [],
             hud: [
                 ['켜진 칸', '0 / 16', ''],
-                ['해시 함수', '3 개', ''],
-                ['저장한 원소', '0 개', '']
+                ['해시 함수', '3개', ''],
+                ['저장한 원소', '0개', '']
             ],
             callout: {
                 kind: 'insight',
@@ -44,14 +44,14 @@
         },
         {
             key: 'add-apple', name: 'add apple', kind: '원리', goal: 0,
-            title: 'apple 을 추가하면',
-            body: '해시 함수 세 개가 apple 의 위치 <code>5, 6, 7</code> 을 가리킵니다. 이 칸들을 1 로 켜면 추가가 끝납니다.',
+            title: 'apple을 추가하면',
+            body: '해시 함수 세 개가 apple의 위치 <code>5, 6, 7</code>을 가리킵니다. 이 칸들을 1로 켜면 추가가 끝납니다.',
             mode: 'add', word: 'add("apple")', pos: positions('apple'), on: bitsOf(['apple']),
-            res: '칸 5, 6, 7 을 1 로 켬', note: '', resTone: 'accent',
+            res: '칸 5, 6, 7을 1로 켬', note: '', resTone: 'accent',
             hud: [
                 ['켜진 칸', '3 / 16', ''],
                 ['해시 위치', '5 · 6 · 7', ''],
-                ['저장한 원소', '1 개', '']
+                ['저장한 원소', '1개', '']
             ],
             deltas: [
                 ['+', '칸 5, 6, 7: 0 → 1']
@@ -59,32 +59,32 @@
         },
         {
             key: 'add-banana', name: 'add banana', kind: '원리', goal: 0,
-            title: 'banana 는 칸을 나눠 씁니다',
-            body: 'banana 의 위치는 <code>6, 7, 8</code> 입니다. 6, 7 은 앞서 apple 이 켜 둔 칸이라 새로 켜지는 것은 8 '
+            title: 'banana는 칸을 나눠 씁니다',
+            body: 'banana의 위치는 <code>6, 7, 8</code>입니다. 6, 7은 앞서 apple이 켜 둔 칸이라 새로 켜지는 것은 8 '
                 + '하나뿐입니다. 칸을 서로 공유한다는 점이 뒤에서 문제가 됩니다.',
             mode: 'add', word: 'add("banana")', pos: positions('banana'),
-            on: bitsOf(['apple', 'banana']), res: '칸 8 만 새로 켬',
-            note: '칸 6, 7 은 apple 이 이미 켜 둔 칸 (공유)', resTone: 'accent',
+            on: bitsOf(['apple', 'banana']), res: '칸 8만 새로 켬',
+            note: '칸 6, 7은 apple이 이미 켜 둔 칸 (공유)', resTone: 'accent',
             hud: [
                 ['켜진 칸', '4 / 16', ''],
                 ['해시 위치', '6 · 7 · 8', ''],
-                ['공유한 칸', '2 개', 'warn']
+                ['공유한 칸', '2개', 'warn']
             ],
             deltas: [
                 ['+', '칸 8: 0 → 1'],
-                ['~', '칸 6, 7 은 apple 과 공유']
+                ['~', '칸 6, 7은 apple과 공유']
             ]
         },
         {
             key: 'add-cherry', name: 'add cherry', kind: '원리', goal: 0,
-            title: 'cherry 는 멀리 흩어집니다',
-            body: 'cherry 의 위치는 <code>2, 4, 11</code> 입니다. 세 원소를 넣는 데 비트 16개만 썼고, 켜진 칸은 모두 7개입니다.',
+            title: 'cherry는 멀리 흩어집니다',
+            body: 'cherry의 위치는 <code>2, 4, 11</code>입니다. 세 원소를 넣는 데 비트 16개만 썼고, 켜진 칸은 모두 7개입니다.',
             mode: 'add', word: 'add("cherry")', pos: positions('cherry'), on: bitsOf(ALL),
-            res: '칸 2, 4, 11 을 켬', note: '', resTone: 'accent',
+            res: '칸 2, 4, 11을 켬', note: '', resTone: 'accent',
             hud: [
                 ['켜진 칸', '7 / 16', ''],
                 ['해시 위치', '2 · 4 · 11', ''],
-                ['저장한 원소', '3 개', '']
+                ['저장한 원소', '3개', '']
             ],
             deltas: [
                 ['+', '칸 2, 4, 11: 0 → 1']
@@ -92,25 +92,25 @@
         },
         {
             key: 'query-miss', name: 'query mango', kind: '원리', goal: 1,
-            title: '0 이 하나라도 있으면 확실히 없다',
-            body: 'mango 의 위치 <code>7, 12, 1</code> 을 확인합니다. 칸 12 와 1 이 0 이므로 추가한 적이 없다고 확신할 수 '
+            title: '0이 하나라도 있으면 확실히 없다',
+            body: 'mango의 위치 <code>7, 12, 1</code>을 확인합니다. 칸 12와 1이 0이므로 추가한 적이 없다고 확신할 수 '
                 + '있습니다.',
             mode: 'query', word: 'query("mango")', pos: positions('mango'), on: bitsOf(ALL),
-            res: '칸 1, 12 가 0 → 확실히 없음', note: '거짓 음성은 없음', resTone: 'bad',
+            res: '칸 1, 12가 0 → 확실히 없음', note: '거짓 음성은 없음', resTone: 'bad',
             hud: [
                 ['확인 위치', '7 · 12 · 1', ''],
                 ['값', '1 · 0 · 0', 'bad'],
                 ['답', '확실히 없음', 'good']
             ],
             deltas: [
-                ['+', '0 이 있으면 "확실히 없다" 는 항상 맞음']
+                ['+', '0이 있으면 "확실히 없다"는 항상 맞음']
             ]
         },
         {
             key: 'query-false', name: '거짓 양성', kind: '함정', goal: 2,
             title: '추가한 적 없는데 있다고 답한다',
-            body: 'grape 의 위치 <code>4, 5, 6</code> 은 cherry, apple 이 이미 켠 칸입니다. 모두 1 이어서 "있을 수도 '
-                + '있다" 고 답하지만 grape 는 넣은 적이 없습니다. 거짓 양성입니다.',
+            body: 'grape의 위치 <code>4, 5, 6</code>은 cherry, apple이 이미 켠 칸입니다. 모두 1 이어서 "있을 수도 '
+                + '있다" 고 답하지만 grape는 넣은 적이 없습니다. 거짓 양성입니다.',
             mode: 'query', fp: true, word: 'query("grape")', pos: positions('grape'),
             on: bitsOf(ALL), res: '모두 1 → 있을 수도 있음 (실제로는 없음)', note: '다른 원소들이 켠 칸과 우연히 겹침',
             resTone: 'warn',
@@ -120,21 +120,21 @@
                 ['답', '있을 수도 (틀림)', 'bad']
             ],
             deltas: [
-                ['-', '실제로는 없는데 "있다" 로 답함']
+                ['-', '실제로는 없는데 "있다"로 답함']
             ],
             callout: {
                 kind: 'warn',
                 title: '함정',
-                body: '"있다" 는 틀릴 수 있어서 진짜 데이터는 따로 확인해야 합니다.'
+                body: '"있다"는 틀릴 수 있어서 진짜 데이터는 따로 확인해야 합니다.'
             }
         },
         {
             key: 'delete', name: '삭제 불가', kind: '함정', goal: 3,
-            title: 'apple 을 지우면 banana 가 사라진다',
-            body: 'apple 의 칸 <code>5, 6, 7</code> 을 0 으로 끕니다. 그런데 6, 7 은 banana 도 쓰던 칸이라 이제 '
-                + 'banana 를 조회하면 "확실히 없다" 가 나옵니다. 넣은 원소인데도 말입니다.',
+            title: 'apple을 지우면 banana가 사라진다',
+            body: 'apple의 칸 <code>5, 6, 7</code>을 0으로 끕니다. 그런데 6, 7은 banana도 쓰던 칸이라 이제 '
+                + 'banana를 조회하면 "확실히 없다"가 나옵니다. 넣은 원소인데도 말입니다.',
             mode: 'del', word: 'delete("apple")', pos: positions('apple'),
-            on: bitsOf(ALL, positions('apple')), res: 'banana 의 칸 6, 7 도 꺼짐 → 거짓 음성',
+            on: bitsOf(ALL, positions('apple')), res: 'banana의 칸 6, 7도 꺼짐 → 거짓 음성',
             note: '칸을 공유한 원소가 함께 지워짐', resTone: 'bad',
             hud: [
                 ['끈 칸', '5 · 6 · 7', 'bad'],
@@ -143,24 +143,24 @@
             ],
             deltas: [
                 ['-', '칸 5, 6, 7: 1 → 0'],
-                ['-', 'banana 의 흔적이 지워짐']
+                ['-', 'banana의 흔적이 지워짐']
             ],
             callout: {
                 kind: 'warn',
                 title: '함정',
-                body: '삭제가 필요하면 칸마다 카운터를 두는 Counting Bloom filter 를 씁니다.'
+                body: '삭제가 필요하면 칸마다 카운터를 두는 Counting Bloom filter를 씁니다.'
             }
         },
         {
             key: 'summary', name: '정리', kind: '트레이드오프', goal: 3,
             title: '메모리를 줄이는 대신 확신을 내줍니다',
-            body: '거짓 음성은 없고 거짓 양성만 있습니다. 거짓 양성 확률은 대략 <code>(1 - (1 - 1/m)^(kn))^k</code> 로, '
-                + '이 예(m = 16, k = 3, n = 3)에서는 약 <code>8.6%</code> 입니다. 칸 수 m 을 키울수록 확률이 낮아집니다.',
+            body: '거짓 음성은 없고 거짓 양성만 있습니다. 거짓 양성 확률은 대략 <code>(1 - (1 - 1/m)^(kn))^k</code>로, '
+                + '이 예(m = 16, k = 3, n = 3)에서는 약 <code>8.6%</code>입니다. 칸 수 m을 키울수록 확률이 낮아집니다.',
             mode: 'none', pos: [], on: bitsOf(ALL, positions('apple')),
-            res: '"없다" 는 항상 맞고, "있다" 는 틀릴 수 있다', note: '칸 수를 키울수록 거짓 양성이 줄어듦', resTone: 'accent',
+            res: '"없다"는 항상 맞고, "있다"는 틀릴 수 있다', note: '칸 수를 키울수록 거짓 양성이 줄어듦', resTone: 'accent',
             hud: [
-                ['"없다" 의 정확도', '항상 맞음', 'good'],
-                ['"있다" 의 정확도', '틀릴 수 있음', 'warn'],
+                ['"없다"의 정확도', '항상 맞음', 'good'],
+                ['"있다"의 정확도', '틀릴 수 있음', 'warn'],
                 ['삭제', '불가', 'bad']
             ],
             deltas: [
@@ -207,7 +207,7 @@
     }
 
     /**
-     * 원소들을 넣었을 때 켜진 칸. minus 의 칸은 끈다.
+     * 원소들을 넣었을 때 켜진 칸. minus의 칸은 끈다.
      *
      * @param words 넣은 원소들
      * @param minus 끌 칸 번호. 없으면 끄지 않는다
@@ -229,7 +229,7 @@
     }
 
     /**
-     * 칸 i 의 가로 좌표.
+     * 칸 i의 가로 좌표.
      *
      * @param i 칸 번호
      * @returns x 좌표
@@ -274,7 +274,7 @@
             var late = t >= 0.55;
 
             /**
-             * 칸 i 가 이번 단계에서 맡는 색. 추가는 새 칸이 강조색, 이미 켜진 칸은 공유 색이다.
+             * 칸 i가 이번 단계에서 맡는 색. 추가는 새 칸이 강조색, 이미 켜진 칸은 공유 색이다.
              *
              * @param i 칸 번호
              * @returns 톤 이름
