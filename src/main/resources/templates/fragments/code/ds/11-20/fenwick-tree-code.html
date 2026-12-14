@@ -1,0 +1,61 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 펜윅 트리의 구간 담당, 누적 합, 값 갱신</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">Fenwick</span> {
+    <span class="kw">static int</span>[] bit = <span class="kw">new int</span>[<span class="num">9</span>];
+
+    <span class="kw">static int</span> <span class="fn">lowbit</span>(<span class="kw">int</span> i) { <span class="kw">return</span> i &amp; -i; }
+
+    <span class="kw">static void</span> <span class="fn">update</span>(<span class="kw">int</span> i, <span class="kw">int</span> delta) {
+        <span class="kw">for</span> (; i &lt; bit.length; i += <span class="fn">lowbit</span>(i)) bit[i] += delta;
+    }
+
+    <span class="kw">static int</span> reads;
+
+    <span class="kw">static int</span> <span class="fn">prefix</span>(<span class="kw">int</span> i) {
+        <span class="kw">int</span> sum = <span class="num">0</span>;
+        reads = <span class="num">0</span>;
+        <span class="kw">for</span> (; i &gt; <span class="num">0</span>; i -= <span class="fn">lowbit</span>(i)) {
+            sum += bit[i];
+            reads++;
+        }
+        <span class="kw">return</span> sum;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] a = {<span class="num">3</span>, <span class="num">2</span>, <span class="num">5</span>, <span class="num">1</span>, <span class="num">4</span>, <span class="num">2</span>, <span class="num">6</span>, <span class="num">3</span>};
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; a.length; i++) <span class="fn">update</span>(i + <span class="num">1</span>, a[i]);
+        System.out.<span class="fn">println</span>(<span class="st">"BIT[1..8] = "</span> + Arrays.<span class="fn">toString</span>(Arrays.<span class="fn">copyOfRange</span>(bit, <span class="num">1</span>, <span class="num">9</span>)));
+        System.out.<span class="fn">println</span>(<span class="st">"BIT[6]은 lowbit(6) = "</span> + <span class="fn">lowbit</span>(<span class="num">6</span>)
+                + <span class="st">"칸의 합, BIT[8]은 lowbit(8) = "</span> + <span class="fn">lowbit</span>(<span class="num">8</span>) + <span class="st">"칸의 합"</span>);
+        <span class="kw">int</span> sum = <span class="fn">prefix</span>(<span class="num">7</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"1~7의 합 = "</span> + sum + <span class="st">", 읽은 칸 "</span> + reads + <span class="st">"개"</span>);
+        <span class="fn">update</span>(<span class="num">5</span>, <span class="num">3</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"A[5]를 4 -&gt; 7로 바꾼 뒤 BIT = "</span> + Arrays.<span class="fn">toString</span>(Arrays.<span class="fn">copyOfRange</span>(bit, <span class="num">1</span>, <span class="num">9</span>)));
+        sum = <span class="fn">prefix</span>(<span class="num">7</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"1~7의 합 = "</span> + sum + <span class="st">", 읽은 칸 "</span> + reads + <span class="st">"개"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>BIT[1..8] = [3, 5, 5, 11, 4, 6, 6, 26]
+BIT[6]은 lowbit(6) = 2칸의 합, BIT[8]은 lowbit(8) = 8칸의 합
+1~7의 합 = 23, 읽은 칸 3개
+A[5]를 4 -> 7로 바꾼 뒤 BIT = [3, 5, 5, 11, 7, 9, 6, 29]
+1~7의 합 = 26, 읽은 칸 3개</pre>
+            </div>
+            <p class="code-desc">
+                <code>BIT[i]</code>는 i로 끝나는 길이 <code>lowbit(i)</code> 구간의 합입니다. lowbit는 2진수의 가장 낮은 1 비트(<code>i &amp; -i</code>)라서 6(110)은 2칸, 8(1000)은 8칸을 맡고, BIT[6] = 4 + 2 = 6, BIT[8]은 전체 합 26입니다.
+                누적 합은 i에서 lowbit를 빼며 내려가므로 1~7의 합은 7 → 6 → 4, 세 칸(6 + 6 + 11)만 읽어 23을 얻습니다. 값을 바꿀 때는 반대로 lowbit를 더하며 올라가서 5 → 6 → 8이 바뀝니다.
+                두 연산 모두 i의 2진수 길이만큼만 움직이므로 O(log n)이고, 포인터 없이 배열 하나로 됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

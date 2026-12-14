@@ -1,0 +1,59 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 배열 스택과 원형 큐의 Push · Pop · Enqueue · Dequeue</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">StackQueue</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] stack = <span class="kw">new int</span>[<span class="num">6</span>];
+        <span class="kw">int</span> top = -<span class="num">1</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> v : <span class="kw">new int</span>[] {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>}) stack[++top] = v;
+        System.out.<span class="fn">println</span>(<span class="st">"Push 10, 20, 30: top = "</span> + top + <span class="st">", 맨 위 "</span> + stack[top]);
+        System.out.<span class="fn">println</span>(<span class="st">"Pop: "</span> + stack[top--] + <span class="st">", top = "</span> + top);
+        stack[++top] = <span class="num">40</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"Push 40: top = "</span> + top + <span class="st">", 맨 위 "</span> + stack[top]);
+
+        Integer[] queue = <span class="kw">new</span> Integer[<span class="num">6</span>];
+        <span class="kw">int</span> front = <span class="num">0</span>, rear = <span class="num">0</span>, size = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> v : <span class="kw">new int</span>[] {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>}) {
+            queue[rear] = v;
+            rear = (rear + <span class="num">1</span>) % queue.length;
+            size++;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"Enqueue 10, 20, 30: front = "</span> + front + <span class="st">", rear = "</span> + rear);
+        <span class="kw">int</span> out = queue[front];
+        queue[front] = <span class="kw">null</span>;
+        front++;
+        size--;
+        System.out.<span class="fn">println</span>(<span class="st">"Dequeue: "</span> + out + <span class="st">", front = "</span> + front);
+        <span class="kw">for</span> (<span class="kw">int</span> v : <span class="kw">new int</span>[] {<span class="num">40</span>, <span class="num">50</span>, <span class="num">60</span>, <span class="num">70</span>}) {
+            queue[rear] = v;
+            rear = (rear + <span class="num">1</span>) % queue.length;
+            size++;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"40, 50, 60, 70 추가: "</span> + Arrays.<span class="fn">toString</span>(queue)
+                + <span class="st">", front = "</span> + front + <span class="st">", rear = "</span> + rear + <span class="st">", 크기 "</span> + size);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>Push 10, 20, 30: top = 2, 맨 위 30
+Pop: 30, top = 1
+Push 40: top = 2, 맨 위 40
+Enqueue 10, 20, 30: front = 0, rear = 3
+Dequeue: 10, front = 1
+40, 50, 60, 70 추가: [70, 20, 30, 40, 50, 60], front = 1, rear = 1, 크기 6</pre>
+            </div>
+            <p class="code-desc">
+                스택은 <code>top</code> 한 곳에서만 넣고 빼므로 가장 나중에 넣은 30이 먼저 나오고(LIFO), 값을 지우지 않아도 top만 옮기면 되어서 Push와 Pop은 O(1)입니다.
+                큐는 rear로 넣고 front로 빼므로 먼저 넣은 10이 먼저 나옵니다(FIFO). rear를 <code>(rear + 1) % 6</code>으로 옮기면 배열 끝에서 0번으로 돌아와, 앞서 비워진 칸에 70이 들어가고 rear가 1이 됩니다.
+                이 원형 큐는 front와 rear가 같아도 비었는지 가득 찼는지 알 수 없어서 크기(<code>size</code>)를 따로 셉니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

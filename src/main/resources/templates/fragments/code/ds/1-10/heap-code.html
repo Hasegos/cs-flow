@@ -1,0 +1,71 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 배열로 만든 Max-Heap의 삽입과 Extract-Max</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">Heap</span> {
+    <span class="kw">static int</span>[] a = <span class="kw">new int</span>[<span class="num">6</span>];
+    <span class="kw">static int</span> size = <span class="num">0</span>;
+
+    <span class="kw">static int</span> <span class="fn">insert</span>(<span class="kw">int</span> value) {
+        <span class="kw">int</span> i = size++, swaps = <span class="num">0</span>;
+        a[i] = value;
+        <span class="kw">while</span> (i &gt; <span class="num">0</span> &amp;&amp; a[(i - <span class="num">1</span>) / <span class="num">2</span>] &lt; a[i]) {
+            <span class="kw">int</span> parent = (i - <span class="num">1</span>) / <span class="num">2</span>;
+            <span class="kw">int</span> tmp = a[parent]; a[parent] = a[i]; a[i] = tmp;
+            i = parent;
+            swaps++;
+        }
+        <span class="kw">return</span> swaps;
+    }
+
+    <span class="kw">static int</span> <span class="fn">extractMax</span>() {
+        <span class="kw">int</span> max = a[<span class="num">0</span>];
+        a[<span class="num">0</span>] = a[--size];
+        a[size] = max;
+        <span class="kw">int</span> i = <span class="num">0</span>;
+        <span class="kw">while</span> (<span class="kw">true</span>) {
+            <span class="kw">int</span> big = i, l = <span class="num">2</span> * i + <span class="num">1</span>, r = <span class="num">2</span> * i + <span class="num">2</span>;
+            <span class="kw">if</span> (l &lt; size &amp;&amp; a[l] &gt; a[big]) big = l;
+            <span class="kw">if</span> (r &lt; size &amp;&amp; a[r] &gt; a[big]) big = r;
+            <span class="kw">if</span> (big == i) <span class="kw">break</span>;
+            <span class="kw">int</span> tmp = a[big]; a[big] = a[i]; a[i] = tmp;
+            i = big;
+        }
+        <span class="kw">return</span> max;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (<span class="kw">int</span> v : <span class="kw">new int</span>[] {<span class="num">4</span>, <span class="num">8</span>, <span class="num">15</span>, <span class="num">16</span>, <span class="num">23</span>, <span class="num">42</span>}) {
+            <span class="kw">int</span> swaps = <span class="fn">insert</span>(v);
+            System.out.<span class="fn">println</span>(v + <span class="st">" 삽입 교환 "</span> + swaps + <span class="st">"회 "</span> + Arrays.<span class="fn">toString</span>(Arrays.<span class="fn">copyOf</span>(a, size)));
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"꺼낸 값 "</span> + <span class="fn">extractMax</span>() + <span class="st">", 배열 "</span> + Arrays.<span class="fn">toString</span>(a) + <span class="st">" (힙 크기 "</span> + size + <span class="st">")"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> n = size; n &gt; <span class="num">0</span>; n--) <span class="fn">extractMax</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"계속 꺼내면 정렬: "</span> + Arrays.<span class="fn">toString</span>(a));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>4 삽입 교환 0회 [4]
+8 삽입 교환 1회 [8, 4]
+15 삽입 교환 1회 [15, 4, 8]
+16 삽입 교환 2회 [16, 15, 8, 4]
+23 삽입 교환 2회 [23, 16, 8, 4, 15]
+42 삽입 교환 2회 [42, 16, 23, 4, 15, 8]
+꺼낸 값 42, 배열 [23, 16, 8, 4, 15, 42] (힙 크기 5)
+계속 꺼내면 정렬: [4, 8, 15, 16, 23, 42]</pre>
+            </div>
+            <p class="code-desc">
+                힙은 배열 하나로 만들어서 인덱스 <code>i</code>의 부모는 <code>(i - 1) / 2</code>, 자식은 <code>2i + 1</code>과 <code>2i + 2</code>입니다. 삽입은 값을 끝에 붙이고 부모보다 크면 올리는 Heapify-Up이라 교환이 트리 높이를 넘지 않습니다.
+                최댓값은 항상 루트에 있어서 42를 바로 꺼내고, 끝 값 8을 루트에 놓은 뒤 더 큰 자식과 바꿔 내려보내는 Heapify-Down으로 힙을 다시 만듭니다. 둘 다 O(log n)입니다.
+                꺼낸 값을 배열 끝에 쌓으면서 반복하면 오름차순으로 정렬되고, 이것이 힙 정렬입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

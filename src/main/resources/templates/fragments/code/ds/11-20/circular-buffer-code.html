@@ -1,0 +1,67 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 용량 8짜리 원형 버퍼의 쓰기 · 읽기 · 한 바퀴</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">CircularBuffer</span> {
+    <span class="kw">static final int</span> CAP = <span class="num">8</span>;
+    <span class="kw">static</span> String[] buf = <span class="kw">new</span> String[CAP];
+    <span class="kw">static int</span> head = <span class="num">0</span>, tail = <span class="num">0</span>, size = <span class="num">0</span>;
+
+    <span class="kw">static void</span> <span class="fn">enqueue</span>(String v) {
+        buf[tail] = v;
+        tail = (tail + <span class="num">1</span>) % CAP;
+        size++;
+    }
+
+    <span class="kw">static</span> String <span class="fn">dequeue</span>() {
+        String v = buf[head];
+        buf[head] = <span class="kw">null</span>;
+        head = (head + <span class="num">1</span>) % CAP;
+        size--;
+        <span class="kw">return</span> v;
+    }
+
+    <span class="kw">static void</span> <span class="fn">show</span>(String event) {
+        System.out.<span class="fn">println</span>(event + <span class="st">" -&gt; head "</span> + head + <span class="st">", tail "</span> + tail + <span class="st">", 원소 "</span> + size + <span class="st">" "</span> + Arrays.<span class="fn">toString</span>(buf));
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">show</span>(<span class="st">"처음"</span>);
+        <span class="kw">for</span> (String v : <span class="kw">new</span> String[] {<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>}) <span class="fn">enqueue</span>(v);
+        <span class="fn">show</span>(<span class="st">"A B C D 쓰기"</span>);
+        <span class="fn">dequeue</span>();
+        <span class="fn">dequeue</span>();
+        <span class="fn">show</span>(<span class="st">"2번 읽기"</span>);
+        <span class="kw">for</span> (String v : <span class="kw">new</span> String[] {<span class="st">"E"</span>, <span class="st">"F"</span>, <span class="st">"G"</span>, <span class="st">"H"</span>}) <span class="fn">enqueue</span>(v);
+        <span class="fn">show</span>(<span class="st">"E F G H 쓰기"</span>);
+        <span class="fn">enqueue</span>(<span class="st">"I"</span>);
+        <span class="fn">show</span>(<span class="st">"I 쓰기"</span>);
+        <span class="fn">enqueue</span>(<span class="st">"J"</span>);
+        <span class="fn">show</span>(<span class="st">"J 쓰기"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"head == tail 이지만 원소 "</span> + size + <span class="st">"개 -&gt; "</span> + (size == CAP ? <span class="st">"가득 참"</span> : <span class="st">"비어 있음"</span>));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>처음 -> head 0, tail 0, 원소 0 [null, null, null, null, null, null, null, null]
+A B C D 쓰기 -> head 0, tail 4, 원소 4 [A, B, C, D, null, null, null, null]
+2번 읽기 -> head 2, tail 4, 원소 2 [null, null, C, D, null, null, null, null]
+E F G H 쓰기 -> head 2, tail 0, 원소 6 [null, null, C, D, E, F, G, H]
+I 쓰기 -> head 2, tail 1, 원소 7 [I, null, C, D, E, F, G, H]
+J 쓰기 -> head 2, tail 2, 원소 8 [I, J, C, D, E, F, G, H]
+head == tail 이지만 원소 8개 -> 가득 참</pre>
+            </div>
+            <p class="code-desc">
+                쓰기는 tail 칸에 값을 두고 tail을 <code>(tail + 1) % 8</code>로 옮기고, 읽기는 head 칸의 값을 꺼내 head를 옮깁니다. 원소를 앞으로 당기지 않으니 둘 다 O(1)입니다.
+                E, F, G, H를 쓰면 tail이 7에서 0으로 돌아오고, I는 앞서 읽고 비워 둔 칸 0에 들어갑니다. 배열은 커지지 않고 같은 칸을 계속 재사용합니다.
+                J를 쓰면 head와 tail이 모두 2가 되는데 맨 처음 빈 상태도 head == tail이었습니다. 그래서 <code>size</code>를 따로 세거나 한 칸을 비워 두어야 비었는지 찼는지 구분할 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

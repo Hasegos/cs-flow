@@ -1,0 +1,57 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 인접 리스트로 정점 · 차수 · 사이클 구하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">Graph</span> {
+    <span class="kw">static</span> Map&lt;String, List&lt;String&gt;&gt; adj = <span class="kw">new</span> TreeMap&lt;&gt;();
+
+    <span class="kw">static void</span> <span class="fn">edge</span>(String a, String b) {
+        adj.<span class="fn">computeIfAbsent</span>(a, k -&gt; <span class="kw">new</span> ArrayList&lt;&gt;()).<span class="fn">add</span>(b);
+        adj.<span class="fn">computeIfAbsent</span>(b, k -&gt; <span class="kw">new</span> ArrayList&lt;&gt;()).<span class="fn">add</span>(a);
+    }
+
+    <span class="kw">static</span> List&lt;String&gt; <span class="fn">findCycle</span>(String at, String parent, List&lt;String&gt; path) {
+        path.<span class="fn">add</span>(at);
+        <span class="kw">for</span> (String next : adj.<span class="fn">get</span>(at)) {
+            <span class="kw">if</span> (next.<span class="fn">equals</span>(parent)) <span class="kw">continue</span>;
+            <span class="kw">int</span> seen = path.<span class="fn">indexOf</span>(next);
+            <span class="kw">if</span> (seen &gt;= <span class="num">0</span>) {
+                List&lt;String&gt; cycle = <span class="kw">new</span> ArrayList&lt;&gt;(path.<span class="fn">subList</span>(seen, path.<span class="fn">size</span>()));
+                cycle.<span class="fn">add</span>(next);
+                <span class="kw">return</span> cycle;
+            }
+            List&lt;String&gt; found = <span class="fn">findCycle</span>(next, at, path);
+            <span class="kw">if</span> (found != <span class="kw">null</span>) <span class="kw">return</span> found;
+        }
+        path.<span class="fn">remove</span>(path.<span class="fn">size</span>() - <span class="num">1</span>);
+        <span class="kw">return null</span>;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        String[][] edges = {{<span class="st">"A"</span>, <span class="st">"B"</span>}, {<span class="st">"A"</span>, <span class="st">"C"</span>}, {<span class="st">"B"</span>, <span class="st">"D"</span>}, {<span class="st">"B"</span>, <span class="st">"E"</span>}, {<span class="st">"C"</span>, <span class="st">"F"</span>}, {<span class="st">"E"</span>, <span class="st">"F"</span>}};
+        <span class="kw">for</span> (String[] e : edges) <span class="fn">edge</span>(e[<span class="num">0</span>], e[<span class="num">1</span>]);
+
+        System.out.<span class="fn">println</span>(<span class="st">"정점 "</span> + adj.<span class="fn">size</span>() + <span class="st">"개, 간선 "</span> + edges.length + <span class="st">"개"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"B의 이웃: "</span> + adj.<span class="fn">get</span>(<span class="st">"B"</span>) + <span class="st">", 차수 "</span> + adj.<span class="fn">get</span>(<span class="st">"B"</span>).<span class="fn">size</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"사이클: "</span> + String.<span class="fn">join</span>(<span class="st">" -&gt; "</span>, <span class="fn">findCycle</span>(<span class="st">"A"</span>, <span class="kw">null</span>, <span class="kw">new</span> ArrayList&lt;&gt;())));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>정점 6개, 간선 6개
+B의 이웃: [A, D, E], 차수 3
+사이클: A -> B -> E -> F -> C -> A</pre>
+            </div>
+            <p class="code-desc">
+                무방향 간선은 양쪽 정점의 목록에 모두 넣는 인접 리스트로 저장합니다. B와 이웃한 정점은 A, D, E이고 차수는 이웃의 수인 3입니다.
+                사이클은 깊이 우선으로 내려가다 바로 직전 정점이 아닌데 이미 지나온 경로 위에 있는 정점을 다시 만나면 찾을 수 있습니다. 여기서는 A에서 출발해 C의 이웃 A를 다시 만나 A → B → E → F → C → A가 나옵니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

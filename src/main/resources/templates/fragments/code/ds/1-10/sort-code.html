@@ -1,0 +1,83 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 같은 입력에 버블 · 병합 · 퀵 정렬 걸기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">Sort</span> {
+    <span class="kw">static int</span> compares, swaps;
+
+    <span class="kw">static void</span> <span class="fn">bubble</span>(<span class="kw">int</span>[] a, <span class="kw">boolean</span> onePass) {
+        <span class="kw">for</span> (<span class="kw">int</span> end = a.length - <span class="num">1</span>; end &gt; <span class="num">0</span>; end--) {
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; end; i++) {
+                compares++;
+                <span class="kw">if</span> (a[i] &gt; a[i + <span class="num">1</span>]) {
+                    <span class="kw">int</span> t = a[i]; a[i] = a[i + <span class="num">1</span>]; a[i + <span class="num">1</span>] = t;
+                    swaps++;
+                }
+            }
+            <span class="kw">if</span> (onePass) <span class="kw">return</span>;
+        }
+    }
+
+    <span class="kw">static int</span>[] <span class="fn">merge</span>(<span class="kw">int</span>[] a) {
+        <span class="kw">if</span> (a.length &lt; <span class="num">2</span>) <span class="kw">return</span> a;
+        <span class="kw">int</span>[] l = <span class="fn">merge</span>(Arrays.<span class="fn">copyOfRange</span>(a, <span class="num">0</span>, a.length / <span class="num">2</span>));
+        <span class="kw">int</span>[] r = <span class="fn">merge</span>(Arrays.<span class="fn">copyOfRange</span>(a, a.length / <span class="num">2</span>, a.length));
+        <span class="kw">int</span>[] out = <span class="kw">new int</span>[a.length];
+        <span class="kw">int</span> i = <span class="num">0</span>, j = <span class="num">0</span>, k = <span class="num">0</span>;
+        <span class="kw">while</span> (i &lt; l.length &amp;&amp; j &lt; r.length) out[k++] = l[i] &lt;= r[j] ? l[i++] : r[j++];
+        <span class="kw">while</span> (i &lt; l.length) out[k++] = l[i++];
+        <span class="kw">while</span> (j &lt; r.length) out[k++] = r[j++];
+        <span class="kw">return</span> out;
+    }
+
+    <span class="kw">static int</span> <span class="fn">partition</span>(<span class="kw">int</span>[] a, <span class="kw">int</span> lo, <span class="kw">int</span> hi) {
+        <span class="kw">int</span> pivot = a[hi], i = lo - <span class="num">1</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> j = lo; j &lt; hi; j++) {
+            <span class="kw">if</span> (a[j] &lt; pivot) {
+                i++;
+                <span class="kw">int</span> t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+        }
+        <span class="kw">int</span> t = a[i + <span class="num">1</span>]; a[i + <span class="num">1</span>] = a[hi]; a[hi] = t;
+        <span class="kw">return</span> i + <span class="num">1</span>;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] input = {<span class="num">8</span>, <span class="num">3</span>, <span class="num">6</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">4</span>, <span class="num">7</span>, <span class="num">2</span>};
+
+        <span class="kw">int</span>[] b = input.<span class="fn">clone</span>();
+        <span class="fn">bubble</span>(b, <span class="kw">true</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"버블 한 패스: "</span> + Arrays.<span class="fn">toString</span>(b) + <span class="st">", 비교 "</span> + compares + <span class="st">" 교환 "</span> + swaps);
+        compares = <span class="num">0</span>;
+        b = input.<span class="fn">clone</span>();
+        <span class="fn">bubble</span>(b, <span class="kw">false</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"버블 전체: "</span> + Arrays.<span class="fn">toString</span>(b) + <span class="st">", 비교 "</span> + compares + <span class="st">"회"</span>);
+
+        System.out.<span class="fn">println</span>(<span class="st">"병합: "</span> + Arrays.<span class="fn">toString</span>(<span class="fn">merge</span>(input)));
+
+        <span class="kw">int</span>[] q = input.<span class="fn">clone</span>();
+        <span class="kw">int</span> p = <span class="fn">partition</span>(q, <span class="num">0</span>, q.length - <span class="num">1</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"퀵 첫 분할: "</span> + Arrays.<span class="fn">toString</span>(q) + <span class="st">", pivot 위치 "</span> + p);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>버블 한 패스: [3, 6, 1, 8, 4, 7, 2, 9], 비교 7 교환 6
+버블 전체: [1, 2, 3, 4, 6, 7, 8, 9], 비교 28회
+병합: [1, 2, 3, 4, 6, 7, 8, 9]
+퀵 첫 분할: [1, 2, 6, 8, 9, 4, 7, 3], pivot 위치 1</pre>
+            </div>
+            <p class="code-desc">
+                버블은 이웃한 둘을 비교하며 큰 값을 뒤로 밀어서, 한 패스(비교 7번, 교환 6번)에 9가 맨 뒤로 가고 전체로는 n(n-1)/2인 28번을 비교하므로 O(n²)입니다.
+                병합은 절반씩 나눠 각각 정렬하고 앞에서부터 작은 값을 골라 합치므로 O(n log n)이지만 합칠 임시 배열이 필요합니다.
+                퀵은 마지막 값 2를 pivot으로 정해 작은 값 1을 왼쪽에 모은 뒤 pivot을 인덱스 1에 놓습니다. 이 한 번의 분할로 2는 제자리가 되고, pivot이 한쪽으로 치우치면 O(n²)까지 느려집니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

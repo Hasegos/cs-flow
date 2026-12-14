@@ -1,0 +1,57 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: fib(5) 재귀 호출 횟수와 메모 저장 비교</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">Fib</span> {
+    <span class="kw">static int</span> calls;
+    <span class="kw">static</span> Map&lt;Integer, Integer&gt; seen = <span class="kw">new</span> HashMap&lt;&gt;();
+    <span class="kw">static</span> Map&lt;Integer, Integer&gt; memo = <span class="kw">new</span> HashMap&lt;&gt;();
+
+    <span class="kw">static int</span> <span class="fn">fib</span>(<span class="kw">int</span> n) {
+        calls++;
+        seen.<span class="fn">merge</span>(n, <span class="num">1</span>, Integer::sum);
+        <span class="kw">if</span> (n &lt; <span class="num">2</span>) <span class="kw">return</span> n;
+        <span class="kw">return</span> <span class="fn">fib</span>(n - <span class="num">1</span>) + <span class="fn">fib</span>(n - <span class="num">2</span>);
+    }
+
+    <span class="kw">static int</span> <span class="fn">fibMemo</span>(<span class="kw">int</span> n) {
+        calls++;
+        <span class="kw">if</span> (n &lt; <span class="num">2</span>) <span class="kw">return</span> n;
+        Integer saved = memo.<span class="fn">get</span>(n);
+        <span class="kw">if</span> (saved != <span class="kw">null</span>) <span class="kw">return</span> saved;
+        <span class="kw">int</span> result = <span class="fn">fibMemo</span>(n - <span class="num">1</span>) + <span class="fn">fibMemo</span>(n - <span class="num">2</span>);
+        memo.<span class="fn">put</span>(n, result);
+        <span class="kw">return</span> result;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> answer = <span class="fn">fib</span>(<span class="num">5</span>);
+        <span class="kw">int</span> repeated = calls - seen.<span class="fn">size</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"재귀: fib(5) = "</span> + answer + <span class="st">", 호출 "</span> + calls
+                + <span class="st">"회, 다시 계산한 호출 "</span> + repeated + <span class="st">"회"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"호출 횟수: "</span> + <span class="kw">new</span> TreeMap&lt;&gt;(seen));
+
+        calls = <span class="num">0</span>;
+        answer = <span class="fn">fibMemo</span>(<span class="num">5</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"메모: fib(5) = "</span> + answer + <span class="st">", 호출 "</span> + calls + <span class="st">"회"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>재귀: fib(5) = 5, 호출 15회, 다시 계산한 호출 9회
+호출 횟수: {0=3, 1=5, 2=3, 3=2, 4=1, 5=1}
+메모: fib(5) = 5, 호출 9회</pre>
+            </div>
+            <p class="code-desc">
+                그대로 재귀하면 fib(5) 하나에 호출이 15번 일어나는데 서로 다른 값은 fib(0)부터 fib(5)까지 6개뿐이라 9번은 같은 계산을 다시 한 것입니다. 가장 많이 반복된 fib(1)은 5번 호출됩니다.
+                계산한 값을 <code>memo</code>에 저장해 두고 꺼내 쓰면 호출이 9번으로 줄고, n이 커질수록 재귀의 지수 시간이 O(n)으로 바뀝니다. 이것이 동적 프로그래밍의 출발점입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

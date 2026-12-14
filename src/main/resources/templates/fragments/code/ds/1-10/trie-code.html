@@ -1,0 +1,76 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 트라이에 CAR · CARD · CARE · CAT · DOG 넣고 찾기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">Trie</span> {
+    <span class="kw">static class</span> <span class="fn">Node</span> {
+        Map&lt;Character, Node&gt; children = <span class="kw">new</span> TreeMap&lt;&gt;();
+        <span class="kw">boolean</span> isEnd;
+    }
+
+    <span class="kw">static</span> Node root = <span class="kw">new</span> <span class="fn">Node</span>();
+    <span class="kw">static int</span> nodes = <span class="num">1</span>;
+
+    <span class="kw">static void</span> <span class="fn">insert</span>(String word) {
+        Node cur = root;
+        <span class="kw">for</span> (<span class="kw">char</span> c : word.<span class="fn">toCharArray</span>()) {
+            Node next = cur.children.<span class="fn">get</span>(c);
+            <span class="kw">if</span> (next == <span class="kw">null</span>) {
+                next = <span class="kw">new</span> <span class="fn">Node</span>();
+                cur.children.<span class="fn">put</span>(c, next);
+                nodes++;
+            }
+            cur = next;
+        }
+        cur.isEnd = <span class="kw">true</span>;
+    }
+
+    <span class="kw">static</span> Node <span class="fn">find</span>(String prefix) {
+        Node cur = root;
+        <span class="kw">for</span> (<span class="kw">char</span> c : prefix.<span class="fn">toCharArray</span>()) {
+            cur = cur.children.<span class="fn">get</span>(c);
+            <span class="kw">if</span> (cur == <span class="kw">null</span>) <span class="kw">return null</span>;
+        }
+        <span class="kw">return</span> cur;
+    }
+
+    <span class="kw">static void</span> <span class="fn">collect</span>(Node n, String path, List&lt;String&gt; out) {
+        <span class="kw">if</span> (n.isEnd) out.<span class="fn">add</span>(path);
+        n.children.<span class="fn">forEach</span>((c, child) -&gt; <span class="fn">collect</span>(child, path + c, out));
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> letters = <span class="num">0</span>;
+        <span class="kw">for</span> (String w : <span class="kw">new</span> String[] {<span class="st">"CAR"</span>, <span class="st">"CARD"</span>, <span class="st">"CARE"</span>, <span class="st">"CAT"</span>, <span class="st">"DOG"</span>}) {
+            <span class="fn">insert</span>(w);
+            letters += w.<span class="fn">length</span>();
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"단어 5개, 글자 "</span> + letters + <span class="st">"개, 노드 "</span> + nodes + <span class="st">"개 (루트 포함)"</span>);
+        Node cat = <span class="fn">find</span>(<span class="st">"CAT"</span>), ca = <span class="fn">find</span>(<span class="st">"CA"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"CAT 단어 끝: "</span> + (cat != <span class="kw">null</span> &amp;&amp; cat.isEnd)
+                + <span class="st">", CA 단어 끝: "</span> + (ca != <span class="kw">null</span> &amp;&amp; ca.isEnd));
+        List&lt;String&gt; out = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="fn">collect</span>(<span class="fn">find</span>(<span class="st">"CAR"</span>), <span class="st">"CAR"</span>, out);
+        System.out.<span class="fn">println</span>(<span class="st">"CAR로 시작: "</span> + out);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>단어 5개, 글자 17개, 노드 10개 (루트 포함)
+CAT 단어 끝: true, CA 단어 끝: false
+CAR로 시작: [CAR, CARD, CARE]</pre>
+            </div>
+            <p class="code-desc">
+                문자 하나가 간선 하나이고, 이미 있는 글자는 새 노드를 만들지 않고 따라 내려갑니다. 그래서 글자가 17개인데 노드는 10개뿐입니다. CAR, CARD, CARE가 root → C → A → R 세 노드를 함께 씁니다.
+                <code>isEnd</code> 표시가 있어야 단어와 접두사를 구분할 수 있어서 CA는 경로가 있어도 단어가 아니고 CAT은 단어입니다. 길이 m인 문자열은 m번만 내려가면 찾으므로 O(m)입니다.
+                공통 접두사 CAR까지 내려간 뒤 아래를 모으면 CAR로 시작하는 단어를 한 번에 얻어서, 자동 완성 같은 기능에 씁니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

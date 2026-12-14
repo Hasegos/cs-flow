@@ -1,0 +1,99 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: AVL 트리의 회전과 정렬된 키 15개의 높이</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">Avl</span> {
+    <span class="kw">static class</span> <span class="fn">Node</span> {
+        <span class="kw">int</span> key, height = <span class="num">1</span>;
+        Node left, right;
+
+        <span class="fn">Node</span>(<span class="kw">int</span> key) { <span class="kw">this</span>.key = key; }
+    }
+
+    <span class="kw">static int</span> rotations;
+
+    <span class="kw">static int</span> <span class="fn">h</span>(Node n) { <span class="kw">return</span> n == <span class="kw">null</span> ? <span class="num">0</span> : n.height; }
+
+    <span class="kw">static int</span> <span class="fn">balance</span>(Node n) { <span class="kw">return</span> <span class="fn">h</span>(n.left) - <span class="fn">h</span>(n.right); }
+
+    <span class="kw">static void</span> <span class="fn">update</span>(Node n) { n.height = <span class="num">1</span> + Math.<span class="fn">max</span>(<span class="fn">h</span>(n.left), <span class="fn">h</span>(n.right)); }
+
+    <span class="kw">static</span> Node <span class="fn">rotateRight</span>(Node y) {
+        Node x = y.left;
+        y.left = x.right;
+        x.right = y;
+        <span class="fn">update</span>(y);
+        <span class="fn">update</span>(x);
+        rotations++;
+        <span class="kw">return</span> x;
+    }
+
+    <span class="kw">static</span> Node <span class="fn">rotateLeft</span>(Node x) {
+        Node y = x.right;
+        x.right = y.left;
+        y.left = x;
+        <span class="fn">update</span>(x);
+        <span class="fn">update</span>(y);
+        rotations++;
+        <span class="kw">return</span> y;
+    }
+
+    <span class="kw">static</span> Node <span class="fn">insert</span>(Node n, <span class="kw">int</span> key) {
+        <span class="kw">if</span> (n == <span class="kw">null</span>) <span class="kw">return new</span> <span class="fn">Node</span>(key);
+        <span class="kw">if</span> (key &lt; n.key) n.left = <span class="fn">insert</span>(n.left, key);
+        <span class="kw">else</span> n.right = <span class="fn">insert</span>(n.right, key);
+        <span class="fn">update</span>(n);
+        <span class="kw">int</span> b = <span class="fn">balance</span>(n);
+        <span class="kw">if</span> (b &gt; <span class="num">1</span> &amp;&amp; key &gt; n.left.key) n.left = <span class="fn">rotateLeft</span>(n.left);
+        <span class="kw">if</span> (b &gt; <span class="num">1</span>) <span class="kw">return</span> <span class="fn">rotateRight</span>(n);
+        <span class="kw">if</span> (b &lt; -<span class="num">1</span> &amp;&amp; key &lt; n.right.key) n.right = <span class="fn">rotateRight</span>(n.right);
+        <span class="kw">if</span> (b &lt; -<span class="num">1</span>) <span class="kw">return</span> <span class="fn">rotateLeft</span>(n);
+        <span class="kw">return</span> n;
+    }
+
+    <span class="kw">static</span> Node <span class="fn">bstInsert</span>(Node n, <span class="kw">int</span> key) {
+        <span class="kw">if</span> (n == <span class="kw">null</span>) <span class="kw">return new</span> <span class="fn">Node</span>(key);
+        <span class="kw">if</span> (key &lt; n.key) n.left = <span class="fn">bstInsert</span>(n.left, key);
+        <span class="kw">else</span> n.right = <span class="fn">bstInsert</span>(n.right, key);
+        <span class="fn">update</span>(n);
+        <span class="kw">return</span> n;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Node root = <span class="kw">null</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> k : <span class="kw">new int</span>[] {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>}) root = <span class="fn">insert</span>(root, k);
+        System.out.<span class="fn">println</span>(<span class="st">"10, 20, 30 삽입: 루트 "</span> + root.key + <span class="st">", 회전 "</span> + rotations + <span class="st">"번"</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> k : <span class="kw">new int</span>[] {<span class="num">40</span>, <span class="num">50</span>}) root = <span class="fn">insert</span>(root, k);
+        System.out.<span class="fn">println</span>(<span class="st">"40, 50 삽입: 루트 "</span> + root.key + <span class="st">", 회전 "</span> + rotations + <span class="st">"번"</span>);
+        root = <span class="fn">insert</span>(root, <span class="num">25</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"25 삽입(RL): 루트 "</span> + root.key + <span class="st">", 회전 "</span> + rotations + <span class="st">"번, 높이 "</span> + root.height);
+
+        Node avl = <span class="kw">null</span>, bst = <span class="kw">null</span>;
+        rotations = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> k = <span class="num">1</span>; k &lt;= <span class="num">15</span>; k++) {
+            avl = <span class="fn">insert</span>(avl, k);
+            bst = <span class="fn">bstInsert</span>(bst, k);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"1~15 순서 삽입: 일반 BST 높이 "</span> + bst.height + <span class="st">", AVL 높이 "</span> + avl.height
+                + <span class="st">", AVL 회전 "</span> + rotations + <span class="st">"번"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>10, 20, 30 삽입: 루트 20, 회전 1번
+40, 50 삽입: 루트 20, 회전 2번
+25 삽입(RL): 루트 30, 회전 4번, 높이 3
+1~15 순서 삽입: 일반 BST 높이 15, AVL 높이 4, AVL 회전 11번</pre>
+            </div>
+            <p class="code-desc">
+                삽입 뒤에 올라오면서 각 노드의 균형 인수(왼쪽 높이 - 오른쪽 높이)가 -1, 0, 1을 벗어나는지 봅니다. 10, 20, 30은 오른쪽으로만 붙어 10의 균형 인수가 -2가 되고(RR), 왼쪽 회전 한 번으로 20이 루트가 됩니다.
+                25는 20의 오른쪽 자식 40의 왼쪽으로 들어가 꺾인 모양(RL)이라 40을 오른쪽으로 먼저 돌리고 20을 왼쪽으로 돌리는 회전 두 번이 필요하고, 그래서 루트가 30이 됩니다.
+                키 1~15를 정렬된 순서로 넣으면 일반 이진 탐색 트리는 높이 15의 한 줄이 되지만, AVL은 회전 11번으로 높이를 4에 묶습니다. 레드-블랙 트리는 색 바꾸기와 회전으로 이보다 느슨하게 균형을 맞추며, 이 예제에는 넣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
