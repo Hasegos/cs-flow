@@ -1,0 +1,59 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 한 연결에서 요청을 차례로 보내는 HTTP/1.1</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> http.client
+<span class="kw">from</span> http.server <span class="kw">import</span> BaseHTTPRequestHandler, ThreadingHTTPServer
+<span class="kw">import</span> threading
+
+<span class="kw">class</span> <span class="fn">Handler</span>(BaseHTTPRequestHandler):
+    protocol_version = <span class="st">"HTTP/1.1"</span>
+
+    <span class="kw">def</span> <span class="fn">do_GET</span>(self):
+        body = (<span class="st">"내용 "</span> + self.path).<span class="fn">encode</span>()
+        self.<span class="fn">send_response</span>(<span class="num">200</span>)
+        self.<span class="fn">send_header</span>(<span class="st">"Content-Type"</span>, <span class="st">"text/plain; charset=utf-8"</span>)
+        self.<span class="fn">send_header</span>(<span class="st">"Content-Length"</span>, <span class="fn">str</span>(<span class="fn">len</span>(body)))
+        self.<span class="fn">end_headers</span>()
+        self.wfile.<span class="fn">write</span>(body)
+
+    <span class="kw">def</span> <span class="fn">log_message</span>(self, *args):
+        <span class="kw">pass</span>
+
+<span class="kw">class</span> <span class="fn">Server</span>(ThreadingHTTPServer):
+    accepted = <span class="num">0</span>
+
+    <span class="kw">def</span> <span class="fn">get_request</span>(self):
+        Server.accepted += <span class="num">1</span>
+        <span class="kw">return</span> <span class="fn">super</span>().<span class="fn">get_request</span>()
+
+server = <span class="fn">Server</span>((<span class="st">"127.0.0.1"</span>, <span class="num">0</span>), Handler)
+threading.<span class="fn">Thread</span>(target=server.serve_forever, daemon=<span class="kw">True</span>).<span class="fn">start</span>()
+
+conn = http.client.<span class="fn">HTTPConnection</span>(<span class="st">"127.0.0.1"</span>, server.server_port)
+<span class="kw">for</span> path <span class="kw">in</span> (<span class="st">"/index.html"</span>, <span class="st">"/style.css"</span>, <span class="st">"/script.js"</span>):
+    conn.<span class="fn">request</span>(<span class="st">"GET"</span>, path)
+    res = conn.<span class="fn">getresponse</span>()
+    body = res.<span class="fn">read</span>().<span class="fn">decode</span>()
+    size = res.<span class="fn">getheader</span>(<span class="st">"Content-Length"</span>)
+    <span class="fn">print</span>(<span class="st">"GET"</span>, path, <span class="st">"-&gt;"</span>, res.status, res.reason, <span class="st">"|"</span>, size, <span class="st">"B |"</span>, body)
+<span class="fn">print</span>(<span class="st">"요청 3번, TCP 연결"</span>, Server.accepted, <span class="st">"개"</span>)
+conn.<span class="fn">close</span>()
+server.<span class="fn">shutdown</span>()</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>GET /index.html -&gt; 200 OK | 18 B | 내용 /index.html
+GET /style.css -&gt; 200 OK | 17 B | 내용 /style.css
+GET /script.js -&gt; 200 OK | 17 B | 내용 /script.js
+요청 3번, TCP 연결 1 개</pre>
+            </div>
+            <p class="code-desc">
+                로컬 HTTP/1.1 서버에 시각화와 같은 순서로 <code>/index.html</code>, <code>/style.css</code>, <code>/script.js</code>를 요청합니다. 요청마다 응답을 다 읽은 뒤에야 다음 요청을 보내고, 세 요청이 연결 하나(<code>keep-alive</code>)를 재사용해서 서버가 받은 TCP 연결은 1개입니다. 이것이 HTTP/1.1이 한 연결에서 요청을 줄 세우는 방식입니다. HTTP/2의 다중화와 HTTP/3(QUIC)는 파이썬 표준 라이브러리에 없어서 실행하지 않았고, 3 왕복이 1 왕복으로 줄어드는 비교는 설명으로만 다룹니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

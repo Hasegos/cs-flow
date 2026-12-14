@@ -1,0 +1,50 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: NAT 변환 표와 포트 포워딩</p>
+            <div class="code-block">
+<pre>PUBLIC = <span class="st">"203.0.113.1"</span>
+table = {}
+next_port = <span class="num">40001</span>
+
+<span class="kw">def</span> <span class="fn">outbound</span>(src_ip, src_port):
+    <span class="kw">global</span> next_port
+    key = (src_ip, src_port)
+    <span class="kw">if</span> key <span class="kw">not</span> <span class="kw">in</span> table.<span class="fn">values</span>():
+        table[next_port] = key
+        next_port += <span class="num">1</span>
+    port = [p <span class="kw">for</span> p, v <span class="kw">in</span> table.<span class="fn">items</span>() <span class="kw">if</span> v == key][<span class="num">0</span>]
+    <span class="kw">return</span> PUBLIC + <span class="st">":"</span> + <span class="fn">str</span>(port)
+
+<span class="kw">def</span> <span class="fn">inbound</span>(port):
+    <span class="kw">if</span> port <span class="kw">in</span> table:
+        <span class="kw">return</span> <span class="st">"%s:%d"</span> % table[port]
+    <span class="kw">return</span> <span class="st">"표에 없어 버림"</span>
+
+<span class="fn">print</span>(<span class="st">"A 송신 -&gt;"</span>, <span class="fn">outbound</span>(<span class="st">"192.168.1.10"</span>, <span class="num">51000</span>))
+<span class="fn">print</span>(<span class="st">"B 송신 -&gt;"</span>, <span class="fn">outbound</span>(<span class="st">"192.168.1.20"</span>, <span class="num">51000</span>))
+<span class="fn">print</span>(<span class="st">"A 가 또 송신 -&gt;"</span>, <span class="fn">outbound</span>(<span class="st">"192.168.1.10"</span>, <span class="num">51000</span>))
+<span class="fn">print</span>(<span class="st">"변환 표"</span>, table)
+<span class="fn">print</span>(<span class="st">"응답 :40001 -&gt;"</span>, <span class="fn">inbound</span>(<span class="num">40001</span>))
+<span class="fn">print</span>(<span class="st">"외부 요청 :40009 -&gt;"</span>, <span class="fn">inbound</span>(<span class="num">40009</span>))
+forward = {<span class="num">8080</span>: (<span class="st">"192.168.1.20"</span>, <span class="num">80</span>)}
+<span class="fn">print</span>(<span class="st">"포트 포워딩 :8080 -&gt;"</span>, <span class="st">"%s:%d"</span> % forward[<span class="num">8080</span>])</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>A 송신 -&gt; 203.0.113.1:40001
+B 송신 -&gt; 203.0.113.1:40002
+A 가 또 송신 -&gt; 203.0.113.1:40001
+변환 표 {40001: ('192.168.1.10', 51000), 40002: ('192.168.1.20', 51000)}
+응답 :40001 -&gt; 192.168.1.10:51000
+외부 요청 :40009 -&gt; 표에 없어 버림
+포트 포워딩 :8080 -&gt; 192.168.1.20:80</pre>
+            </div>
+            <p class="code-desc">
+                사설 주소 192.168.1.10(A)과 192.168.1.20(B)이 같은 출발 포트 51000을 쓰는 상황입니다. NAT는 공인 주소 203.0.113.1 하나에 외부 포트를 서로 다르게(40001, 40002) 붙여 충돌을 피하고, 그 대응을 표에 기억합니다. 같은 연결의 다음 패킷은 같은 외부 포트를 다시 씁니다. 서버의 응답이 :40001로 오면 표에서 A:51000으로 되돌리고, 표에 없는 :40009 요청은 내부 목적지를 알 수 없어 버립니다. 외부에서 먼저 연결을 시작하려면 <code>:8080 → B:80</code> 같은 포트 포워딩 규칙을 따로 둡니다. 실제 패킷 헤더를 바꾸는 것이 아니라 변환 표의 동작만 흉내 냈습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

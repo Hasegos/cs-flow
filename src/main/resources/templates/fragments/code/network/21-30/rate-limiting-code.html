@@ -1,0 +1,63 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 토큰 버킷과 고정 윈도의 경계 비교</p>
+            <div class="code-block">
+<pre><span class="kw">class</span> <span class="fn">TokenBucket</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, capacity, rate):
+        self.capacity, self.rate = capacity, rate
+        self.tokens, self.last = capacity, <span class="num">0.0</span>
+
+    <span class="kw">def</span> <span class="fn">allow</span>(self, now):
+        self.tokens = <span class="fn">min</span>(self.capacity, self.tokens + (now - self.last) * self.rate)
+        self.last = now
+        <span class="kw">if</span> self.tokens &gt;= <span class="num">1</span>:
+            self.tokens -= <span class="num">1</span>
+            <span class="kw">return</span> <span class="kw">True</span>
+        <span class="kw">return</span> <span class="kw">False</span>
+
+bucket = <span class="fn">TokenBucket</span>(capacity=<span class="num">5</span>, rate=<span class="num">1</span>)
+
+<span class="kw">def</span> <span class="fn">burst</span>(now, count):
+    ok = <span class="fn">sum</span>(bucket.<span class="fn">allow</span>(now) <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(count))
+    <span class="fn">print</span>(<span class="st">"t=%4.1f초 요청 %d개 -&gt; 통과 %d, 거절 %d, 남은 토큰 %.1f"</span>
+          % (now, count, ok, count - ok, bucket.tokens))
+
+<span class="fn">burst</span>(<span class="num">0</span>, <span class="num">3</span>)
+<span class="fn">burst</span>(<span class="num">0</span>, <span class="num">4</span>)
+<span class="fn">burst</span>(<span class="num">2</span>, <span class="num">1</span>)
+<span class="fn">burst</span>(<span class="num">12</span>, <span class="num">6</span>)
+
+<span class="kw">class</span> <span class="fn">FixedWindow</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, limit, size):
+        self.limit, self.size, self.window, self.count = limit, size, <span class="num">0</span>, <span class="num">0</span>
+
+    <span class="kw">def</span> <span class="fn">allow</span>(self, now):
+        <span class="kw">if</span> <span class="fn">int</span>(now // self.size) != self.window:
+            self.window, self.count = <span class="fn">int</span>(now // self.size), <span class="num">0</span>
+        self.count += <span class="num">1</span>
+        <span class="kw">return</span> self.count &lt;= self.limit
+
+fixed, bucket = <span class="fn">FixedWindow</span>(<span class="num">5</span>, <span class="num">5</span>), <span class="fn">TokenBucket</span>(<span class="num">5</span>, <span class="num">1</span>)
+bucket.tokens, bucket.last = <span class="num">5</span>, <span class="num">0.0</span>
+times = [<span class="num">4.5</span>] * <span class="num">5</span> + [<span class="num">5.0</span>] * <span class="num">5</span>
+<span class="fn">print</span>(<span class="st">"고정 윈도 4.5~5.0초 통과:"</span>, <span class="fn">sum</span>(fixed.<span class="fn">allow</span>(t) <span class="kw">for</span> t <span class="kw">in</span> times))
+<span class="fn">print</span>(<span class="st">"토큰 버킷 4.5~5.0초 통과:"</span>, <span class="fn">sum</span>(bucket.<span class="fn">allow</span>(t) <span class="kw">for</span> t <span class="kw">in</span> times))</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>t= 0.0초 요청 3개 -&gt; 통과 3, 거절 0, 남은 토큰 2.0
+t= 0.0초 요청 4개 -&gt; 통과 2, 거절 2, 남은 토큰 0.0
+t= 2.0초 요청 1개 -&gt; 통과 1, 거절 0, 남은 토큰 1.0
+t=12.0초 요청 6개 -&gt; 통과 5, 거절 1, 남은 토큰 0.0
+고정 윈도 4.5~5.0초 통과: 10
+토큰 버킷 4.5~5.0초 통과: 5</pre>
+            </div>
+            <p class="code-desc">
+                용량 5, 초당 1개 충전인 토큰 버킷입니다(시각화와 같은 값). 시각을 직접 넘겨 주어 실제로 기다리지 않고 실행했습니다. 처음 3개는 모두 통과해 토큰이 2개 남고, 바로 온 4개 중 2개는 통과하고 2개는 토큰이 없어 거절됩니다. 2초 뒤에는 토큰이 2개 돌아와 다시 통과하고, 10초를 쉬어도 5개를 넘지 않아서 12초에 6개가 오면 5개만 통과합니다. 마지막은 경계 문제입니다. 5초 구간마다 5개를 세는 고정 윈도는 4.5초에 5개, 5.0초에 5개가 모두 통과해 0.5초 사이에 10개가 지나가지만, 토큰 버킷은 4.5초에 5개를 받고 0.5초 동안 충전된 토큰이 0.5개뿐이라 5.0초의 5개는 모두 거절해 5개만 통과합니다. 서버가 여러 대일 때 토큰을 공유하는 저장소(Redis 등)는 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
