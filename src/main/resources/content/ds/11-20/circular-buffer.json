@@ -36,7 +36,7 @@
     {
       "id": "ds.circular-buffer.quiz2",
       "displayOrder": 2,
-      "prompt": "원형 버퍼에서 head == tail 일 때 비어 있는지 가득 찼는지 구분하는 흔한 방법은?",
+      "prompt": "원형 버퍼에서 head == tail일 때 비어 있는지 가득 찼는지 구분하는 흔한 방법은?",
       "options": [
         "구분할 필요가 없다",
         "항상 가득 찬 것으로 본다",
