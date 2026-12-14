@@ -95,7 +95,7 @@
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">교착 상태 예방</h3>
-                            <p class="overview-card__desc">4조건 중 하나를 원천 차단합니다. 실무에서는 순환 대기를 막는 방법이 가장 흔합니다. Lock 획득 순서를 전역적으로 통일합니다. 비선점 허용(우선순위 기반 선점)이나 점유와 대기 금지(모든 자원 한꺼번에 요청)도 방법입니다.</p>
+                            <p class="overview-card__desc">4조건 중 하나를 원천 차단합니다. 실무에서는 순환 대기를 막는 방법이 가장 흔합니다. 락 획득 순서를 전역적으로 통일합니다. 비선점 허용(우선순위 기반 선점)이나 점유와 대기 금지(모든 자원 한꺼번에 요청)도 방법입니다.</p>
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">은행원 알고리즘 (회피)</h3>
@@ -130,7 +130,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>현실에서의 교착 상태</strong>: Linux 커널은 lockdep으로 Lock 획득 순서의 위반 가능성을 실행 중에 검증합니다. Java의 synchronized 중첩, 데이터베이스 트랜잭션 락 충돌이 대표적인 응용 교착 상태입니다.</span>
+                            <span><strong>현실에서의 교착 상태</strong>: Linux 커널은 lockdep으로 락 획득 순서의 위반 가능성을 실행 중에 검증합니다. Java의 synchronized 중첩, 데이터베이스 트랜잭션 락 충돌이 대표적인 응용 교착 상태입니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
