@@ -1,8 +1,8 @@
 /**
  * NoSQL 데이터 모델 — 2.5D 시각화
  *
- * 같은 사용자와 주문 데이터를 세 모델로 담는다. Key-Value 는 해시로 칸을 찾고, Document 는 한 문서에
- * 중첩하며, Graph 는 관계 선을 타고 간다. 좁은 화면에서도 읽히게 단계마다 그 모델의 판 하나만 그린다.
+ * 같은 사용자와 주문 데이터를 세 모델로 담는다. Key-Value는 해시로 칸을 찾고, Document는 한 문서에
+ * 중첩하며, Graph는 관계 선을 타고 간다. 좁은 화면에서도 읽히게 단계마다 그 모델의 판 하나만 그린다.
  */
 (function () {
     'use strict';
@@ -50,9 +50,9 @@
     var NODE_HW = 38, NODE_HH = 17, NODE_BODY = 12;
 
     var GOALS = [
-        'Key-Value 는 키로 값 하나를 바로 찾지만 관계는 앱이 맞춘다는 것',
-        'Document 는 관련 데이터를 한 문서에 중첩해 한 번에 읽는다는 것',
-        'Graph 는 관계를 저장해 여러 단계를 타고 들어가기 좋다는 것',
+        'Key-Value는 키로 값 하나를 바로 찾지만 관계는 앱이 맞춘다는 것',
+        'Document는 관련 데이터를 한 문서에 중첩해 한 번에 읽는다는 것',
+        'Graph는 관계를 저장해 여러 단계를 타고 들어가기 좋다는 것',
         '데이터 모양과 질의에 맞춰 모델을 고른다는 것'
     ];
 
@@ -60,33 +60,33 @@
         {
             key: 'intro', name: '세 가지 모델', kind: '원리', goal: 0,
             title: '같은 데이터를 세 모델로 담아 봅니다',
-            body: '사용자 Alice 와 그 주문을 <code>Key-Value</code>, <code>Document</code>, '
-                + '<code>Graph</code> 로 각각 저장합니다. 먼저 Key-Value 는 키 하나로 값 하나를 저장하고, 키를 해시해 값이 놓일 '
+            body: '사용자 Alice와 그 주문을 <code>Key-Value</code>, <code>Document</code>, '
+                + '<code>Graph</code>로 각각 저장합니다. 먼저 Key-Value는 키 하나로 값 하나를 저장하고, 키를 해시해 값이 놓일 '
                 + '칸(버킷)을 정합니다.',
             now: ['kv.app'], view: 'kv', put: [],
             hud: [
                 ['모델', 'Key-Value', ''],
-                ['버킷', '4 칸', ''],
-                ['저장된 키', '0 개', '']
+                ['버킷', '4칸', ''],
+                ['저장된 키', '0개', '']
             ],
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: 'NoSQL 은 한 가지가 아니라 데이터를 담는 모양이 다른 여러 모델의 묶음입니다.'
+                body: 'NoSQL은 한 가지가 아니라 데이터를 담는 모양이 다른 여러 모델의 묶음입니다.'
             }
         },
         {
             key: 'kvput', name: 'KV 저장', kind: '원리', goal: 0,
             title: '키를 해시해 버킷에 넣습니다',
-            body: '<code>user:1001</code> 을 해시하면 버킷 2, 주문 내역 <code>orders:1001</code> 은 버킷 0 입니다. '
+            body: '<code>user:1001</code>을 해시하면 버킷 2, 주문 내역 <code>orders:1001</code>은 버킷 0입니다. '
                 + '사용자와 주문은 보통 서로 다른 키로 따로 저장합니다.',
             now: ['kv.b2', 'kv.b0'], view: 'kv',
             put: [[2, 'user:1001', 'Alice · VIP'], [0, 'orders:1001', '#1, #2']],
             hash: true,
             hud: [
                 ['모델', 'Key-Value', ''],
-                ['버킷', '4 칸', ''],
-                ['저장된 키', '2 개', 'good']
+                ['버킷', '4칸', ''],
+                ['저장된 키', '2개', 'good']
             ],
             deltas: [
                 ['+', 'user:1001 → 버킷 2'],
@@ -103,7 +103,7 @@
             reads: 2,
             hud: [
                 ['모델', 'Key-Value', ''],
-                ['읽기', '2 번', 'warn'],
+                ['읽기', '2번', 'warn'],
                 ['관계 표현', '앱이 처리', 'warn']
             ],
             deltas: [
@@ -120,7 +120,7 @@
             view: 'doc', docRead: true,
             hud: [
                 ['모델', 'Document', ''],
-                ['읽기', '1 번', 'good'],
+                ['읽기', '1번', 'good'],
                 ['조인', '필요 없음', 'good']
             ],
             deltas: [
@@ -131,7 +131,7 @@
         {
             key: 'docq', name: '문서 검색', kind: '원리', goal: 1,
             title: '문서 안의 필드로도 찾습니다',
-            body: '중첩된 필드로도 조회할 수 있습니다. 주문 항목이 Book 인 문서를 찾는 질의입니다. '
+            body: '중첩된 필드로도 조회할 수 있습니다. 주문 항목이 Book인 문서를 찾는 질의입니다. '
                 + '다만 문서가 너무 커지거나 중첩이 깊어지면 오히려 다루기 어려워집니다.',
             now: ['doc.user', 'doc.orders', 'doc.addr'],
             view: 'doc', docHit: true,
@@ -147,14 +147,14 @@
         {
             key: 'graph', name: 'Graph', kind: '원리', goal: 2,
             title: '데이터는 노드, 관계는 선입니다',
-            body: '<code>Graph</code> 저장소는 Alice 와 주문, 상품을 노드로 두고 <code>ORDERED</code>, '
-                + '<code>CONTAINS</code> 같은 관계(엣지) 로 잇습니다. 관계 자체가 데이터의 일부입니다.',
+            body: '<code>Graph</code> 저장소는 Alice와 주문, 상품을 노드로 두고 <code>ORDERED</code>, '
+                + '<code>CONTAINS</code> 같은 관계(엣지)로 잇습니다. 관계 자체가 데이터의 일부입니다.',
             now: ['g.alice', 'g.order', 'g.book'], view: 'graph', hop: 0,
             nodes: ['alice', 'order', 'book'],
             hud: [
                 ['모델', 'Graph', ''],
-                ['노드', '3 개', ''],
-                ['관계', '2 개', 'good']
+                ['노드', '3개', ''],
+                ['관계', '2개', 'good']
             ],
             deltas: [
                 ['+', 'Alice, Order#1, Book 노드'],
@@ -164,8 +164,8 @@
         {
             key: 'hop1', name: '친구 찾기', kind: '원리', goal: 2,
             title: '선 한 번 따라가면 친구',
-            body: '친구 관계도 같은 방식으로 이어 붙입니다. Alice 에서 <code>FRIEND</code> 선을 한 단계 따라가면 '
-                + 'Bob 과 Carol 이 나옵니다. 관계가 늘어도 구조를 바꾸지 않습니다.',
+            body: '친구 관계도 같은 방식으로 이어 붙입니다. Alice에서 <code>FRIEND</code> 선을 한 단계 따라가면 '
+                + 'Bob과 Carol이 나옵니다. 관계가 늘어도 구조를 바꾸지 않습니다.',
             now: ['g.alice', 'g.bob', 'g.carol'], view: 'graph', hop: 1,
             nodes: ['alice', 'order', 'book', 'bob', 'carol', 'dave', 'eve'],
             hud: [
@@ -179,9 +179,9 @@
         },
         {
             key: 'hop2', name: '정리', kind: '트레이드오프', goal: 3,
-            title: '한 단계 더 — 친구의 친구',
-            body: '선을 한 단계 더 따라가면 Dave 와 Eve 가 나옵니다. <code>JOIN</code> 없이 선을 따라가기만 합니다. '
-                + '단순 조회는 Key-Value, 한 덩어리 읽기는 Document, 관계 탐색은 Graph 가 강합니다.',
+            title: '한 단계 더: 친구의 친구',
+            body: '선을 한 단계 더 따라가면 Dave와 Eve가 나옵니다. <code>JOIN</code> 없이 선을 따라가기만 합니다. '
+                + '단순 조회는 Key-Value, 한 덩어리 읽기는 Document, 관계 탐색은 Graph가 강합니다.',
             now: ['g.dave', 'g.eve'], view: 'graph', hop: 2,
             nodes: ['alice', 'order', 'book', 'bob', 'carol', 'dave', 'eve'],
             hud: [
@@ -423,8 +423,8 @@
         ],
 
         /**
-         * 단계의 모델 판 하나를 그린다. Key-Value 는 앱과 버킷 네 칸, Document 는 중첩된 문서 틀,
-         * Graph 는 노드와 관계 선이다.
+         * 단계의 모델 판 하나를 그린다. Key-Value는 앱과 버킷 네 칸, Document는 중첩된 문서 틀,
+         * Graph는 노드와 관계 선이다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계
