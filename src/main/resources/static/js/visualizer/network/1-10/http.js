@@ -158,13 +158,13 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'HTTP/3는 TCP 대신 QUIC(UDP)을 써서 이 마지막 약점까지 줄입니다.'
+                body: 'HTTP/3은 TCP 대신 QUIC(UDP)을 써서 이 마지막 약점까지 줄입니다.'
             }
         }
     ];
 
     /**
-     *이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
+     * 이 단계에서 블록이 어떤 상태인지. 이번 단계에 밝히면 now, 직전 단계에 밝았으면 done.
      *
      * @param id 블록 이름 (CLIENT · SERVER)
      * @param step 지금 단계
@@ -195,7 +195,7 @@
 
     window.CsFlow.viz25.stage({
         mount: mount,
-        title: 'HTTP/1.1와 HTTP/2',
+        title: 'HTTP/1.1과 HTTP/2',
         pad: 16,
         aspect: 1.62,
         goals: GOALS,

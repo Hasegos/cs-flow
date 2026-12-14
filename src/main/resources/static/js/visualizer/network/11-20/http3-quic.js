@@ -1,5 +1,5 @@
 /**
- * HTTP/3와 QUIC — 2.5D 시각화
+ * HTTP/3과 QUIC — 2.5D 시각화
  *
  * 연결 수립 시간을 상자 줄로 견주고, 패킷 하나가 유실됐을 때 TCP와 QUIC의 대기를 나란히 놓고,
  * 네트워크가 바뀔 때 연결 ID가 연결을 지키는 모습을 차례로 보인다.
@@ -35,8 +35,8 @@
     var STEPS = [
         {
             key: 'intro', name: '개요', kind: '원리', goal: 0,
-            title: 'HTTP/3는 TCP 대신 QUIC 위에서 동작합니다',
-            body: 'HTTP/3는 UDP 위에 만든 전송 프로토콜 QUIC을 씁니다. RTT(왕복 시간)를 <code>50ms</code>로 가정하고 '
+            title: 'HTTP/3은 TCP 대신 QUIC 위에서 동작합니다',
+            body: 'HTTP/3은 UDP 위에 만든 전송 프로토콜 QUIC을 씁니다. RTT(왕복 시간)를 <code>50ms</code>로 가정하고 '
                 + '서버 처리 시간은 뺀 채, 연결 방식에 따라 첫 응답이 도착할 때까지 걸리는 시간을 견줍니다.',
             mode: 'hs', now: -1, upto: -1, cap: 'RTT 50ms로 가정',
             frame: '연결을 맺는 방식에 따라 첫 응답 시각이 달라진다',
@@ -196,7 +196,7 @@
 
     window.CsFlow.viz25.stage({
         mount: mount,
-        title: 'HTTP/3와 QUIC',
+        title: 'HTTP/3과 QUIC',
         pad: 16,
         aspect: 1.25,
         goals: GOALS,
