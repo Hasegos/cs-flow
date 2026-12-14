@@ -5,7 +5,7 @@
   "templateName": "amdahls-law",
   "metaDescription": "암달의 법칙은 프로그램의 일부만 빨라졌을 때 전체 속도 향상을 계산하는 법칙으로, 병렬화할 수 없는 부분이 속도 향상의 한계를 정합니다. 공식과 수확 체감을 시각화로 정리했습니다.",
   "published": true,
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-14",
   "order": 11,
   "seq": 61,
   "tags": [
@@ -31,7 +31,7 @@
       ],
       "correctOption": "B",
       "hint": "코어를 늘려도 나눠지지 않는 부분은 어느 쪽일까요?",
-      "explanation": "직렬로 실행해야 하는 부분 (1-p)는 코어를 늘려도 그대로이고, 병렬화 가능한 부분 p만 N으로 나뉩니다. 그래서 Speedup = 1 / ((1-p) + p/N) 입니다."
+      "explanation": "직렬로 실행해야 하는 부분 (1-p)는 코어를 늘려도 그대로이고, 병렬화 가능한 부분 p만 N으로 나뉩니다. 그래서 Speedup = 1 / ((1-p) + p/N)입니다."
     },
     {
       "id": "arch.amdahls-law.quiz2",
@@ -45,7 +45,7 @@
       ],
       "correctOption": "C",
       "hint": "N이 무한대가 되면 p/N은 0에 가까워집니다.",
-      "explanation": "N → ∞ 이면 p/N → 0 이므로 Speedup의 상한은 1 / (1-p) 입니다. p=0.8이면 1 / 0.2 = 5배가 한계입니다."
+      "explanation": "N → ∞ 이면 p/N → 0이므로 Speedup의 상한은 1 / (1-p)입니다. p=0.8이면 1 / 0.2 = 5배가 한계입니다."
     },
     {
       "id": "arch.amdahls-law.quiz3",
