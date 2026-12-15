@@ -130,6 +130,7 @@
         function refresh() {
             stop();
             ui.fillScript();
+            ui.fillSteps();
             goto(0, 0);
             remeasure();
         }

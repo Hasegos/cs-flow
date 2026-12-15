@@ -64,7 +64,11 @@
 
 .viz-input fieldset {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
+  max-width: 100%;
+  min-width: 0;
   border: 0;
 }
 
