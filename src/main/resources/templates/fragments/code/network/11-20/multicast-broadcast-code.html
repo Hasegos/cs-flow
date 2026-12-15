@@ -1,0 +1,87 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 유니캐스트 · 브로드캐스트 · 멀티캐스트로 같은 데이터 보내기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> socket
+<span class="kw">import</span> time
+
+GROUP, PORT = <span class="st">"239.1.2.3"</span>, <span class="num">50007</span>
+HOSTS = [<span class="st">"H1"</span>, <span class="st">"H2"</span>, <span class="st">"H3"</span>, <span class="st">"H4"</span>, <span class="st">"H5"</span>]
+WANT = [<span class="st">"H1"</span>, <span class="st">"H3"</span>, <span class="st">"H5"</span>]
+PORT_OF = {h: PORT + <span class="num">1</span> + i <span class="kw">for</span> i, h <span class="kw">in</span> <span class="fn">enumerate</span>(HOSTS)}
+
+
+<span class="kw">def</span> <span class="fn">udp</span>(port, group=<span class="kw">False</span>):
+    s = socket.<span class="fn">socket</span>(socket.AF_INET, socket.SOCK_DGRAM)
+    s.<span class="fn">setsockopt</span>(socket.SOL_SOCKET, socket.SO_REUSEADDR, <span class="num">1</span>)
+    s.<span class="fn">bind</span>((<span class="st">""</span>, port))
+    <span class="kw">if</span> group:
+        s.<span class="fn">setsockopt</span>(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP,
+                     socket.<span class="fn">inet_aton</span>(GROUP) + socket.<span class="fn">inet_aton</span>(<span class="st">"127.0.0.1"</span>))
+    s.<span class="fn">settimeout</span>(<span class="num">0.2</span>)
+    <span class="kw">return</span> s
+
+
+<span class="kw">def</span> <span class="fn">count</span>(socks):
+    result = {}
+    <span class="kw">for</span> name, s <span class="kw">in</span> socks.<span class="fn">items</span>():
+        n = <span class="num">0</span>
+        <span class="kw">try</span>:
+            <span class="kw">while</span> <span class="kw">True</span>:
+                s.<span class="fn">recvfrom</span>(<span class="num">64</span>)
+                n += <span class="num">1</span>
+        <span class="kw">except</span> socket.timeout:
+            <span class="kw">pass</span>
+        result[name] = n
+    <span class="kw">return</span> result
+
+
+<span class="kw">def</span> <span class="fn">report</span>(title, sends, socks):
+    got = <span class="fn">count</span>(socks)
+    received = [h <span class="kw">for</span> h <span class="kw">in</span> HOSTS <span class="kw">if</span> got[h]]
+    wasted = [h <span class="kw">for</span> h <span class="kw">in</span> received <span class="kw">if</span> h <span class="kw">not</span> <span class="kw">in</span> WANT]
+    <span class="fn">print</span>(<span class="st">f"{title}: 송신 {sends}번, 받은 호스트 {len(received)}대 {received}, 원치 않았는데 받은 호스트 {wasted}"</span>)
+
+
+tx = socket.<span class="fn">socket</span>(socket.AF_INET, socket.SOCK_DGRAM)
+tx.<span class="fn">setsockopt</span>(socket.SOL_SOCKET, socket.SO_BROADCAST, <span class="num">1</span>)
+tx.<span class="fn">setsockopt</span>(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.<span class="fn">inet_aton</span>(<span class="st">"127.0.0.1"</span>))
+
+socks = {h: <span class="fn">udp</span>(PORT_OF[h]) <span class="kw">for</span> h <span class="kw">in</span> HOSTS}
+<span class="kw">for</span> h <span class="kw">in</span> WANT:
+    tx.<span class="fn">sendto</span>(b<span class="st">"data"</span>, (<span class="st">"127.0.0.1"</span>, PORT_OF[h]))
+time.<span class="fn">sleep</span>(<span class="num">0.1</span>)
+<span class="fn">report</span>(<span class="st">"유니캐스트    "</span>, <span class="fn">len</span>(WANT), socks)
+<span class="kw">for</span> s <span class="kw">in</span> socks.<span class="fn">values</span>():
+    s.<span class="fn">close</span>()
+
+socks = {h: <span class="fn">udp</span>(PORT) <span class="kw">for</span> h <span class="kw">in</span> HOSTS}
+tx.<span class="fn">sendto</span>(b<span class="st">"data"</span>, (<span class="st">"255.255.255.255"</span>, PORT))
+time.<span class="fn">sleep</span>(<span class="num">0.1</span>)
+<span class="fn">report</span>(<span class="st">"브로드캐스트  "</span>, <span class="num">1</span>, socks)
+<span class="kw">for</span> s <span class="kw">in</span> socks.<span class="fn">values</span>():
+    s.<span class="fn">close</span>()
+
+socks = {h: <span class="fn">udp</span>(PORT, group=h <span class="kw">in</span> WANT) <span class="kw">for</span> h <span class="kw">in</span> HOSTS}
+tx.<span class="fn">sendto</span>(b<span class="st">"data"</span>, (GROUP, PORT))
+time.<span class="fn">sleep</span>(<span class="num">0.1</span>)
+<span class="fn">report</span>(<span class="st">"멀티캐스트    "</span>, <span class="num">1</span>, socks)
+<span class="kw">for</span> s <span class="kw">in</span> socks.<span class="fn">values</span>():
+    s.<span class="fn">close</span>()
+tx.<span class="fn">close</span>()</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>유니캐스트    : 송신 3번, 받은 호스트 3대 ['H1', 'H3', 'H5'], 원치 않았는데 받은 호스트 []
+브로드캐스트  : 송신 1번, 받은 호스트 5대 ['H1', 'H2', 'H3', 'H4', 'H5'], 원치 않았는데 받은 호스트 ['H2', 'H4']
+멀티캐스트    : 송신 1번, 받은 호스트 3대 ['H1', 'H3', 'H5'], 원치 않았는데 받은 호스트 []</pre>
+            </div>
+            <p class="code-desc">
+                호스트 H1~H5를 같은 PC의 UDP 소켓 다섯 개로 흉내 냈고, 시각화처럼 데이터를 원하는 호스트는 H1, H3, H5입니다. 유니캐스트는 원하는 호스트에 하나씩 <code>3번</code> 보내고, 브로드캐스트는 <code>1번</code> 보내면 다섯 소켓이 모두 받아 원하지 않은 H2, H4까지 받습니다. 멀티캐스트는 그룹 <code>239.1.2.3</code>에 가입한(<code>IP_ADD_MEMBERSHIP</code>) H1, H3, H5만 한 번의 송신으로 받습니다. 스위치, IGMP 메시지, 스누핑은 없이 운영체제의 루프백에서 돌렸으므로, 실제 LAN에서 장비가 프레임을 복제하고 포트를 제한하는 일은 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

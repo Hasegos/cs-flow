@@ -1,0 +1,56 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: SQLite 테이블 네 개로 흉내 낸 월별 파티션 가지치기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+MONTHS = (<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>)
+
+
+<span class="kw">def</span> <span class="fn">run</span>(db, sql):
+    steps = <span class="num">0</span>
+
+    <span class="kw">def</span> <span class="fn">tick</span>():
+        <span class="kw">nonlocal</span> steps
+        steps += <span class="num">1</span>
+        <span class="kw">return</span> <span class="num">0</span>
+
+    db.<span class="fn">set_progress_handler</span>(tick, <span class="num">1</span>)
+    count = db.<span class="fn">execute</span>(sql).<span class="fn">fetchone</span>()[<span class="num">0</span>]
+    db.<span class="fn">set_progress_handler</span>(<span class="kw">None</span>, <span class="num">1</span>)
+    plan = db.<span class="fn">execute</span>(<span class="st">"EXPLAIN QUERY PLAN "</span> + sql).<span class="fn">fetchone</span>()[<span class="num">3</span>]
+    <span class="kw">return</span> count, steps, plan
+
+
+db = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+db.<span class="fn">execute</span>(<span class="st">"CREATE TABLE orders (month INTEGER, amount INTEGER)"</span>)
+<span class="kw">for</span> m <span class="kw">in</span> MONTHS:
+    db.<span class="fn">execute</span>(<span class="st">f"CREATE TABLE orders_p{m:02d} (month INTEGER, amount INTEGER)"</span>)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3000</span>):
+    month = MONTHS[i % <span class="num">3</span>]
+    db.<span class="fn">execute</span>(<span class="st">"INSERT INTO orders VALUES (?, ?)"</span>, (month, i))
+    db.<span class="fn">execute</span>(<span class="st">f"INSERT INTO orders_p{month:02d} VALUES (?, ?)"</span>, (month, i))
+
+<span class="kw">for</span> title, sql <span class="kw">in</span> (
+    (<span class="st">"분할하지 않은 테이블"</span>, <span class="st">"SELECT count(*) FROM orders WHERE month = 2"</span>),
+    (<span class="st">"2월 파티션만 읽기"</span>, <span class="st">"SELECT count(*) FROM orders_p02 WHERE month = 2"</span>),
+):
+    count, steps, plan = <span class="fn">run</span>(db, sql)
+    <span class="fn">print</span>(<span class="st">f"{title:12} | 2월 주문 {count}건 | VM 명령 {steps:&gt;6}개 | {plan}"</span>)
+<span class="fn">print</span>(<span class="st">"읽지 않은 파티션: orders_p01, orders_p03"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>분할하지 않은 테이블  | 2월 주문 1000건 | VM 명령  10012개 | SCAN orders
+2월 파티션만 읽기   | 2월 주문 1000건 | VM 명령   4012개 | SCAN orders_p02
+읽지 않은 파티션: orders_p01, orders_p03</pre>
+            </div>
+            <p class="code-desc">
+                SQLite에는 선언형 파티셔닝이 없어서, <code>orders</code> 한 테이블과 월별 테이블(<code>orders_p01~p03</code>)에 같은 3,000행을 넣고 비교했습니다. <code>month = 2</code> 주문을 셀 때 전체 테이블은 3,000행을 훑고, 2월 테이블만 읽으면 1,000행을 훑습니다. VM 명령은 10,012개와 4,012개인데, 조건에 맞는 행마다 하는 일이 있어서 정확히 3분의 1은 아닙니다. 어느 파티션을 읽을지 고르는 일은 PostgreSQL 같은 DBMS가 하는 일이고, 여기서는 코드가 직접 테이블 이름을 골랐습니다. 실제 DBMS의 파티션 가지치기는 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
