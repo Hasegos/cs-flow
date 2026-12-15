@@ -1,0 +1,51 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 루프백 소켓으로 본 TCP 스트림과 UDP 데이터그램</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> socket
+<span class="kw">import</span> threading
+<span class="kw">import</span> time
+
+server = socket.<span class="fn">socket</span>()
+server.<span class="fn">bind</span>((<span class="st">"127.0.0.1"</span>, <span class="num">0</span>))
+server.<span class="fn">listen</span>(<span class="num">1</span>)
+address = server.<span class="fn">getsockname</span>()
+received = []
+
+<span class="kw">def</span> <span class="fn">serve</span>():
+    conn, _ = server.<span class="fn">accept</span>()
+    time.<span class="fn">sleep</span>(<span class="num">0.3</span>)
+    received.<span class="fn">append</span>(conn.<span class="fn">recv</span>(<span class="num">100</span>))
+    conn.<span class="fn">close</span>()
+
+thread = threading.<span class="fn">Thread</span>(target=serve)
+thread.<span class="fn">start</span>()
+tcp = socket.<span class="fn">create_connection</span>(address)
+tcp.<span class="fn">setsockopt</span>(socket.IPPROTO_TCP, socket.TCP_NODELAY, <span class="num">1</span>)
+<span class="kw">for</span> word <span class="kw">in</span> (b<span class="st">"hello"</span>, b<span class="st">"world"</span>, b<span class="st">"bye"</span>):
+    tcp.<span class="fn">sendall</span>(word)
+thread.<span class="fn">join</span>()
+<span class="fn">print</span>(<span class="st">"TCP: send 3번 -&gt;"</span>, <span class="st">"recv 1번에"</span>, received[<span class="num">0</span>])
+
+rx = socket.<span class="fn">socket</span>(socket.AF_INET, socket.SOCK_DGRAM)
+rx.<span class="fn">bind</span>((<span class="st">"127.0.0.1"</span>, <span class="num">0</span>))
+tx = socket.<span class="fn">socket</span>(socket.AF_INET, socket.SOCK_DGRAM)
+<span class="kw">for</span> word <span class="kw">in</span> (b<span class="st">"hello"</span>, b<span class="st">"world"</span>, b<span class="st">"bye"</span>):
+    tx.<span class="fn">sendto</span>(word, rx.<span class="fn">getsockname</span>())
+time.<span class="fn">sleep</span>(<span class="num">0.1</span>)
+<span class="fn">print</span>(<span class="st">"UDP: sendto 3번 -&gt;"</span>, [rx.<span class="fn">recvfrom</span>(<span class="num">100</span>)[<span class="num">0</span>] <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>)])</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>TCP: send 3번 -&gt; recv 1번에 b'helloworldbye'
+UDP: sendto 3번 -&gt; [b'hello', b'world', b'bye']</pre>
+            </div>
+            <p class="code-desc">
+                같은 컴퓨터의 루프백 주소로 <code>hello</code>, <code>world</code>, <code>bye</code>를 세 번에 나눠 보냅니다. TCP는 바이트 스트림이라 세 번 보낸 것이 경계 없이 이어져 <code>recv</code> 한 번에 <code>helloworldbye</code>로 읽힙니다. UDP는 데이터그램마다 경계가 있어서 <code>recvfrom</code>이 세 번 따로 돌려줍니다. 루프백에서는 패킷이 유실되거나 순서가 바뀌지 않으므로 시각화의 재전송, 수신 윈도, UDP 유실은 재현하지 않았습니다. 그 부분은 TCP와 UDP의 차이를 설명으로만 다룹니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

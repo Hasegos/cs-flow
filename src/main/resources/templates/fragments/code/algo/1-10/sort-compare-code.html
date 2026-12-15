@@ -1,0 +1,49 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 배열을 병합 정렬하며 비교 횟수 세기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">MergeSort</span> {
+    <span class="kw">static int</span> comparisons = <span class="num">0</span>;
+
+    <span class="kw">static void</span> <span class="fn">merge</span>(<span class="kw">int</span>[] a, <span class="kw">int</span> from, <span class="kw">int</span> mid, <span class="kw">int</span> to) {
+        <span class="kw">int</span>[] left = Arrays.<span class="fn">copyOfRange</span>(a, from, mid);
+        <span class="kw">int</span>[] right = Arrays.<span class="fn">copyOfRange</span>(a, mid, to);
+        <span class="kw">int</span> i = <span class="num">0</span>, j = <span class="num">0</span>, k = from;
+        <span class="kw">while</span> (i &lt; left.length &amp;&amp; j &lt; right.length) {
+            comparisons++;
+            a[k++] = left[i] &lt;= right[j] ? left[i++] : right[j++];
+        }
+        <span class="kw">while</span> (i &lt; left.length) a[k++] = left[i++];
+        <span class="kw">while</span> (j &lt; right.length) a[k++] = right[j++];
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] a = {<span class="num">8</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">7</span>, <span class="num">6</span>, <span class="num">1</span>, <span class="num">2</span>};
+
+        <span class="kw">for</span> (<span class="kw">int</span> width = <span class="num">1</span>; width &lt; a.length; width *= <span class="num">2</span>) {
+            <span class="kw">for</span> (<span class="kw">int</span> from = <span class="num">0</span>; from + width &lt; a.length; from += width * <span class="num">2</span>) {
+                <span class="fn">merge</span>(a, from, from + width, Math.<span class="fn">min</span>(from + width * <span class="num">2</span>, a.length));
+            }
+            System.out.<span class="fn">println</span>(<span class="st">"너비 "</span> + width + <span class="st">" 병합 후 "</span> + Arrays.<span class="fn">toString</span>(a)
+                + <span class="st">", 누적 비교 "</span> + comparisons + <span class="st">"회"</span>);
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>너비 1 병합 후 [3, 8, 4, 5, 6, 7, 1, 2], 누적 비교 4회
+너비 2 병합 후 [3, 4, 5, 8, 1, 2, 6, 7], 누적 비교 9회
+너비 4 병합 후 [1, 2, 3, 4, 5, 6, 7, 8], 누적 비교 16회</pre>
+            </div>
+            <p class="code-desc">
+                <code>left[i] &lt;= right[j]</code>로 값이 같으면 왼쪽을 먼저 놓아서, 같은 값의 앞뒤 순서가 유지됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

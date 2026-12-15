@@ -26,8 +26,8 @@
     ];
 
     var GOALS = [
-        'namespace 가 프로세스에게 보이는 범위를 나누는 방법',
-        'cgroups 가 메모리와 CPU 사용량을 제한하는 방법',
+        'namespace가 프로세스에게 보이는 범위를 나누는 방법',
+        'cgroups가 메모리와 CPU 사용량을 제한하는 방법',
         '둘이 합쳐져 컨테이너가 되는 것'
     ];
 
@@ -35,7 +35,7 @@
         {
             key: 'host', name: '호스트 시야', kind: '원리', goal: 0,
             title: '호스트에서는 전부 일반 프로세스',
-            body: '호스트에서 본 프로세스 목록입니다. 컨테이너 A 와 B 에 들어갈 프로세스도 지금은 호스트 PID('
+            body: '호스트에서 본 프로세스 목록입니다. 컨테이너 A와 B에 들어갈 프로세스도 지금은 호스트 PID('
                 + '<code>3001</code>, <code>3002</code>, <code>3101</code>, <code>3102</code>)를 '
                 + '가진 평범한 프로세스입니다.',
             ns: 0,
@@ -47,18 +47,18 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: 'namespace 는 "무엇이 보이는가", cgroups 는 "얼마나 쓸 수 있는가" 를 다룹니다.'
+                body: 'namespace는 "무엇이 보이는가", cgroups는 "얼마나 쓸 수 있는가"를 다룹니다.'
             }
         },
         {
-            key: 'nsA', name: 'A 의 PID 공간', kind: '원리', goal: 0,
-            title: '컨테이너 A 에 PID namespace',
-            body: 'A 에 PID namespace 를 만들면 A 안에서는 자기 프로세스 2개만 보이고 첫 프로세스(<code>app</code>)의 '
-                + 'PID 가 <code>1</code> 이 됩니다. 호스트에서는 같은 프로세스가 PID <code>3001</code> 입니다.',
+            key: 'nsA', name: 'A의 PID 공간', kind: '원리', goal: 0,
+            title: '컨테이너 A에 PID namespace',
+            body: 'A에 PID namespace를 만들면 A 안에서는 자기 프로세스 2개만 보이고 첫 프로세스(<code>app</code>)의 '
+                + 'PID가 <code>1</code>이 됩니다. 호스트에서는 같은 프로세스가 PID <code>3001</code>입니다.',
             ns: 1,
             hud: [
                 ['A 안 프로세스', '2 개', 'good'],
-                ['app 의 PID', '1 (호스트 3001)', 'good'],
+                ['app의 PID', '1 (호스트 3001)', 'good'],
                 ['컨테이너', '1 개', '']
             ],
             deltas: [
@@ -67,32 +67,32 @@
             ]
         },
         {
-            key: 'nsB', name: 'B 의 PID 공간', kind: '원리', goal: 0,
-            title: 'B 도 자기 namespace',
-            body: '컨테이너 B 도 자기 PID namespace 를 가져 첫 프로세스(<code>db</code>)가 '
-                + 'PID <code>1</code> 입니다. '
-                + 'A 와 B 에 PID 1 이 각각 있어도 서로 다른 namespace 라 충돌하지 않습니다.',
+            key: 'nsB', name: 'B의 PID 공간', kind: '원리', goal: 0,
+            title: 'B도 자기 namespace',
+            body: '컨테이너 B도 자기 PID namespace를 가져 첫 프로세스(<code>db</code>)가 '
+                + 'PID <code>1</code>입니다. '
+                + 'A와 B에 PID 1이 각각 있어도 서로 다른 namespace라 충돌하지 않습니다.',
             ns: 2,
             hud: [
-                ['A 의 PID 1', 'app', ''],
-                ['B 의 PID 1', 'db', 'good'],
+                ['A의 PID 1', 'app', ''],
+                ['B의 PID 1', 'db', 'good'],
                 ['컨테이너', '2 개', '']
             ],
             deltas: [
                 ['~', 'db: PID 3101 → 1 (B 안에서)'],
-                ['+', 'PID 1 이 둘이어도 충돌 없음']
+                ['+', 'PID 1이 둘이어도 충돌 없음']
             ],
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'PID 뿐 아니라 마운트 · 네트워크 · 호스트 이름도 namespace 별로 따로 나눌 수 있습니다.'
+                body: 'PID뿐 아니라 마운트 · 네트워크 · 호스트 이름도 namespace별로 따로 나눌 수 있습니다.'
             }
         },
         {
             key: 'memUse', name: '메모리 사용', kind: '원리', goal: 1,
             title: '그룹의 메모리 사용량',
-            body: '프로세스 그룹에 cgroup 을 만들어 메모리 상한 <code>512MB</code> 를 겁니다(값은 예시). '
-                + '그룹이 <code>256MB</code> 를 쓰고 있어 상한의 50% 입니다.',
+            body: '프로세스 그룹에 cgroup을 만들어 메모리 상한 <code>512MB</code>를 겁니다(값은 예시). '
+                + '그룹이 <code>256MB</code>를 쓰고 있어 상한의 50%입니다.',
             ns: 2, mem: 256,
             hud: [
                 ['메모리 사용', '256 MB', ''],
@@ -107,7 +107,7 @@
         {
             key: 'memLimit', name: '상한에 닿음', kind: '원리', goal: 1,
             title: '사용량이 상한에 닿았습니다',
-            body: '사용량이 <code>512MB</code> 로 상한에 닿았습니다. 상한에 가까워지면 커널이 그 그룹의 메모리를 '
+            body: '사용량이 <code>512MB</code>로 상한에 닿았습니다. 상한에 가까워지면 커널이 그 그룹의 메모리를 '
                 + '회수하려고 합니다.',
             ns: 2, mem: 512,
             hud: [
@@ -123,8 +123,8 @@
         {
             key: 'oom', name: 'OOM', kind: '함정', goal: 1,
             title: '상한을 넘으면 OOM killer',
-            body: '그룹이 <code>128MB</code> 를 더 요청합니다. 회수로도 해결되지 않으면 상한을 넘은 그룹 안에서 '
-                + 'OOM killer 가 프로세스를 종료합니다. 종료 대상은 그 그룹 안에서 고르므로 다른 그룹의 프로세스는 '
+            body: '그룹이 <code>128MB</code>를 더 요청합니다. 회수로도 해결되지 않으면 상한을 넘은 그룹 안에서 '
+                + 'OOM killer가 프로세스를 종료합니다. 종료 대상은 그 그룹 안에서 고르므로 다른 그룹의 프로세스는 '
                 + '보통 영향받지 않습니다.',
             ns: 2, mem: 640,
             hud: [
@@ -139,14 +139,14 @@
             callout: {
                 kind: 'warn',
                 title: '주의',
-                body: '컨테이너가 갑자기 종료되었다면 메모리 상한을 넘어 OOM 으로 죽었는지 먼저 의심합니다.'
+                body: '컨테이너가 갑자기 종료되었다면 메모리 상한을 넘어 OOM으로 죽었는지 먼저 의심합니다.'
             }
         },
         {
             key: 'cpu', name: 'CPU 상한', kind: '원리', goal: 1,
-            title: 'CPU 는 주기마다 쿼터',
-            body: 'CPU 상한이 <code>100000µs</code> 주기마다 <code>50000µs</code>(50%)라면, CPU 를 100% 쓰려는 '
-                + '프로세스도 50% 까지만 실행되고 나머지는 다음 주기까지 멈춥니다(throttling).',
+            title: 'CPU는 주기마다 쿼터',
+            body: 'CPU 상한이 <code>100000µs</code> 주기마다 <code>50000µs</code>(50%)라면, CPU를 100% 쓰려는 '
+                + '프로세스도 50%까지만 실행되고 나머지는 다음 주기까지 멈춥니다(throttling).',
             ns: 2, mem: 512, cpu: true,
             hud: [
                 ['CPU 요구', '100%', ''],
@@ -155,14 +155,14 @@
             ],
             deltas: [
                 ['~', '실행: 100% 요구 → 50% 실행'],
-                ['-', '나머지 50% 는 다음 주기까지 대기']
+                ['-', '나머지 50%는 다음 주기까지 대기']
             ]
         },
         {
             key: 'compose', name: '컨테이너의 조합', kind: '원리', goal: 2,
             title: '컨테이너 = namespace + cgroups',
             body: '컨테이너는 별도의 커널 기능이 아니라 호스트 커널의 namespace(보이는 범위)와 cgroups(쓰는 양)를 '
-                + '조합해 프로세스를 격리한 것입니다. Mount · Network namespace 도 같은 방식으로 더해집니다.',
+                + '조합해 프로세스를 격리한 것입니다. Mount · Network namespace도 같은 방식으로 더해집니다.',
             ns: 2, mem: 512, cpu: true,
             hud: [
                 ['namespace', '보이는 범위', ''],

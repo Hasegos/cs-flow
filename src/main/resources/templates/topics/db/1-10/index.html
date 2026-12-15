@@ -128,7 +128,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 정렬된 리프와 분기 기준<br>② 41을 찾는 두 페이지 경로<br>③ 풀 스캔과 읽기 비용 비교<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 정렬된 리프와 분기 기준을 보고, 41을 찾는 두 페이지 경로를 따라갑니다. 풀 스캔은 7개 값을 비교하지만 인덱스는 루트와 리프 두 페이지만 읽습니다.</span>
                         </div>
                     </div>
 
@@ -241,6 +241,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/1-10/index-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -138,7 +138,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 코어마다 캐시를 따로 가지면 무엇이 문제인지<br>② 라인 상태 네 가지가 각각 무엇을 뜻하는지<br>③ 쓰기 전에 무효화 신호를 보내는 이유<br>④ 수정됨 라인이 한 캐시에만 있을 수 있는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 코어마다 캐시가 있으면 같은 주소의 복사본이 여러 벌 생기는 문제를 봅니다. 변수 X를 코어 두 개가 읽고 쓰며 MESI 네 상태가 바뀌고, 쓰기 전에 무효화 신호를 보내므로 수정됨(M) 라인은 한 캐시에만 있습니다.</span>
                         </div>
                     </div>
 
@@ -276,6 +276,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/arch/11-20/cache-coherence-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

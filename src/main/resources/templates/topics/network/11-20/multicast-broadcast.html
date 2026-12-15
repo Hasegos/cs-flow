@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 유니캐스트가 수신자 수만큼 송신해야 하는 부담<br>② 브로드캐스트가 원치 않는 호스트까지 받게 하는 낭비<br>③ 멀티캐스트가 가입한 호스트에게만 한 번에 보내는 방식<br>④ IGMP 가입과 스누핑이 전달 범위를 정하는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 유니캐스트가 수신자 수만큼 보내야 하는 부담과, 브로드캐스트가 원치 않는 호스트까지 받게 하는 낭비를 봅니다. 멀티캐스트는 가입한 호스트에게만 한 번에 보내며, IGMP 가입과 스누핑이 전달 범위를 정합니다.</span>
                         </div>
                     </div>
 
@@ -249,6 +249,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/11-20/multicast-broadcast-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

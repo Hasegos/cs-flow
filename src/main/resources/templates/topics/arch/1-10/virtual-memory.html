@@ -136,7 +136,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 가상 주소가 VPN 과 Offset 으로 나뉘는 것<br>② TLB 를 먼저 보는 이유<br>③ TLB 미스와 페이지 폴트가 다른 것<br>④ 폴트 한 번에 드는 비용<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 가상 주소가 VPN과 Offset으로 나뉘는 것을 보고, TLB를 먼저 확인하는 이유를 봅니다. 0x1000은 TLB 히트, 0x2000은 TLB 미스 뒤 페이지 테이블 조회, 0x3000은 페이지 폴트로 서로 다른 경우이고 폴트 한 번의 비용이 큽니다.</span>
                         </div>
                     </div>
 
@@ -279,6 +279,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/arch/1-10/virtual-memory-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -127,7 +127,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 원본과 복제 로그의 차이<br>② 커밋 응답과 복제 ACK 순서<br>③ 장애 시 데이터 손실 위험<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 원본의 쓰기가 복제 로그로 넘어가는 모습과, 커밋 응답과 복제 ACK 중 무엇이 먼저인지를 봅니다. 장애가 났을 때 아직 복제되지 않은 데이터를 잃을 수 있는 경우를 확인합니다.</span>
                         </div>
                     </div>
 
@@ -232,6 +232,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/1-10/replication-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -1,0 +1,44 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 오른쪽의 첫 번째 큰 값 구하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">NextGreater</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] arr = {<span class="num">2</span>, <span class="num">7</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">6</span>, <span class="num">8</span>};
+        <span class="kw">int</span>[] answer = <span class="kw">new int</span>[arr.length];
+        Arrays.<span class="fn">fill</span>(answer, -<span class="num">1</span>);   <span class="cm">// 더 큰 값이 없으면 -1</span>
+
+        Deque&lt;Integer&gt; stack = <span class="kw">new</span> ArrayDeque&lt;&gt;();   <span class="cm">// 답을 못 정한 인덱스</span>
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; arr.length; i++) {
+            <span class="kw">while</span> (!stack.<span class="fn">isEmpty</span>() &amp;&amp; arr[stack.<span class="fn">peek</span>()] &lt; arr[i]) {
+                <span class="kw">int</span> top = stack.<span class="fn">pop</span>();
+                answer[top] = arr[i];
+                System.out.<span class="fn">println</span>(<span class="st">"arr["</span> + top + <span class="st">"] = "</span> + arr[top] + <span class="st">" 의 답: "</span> + arr[i]);
+            }
+            stack.<span class="fn">push</span>(i);
+        }
+        System.out.<span class="fn">println</span>(Arrays.<span class="fn">toString</span>(answer));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>arr[0] = 2 의 답: 7
+arr[2] = 3 의 답: 5
+arr[4] = 4 의 답: 6
+arr[3] = 5 의 답: 6
+arr[5] = 6 의 답: 8
+arr[1] = 7 의 답: 8
+[7, 8, 5, 6, 6, 8, -1]</pre>
+            </div>
+            <p class="code-desc">
+                반복문이 두 겹이지만 인덱스마다 <code>push</code>와 <code>pop</code>이 한 번 이하라서 전체는 O(n)입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

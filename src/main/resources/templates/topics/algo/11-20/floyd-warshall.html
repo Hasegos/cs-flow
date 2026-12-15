@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 경유지를 하나씩 허용하며 모든 쌍을 한꺼번에 갱신하는 것<br>② 한 칸이 "직접 가기" 와 "경유지를 거쳐 가기" 중 작은 값으로 정해지는 것<br>③ 경유지 k 를 가장 바깥 반복문에 두는 이유<br>④ 정점 쌍마다 최단 거리가 나오고 시간은 O(V³) 인 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서는 경유지를 하나씩 허용하며 거리 행렬을 채웁니다. 한 칸은 직접 가는 길과 경유지를 거치는 길 중 작은 값이 되고, 그래서 경유지 k가 가장 바깥 반복문에 놓입니다.</span>
                         </div>
                     </div>
 
@@ -261,6 +261,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/algo/11-20/floyd-warshall-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

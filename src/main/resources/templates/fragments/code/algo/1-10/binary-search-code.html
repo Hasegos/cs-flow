@@ -1,0 +1,54 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 16칸에서 52 찾기</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">BinarySearch</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] arr = {<span class="num">2</span>, <span class="num">5</span>, <span class="num">8</span>, <span class="num">12</span>, <span class="num">16</span>, <span class="num">19</span>, <span class="num">23</span>, <span class="num">27</span>, <span class="num">31</span>, <span class="num">34</span>, <span class="num">38</span>, <span class="num">41</span>, <span class="num">45</span>, <span class="num">49</span>, <span class="num">52</span>, <span class="num">56</span>};
+        <span class="kw">int</span> target = <span class="num">52</span>, low = <span class="num">0</span>, high = arr.length - <span class="num">1</span>, count = <span class="num">0</span>;
+
+        <span class="kw">while</span> (low &lt;= high) {
+            <span class="cm">// (low + high) / 2 는 큰 배열에서 int 범위를 넘을 수 있다</span>
+            <span class="kw">int</span> mid = low + (high - low) / <span class="num">2</span>;
+            count++;
+            String head = <span class="st">"arr["</span> + mid + <span class="st">"] = "</span> + arr[mid];
+
+            <span class="kw">if</span> (arr[mid] == target) {
+                System.out.<span class="fn">println</span>(head + <span class="st">" → 찾았다"</span>);
+                <span class="kw">break</span>;
+            }
+            <span class="kw">if</span> (arr[mid] &lt; target) {
+                System.out.<span class="fn">println</span>(head + <span class="st">" &lt; "</span> + target + <span class="st">" → 오른쪽 절반"</span>);
+                low = mid + <span class="num">1</span>;
+            } <span class="kw">else</span> {
+                System.out.<span class="fn">println</span>(head + <span class="st">" &gt; "</span> + target + <span class="st">" → 왼쪽 절반"</span>);
+                high = mid - <span class="num">1</span>;
+            }
+        }
+
+        <span class="kw">int</span> linear = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> value : arr) {
+            linear++;
+            <span class="kw">if</span> (value == target) <span class="kw">break</span>;
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"이진 탐색 "</span> + count + <span class="st">"번, 선형 탐색 "</span> + linear + <span class="st">"번"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>arr[7] = 27 &lt; 52 → 오른쪽 절반
+arr[11] = 41 &lt; 52 → 오른쪽 절반
+arr[13] = 49 &lt; 52 → 오른쪽 절반
+arr[14] = 52 → 찾았다
+이진 탐색 4번, 선형 탐색 15번</pre>
+            </div>
+            <p class="code-desc">
+                <code>target</code>을 없는 값으로 바꾸면 <code>low</code>가 <code>high</code>를 넘으면서 반복이 끝납니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

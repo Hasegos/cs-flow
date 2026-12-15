@@ -1,0 +1,46 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 부분집합 합을 찾기와 검증하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">SubsetSum</span> {
+    <span class="kw">static final int</span>[] SET = {<span class="num">3</span>, <span class="num">34</span>, <span class="num">4</span>, <span class="num">12</span>, <span class="num">5</span>, <span class="num">2</span>};
+
+    <span class="cm">// 검증: 답을 받으면 더해 보기만 하면 된다</span>
+    <span class="kw">static boolean</span> <span class="fn">verify</span>(List&lt;Integer&gt; answer, <span class="kw">int</span> target) {
+        <span class="kw">return</span> answer.<span class="fn">stream</span>().<span class="fn">mapToInt</span>(Integer::intValue).<span class="fn">sum</span>() == target;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="cm">// 찾기: 2ⁿ 개 후보를 하나씩 만든다</span>
+        <span class="kw">for</span> (<span class="kw">int</span> mask = <span class="num">0</span>; mask &lt; <span class="num">1</span> &lt;&lt; SET.length; mask++) {
+            List&lt;Integer&gt; pick = <span class="kw">new</span> ArrayList&lt;&gt;();
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; SET.length; i++) {
+                <span class="kw">if</span> ((mask &amp; (<span class="num">1</span> &lt;&lt; i)) != <span class="num">0</span>) pick.<span class="fn">add</span>(SET[i]);
+            }
+            <span class="kw">if</span> (<span class="fn">verify</span>(pick, <span class="num">9</span>)) {
+                System.out.<span class="fn">println</span>((mask + <span class="num">1</span>) + <span class="st">"번째 후보에서 발견: "</span> + pick);
+                <span class="kw">break</span>;
+            }
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"[4, 5] 검증: "</span> + <span class="fn">verify</span>(List.<span class="fn">of</span>(<span class="num">4</span>, <span class="num">5</span>), <span class="num">9</span>));
+        System.out.<span class="fn">println</span>(<span class="st">"n = 40 이면 후보 "</span> + String.<span class="fn">format</span>(<span class="st">"%,d"</span>, <span class="num">1L</span> &lt;&lt; <span class="num">40</span>) + <span class="st">"개"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>21번째 후보에서 발견: [4, 5]
+[4, 5] 검증: true
+n = 40 이면 후보 1,099,511,627,776개</pre>
+            </div>
+            <p class="code-desc">
+                <code>verify</code>는 원소 수만큼만 일합니다. 반복문은 원소가 하나 늘 때마다 후보가 두 배가 됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

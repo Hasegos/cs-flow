@@ -26,8 +26,8 @@
         {
             key: 'branch', name: '분기', kind: '원리', goal: 0,
             title: '분기는 결과가 늦게 나옵니다',
-            body: '<code>BEQ</code> 는 두 값이 같으면 <code>T1</code> 로 뛰고, 다르면 바로 다음 명령 <code>F1</code> '
-                + '로 갑니다. 그런데 같은지 다른지는 EX 단계에 가서야 정해집니다. 그때까지 CPU 는 무엇을 가져와야 할지 모릅니다.',
+            body: '<code>BEQ</code>는 두 값이 같으면 <code>T1</code>로 뛰고, 다르면 바로 다음 명령 <code>F1</code> '
+                + '로 갑니다. 그런데 같은지 다른지는 EX 단계에 가서야 정해집니다. 그때까지 CPU는 무엇을 가져와야 할지 모릅니다.',
             pick: null, real: null, flush: false,
             hud: [
                 ['예측', '아직', ''],
@@ -37,15 +37,15 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: '기다리면 파이프라인이 빕니다. 그래서 CPU 는 기다리지 않고 한쪽을 골라 미리 달립니다.'
+                body: '기다리면 파이프라인이 빕니다. 그래서 CPU는 기다리지 않고 한쪽을 골라 미리 달립니다.'
             },
             value: 0
         },
         {
             key: 'hit', name: '예측 성공', kind: '원리', goal: 1,
-            title: '예측기가 taken 을 고릅니다',
-            body: '예측기가 지난 기록을 보고 <code>taken</code> 이라고 예측합니다. 결과가 나오기 전인 사이클 2 에 벌써 '
-                + '<code>T1</code> 을 가져옵니다. 실제 결과도 taken 이었습니다.',
+            title: '예측기가 taken을 고릅니다',
+            body: '예측기가 지난 기록을 보고 <code>taken</code>이라고 예측합니다. 결과가 나오기 전인 사이클 2에 벌써 '
+                + '<code>T1</code>을 가져옵니다. 실제 결과도 taken 이었습니다.',
             pick: 'T', real: 'T', flush: false,
             hud: [
                 ['예측', 'taken', 'good'],
@@ -54,16 +54,16 @@
             ],
             deltas: [
                 ['~', '예측: 아직 → taken'],
-                ['+', 'T1 을 사이클 2 에 미리 가져옴'],
+                ['+', 'T1을 사이클 2에 미리 가져옴'],
                 ['+', '빈 사이클 0']
             ],
             value: 0
         },
         {
             key: 'guess', name: '잘못 예측', kind: '함정', goal: 1,
-            title: '이번에는 not-taken 으로 예측합니다',
-            body: '예측기가 <code>not-taken</code> 이라고 보고 바로 다음 명령 <code>F1</code>, <code>F2</code> 를 '
-                + '가져옵니다. 아직은 맞는지 틀린지 모릅니다. 분기는 사이클 3 의 EX 에서 정해집니다.',
+            title: '이번에는 not-taken으로 예측합니다',
+            body: '예측기가 <code>not-taken</code>이라고 보고 바로 다음 명령 <code>F1</code>, <code>F2</code>를 '
+                + '가져옵니다. 아직은 맞는지 틀린지 모릅니다. 분기는 사이클 3의 EX에서 정해집니다.',
             pick: 'F', real: null, flush: false,
             hud: [
                 ['예측', 'not-taken', 'warn'],
@@ -72,14 +72,14 @@
             ],
             deltas: [
                 ['~', '예측: taken → not-taken'],
-                ['+', 'F1 · F2 를 미리 가져옴']
+                ['+', 'F1 · F2를 미리 가져옴']
             ],
             value: 0
         },
         {
             key: 'miss', name: '실패', kind: '함정', goal: 2,
-            title: '사이클 3 — 예측이 틀렸습니다',
-            body: '실제 결과는 <code>taken</code> 이었습니다. 미리 가져온 <code>F1</code>, <code>F2</code> 는 '
+            title: '사이클 3: 예측이 틀렸습니다',
+            body: '실제 결과는 <code>taken</code> 이었습니다. 미리 가져온 <code>F1</code>, <code>F2</code>는 '
                 + '잘못된 길의 명령이라 쓸 수 없습니다. 전부 버립니다. 이것을 플러시라고 합니다.',
             pick: 'F', real: 'T', flush: true,
             hud: [
@@ -101,8 +101,8 @@
         {
             key: 'cost', name: '손해', kind: '트레이드오프', goal: 2,
             title: '다시 시작하면 2 사이클이 비었습니다',
-            body: '사이클 4 에 와서야 올바른 <code>T1</code> 을 가져옵니다. 예측이 맞았다면 사이클 2 에 시작했을 일입니다. '
-                + '한 번 틀릴 때마다 <code>2 사이클</code> 을 잃습니다.',
+            body: '사이클 4에 와서야 올바른 <code>T1</code>을 가져옵니다. 예측이 맞았다면 사이클 2에 시작했을 일입니다. '
+                + '한 번 틀릴 때마다 <code>2 사이클</code>을 잃습니다.',
             pick: 'F', real: 'T', flush: true, refetch: true,
             hud: [
                 ['예측', 'not-taken', 'bad'],
@@ -133,7 +133,7 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: '요즘 CPU 의 분기 예측 적중률은 대체로 95% 를 넘습니다. 그만큼 틀렸을 때의 손해가 큽니다.'
+                body: '요즘 CPU의 분기 예측 적중률은 대체로 95% 를 넘습니다. 그만큼 틀렸을 때의 손해가 큽니다.'
             },
             value: 0
         }
@@ -143,7 +143,7 @@
      * 블록 옆구리에서 선이 나가고 들어오는 자리.
      *
      * @param b 블록
-     * @param dir -1 은 들어오는 쪽, 1 은 나가는 쪽
+     * @param dir -1은 들어오는 쪽, 1은 나가는 쪽
      * @returns 점 { x, y }
      */
     function port(b, dir) {
@@ -166,8 +166,8 @@
         ],
 
         /**
-         * 분기 예측기가 고른 길(taken · not-taken)과 BEQ 의 실제 결과를 그린다.
-         * 예측이 틀리면 고른 길을 붉게 버리고 X 와 효과를 낸다.
+         * 분기 예측기가 고른 길(taken · not-taken)과 BEQ의 실제 결과를 그린다.
+         * 예측이 틀리면 고른 길을 붉게 버리고 X와 효과를 낸다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계
@@ -213,7 +213,7 @@
             });
             k.text(svg, {
                 x: PRED.cx, y: PRED.cy + PRED.hh + PRED.body + k.u(26),
-                text: picked ? (picked === 'T' ? 'taken 으로 예측' : 'not-taken 으로 예측') : '지난 기록을 본다',
+                text: picked ? (picked === 'T' ? 'taken으로 예측' : 'not-taken으로 예측') : '지난 기록을 본다',
                 size: 8.5, dim: !picked, plate: true, wrap: 140
             });
 
@@ -224,7 +224,7 @@
             k.text(svg, { x: BEQ.cx, y: BEQ.cy + k.u(2), text: 'BEQ', size: 11, bold: true });
             k.text(svg, {
                 x: BEQ.cx, y: BEQ.cy + BEQ.hh + BEQ.body + k.u(26),
-                text: step.real ? 'EX 에서 ' + (step.real === 'T' ? 'taken' : 'not-taken') + ' 으로 확정'
+                text: step.real ? 'EX에서 ' + (step.real === 'T' ? 'taken' : 'not-taken') + '으로 확정'
                     : 'EX 에서야 정해진다',
                 size: 8.5, tone: step.real ? 'bad' : undefined, dim: !step.real, plate: true,
                 wrap: 140
@@ -248,7 +248,7 @@
                 });
                 k.text(svg, {
                     x: b.cx, y: b.cy + b.hh + b.body + k.u(26),
-                    text: dead ? '버립니다' : (again ? '사이클 4 에 가져옴' : one[3]),
+                    text: dead ? '버립니다' : (again ? '사이클 4에 가져옴' : one[3]),
                     size: 8.5, tone: dead ? 'bad' : (again ? 'ok' : undefined), dim: !on,
                     plate: true
                 });

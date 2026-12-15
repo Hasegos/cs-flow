@@ -26,12 +26,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -40,6 +42,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /**
@@ -60,6 +63,8 @@ public class TopicService {
     private final TopicStatRepository topicStatRepository;
     private final TopicViewRepository topicViewRepository;
     private final ObjectMapper objectMapper;
+
+    private static final int VIEW_RETENTION_DAYS = 30;
 
     /**
      * 과목 slug와 토픽 slug로 공개된 토픽 단건을 조회한다.
@@ -445,6 +450,19 @@ public class TopicService {
         if (inserted > 0) {
             topicStatRepository.incrementViewCount(topicSlug);
             log.info("조회수 증가 - topicSlug: {}", topicSlug);
+        }
+    }
+
+    /**
+     * 30일이 지난 조회 기록을 지운다. 기동 1분 뒤와 그 뒤 하루마다 돈다.
+     * 이 기록은 같은 날 중복을 막는 데만 쓰고, 조회수 합계는 {@code topic_stat} 에 남는다.
+     */
+    @Scheduled(initialDelay = 1, fixedDelay = 24 * 60, timeUnit = TimeUnit.MINUTES)
+    @Transactional
+    public void purgeOldViews(){
+        int deleted = topicViewRepository.deleteViewedBefore(LocalDate.now().minusDays(VIEW_RETENTION_DAYS));
+        if (deleted > 0) {
+            log.info("지난 조회 기록 삭제 - {}건", deleted);
         }
     }
 }

@@ -1,0 +1,74 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 같은 참조열을 FIFO · LRU · Optimal로 교체하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">PageReplacement</span> {
+    <span class="kw">static final int</span>[] REFS = {<span class="num">7</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">0</span>, <span class="num">3</span>, <span class="num">0</span>, <span class="num">4</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">0</span>, <span class="num">3</span>, <span class="num">2</span>};
+
+    <span class="kw">static int</span> <span class="fn">nextUse</span>(<span class="kw">int</span> page, <span class="kw">int</span> t) {
+        <span class="kw">for</span> (<span class="kw">int</span> i = t + <span class="num">1</span>; i &lt; REFS.length; i++) <span class="kw">if</span> (REFS[i] == page) <span class="kw">return</span> i;
+        <span class="kw">return</span> REFS.length;
+    }
+
+    <span class="kw">static int</span> <span class="fn">pick</span>(String policy, <span class="kw">int</span>[] frames, <span class="kw">int</span>[] loaded, <span class="kw">int</span>[] used, <span class="kw">int</span> t) {
+        <span class="kw">int</span> victim = <span class="num">0</span>, worst = Integer.MIN_VALUE;
+        <span class="kw">for</span> (<span class="kw">int</span> f = <span class="num">0</span>; f &lt; frames.length; f++) {
+            <span class="kw">int</span> key = <span class="kw">switch</span> (policy) {
+                <span class="kw">case</span> <span class="st">"FIFO"</span> -&gt; -loaded[f];
+                <span class="kw">case</span> <span class="st">"LRU"</span> -&gt; -used[f];
+                <span class="kw">default</span> -&gt; <span class="fn">nextUse</span>(frames[f], t);
+            };
+            <span class="kw">if</span> (key &gt; worst) { worst = key; victim = f; }
+        }
+        <span class="kw">return</span> victim;
+    }
+
+    <span class="kw">static int</span> <span class="fn">run</span>(String policy) {
+        <span class="kw">int</span>[] frames = {-<span class="num">1</span>, -<span class="num">1</span>, -<span class="num">1</span>}, loaded = <span class="kw">new int</span>[<span class="num">3</span>], used = <span class="kw">new int</span>[<span class="num">3</span>];
+        <span class="kw">int</span> faults = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> t = <span class="num">0</span>; t &lt; REFS.length; t++) {
+            <span class="kw">int</span> page = REFS[t], at = -<span class="num">1</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> f = <span class="num">0</span>; f &lt; <span class="num">3</span>; f++) <span class="kw">if</span> (frames[f] == page) at = f;
+            <span class="kw">if</span> (at &gt;= <span class="num">0</span>) { used[at] = t; <span class="kw">continue</span>; }
+            faults++;
+            <span class="kw">int</span> victim = -<span class="num">1</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> f = <span class="num">0</span>; f &lt; <span class="num">3</span> &amp;&amp; victim &lt; <span class="num">0</span>; f++) <span class="kw">if</span> (frames[f] == -<span class="num">1</span>) victim = f;
+            <span class="kw">if</span> (victim &lt; <span class="num">0</span>) victim = <span class="fn">pick</span>(policy, frames, loaded, used, t);
+            frames[victim] = page;
+            loaded[victim] = t;
+            used[victim] = t;
+            <span class="kw">if</span> (t == <span class="num">5</span>) {
+                System.out.<span class="fn">println</span>(policy + <span class="st">" 참조 3 뒤 프레임: "</span> + Arrays.<span class="fn">toString</span>(frames));
+            }
+        }
+        <span class="kw">return</span> faults;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (String policy : <span class="kw">new</span> String[] {<span class="st">"FIFO"</span>, <span class="st">"LRU"</span>, <span class="st">"Optimal"</span>})
+            System.out.<span class="fn">println</span>(policy + <span class="st">" 폴트 "</span> + <span class="fn">run</span>(policy) + <span class="st">"회"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>FIFO 참조 3 뒤 프레임: [2, 3, 1]
+FIFO 폴트 10회
+LRU 참조 3 뒤 프레임: [2, 0, 3]
+LRU 폴트 9회
+Optimal 참조 3 뒤 프레임: [2, 0, 3]
+Optimal 폴트 7회</pre>
+            </div>
+            <p class="code-desc">
+                세 방식은 빈 프레임이 없을 때 누구를 내보낼지 고르는 기준만 다릅니다. FIFO는 가장 먼저 들어온 페이지(<code>loaded</code>), LRU는 가장 오래 안 쓴 페이지(<code>used</code>), Optimal은 가장 늦게 다시 쓰일 페이지를 고릅니다.
+                참조 3에서 FIFO는 0을 내보내 [2, 3, 1]이 되고, LRU는 직전에 쓴 0을 남기고 1을 내보내 [2, 0, 3]이 됩니다.
+                Optimal은 미래 참조를 알아야 해서 실제 OS가 쓰지 못하고, 다른 방식의 하한으로만 씁니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

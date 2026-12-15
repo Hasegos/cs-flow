@@ -1,0 +1,61 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 4 KB 블록을 폴링 · 인터럽트 · DMA로 옮길 때 CPU 사이클</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Locale;
+
+<span class="kw">public</span> <span class="kw">class</span> IoMethods {
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> WORDS = <span class="num">4096</span> / <span class="num">4</span>;
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> INTERVAL = <span class="num">2930</span>;
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> ISR = <span class="num">300</span>;
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">run</span>(<span class="kw">String</span> mode) {
+        <span class="kw">long</span> elapsed = <span class="num">0</span>, polls = <span class="num">0</span>, free = <span class="num">0</span>;
+        <span class="kw">int</span> interrupts = <span class="num">0</span>, moved = <span class="num">0</span>, busy = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">long</span> t = <span class="num">1</span>; moved &lt; WORDS || busy &gt; <span class="num">0</span>; t++) {
+            elapsed = t;
+            <span class="kw">if</span> (t % INTERVAL == <span class="num">0</span> &amp;&amp; moved &lt; WORDS) {
+                moved++;
+                <span class="kw">if</span> (mode.<span class="fn">equals</span>(<span class="st">"interrupt"</span>) || (mode.<span class="fn">equals</span>(<span class="st">"dma"</span>) &amp;&amp; moved == WORDS)) {
+                    interrupts++;
+                    busy = ISR;
+                }
+            }
+            <span class="kw">if</span> (mode.<span class="fn">equals</span>(<span class="st">"polling"</span>)) {
+                polls++;
+            } <span class="kw">else</span> <span class="kw">if</span> (busy &gt; <span class="num">0</span>) {
+                busy--;
+            } <span class="kw">else</span> {
+                free++;
+            }
+        }
+        System.out.<span class="fn">println</span>(<span class="kw">String</span>.<span class="fn">format</span>(Locale.US,
+                <span class="st">"%-9s | 걸린 사이클 %,d | 상태 확인 %,d번 | 인터럽트 %,d번 | 다른 일에 쓴 사이클 %,d"</span>,
+                mode, elapsed, polls, interrupts, free));
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(<span class="kw">String</span>[] args) {
+        System.out.<span class="fn">println</span>(<span class="st">"4 KB 블록 = 4바이트 단어 "</span> + WORDS + <span class="st">"개, 장치가 단어 하나를 내놓는 간격 "</span>
+                + INTERVAL + <span class="st">"사이클, 인터럽트 처리 "</span> + ISR + <span class="st">"사이클"</span>);
+        <span class="kw">for</span> (<span class="kw">String</span> mode : <span class="kw">new</span> <span class="kw">String</span>[] {<span class="st">"polling"</span>, <span class="st">"interrupt"</span>, <span class="st">"dma"</span>}) {
+            <span class="fn">run</span>(mode);
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>4 KB 블록 = 4바이트 단어 1024개, 장치가 단어 하나를 내놓는 간격 2930사이클, 인터럽트 처리 300사이클
+polling   | 걸린 사이클 3,000,320 | 상태 확인 3,000,320번 | 인터럽트 0번 | 다른 일에 쓴 사이클 0
+interrupt | 걸린 사이클 3,000,619 | 상태 확인 0번 | 인터럽트 1,024번 | 다른 일에 쓴 사이클 2,693,419
+dma       | 걸린 사이클 3,000,619 | 상태 확인 0번 | 인터럽트 1번 | 다른 일에 쓴 사이클 3,000,319</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 4 KB 블록(4바이트 단어 1,024개)과 1 ms ≈ 3 GHz 기준 300만 사이클을 따랐습니다. 장치가 단어 하나를 내놓는 간격은 2,930사이클이고, 인터럽트 한 번의 처리는 300사이클이라고 가정했습니다. 폴링은 기다리는 내내 상태를 읽어서 다른 일에 쓴 사이클이 0이고, 단어마다 인터럽트가 걸리는 방식은 인터럽트 1,024번의 처리 비용이 쌓이며, DMA는 끝났을 때 인터럽트 1번만 걸려 거의 모든 사이클을 다른 일에 씁니다. 상태 레지스터 읽기 비용, 버스 경합(사이클 스틸링), 실제 장치 지연은 넣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

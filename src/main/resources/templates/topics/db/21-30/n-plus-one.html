@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 지연 로딩이 추가 SELECT를 만드는 순간<br>② JOIN FETCH로 왕복 줄이기<br>③ 배치 조회와 페이징의 선택<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 팀 5개의 멤버를 지연 로딩으로 읽으면 쿼리가 1 + 5 = 6회가 되는 것을 봅니다. JOIN FETCH로 한 번에 가져오는 방법과, IN으로 묶는 배치 조회가 페이징에서 유리한 이유를 비교합니다.</span>
                         </div>
                     </div>
 
@@ -248,6 +248,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/21-30/n-plus-one-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

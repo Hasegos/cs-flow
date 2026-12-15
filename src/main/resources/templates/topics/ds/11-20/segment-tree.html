@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 입력 원소를 리프에 저장한다<br>② 두 자식의 합으로 부모 구간의 합을 만든다<br>③ 루트가 전체 구간의 합을 나타내는 것을 본다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 원소 8개를 리프에 놓고 두 자식의 합으로 부모를 채워 올라갑니다. 그러면 루트가 전체 구간의 합 36을 나타냅니다.</span>
                         </div>
                     </div>
 
@@ -245,6 +245,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/ds/11-20/segment-tree-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

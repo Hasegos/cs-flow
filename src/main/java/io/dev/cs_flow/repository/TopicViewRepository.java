@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
+
 /**
  * 토픽 방문(TopicView) 엔티티에 대한 데이터 접근 계층.
  */
@@ -25,4 +27,14 @@ public interface TopicViewRepository extends JpaRepository<TopicView, Long> {
             ON CONFLICT (topic_slug, visitor_id, viewed_date) DO NOTHING
             """, nativeQuery = true)
     int recordViewIfNew(@Param("topicSlug") String topicSlug, @Param("visitorId") String visitorId);
+
+    /**
+     * 기준일보다 앞선 조회 기록을 지운다.
+     *
+     * @param cutoff 남길 가장 이른 날짜
+     * @return 지운 행 수
+     */
+    @Modifying
+    @Query("DELETE FROM TopicView v WHERE v.viewedDate < :cutoff")
+    int deleteViewedBefore(@Param("cutoff") LocalDate cutoff);
 }

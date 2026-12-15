@@ -316,7 +316,7 @@
   font-size: 0.82rem;
   color: var(--color-teal);
   background: var(--color-teal-dim);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 
 /* === .interview-calendar — 달력 === */

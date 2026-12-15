@@ -17,11 +17,12 @@
 
 /* === .errdict-card__message — 목록 카드의 에러 메시지 한 줄 === */
 .errdict-card__message {
-  margin: 0.4rem 0 0.6rem;
+  margin: 0;
   font-family: var(--font-code);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -127,18 +128,7 @@
   overflow-wrap: anywhere;
 }
 
-/* === .errdict .topic-grid — 긴 메시지가 카드 폭을 밀어내지 않게 === */
-.errdict .topic-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 /* === 반응형 === */
-@media (max-width: 768px) {
-  .errdict .topic-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 480px) {
   .errdict-env__row {
     flex-direction: column;

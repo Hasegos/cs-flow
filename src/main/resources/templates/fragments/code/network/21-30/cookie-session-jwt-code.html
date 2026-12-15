@@ -1,0 +1,66 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 세션 조회와 HS256 JWT 서명 · 검증</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> base64
+<span class="kw">import</span> hashlib
+<span class="kw">import</span> hmac
+<span class="kw">import</span> json
+
+SECRET = b<span class="st">"demo-secret"</span>
+
+<span class="kw">def</span> <span class="fn">b64</span>(data):
+    <span class="kw">return</span> base64.<span class="fn">urlsafe_b64encode</span>(data).<span class="fn">rstrip</span>(b<span class="st">"="</span>).<span class="fn">decode</span>()
+
+<span class="kw">def</span> <span class="fn">unb64</span>(text):
+    <span class="kw">return</span> base64.<span class="fn">urlsafe_b64decode</span>(text + <span class="st">"="</span> * (-<span class="fn">len</span>(text) % <span class="num">4</span>))
+
+<span class="kw">def</span> <span class="fn">sign</span>(payload):
+    head = <span class="fn">b64</span>(json.<span class="fn">dumps</span>({<span class="st">"alg"</span>: <span class="st">"HS256"</span>, <span class="st">"typ"</span>: <span class="st">"JWT"</span>}).<span class="fn">encode</span>())
+    body = <span class="fn">b64</span>(json.<span class="fn">dumps</span>(payload).<span class="fn">encode</span>())
+    mac = hmac.<span class="fn">new</span>(SECRET, (head + <span class="st">"."</span> + body).<span class="fn">encode</span>(), hashlib.sha256).<span class="fn">digest</span>()
+    <span class="kw">return</span> head + <span class="st">"."</span> + body + <span class="st">"."</span> + <span class="fn">b64</span>(mac)
+
+<span class="kw">def</span> <span class="fn">verify</span>(token, now):
+    head, body, sig = token.<span class="fn">split</span>(<span class="st">"."</span>)
+    mac = hmac.<span class="fn">new</span>(SECRET, (head + <span class="st">"."</span> + body).<span class="fn">encode</span>(), hashlib.sha256).<span class="fn">digest</span>()
+    <span class="kw">if</span> <span class="kw">not</span> hmac.<span class="fn">compare_digest</span>(<span class="fn">b64</span>(mac), sig):
+        <span class="kw">return</span> <span class="st">"거부: 서명이 다릅니다"</span>
+    payload = json.<span class="fn">loads</span>(<span class="fn">unb64</span>(body))
+    <span class="kw">if</span> payload[<span class="st">"exp"</span>] &lt;= now:
+        <span class="kw">return</span> <span class="st">"거부: 만료됐습니다"</span>
+    <span class="kw">return</span> <span class="st">"통과: "</span> + payload[<span class="st">"sub"</span>]
+
+sessions = {<span class="st">"a1b2c3d4"</span>: <span class="st">"kim"</span>}
+<span class="fn">print</span>(<span class="st">"세션: Cookie sid=a1b2c3d4 -&gt;"</span>, sessions.<span class="fn">get</span>(<span class="st">"a1b2c3d4"</span>))
+<span class="kw">del</span> sessions[<span class="st">"a1b2c3d4"</span>]
+<span class="fn">print</span>(<span class="st">"로그아웃 뒤 같은 sid -&gt;"</span>, sessions.<span class="fn">get</span>(<span class="st">"a1b2c3d4"</span>))
+
+token = <span class="fn">sign</span>({<span class="st">"sub"</span>: <span class="st">"kim"</span>, <span class="st">"exp"</span>: <span class="num">1000</span>})
+head, body, sig = token.<span class="fn">split</span>(<span class="st">"."</span>)
+<span class="fn">print</span>(<span class="st">"JWT 세 부분 길이:"</span>, <span class="fn">len</span>(head), <span class="fn">len</span>(body), <span class="fn">len</span>(sig))
+<span class="fn">print</span>(<span class="st">"payload는 암호문이 아님:"</span>, <span class="fn">unb64</span>(body).<span class="fn">decode</span>())
+<span class="fn">print</span>(<span class="st">"검증 now=500 -&gt;"</span>, <span class="fn">verify</span>(token, <span class="num">500</span>))
+<span class="fn">print</span>(<span class="st">"검증 now=1500 -&gt;"</span>, <span class="fn">verify</span>(token, <span class="num">1500</span>))
+forged = <span class="fn">sign</span>({<span class="st">"sub"</span>: <span class="st">"admin"</span>, <span class="st">"exp"</span>: <span class="num">1000</span>}).<span class="fn">split</span>(<span class="st">"."</span>)[<span class="num">1</span>]
+<span class="fn">print</span>(<span class="st">"payload 변조 -&gt;"</span>, <span class="fn">verify</span>(head + <span class="st">"."</span> + forged + <span class="st">"."</span> + sig, <span class="num">500</span>))</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>세션: Cookie sid=a1b2c3d4 -&gt; kim
+로그아웃 뒤 같은 sid -&gt; None
+JWT 세 부분 길이: 40 36 43
+payload는 암호문이 아님: {"sub": "kim", "exp": 1000}
+검증 now=500 -&gt; 통과: kim
+검증 now=1500 -&gt; 거부: 만료됐습니다
+payload 변조 -&gt; 거부: 서명이 다릅니다</pre>
+            </div>
+            <p class="code-desc">
+                세션은 서버 저장소의 <code>sid</code> 대응표로 사용자를 알아보므로, 대응을 지우면(로그아웃) 같은 쿠키가 더 이상 통하지 않습니다. JWT는 <code>header.payload.signature</code>를 HMAC-SHA256으로 서명한 토큰이라 서버에 상태를 두지 않고 검증합니다. payload는 Base64일 뿐 암호문이 아니라서 누구나 읽을 수 있고, 내용을 바꾸면 서명이 달라져 거부됩니다. 만료 시각이 지난 토큰도 거부합니다. 비밀 키와 만료 시각은 예시 값이고, 실제 검증에는 허용 알고리즘과 발급자, 대상도 확인해야 합니다. 이 예제는 <code>Set-Cookie</code>나 HTTPS 전송은 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

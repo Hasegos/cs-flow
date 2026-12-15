@@ -1,0 +1,45 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 홉 수와 링크 비용으로 고르는 경로</p>
+            <div class="code-block">
+<pre>edges = {(<span class="st">"A"</span>, <span class="st">"B"</span>): <span class="num">1</span>, (<span class="st">"B"</span>, <span class="st">"C"</span>): <span class="num">1</span>, (<span class="st">"C"</span>, <span class="st">"F"</span>): <span class="num">1</span>, (<span class="st">"A"</span>, <span class="st">"D"</span>): <span class="num">5</span>,
+         (<span class="st">"D"</span>, <span class="st">"E"</span>): <span class="num">1</span>, (<span class="st">"E"</span>, <span class="st">"F"</span>): <span class="num">1</span>, (<span class="st">"B"</span>, <span class="st">"E"</span>): <span class="num">2</span>}
+graph = {}
+<span class="kw">for</span> (a, b), cost <span class="kw">in</span> edges.<span class="fn">items</span>():
+    graph.<span class="fn">setdefault</span>(a, {})[b] = cost
+    graph.<span class="fn">setdefault</span>(b, {})[a] = cost
+
+<span class="kw">def</span> <span class="fn">paths</span>(node, goal, seen):
+    <span class="kw">if</span> node == goal:
+        <span class="kw">yield</span> seen
+        <span class="kw">return</span>
+    <span class="kw">for</span> nxt <span class="kw">in</span> <span class="fn">sorted</span>(graph[node]):
+        <span class="kw">if</span> nxt <span class="kw">not</span> <span class="kw">in</span> seen:
+            <span class="kw">yield</span> <span class="kw">from</span> <span class="fn">paths</span>(nxt, goal, seen + [nxt])
+
+<span class="kw">def</span> <span class="fn">cost</span>(path):
+    <span class="kw">return</span> <span class="fn">sum</span>(graph[a][b] <span class="kw">for</span> a, b <span class="kw">in</span> <span class="fn">zip</span>(path, path[<span class="num">1</span>:]))
+
+found = [p <span class="kw">for</span> p <span class="kw">in</span> <span class="fn">paths</span>(<span class="st">"A"</span>, <span class="st">"F"</span>, [<span class="st">"A"</span>]) <span class="kw">if</span> <span class="fn">len</span>(p) == <span class="num">4</span>]
+<span class="kw">for</span> p <span class="kw">in</span> found:
+    <span class="fn">print</span>(<span class="st">"-"</span>.<span class="fn">join</span>(p), <span class="st">"| 홉"</span>, <span class="fn">len</span>(p) - <span class="num">1</span>, <span class="st">"| 비용"</span>, <span class="fn">cost</span>(p))
+<span class="fn">print</span>(<span class="st">"RIP는 홉이 같아 첫 경로"</span>, <span class="st">"-"</span>.<span class="fn">join</span>(found[<span class="num">0</span>]))
+<span class="fn">print</span>(<span class="st">"OSPF는 비용이 가장 작은"</span>, <span class="st">"-"</span>.<span class="fn">join</span>(<span class="fn">min</span>(found, key=cost)))</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>A-B-C-F | 홉 3 | 비용 3
+A-B-E-F | 홉 3 | 비용 4
+A-D-E-F | 홉 3 | 비용 7
+RIP는 홉이 같아 첫 경로 A-B-C-F
+OSPF는 비용이 가장 작은 A-B-C-F</pre>
+            </div>
+            <p class="code-desc">
+                A에서 F로 가는 3홉짜리 경로는 A-B-C-F, A-B-E-F, A-D-E-F 세 개이고 홉 수는 모두 3으로 같습니다. 링크 비용을 합치면 3, 4, 7로 갈립니다. RIP는 홉 수만 보므로 동률이라 먼저 찾은 경로를 고르고(시각화도 첫 경로), OSPF는 비용 합이 가장 작은 A-B-C-F를 고릅니다. 두 프로토콜의 실제 메시지 교환이 아니라 같은 그래프에서 두 기준으로 경로를 고르는 계산만 실행했습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

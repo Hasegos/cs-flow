@@ -15,9 +15,6 @@
     var DELAY_MS   = 300;
     var MAX_LENGTH = 50;
     var INDEX_URL  = '/data/search.json';
-    var ARROW_SVG  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
-        + ' stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/>'
-        + '<polyline points="12 5 19 12 12 19"/></svg>';
     var EMPTY_SVG  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"'
         + ' stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/>'
         + '<line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
@@ -153,7 +150,7 @@
             return '<span class="topic-card__tag">' + esc(tag) + '</span>';
         }).join('') + '</div>' : '';
         return '<a href="/' + esc(t.subjectSlug) + '/' + esc(t.slug) + '" class="topic-card"'
-            + ' style="--subject-accent: ' + esc(t.colorAccent) + '; --card-index: ' + i + '">'
+            + ' style="--subject-raw:' + esc(t.colorAccent) + '; --card-index: ' + i + '">'
             + '<div class="topic-card__number topic-card__number--slug"><span>'
             + esc(t.subjectSlug) + '</span></div>'
             + '<div class="topic-card__body">'
@@ -162,9 +159,8 @@
             + '<div class="topic-card__stats">'
             + '<span class="topic-card__stat">조회 ' + t.viewCount + '</span> '
             + (t.likeCount > 0
-                ? '<span class="topic-card__stat">추천 ' + t.likeCount + '</span>' : '')
-            + '</div></div>'
-            + '<div class="topic-card__arrow">' + ARROW_SVG + '</div></a>';
+                ? '<span class="topic-card__stat">좋아요 ' + t.likeCount + '</span>' : '')
+            + '</div></div></a>';
     }
 
     /**

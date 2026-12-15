@@ -1,0 +1,98 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 해시맵과 이중 연결 리스트로 만든 LRU 캐시</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">LruCache</span> {
+    <span class="kw">static class</span> Node {
+        <span class="kw">int</span> key;
+        String val;
+        Node prev, next;
+        <span class="fn">Node</span>(<span class="kw">int</span> key, String val) { <span class="kw">this</span>.key = key; <span class="kw">this</span>.val = val; }
+    }
+
+    <span class="kw">static final int</span> CAP = <span class="num">3</span>;
+    <span class="kw">static</span> Map&lt;Integer, Node&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+    <span class="kw">static</span> Node head = <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">0</span>, <span class="kw">null</span>), tail = <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">0</span>, <span class="kw">null</span>);
+
+    <span class="kw">static void</span> <span class="fn">unlink</span>(Node n) {
+        n.prev.next = n.next;
+        n.next.prev = n.prev;
+    }
+
+    <span class="kw">static void</span> <span class="fn">addFront</span>(Node n) {
+        n.next = head.next;
+        n.prev = head;
+        head.next.prev = n;
+        head.next = n;
+    }
+
+    <span class="kw">static</span> String <span class="fn">get</span>(<span class="kw">int</span> key) {
+        Node n = map.<span class="fn">get</span>(key);
+        <span class="kw">if</span> (n == <span class="kw">null</span>) <span class="kw">return null</span>;
+        <span class="fn">unlink</span>(n);
+        <span class="fn">addFront</span>(n);
+        <span class="kw">return</span> n.val;
+    }
+
+    <span class="kw">static void</span> <span class="fn">put</span>(<span class="kw">int</span> key, String val) {
+        Node n = map.<span class="fn">get</span>(key);
+        <span class="kw">if</span> (n != <span class="kw">null</span>) {
+            n.val = val;
+            <span class="fn">unlink</span>(n);
+            <span class="fn">addFront</span>(n);
+            <span class="kw">return</span>;
+        }
+        <span class="kw">if</span> (map.<span class="fn">size</span>() == CAP) {
+            Node lru = tail.prev;
+            <span class="fn">unlink</span>(lru);
+            map.<span class="fn">remove</span>(lru.key);
+            System.out.<span class="fn">println</span>(<span class="st">"  가득 참 -&gt; 키 "</span> + lru.key + <span class="st">" 버림"</span>);
+        }
+        n = <span class="kw">new</span> <span class="fn">Node</span>(key, val);
+        map.<span class="fn">put</span>(key, n);
+        <span class="fn">addFront</span>(n);
+    }
+
+    <span class="kw">static</span> String <span class="fn">order</span>() {
+        StringJoiner sj = <span class="kw">new</span> <span class="fn">StringJoiner</span>(<span class="st">", "</span>);
+        <span class="kw">for</span> (Node n = head.next; n != tail; n = n.next) sj.<span class="fn">add</span>(String.<span class="fn">valueOf</span>(n.key));
+        <span class="kw">return</span> sj.<span class="fn">toString</span>();
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        head.next = tail;
+        tail.prev = head;
+        <span class="fn">put</span>(<span class="num">1</span>, <span class="st">"A"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"put(1, A)  MRU -&gt; LRU: "</span> + <span class="fn">order</span>());
+        <span class="fn">put</span>(<span class="num">2</span>, <span class="st">"B"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"put(2, B)  MRU -&gt; LRU: "</span> + <span class="fn">order</span>());
+        <span class="fn">put</span>(<span class="num">3</span>, <span class="st">"C"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"put(3, C)  MRU -&gt; LRU: "</span> + <span class="fn">order</span>());
+        System.out.<span class="fn">println</span>(<span class="st">"get(2) = "</span> + <span class="fn">get</span>(<span class="num">2</span>) + <span class="st">"  MRU -&gt; LRU: "</span> + <span class="fn">order</span>());
+        <span class="fn">put</span>(<span class="num">4</span>, <span class="st">"D"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"put(4, D)  MRU -&gt; LRU: "</span> + <span class="fn">order</span>());
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>put(1, A)  MRU -> LRU: 1
+put(2, B)  MRU -> LRU: 2, 1
+put(3, C)  MRU -> LRU: 3, 2, 1
+get(2) = B  MRU -> LRU: 2, 3, 1
+  가득 참 -> 키 1 버림
+put(4, D)  MRU -> LRU: 4, 2, 3</pre>
+            </div>
+            <p class="code-desc">
+                해시맵은 키로 노드를 O(1)에 찾고, 이중 연결 리스트는 사용 순서를 맡습니다. 앞쪽 가짜 노드(head) 바로 뒤가 MRU, 뒤쪽 가짜 노드(tail) 바로 앞이 LRU라서 끝을 따로 검사할 필요가 없습니다.
+                get(2)는 노드를 떼어 맨 앞에 붙이므로 순서가 2, 3, 1이 되고, 키 1이 LRU로 남습니다. 용량 3이 찬 상태에서 put(4, D)를 하면 tail 바로 앞의 키 1을 리스트와 해시맵에서 함께 지우고 새 노드를 맨 앞에 넣습니다.
+                찾기, 옮기기, 버리기 모두 포인터 몇 개만 바꾸므로 O(1)입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

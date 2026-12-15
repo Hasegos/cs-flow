@@ -1,0 +1,69 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 이진 탐색 트리에서 40 탐색, 65 삽입, 정렬된 입력</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">Bst</span> {
+    <span class="kw">static class</span> <span class="fn">Node</span> {
+        <span class="kw">int</span> key;
+        Node left, right;
+
+        <span class="fn">Node</span>(<span class="kw">int</span> key) { <span class="kw">this</span>.key = key; }
+    }
+
+    <span class="kw">static int</span> steps;
+
+    <span class="kw">static</span> Node <span class="fn">insert</span>(Node root, <span class="kw">int</span> key) {
+        <span class="kw">if</span> (root == <span class="kw">null</span>) <span class="kw">return new</span> <span class="fn">Node</span>(key);
+        steps++;
+        <span class="kw">if</span> (key &lt; root.key) root.left = <span class="fn">insert</span>(root.left, key);
+        <span class="kw">else</span> root.right = <span class="fn">insert</span>(root.right, key);
+        <span class="kw">return</span> root;
+    }
+
+    <span class="kw">static int</span> <span class="fn">search</span>(Node root, <span class="kw">int</span> key) {
+        <span class="kw">int</span> compares = <span class="num">0</span>;
+        <span class="kw">for</span> (Node cur = root; cur != <span class="kw">null</span>; ) {
+            compares++;
+            <span class="kw">if</span> (key == cur.key) <span class="kw">return</span> compares;
+            cur = key &lt; cur.key ? cur.left : cur.right;
+        }
+        <span class="kw">return</span> -compares;
+    }
+
+    <span class="kw">static int</span> <span class="fn">height</span>(Node n) {
+        <span class="kw">return</span> n == <span class="kw">null</span> ? <span class="num">0</span> : <span class="num">1</span> + Math.<span class="fn">max</span>(<span class="fn">height</span>(n.left), <span class="fn">height</span>(n.right));
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Node root = <span class="kw">null</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> k : <span class="kw">new int</span>[] {<span class="num">50</span>, <span class="num">30</span>, <span class="num">70</span>, <span class="num">20</span>, <span class="num">40</span>, <span class="num">60</span>, <span class="num">80</span>}) root = <span class="fn">insert</span>(root, k);
+        System.out.<span class="fn">println</span>(<span class="st">"40 탐색 비교 "</span> + <span class="fn">search</span>(root, <span class="num">40</span>) + <span class="st">"번, 트리 높이 "</span> + <span class="fn">height</span>(root));
+
+        steps = <span class="num">0</span>;
+        root = <span class="fn">insert</span>(root, <span class="num">65</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"65 삽입 비교 "</span> + steps + <span class="st">"번, 높이 "</span> + <span class="fn">height</span>(root));
+
+        Node chain = <span class="kw">null</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> k : <span class="kw">new int</span>[] {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>}) chain = <span class="fn">insert</span>(chain, k);
+        System.out.<span class="fn">println</span>(<span class="st">"10 20 30 40 순서로 삽입: 40 탐색 비교 "</span> + <span class="fn">search</span>(chain, <span class="num">40</span>)
+                + <span class="st">"번, 트리 높이 "</span> + <span class="fn">height</span>(chain));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>40 탐색 비교 3번, 트리 높이 3
+65 삽입 비교 3번, 높이 4
+10 20 30 40 순서로 삽입: 40 탐색 비교 4번, 트리 높이 4</pre>
+            </div>
+            <p class="code-desc">
+                탐색과 삽입은 같은 길을 내려갑니다. 비교할 때마다 작으면 왼쪽, 크면 오른쪽으로 가서 나머지 가지를 통째로 버리므로 7개 중 40을 3번 비교해 찾습니다.
+                65도 50, 70, 60을 거쳐 60의 빈 오른쪽에 잎으로 붙고 다른 노드는 움직이지 않습니다.
+                10, 20, 30, 40처럼 정렬된 순서로 넣으면 모두 오른쪽에만 붙어 높이가 4인 한 줄이 되고, 40을 찾으려면 4번 모두 비교해야 하므로 높이가 곧 비용입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

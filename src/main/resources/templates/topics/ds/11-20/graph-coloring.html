@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 이웃한 정점끼리 다른 색이어야 한다는 규칙<br>② 그리디가 이웃이 쓰지 않는 가장 작은 색을 고르는 방법<br>③ 정점을 보는 순서에 따라 색의 수가 달라진다는 것<br>④ 막혔을 때 되돌아가 다시 고르는 백트래킹<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 이웃한 정점이 다른 색이 되도록 그리디로 칠하고, 정점을 보는 순서에 따라 색의 수가 달라지는 것을 봅니다. 막혔을 때 되돌아가 다시 고르는 백트래킹도 확인합니다.</span>
                         </div>
                     </div>
 
@@ -280,6 +280,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/ds/11-20/graph-coloring-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

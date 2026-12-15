@@ -1,0 +1,72 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 같은 요청 여덟 개를 FCFS · SSTF · SCAN · C-SCAN으로 처리하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">DiskScheduling</span> {
+    <span class="kw">static final int</span> HEAD = <span class="num">53</span>, MAX = <span class="num">199</span>;
+    <span class="kw">static final int</span>[] REQ = {<span class="num">98</span>, <span class="num">183</span>, <span class="num">37</span>, <span class="num">122</span>, <span class="num">14</span>, <span class="num">124</span>, <span class="num">65</span>, <span class="num">67</span>};
+
+    <span class="kw">static</span> List&lt;Integer&gt; <span class="fn">route</span>(String algo) {
+        List&lt;Integer&gt; seq = <span class="kw">new</span> ArrayList&lt;&gt;(List.<span class="fn">of</span>(HEAD));
+        List&lt;Integer&gt; up = <span class="kw">new</span> ArrayList&lt;&gt;(), down = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> r : REQ) (r &gt;= HEAD ? up : down).<span class="fn">add</span>(r);
+        Collections.<span class="fn">sort</span>(up);
+        Collections.<span class="fn">sort</span>(down);
+        <span class="kw">switch</span> (algo) {
+            <span class="kw">case</span> <span class="st">"FCFS"</span> -&gt; { <span class="kw">for</span> (<span class="kw">int</span> r : REQ) seq.<span class="fn">add</span>(r); }
+            <span class="kw">case</span> <span class="st">"SSTF"</span> -&gt; {
+                List&lt;Integer&gt; rest = <span class="kw">new</span> ArrayList&lt;&gt;();
+                <span class="kw">for</span> (<span class="kw">int</span> r : REQ) rest.<span class="fn">add</span>(r);
+                <span class="kw">while</span> (!rest.<span class="fn">isEmpty</span>()) {
+                    <span class="kw">int</span> cur = seq.<span class="fn">get</span>(seq.<span class="fn">size</span>() - <span class="num">1</span>);
+                    rest.<span class="fn">sort</span>(Comparator.<span class="fn">comparingInt</span>(v -&gt; Math.<span class="fn">abs</span>(v - cur)));
+                    seq.<span class="fn">add</span>(rest.<span class="fn">remove</span>(<span class="num">0</span>));
+                }
+            }
+            <span class="kw">case</span> <span class="st">"SCAN"</span> -&gt; {
+                seq.<span class="fn">addAll</span>(up);
+                seq.<span class="fn">add</span>(MAX);
+                Collections.<span class="fn">reverse</span>(down);
+                seq.<span class="fn">addAll</span>(down);
+            }
+            <span class="kw">default</span> -&gt; {
+                seq.<span class="fn">addAll</span>(up);
+                seq.<span class="fn">add</span>(MAX);
+                seq.<span class="fn">add</span>(<span class="num">0</span>);
+                seq.<span class="fn">addAll</span>(down);
+            }
+        }
+        <span class="kw">return</span> seq;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">for</span> (String algo : <span class="kw">new</span> String[] {<span class="st">"FCFS"</span>, <span class="st">"SSTF"</span>, <span class="st">"SCAN"</span>, <span class="st">"C-SCAN"</span>}) {
+            List&lt;Integer&gt; seq = <span class="fn">route</span>(algo);
+            <span class="kw">int</span> total = <span class="num">0</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt; seq.<span class="fn">size</span>(); i++) {
+                total += Math.<span class="fn">abs</span>(seq.<span class="fn">get</span>(i) - seq.<span class="fn">get</span>(i - <span class="num">1</span>));
+            }
+            System.out.<span class="fn">println</span>(algo + <span class="st">" "</span> + seq + <span class="st">" 총 "</span> + total + <span class="st">" 트랙"</span>);
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>FCFS [53, 98, 183, 37, 122, 14, 124, 65, 67] 총 640 트랙
+SSTF [53, 65, 67, 37, 14, 98, 122, 124, 183] 총 236 트랙
+SCAN [53, 65, 67, 98, 122, 124, 183, 199, 37, 14] 총 331 트랙
+C-SCAN [53, 65, 67, 98, 122, 124, 183, 199, 0, 14, 37] 총 382 트랙</pre>
+            </div>
+            <p class="code-desc">
+                방문 순서만 알고리즘마다 다르고, 총 이동 거리는 모두 인접한 트랙 사이 거리의 합입니다. SSTF는 매번 현재 위치에서 가장 가까운 요청을 골라서 가장 짧지만 먼 요청이 계속 밀릴 수 있습니다.
+                SCAN은 끝까지 갔다가 돌아오며 처리하고, C-SCAN은 끝에서 0으로 돌아간 뒤 같은 방향으로 다시 훑습니다. 이 복귀 이동 199 때문에 C-SCAN이 SCAN보다 깁니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

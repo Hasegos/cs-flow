@@ -1,0 +1,49 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 50 이하의 소수 거르기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">Sieve</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> n = <span class="num">50</span>, access = <span class="num">0</span>;
+        <span class="kw">boolean</span>[] removed = <span class="kw">new boolean</span>[n + <span class="num">1</span>];
+
+        <span class="kw">for</span> (<span class="kw">int</span> p = <span class="num">2</span>; p * p &lt;= n; p++) {
+            <span class="kw">if</span> (removed[p]) <span class="kw">continue</span>;
+            <span class="kw">int</span> count = <span class="num">0</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> m = p * p; m &lt;= n; m += p) {   <span class="cm">// p² 부터</span>
+                access++;
+                <span class="kw">if</span> (!removed[m]) count++;
+                removed[m] = <span class="kw">true</span>;
+            }
+            System.out.<span class="fn">println</span>(p + <span class="st">"의 배수: 새로 "</span> + count + <span class="st">"개 지움"</span>);
+        }
+
+        List&lt;Integer&gt; primes = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> v = <span class="num">2</span>; v &lt;= n; v++) {
+            <span class="kw">if</span> (!removed[v]) primes.<span class="fn">add</span>(v);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"소수 "</span> + primes.<span class="fn">size</span>() + <span class="st">"개: "</span> + primes);
+        System.out.<span class="fn">println</span>(<span class="st">"칸 접근 "</span> + access + <span class="st">"번"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>2의 배수: 새로 24개 지움
+3의 배수: 새로 7개 지움
+5의 배수: 새로 2개 지움
+7의 배수: 새로 1개 지움
+소수 15개: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+칸 접근 45번</pre>
+            </div>
+            <p class="code-desc">
+                바깥 반복은 <code>p * p &lt;= n</code>까지만 돕니다. 11의 제곱은 121이라 7 다음에는 지울 것이 없습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

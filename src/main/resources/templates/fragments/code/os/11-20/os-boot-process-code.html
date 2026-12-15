@@ -1,0 +1,42 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">셸: 부팅 방식과 PID 1, 부팅 시간 확인</p>
+            <div class="code-block">
+<pre><span class="cm"># UEFI로 부팅했으면 이 디렉터리가 있다</span>
+ls /sys/firmware/efi
+
+<span class="cm"># 커널이 받은 명령줄</span>
+cat /proc/cmdline
+
+<span class="cm"># PID 1 프로세스의 이름 (대부분 systemd)</span>
+cat /proc/<span class="num">1</span>/comm
+
+<span class="cm"># 부팅에 걸린 시간을 단계별로 나눠 보기</span>
+systemd-analyze</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 여섯 단계를 리눅스에서 직접 확인하는 명령입니다. <code>/sys/firmware/efi</code>가 있으면 펌웨어가 UEFI이고, <code>/proc/cmdline</code>은 부트로더가 커널에 넘긴 명령줄입니다.
+                <code>/proc/1/comm</code>은 커널이 처음 띄운 PID 1의 이름이고, <code>systemd-analyze</code>는 커널, initrd, 사용자 공간으로 나눠 부팅 시간을 보여 줍니다.
+                이 명령은 리눅스에서만 실행되어 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">GRUB: 부팅 항목 설정</p>
+            <div class="code-block">
+<pre><span class="kw">menuentry</span> <span class="st">'My Linux'</span> {
+    <span class="fn">search</span> --set=root --fs-uuid <span class="num">1234-ABCD</span>
+    <span class="fn">linux</span>  /boot/vmlinuz root=/dev/sda2 ro quiet
+    <span class="fn">initrd</span> /boot/initramfs.img
+}</pre>
+            </div>
+            <p class="code-desc">
+                menuentry 하나가 부팅 메뉴의 한 항목입니다. linux 줄은 메모리에 올릴 커널과 커널 명령줄(루트 파일 시스템 위치 root=)을, initrd 줄은 함께 올릴 initramfs를 정합니다.
+                부트로더는 이 설정대로 둘을 적재한 뒤 커널 시작 위치로 제어를 넘깁니다. 경로와 UUID는 설치마다 다르고, 실제 설정은 grub.cfg를 직접 고치기보다 배포판의 도구로 생성합니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

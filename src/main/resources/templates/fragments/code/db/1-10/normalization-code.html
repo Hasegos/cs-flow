@@ -1,0 +1,55 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): 갱신 이상과 정규화한 표의 조회</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+c.<span class="fn">executescript</span>(<span class="st">'''
+CREATE TABLE flat(order_id INT, product TEXT, user_name TEXT, user_grade TEXT);
+INSERT INTO flat VALUES (101, '노트북', '김민준', 'VIP'),
+                        (101, '마우스', '김민준', 'VIP'),
+                        (102, '키보드', '이서연', '일반');
+UPDATE flat SET user_grade = 'GOLD' WHERE order_id = 101 AND product = '노트북';
+'''</span>)
+<span class="fn">print</span>(<span class="st">"1NF 표에서 한 행만 고친 뒤"</span>)
+<span class="kw">for</span> row <span class="kw">in</span> c.<span class="fn">execute</span>(<span class="st">"SELECT * FROM flat ORDER BY order_id, product"</span>):
+    <span class="fn">print</span>(*row, sep=<span class="st">" | "</span>)
+
+c.<span class="fn">executescript</span>(<span class="st">'''
+CREATE TABLE users(user_name TEXT PRIMARY KEY, user_grade TEXT);
+CREATE TABLE orders(order_id INT PRIMARY KEY, user_name TEXT REFERENCES users);
+CREATE TABLE order_items(order_id INT, product TEXT, PRIMARY KEY(order_id, product));
+INSERT INTO users VALUES ('김민준', 'VIP'), ('이서연', '일반');
+INSERT INTO orders VALUES (101, '김민준'), (102, '이서연');
+INSERT INTO order_items VALUES (101, '노트북'), (101, '마우스'), (102, '키보드');
+UPDATE users SET user_grade = 'GOLD' WHERE user_name = '김민준';
+'''</span>)
+<span class="fn">print</span>(<span class="st">"3NF 표에서 한 행만 고친 뒤 (JOIN 두 번)"</span>)
+join = <span class="st">'''SELECT i.order_id, i.product, u.user_name, u.user_grade
+          FROM order_items i JOIN orders o ON o.order_id = i.order_id
+                             JOIN users u ON u.user_name = o.user_name
+          ORDER BY i.order_id, i.product'''</span>
+<span class="kw">for</span> row <span class="kw">in</span> c.<span class="fn">execute</span>(join):
+    <span class="fn">print</span>(*row, sep=<span class="st">" | "</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>1NF 표에서 한 행만 고친 뒤
+101 | 노트북 | 김민준 | GOLD
+101 | 마우스 | 김민준 | VIP
+102 | 키보드 | 이서연 | 일반
+3NF 표에서 한 행만 고친 뒤 (JOIN 두 번)
+101 | 노트북 | 김민준 | GOLD
+101 | 마우스 | 김민준 | GOLD
+102 | 키보드 | 이서연 | 일반</pre>
+            </div>
+            <p class="code-desc">
+                한 표에 사용자 등급을 반복해 둔 1NF 표에서 김민준의 등급을 <code>GOLD</code>로 바꾸다가 한 행만 고치면, 같은 사람의 두 행이 GOLD와 VIP로 어긋납니다(갱신 이상). 표를 <code>users</code>, <code>orders</code>, <code>order_items</code>로 쪼갠 3NF에서는 <code>users</code> 한 행만 고치면 끝이고, 조회하면 두 행이 모두 GOLD로 나옵니다. 대신 주문 한 건을 보려면 JOIN이 두 번 필요합니다. 이것이 정규화의 대가입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

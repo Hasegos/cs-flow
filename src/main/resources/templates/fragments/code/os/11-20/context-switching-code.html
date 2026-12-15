@@ -1,0 +1,60 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 레지스터를 PCB에 저장 · 복원하고 시간 조각별 전환 비용 재기</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">ContextSwitching</span> {
+    <span class="kw">static long</span>[] cpu = {<span class="num">0x4010</span>, <span class="num">0x7ff0</span>, <span class="num">5</span>};
+
+    <span class="kw">static long</span>[] <span class="fn">save</span>() { <span class="kw">return</span> cpu.<span class="fn">clone</span>(); }
+
+    <span class="kw">static void</span> <span class="fn">restore</span>(<span class="kw">long</span>[] pcb) { cpu = pcb.<span class="fn">clone</span>(); }
+
+    <span class="kw">static</span> String <span class="fn">show</span>(String name, <span class="kw">long</span>[] r) {
+        <span class="kw">return</span> name + <span class="st">" PC=0x"</span> + Long.<span class="fn">toHexString</span>(r[<span class="num">0</span>])
+                + <span class="st">" SP=0x"</span> + Long.<span class="fn">toHexString</span>(r[<span class="num">1</span>]) + <span class="st">" R0="</span> + r[<span class="num">2</span>];
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">long</span>[] pcbB = {<span class="num">0x8200</span>, <span class="num">0x6ff0</span>, <span class="num">9</span>};
+
+        System.out.<span class="fn">println</span>(<span class="fn">show</span>(<span class="st">"CPU(A 실행)"</span>, cpu));
+        <span class="kw">long</span>[] pcbA = <span class="fn">save</span>();
+        System.out.<span class="fn">println</span>(<span class="fn">show</span>(<span class="st">"PCB A에 저장"</span>, pcbA));
+        <span class="fn">restore</span>(pcbB);
+        System.out.<span class="fn">println</span>(<span class="fn">show</span>(<span class="st">"CPU(B 복원)"</span>, cpu));
+
+        <span class="kw">final int</span> total = <span class="num">33</span>, cost = <span class="num">1</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> q : <span class="kw">new int</span>[] {<span class="num">2</span>, <span class="num">5</span>, <span class="num">10</span>}) {
+            <span class="kw">int</span> t = <span class="num">0</span>, useful = <span class="num">0</span>;
+            <span class="kw">while</span> (t &lt; total) {
+                <span class="kw">int</span> run = Math.<span class="fn">min</span>(q, total - t);
+                useful += run;
+                t += run;
+                <span class="kw">if</span> (t &lt; total) t += cost;
+            }
+            System.out.<span class="fn">printf</span>(<span class="st">"시간 조각 %d: 사용자 작업 %d / %d (%.1f%%)%n"</span>,
+                    q, useful, total, <span class="num">100.0</span> * useful / total);
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>CPU(A 실행) PC=0x4010 SP=0x7ff0 R0=5
+PCB A에 저장 PC=0x4010 SP=0x7ff0 R0=5
+CPU(B 복원) PC=0x8200 SP=0x6ff0 R0=9
+시간 조각 2: 사용자 작업 22 / 33 (66.7%)
+시간 조각 5: 사용자 작업 28 / 33 (84.8%)
+시간 조각 10: 사용자 작업 30 / 33 (90.9%)</pre>
+            </div>
+            <p class="code-desc">
+                전환의 핵심은 두 동작입니다. A가 멈출 때 CPU의 PC · SP · R0 값을 A의 PCB에 저장하고, B의 PCB에 있던 값을 CPU에 채워 넣으면 B가 멈췄던 곳부터 이어서 실행됩니다.
+                아래 반복문은 전환 한 번에 시간 1이 든다고 가정하고 시간 33 동안 사용자 작업이 차지하는 몫을 잽니다. 시간 조각이 2로 짧으면 전환이 잦아서 66.7%만 일하고, 10이면 90.9%가 일합니다.
+                실제 커널은 이 저장 · 복원을 어셈블리로 쓰고, 다른 프로세스로 바꿀 때는 주소 공간 전환까지 더해져 스레드끼리 바꿀 때보다 무겁습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

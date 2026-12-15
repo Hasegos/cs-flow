@@ -1,0 +1,72 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: H · M · L 세 작업을 상속 없이, 상속하며 한 칸씩 스케줄하기</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">PriorityInversion</span> {
+    <span class="kw">static final</span> String[] NAME = {<span class="st">"H"</span>, <span class="st">"M"</span>, <span class="st">"L"</span>};
+    <span class="kw">static final int</span>[] PRIORITY = {<span class="num">3</span>, <span class="num">2</span>, <span class="num">1</span>}, ARRIVAL = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">0</span>}, WORK = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+
+    <span class="kw">static void</span> <span class="fn">run</span>(<span class="kw">boolean</span> inherit) {
+        <span class="kw">int</span>[] left = WORK.<span class="fn">clone</span>();
+        StringBuilder timeline = <span class="kw">new</span> StringBuilder();
+        <span class="kw">int</span> hWait = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> t = <span class="num">0</span>; t &lt; <span class="num">6</span>; t++) {
+            <span class="kw">boolean</span> lockHeld = left[<span class="num">2</span>] &gt; <span class="num">0</span> &amp;&amp; left[<span class="num">2</span>] &lt; WORK[<span class="num">2</span>];
+            <span class="kw">boolean</span> hBlocked = ARRIVAL[<span class="num">0</span>] &lt;= t &amp;&amp; left[<span class="num">0</span>] &gt; <span class="num">0</span> &amp;&amp; lockHeld;
+            <span class="kw">if</span> (hBlocked) hWait++;
+            <span class="kw">int</span> pick = -<span class="num">1</span>, best = <span class="num">0</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) {
+                <span class="kw">if</span> (ARRIVAL[i] &gt; t || left[i] == <span class="num">0</span> || (i == <span class="num">0</span> &amp;&amp; hBlocked)) <span class="kw">continue</span>;
+                <span class="kw">int</span> p = (inherit &amp;&amp; i == <span class="num">2</span> &amp;&amp; hBlocked) ? PRIORITY[<span class="num">0</span>] : PRIORITY[i];
+                <span class="kw">if</span> (p &gt; best) { best = p; pick = i; }
+            }
+            left[pick]--;
+            timeline.<span class="fn">append</span>(NAME[pick]).<span class="fn">append</span>(<span class="st">' '</span>);
+        }
+        System.out.<span class="fn">println</span>((inherit ? <span class="st">"상속 있음"</span> : <span class="st">"상속 없음"</span>) + <span class="st">": "</span> + timeline + <span class="st">"| H 대기 "</span> + hWait + <span class="st">"칸"</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">run</span>(<span class="kw">false</span>);
+        <span class="fn">run</span>(<span class="kw">true</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>상속 없음: L L M M L H | H 대기 4칸
+상속 있음: L L L H M M | H 대기 2칸</pre>
+            </div>
+            <p class="code-desc">
+                한 줄이 시간 한 칸입니다. L(낮음)이 시간 0에 락을 잡고 H(높음)는 1에, M(중간)은 2에 도착합니다. 상속이 없으면 L이 락을 쥔 채 M에게 밀려서 H가 4칸을 기다리고, 상속하면 L이 H의 우선순위를 물려받아 M을 이기므로 H는 2칸만 기다립니다.
+                H는 락이 필요해서 L이 풀 때까지 못 움직이므로 상속해도 L의 임계 구역만큼은 기다려야 합니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">C: 우선순위 상속 뮤텍스 설정</p>
+            <div class="code-block">
+<pre><span class="kw">#include</span> &lt;pthread.h&gt;
+
+pthread_mutex_t lock;
+pthread_mutexattr_t attr;
+
+<span class="fn">pthread_mutexattr_init</span>(&amp;attr);
+<span class="fn">pthread_mutexattr_setprotocol</span>(&amp;attr, PTHREAD_PRIO_INHERIT);
+<span class="fn">pthread_mutex_init</span>(&amp;lock, &amp;attr);
+
+<span class="fn">pthread_mutex_lock</span>(&amp;lock);
+<span class="cm">/* 임계 구역 */</span>
+<span class="fn">pthread_mutex_unlock</span>(&amp;lock);</pre>
+            </div>
+            <p class="code-desc">
+                뮤텍스의 프로토콜을 PTHREAD_PRIO_INHERIT로 정하면 위 시뮬레이션의 상속을 운영체제가 해 줍니다. 이 뮤텍스를 쥔 스레드가 기다리는 더 높은 우선순위 스레드의 우선순위를 임시로 물려받고, 풀면 원래대로 돌아갑니다.
+                기본 프로토콜은 PTHREAD_PRIO_NONE이라 상속이 없습니다. 주로 SCHED_FIFO 같은 실시간 우선순위 스레드에 쓰고 지원 여부는 시스템마다 다릅니다.
+                이 코드는 POSIX 스레드 라이브러리가 필요해 Windows에서는 실행하지 못해 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

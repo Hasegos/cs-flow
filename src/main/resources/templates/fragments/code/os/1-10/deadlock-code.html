@@ -1,0 +1,69 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 락 순서가 엇갈린 P1 · P2와 같은 순서로 잡는 P3 · P4</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.lang.management.ManagementFactory;
+<span class="kw">import</span> java.lang.management.ThreadInfo;
+<span class="kw">import</span> java.lang.management.ThreadMXBean;
+<span class="kw">import</span> java.util.Arrays;
+<span class="kw">import</span> java.util.Comparator;
+<span class="kw">import</span> java.util.concurrent.CountDownLatch;
+
+<span class="kw">public class</span> <span class="fn">Deadlock</span> {
+    <span class="kw">static</span> Thread <span class="fn">start</span>(String name, Object first, Object second, CountDownLatch gate) {
+        Thread t = <span class="kw">new</span> Thread(() -&gt; {
+            <span class="kw">synchronized</span> (first) {
+                gate.<span class="fn">countDown</span>();
+                <span class="kw">try</span> { gate.<span class="fn">await</span>(); } <span class="kw">catch</span> (InterruptedException e) { <span class="kw">return</span>; }
+                <span class="kw">synchronized</span> (second) {
+                    System.out.<span class="fn">println</span>(name + <span class="st">" 완료"</span>);
+                }
+            }
+        }, name);
+        t.<span class="fn">setDaemon</span>(<span class="kw">true</span>);
+        t.<span class="fn">start</span>();
+        <span class="kw">return</span> t;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> InterruptedException {
+        Object r1 = <span class="kw">new</span> Object(), r2 = <span class="kw">new</span> Object();
+        CountDownLatch gate = <span class="kw">new</span> CountDownLatch(<span class="num">2</span>);
+        <span class="fn">start</span>(<span class="st">"P1"</span>, r1, r2, gate);
+        <span class="fn">start</span>(<span class="st">"P2"</span>, r2, r1, gate);
+        Thread.<span class="fn">sleep</span>(<span class="num">500</span>);
+
+        ThreadMXBean bean = ManagementFactory.<span class="fn">getThreadMXBean</span>();
+        ThreadInfo[] stuck = bean.<span class="fn">getThreadInfo</span>(bean.<span class="fn">findDeadlockedThreads</span>());
+        Arrays.<span class="fn">sort</span>(stuck, Comparator.<span class="fn">comparing</span>(ThreadInfo::getThreadName));
+        System.out.<span class="fn">println</span>(<span class="st">"교착 상태 스레드: "</span> + stuck.length + <span class="st">"개"</span>);
+        <span class="kw">for</span> (ThreadInfo t : stuck) {
+            System.out.<span class="fn">println</span>(t.<span class="fn">getThreadName</span>() + <span class="st">" "</span> + t.<span class="fn">getThreadState</span>()
+                    + <span class="st">", 락 주인: "</span> + t.<span class="fn">getLockOwnerName</span>());
+        }
+
+        Object a = <span class="kw">new</span> Object(), b = <span class="kw">new</span> Object();
+        CountDownLatch none = <span class="kw">new</span> CountDownLatch(<span class="num">0</span>);
+        <span class="fn">start</span>(<span class="st">"P3"</span>, a, b, none).<span class="fn">join</span>();
+        <span class="fn">start</span>(<span class="st">"P4"</span>, a, b, none).<span class="fn">join</span>();
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>교착 상태 스레드: 2개
+P1 BLOCKED, 락 주인: P2
+P2 BLOCKED, 락 주인: P1
+P3 완료
+P4 완료</pre>
+            </div>
+            <p class="code-desc">
+                P1은 R1을, P2는 R2를 잡은 채 서로의 락을 요청하므로 둘 다 BLOCKED가 됩니다. 시각화의 닫힌 고리와 같은 상태이고, <code>findDeadlockedThreads()</code>가 이 고리에 걸린 스레드를 찾아 줍니다.
+                P3 · P4는 항상 a → b 순서로 잡아서 고리가 생기지 않으므로 끝까지 실행됩니다.
+                실행 중인 프로세스라면 <code>jstack &lt;PID&gt;</code>의 스레드 덤프에서도 같은 고리를 볼 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

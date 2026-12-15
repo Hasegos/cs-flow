@@ -1,0 +1,75 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 위 그림의 네 프로세스를 FCFS · SJF · RR로 돌려 보기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">Scheduling</span> {
+    <span class="kw">static final int</span>[] ARRIVAL = {<span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>}, BURST = {<span class="num">6</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">2</span>};
+
+    <span class="kw">static void</span> <span class="fn">admit</span>(List&lt;Integer&gt; queue, <span class="kw">boolean</span>[] seen, <span class="kw">int</span> t) {
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; ARRIVAL.length; i++) {
+            <span class="kw">if</span> (!seen[i] &amp;&amp; ARRIVAL[i] &lt;= t) { seen[i] = <span class="kw">true</span>; queue.<span class="fn">add</span>(i); }
+        }
+    }
+
+    <span class="kw">static void</span> <span class="fn">run</span>(String name, <span class="kw">boolean</span> shortest, <span class="kw">int</span> quantum) {
+        <span class="kw">int</span>[] left = BURST.<span class="fn">clone</span>(), finish = <span class="kw">new int</span>[<span class="num">4</span>];
+        <span class="kw">boolean</span>[] seen = <span class="kw">new boolean</span>[<span class="num">4</span>];
+        List&lt;Integer&gt; queue = <span class="kw">new</span> ArrayList&lt;&gt;();
+        StringBuilder order = <span class="kw">new</span> StringBuilder();
+        <span class="kw">int</span> t = <span class="num">0</span>, done = <span class="num">0</span>;
+        <span class="fn">admit</span>(queue, seen, t);
+        <span class="kw">while</span> (done &lt; <span class="num">4</span>) {
+            <span class="kw">if</span> (queue.<span class="fn">isEmpty</span>()) { <span class="fn">admit</span>(queue, seen, ++t); <span class="kw">continue</span>; }
+            <span class="kw">int</span> at = <span class="num">0</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> j = <span class="num">1</span>; shortest &amp;&amp; j &lt; queue.<span class="fn">size</span>(); j++) {
+                <span class="kw">if</span> (left[queue.<span class="fn">get</span>(j)] &lt; left[queue.<span class="fn">get</span>(at)]) at = j;
+            }
+            <span class="kw">int</span> p = queue.<span class="fn">remove</span>(at);
+            <span class="kw">int</span> run = Math.<span class="fn">min</span>(quantum, left[p]);
+            order.<span class="fn">append</span>(<span class="st">" P"</span>).<span class="fn">append</span>(p + <span class="num">1</span>).<span class="fn">append</span>(<span class="st">' '</span>);
+            order.<span class="fn">append</span>(t).<span class="fn">append</span>(<span class="st">'~'</span>).<span class="fn">append</span>(t + run);
+            t += run;
+            left[p] -= run;
+            <span class="fn">admit</span>(queue, seen, t);
+            <span class="kw">if</span> (left[p] &gt; <span class="num">0</span>) queue.<span class="fn">add</span>(p); <span class="kw">else</span> { finish[p] = t; done++; }
+        }
+        <span class="kw">double</span> sum = <span class="num">0</span>;
+        StringBuilder waits = <span class="kw">new</span> StringBuilder();
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">4</span>; i++) {
+            <span class="kw">int</span> wait = finish[i] - ARRIVAL[i] - BURST[i];
+            sum += wait;
+            waits.<span class="fn">append</span>(<span class="st">" P"</span>).<span class="fn">append</span>(i + <span class="num">1</span>).<span class="fn">append</span>(<span class="st">'='</span>).<span class="fn">append</span>(wait);
+        }
+        System.out.<span class="fn">println</span>(name + <span class="st">" 순서:"</span> + order);
+        System.out.<span class="fn">printf</span>(<span class="st">"%s 대기:%s, 평균 %.2f%n"</span>, name, waits, sum / <span class="num">4</span>);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">run</span>(<span class="st">"FCFS"</span>, <span class="kw">false</span>, <span class="num">99</span>);
+        <span class="fn">run</span>(<span class="st">"SJF"</span>, <span class="kw">true</span>, <span class="num">99</span>);
+        <span class="fn">run</span>(<span class="st">"RR"</span>, <span class="kw">false</span>, <span class="num">2</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>FCFS 순서: P1 0~6 P2 6~9 P3 9~13 P4 13~15
+FCFS 대기: P1=0 P2=5 P3=7 P4=10, 평균 5.50
+SJF 순서: P1 0~6 P4 6~8 P2 8~11 P3 11~15
+SJF 대기: P1=0 P2=7 P3=9 P4=3, 평균 4.75
+RR 순서: P1 0~2 P2 2~4 P3 4~6 P1 6~8 P4 8~10 P2 10~11 P3 11~13 P1 13~15
+RR 대기: P1=9 P2=7 P3=7 P4=5, 평균 7.00</pre>
+            </div>
+            <p class="code-desc">
+                세 방식은 같은 큐를 쓰고 다음에 CPU를 줄 프로세스를 고르는 규칙과 실행 시간 상한(퀀텀)만 다릅니다. FCFS와 SJF는 퀀텀이 커서 한 번 시작하면 끝까지 실행합니다.
+                RR은 퀀텀 2마다 실행을 끊고 큐 맨 뒤로 보내서 P1이 세 조각으로 나뉩니다.
+                대기 시간은 완료 시각에서 도착 시각과 실행 시간을 뺀 값입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

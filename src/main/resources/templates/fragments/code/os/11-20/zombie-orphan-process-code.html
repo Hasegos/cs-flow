@@ -1,0 +1,86 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 프로세스 표로 좀비 회수와 고아 입양 따라가기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">ZombieOrphan</span> {
+    <span class="kw">static class</span> <span class="fn">Proc</span> {
+        <span class="kw">int</span> ppid;
+        <span class="kw">boolean</span> zombie;
+
+        <span class="fn">Proc</span>(<span class="kw">int</span> ppid) { <span class="kw">this</span>.ppid = ppid; }
+    }
+
+    <span class="kw">static</span> Map&lt;Integer, Proc&gt; table = <span class="kw">new</span> TreeMap&lt;&gt;();
+
+    <span class="kw">static void</span> <span class="fn">show</span>(String event) {
+        StringBuilder sb = <span class="kw">new</span> StringBuilder(event + <span class="st">" -&gt;"</span>);
+        table.<span class="fn">forEach</span>((pid, p) -&gt; sb.<span class="fn">append</span>(<span class="st">" [PID "</span>).<span class="fn">append</span>(pid).<span class="fn">append</span>(<span class="st">" PPID "</span>).<span class="fn">append</span>(p.ppid)
+                .<span class="fn">append</span>(p.zombie ? <span class="st">" Z]"</span> : <span class="st">" R]"</span>));
+        System.out.<span class="fn">println</span>(sb);
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        table.<span class="fn">put</span>(<span class="num">1</span>, <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">0</span>));
+        table.<span class="fn">put</span>(<span class="num">100</span>, <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">1</span>));
+
+        table.<span class="fn">put</span>(<span class="num">101</span>, <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">100</span>));
+        <span class="fn">show</span>(<span class="st">"fork(100)"</span>);
+        table.<span class="fn">get</span>(<span class="num">101</span>).zombie = <span class="kw">true</span>;
+        <span class="fn">show</span>(<span class="st">"101 exit"</span>);
+        <span class="fn">show</span>(<span class="st">"100이 wait 안 함"</span>);
+        table.<span class="fn">remove</span>(<span class="num">101</span>);
+        <span class="fn">show</span>(<span class="st">"100이 waitpid(101)"</span>);
+
+        table.<span class="fn">put</span>(<span class="num">102</span>, <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">100</span>));
+        <span class="fn">show</span>(<span class="st">"fork(100)"</span>);
+        table.<span class="fn">remove</span>(<span class="num">100</span>);
+        <span class="kw">for</span> (Proc p : table.<span class="fn">values</span>()) <span class="kw">if</span> (p.ppid == <span class="num">100</span>) p.ppid = <span class="num">1</span>;
+        <span class="fn">show</span>(<span class="st">"100 exit, 자식 입양"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>fork(100) -> [PID 1 PPID 0 R] [PID 100 PPID 1 R] [PID 101 PPID 100 R]
+101 exit -> [PID 1 PPID 0 R] [PID 100 PPID 1 R] [PID 101 PPID 100 Z]
+100이 wait 안 함 -> [PID 1 PPID 0 R] [PID 100 PPID 1 R] [PID 101 PPID 100 Z]
+100이 waitpid(101) -> [PID 1 PPID 0 R] [PID 100 PPID 1 R]
+fork(100) -> [PID 1 PPID 0 R] [PID 100 PPID 1 R] [PID 102 PPID 100 R]
+100 exit, 자식 입양 -> [PID 1 PPID 0 R] [PID 102 PPID 1 R]</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 PID 100 · 101을 커널의 프로세스 표처럼 흉내 낸 것입니다. 자식 101이 exit해도 부모가 wait하기 전에는 표에 Z(좀비)로 남고, waitpid가 불려야 항목이 지워집니다.
+                반대로 부모 100이 먼저 끝나면 살아 있는 자식 102의 PPID가 1(init)로 바뀌며 계속 실행됩니다. 이것이 고아이고, 좀비와는 다른 상태입니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">C: 회수하지 않는 부모가 좀비를 만든다</p>
+            <div class="code-block">
+<pre><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdlib.h&gt;
+<span class="kw">#include</span> &lt;unistd.h&gt;
+<span class="kw">#include</span> &lt;sys/wait.h&gt;
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+    pid_t pid = <span class="fn">fork</span>();
+    <span class="kw">if</span> (pid == <span class="num">0</span>) {
+        <span class="fn">exit</span>(<span class="num">0</span>);
+    }
+    <span class="fn">printf</span>(<span class="st">"child pid=%d\n"</span>, pid);
+    <span class="fn">sleep</span>(<span class="num">60</span>);
+    <span class="cm">/* waitpid(pid, NULL, 0);  이 줄을 넣으면 좀비가 사라진다 */</span>
+}</pre>
+            </div>
+            <p class="code-desc">
+                자식은 바로 종료하지만 부모가 60초 동안 wait를 부르지 않아서 자식이 좀비로 남습니다. 다른 터미널에서 <code>ps</code>로 보면 상태가 Z이고 defunct로 표시되며, 이미 종료한 프로세스라 <code>kill -9</code>로도 없앨 수 없습니다.
+                이 코드는 리눅스 시스템 콜이라 Windows에서는 실행하지 못해 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

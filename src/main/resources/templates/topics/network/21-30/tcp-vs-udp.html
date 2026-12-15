@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① TCP 가 연결, 순서 번호, 재전송으로 전달을 맞추는 방식<br>② 수신 윈도로 속도를 늦추는 것과 UDP 데이터그램의 차이<br>③ UDP 에서 유실이 생기면 응용이 맡아야 하는 일<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 TCP가 연결, 순서 번호, 재전송으로 전달을 맞추는 방식과 수신 윈도로 속도를 늦추는 것을 봅니다. UDP는 데이터그램을 독립적으로 보내므로 유실이 생기면 응용이 맡아야 합니다.</span>
                         </div>
                     </div>
 
@@ -192,7 +192,7 @@
                     <div class="overview__points">
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>웹과 서비스 통신</strong>: HTTP/1.1과 HTTP/2, SSH는 TCP 위에서 동작하고, 데이터베이스 클라이언트 연결도 대개 TCP를 씁니다. HTTP/3는 UDP 위에 만든 QUIC을 전송 계층으로 쓰고, QUIC이 재전송과 혼잡 제어를 자체로 수행합니다.</span>
+                            <span><strong>웹과 서비스 통신</strong>: HTTP/1.1과 HTTP/2, SSH는 TCP 위에서 동작하고, 데이터베이스 클라이언트 연결도 대개 TCP를 씁니다. HTTP/3은 UDP 위에 만든 QUIC을 전송 계층으로 쓰고, QUIC이 재전송과 혼잡 제어를 자체로 수행합니다.</span>
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
@@ -253,6 +253,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/21-30/tcp-vs-udp-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -137,7 +137,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 32비트가 어떤 세 토막으로 나뉘는지<br>② 지수에서 왜 127 을 빼는지<br>③ 가수 앞의 1 이 왜 비트에 없는지<br>④ 세 토막이 어떻게 하나의 값이 되는지<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 12.375를 담은 32비트를 부호, 지수, 가수 세 토막으로 나눠 봅니다. 지수에서 127을 빼면 3이고 가수 앞의 1은 비트에 적지 않으며, 세 토막을 곱하면 +1 × 1.546875 × 2의 3제곱, 즉 12.375가 됩니다.</span>
                         </div>
                     </div>
 
@@ -262,6 +262,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/arch/11-20/ieee754-float-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

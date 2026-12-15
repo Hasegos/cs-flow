@@ -10,7 +10,7 @@
 
 /* 헤더 높이만큼은 목차가 이미 차지하므로 히어로에서 뺀다 */
 @media (max-width: 1140px) {
-  body:has(.side-nav) .topic-hero { padding-top: 3rem; }
+  body:has(.side-nav) .topic-hero { padding-top: 1.5rem; }
   body:has(.side-nav) .subject-hero { padding-top: 5rem; }
 }
 
@@ -101,7 +101,7 @@
   padding: 0.4rem 0.8rem;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
 }
 
 .side-nav__filter:focus-within {
@@ -382,7 +382,7 @@ body.is-nav-resizing {
     font-size: 0.7rem;
     font-weight: 500;
     padding: 0.05rem 0.4rem;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     color: var(--subject-accent, var(--color-purple));
     background: var(--color-purple-dim);
   }

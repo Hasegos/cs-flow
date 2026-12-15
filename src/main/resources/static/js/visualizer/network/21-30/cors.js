@@ -33,17 +33,17 @@
     var GOALS = [
         '다른 출처로 보내는 요청은 브라우저가 먼저 검사한다는 것',
         '서버가 허용 헤더를 보내야 브라우저가 응답을 읽게 해 준다는 것',
-        '쿠키를 실은 요청에는 Origin * 를 쓸 수 없다는 것'
+        '쿠키를 실은 요청에는 Origin *를 쓸 수 없다는 것'
     ];
 
     var STEPS = [
         {
             key: 'step-0', name: '출처 비교', kind: '원리', goal: 0,
             title: '출처가 다르면 브라우저가 나섭니다',
-            body: 'app.example 와 api.example 은 다른 출처입니다. 출처는 <code>scheme · host · port</code> 의 '
+            body: 'app.example와 api.example은 다른 출처입니다. 출처는 <code>scheme · host · port</code>의 '
                 + '조합이고, 하나라도 다르면 교차 출처 요청이라 브라우저가 CORS 규칙으로 검사합니다.',
             last: 0,
-            note: 'app.example 와 api.example 는 다른 출처',
+            note: 'app.example와 api.example는 다른 출처',
             hud: [
                 ['출처', '서로 다름', 'warn'],
                 ['사전 요청', '필요 여부 확인', ''],
@@ -55,10 +55,10 @@
         },
         {
             key: 'step-1', name: '사전 요청', kind: '원리', goal: 0,
-            title: '본 요청 전에 OPTIONS 로 묻습니다',
-            body: 'JSON <code>PUT</code> 전에 브라우저가 <code>OPTIONS</code> 로 Origin · 요청 메서드 · 헤더를 '
+            title: '본 요청 전에 OPTIONS로 묻습니다',
+            body: 'JSON <code>PUT</code> 전에 브라우저가 <code>OPTIONS</code>로 Origin · 요청 메서드 · 헤더를 '
                 + '서버에 알리고 허락 여부를 묻습니다. 이를 사전 요청(preflight)이라 합니다.',
-            last: 1, note: 'JSON PUT 은 먼저 OPTIONS 로 허락을 묻는다',
+            last: 1, note: 'JSON PUT은 먼저 OPTIONS로 허락을 묻는다',
             hud: [
                 ['사전 요청', '전송', 'warn'],
                 ['묻는 것', 'Origin · PUT · 헤더', ''],
@@ -71,8 +71,8 @@
         {
             key: 'step-2', name: '허용 응답', kind: '원리', goal: 0,
             title: '서버가 허용 목록을 답합니다',
-            body: 'API 는 정확한 <code>Allow-Origin</code>, <code>Allow-Methods: PUT</code>, '
-                + '<code>Allow-Headers: content-type</code> 을 담아 답합니다. 브라우저는 이 목록과 자기 요청을 비교합니다.',
+            body: 'API는 정확한 <code>Allow-Origin</code>, <code>Allow-Methods: PUT</code>, '
+                + '<code>Allow-Headers: content-type</code>을 담아 답합니다. 브라우저는 이 목록과 자기 요청을 비교합니다.',
             last: 2, note: '서버가 허용 목록을 돌려준다',
             hud: [
                 ['사전 응답', '204 + 허용 목록', 'good'],
@@ -87,8 +87,8 @@
         {
             key: 'step-3', name: '실제 요청', kind: '원리', goal: 1,
             title: '정책이 맞으면 실제 요청을 보냅니다',
-            body: '정책이 맞으면 브라우저가 실제 <code>PUT</code> 을 전송합니다. 허용되지 않은 메서드라면 전송하기 전에 멈춥니다.',
-            last: 3, note: '허용되면 실제 PUT 을 보낸다',
+            body: '정책이 맞으면 브라우저가 실제 <code>PUT</code>을 전송합니다. 허용되지 않은 메서드라면 전송하기 전에 멈춥니다.',
+            last: 3, note: '허용되면 실제 PUT을 보낸다',
             hud: [
                 ['실제 요청', 'PUT /data', 'good'],
                 ['사전 요청', '통과', 'good'],
@@ -105,10 +105,10 @@
         },
         {
             key: 'step-4', name: '응답 검사', kind: '원리', goal: 1,
-            title: '응답에도 Allow-Origin 이 있어야 합니다',
-            body: '실제 응답에도 <code>Allow-Origin</code> 이 있어야 브라우저가 스크립트에 본문을 공개합니다. '
+            title: '응답에도 Allow-Origin이 있어야 합니다',
+            body: '실제 응답에도 <code>Allow-Origin</code>이 있어야 브라우저가 스크립트에 본문을 공개합니다. '
                 + '없으면 서버는 응답을 보냈어도 페이지는 읽지 못합니다.',
-            last: 5, note: '응답에도 Allow-Origin 이 있어야 읽힌다',
+            last: 5, note: '응답에도 Allow-Origin이 있어야 읽힌다',
             hud: [
                 ['실제 응답', '200 + Allow-Origin', 'good'],
                 ['응답 읽기', '허용', 'good'],
@@ -120,29 +120,29 @@
         },
         {
             key: 'step-5', name: '자격 증명', kind: '함정', goal: 2,
-            title: '쿠키를 실으면 Origin * 가 막힙니다',
-            body: '<code>credentials: include</code> 요청은 정확한 Origin 과 <code>Allow-Credentials: '
-                + 'true</code> 가 필요합니다. Origin 이 <code>*</code> 이면 브라우저가 읽기를 차단합니다.',
-            last: 8, note: '쿠키 요청에 Origin * 는 차단된다',
+            title: '쿠키를 실으면 Origin *가 막힙니다',
+            body: '<code>credentials: include</code> 요청은 정확한 Origin과 <code>Allow-Credentials: '
+                + 'true</code>가 필요합니다. Origin이 <code>*</code>이면 브라우저가 읽기를 차단합니다.',
+            last: 8, note: '쿠키 요청에 Origin *는 차단된다',
             hud: [
                 ['요청', 'credentials: include', ''],
                 ['Allow-Origin', '*', 'bad'],
                 ['응답 읽기', '차단', 'bad']
             ],
             deltas: [
-                ['-', '* 는 쿠키 요청에 쓸 수 없다'],
-                ['+', '정확한 Origin 으로 고친다']
+                ['-', '*는 쿠키 요청에 쓸 수 없다'],
+                ['+', '정확한 Origin으로 고친다']
             ],
             callout: {
                 kind: 'warn',
                 title: '함정',
-                body: '개발 중 편하다고 * 를 쓰면 쿠키 요청에서 막힙니다. 정확한 Origin 을 적어야 합니다.'
+                body: '개발 중 편하다고 *를 쓰면 쿠키 요청에서 막힙니다. 정확한 Origin을 적어야 합니다.'
             }
         },
         {
             key: 'summary', name: '정리', kind: '트레이드오프', goal: 2,
-            title: 'CORS 는 브라우저의 읽기 정책입니다',
-            body: 'CORS 는 브라우저의 응답 접근 정책입니다. 인증이나 방화벽이 아니며, 단순 요청은 서버에 도착한 뒤 읽기가 차단될 수도 있습니다.',
+            title: 'CORS는 브라우저의 읽기 정책입니다',
+            body: 'CORS는 브라우저의 응답 접근 정책입니다. 인증이나 방화벽이 아니며, 단순 요청은 서버에 도착한 뒤 읽기가 차단될 수도 있습니다.',
             last: 5, note: '읽기를 허용할지는 브라우저가 정한다',
             hud: [
                 ['검사하는 곳', '브라우저', 'good'],
@@ -161,7 +161,7 @@
     ];
 
     /**
-     * 메시지 i 가 놓이는 가로줄의 y 좌표.
+     * 메시지 i가 놓이는 가로줄의 y 좌표.
      *
      * @param i 메시지 번호
      * @returns y 좌표
@@ -184,7 +184,7 @@
         ],
 
         /**
-         * PAGE · BROWSER · API 의 생명선을 세우고, 이번 단계까지 오간 메시지를 위에서 아래로 쌓는다.
+         * PAGE · BROWSER · API의 생명선을 세우고, 이번 단계까지 오간 메시지를 위에서 아래로 쌓는다.
          * 가장 최근 메시지는 선이 그어지며 밝게, 앞선 메시지는 옅게 남는다.
          *
          * @param svg 그릴 SVG 루트

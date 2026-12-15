@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 노드가 여러 높이의 연결을 갖는 것을 본다<br>② 동전 던지기로 새 노드의 높이를 정한다<br>③ 위층으로 갈수록 노드 수가 줄어드는 것을 읽는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 키 3부터 26까지 10개를 동전 던지기로 정한 높이로 넣어 봅니다. 위층으로 갈수록 노드가 10개, 5개, 2개로 대략 절반씩 줄어듭니다.</span>
                         </div>
                     </div>
 
@@ -245,6 +245,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/ds/11-20/skip-list-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

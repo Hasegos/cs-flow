@@ -1,0 +1,39 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 860원 거슬러 주기</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">Greedy</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span>[] coins = {<span class="num">500</span>, <span class="num">100</span>, <span class="num">50</span>, <span class="num">10</span>};   <span class="cm">// 큰 동전부터</span>
+        <span class="kw">int</span> remaining = <span class="num">860</span>, count = <span class="num">0</span>;
+
+        <span class="kw">for</span> (<span class="kw">int</span> coin : coins) {
+            <span class="kw">while</span> (remaining &gt;= coin) {
+                remaining -= coin;
+                count++;
+                System.out.<span class="fn">println</span>(coin + <span class="st">"원 → 남은 금액 "</span> + remaining + <span class="st">"원"</span>);
+            }
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"동전 "</span> + count + <span class="st">"개"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>500원 → 남은 금액 360원
+100원 → 남은 금액 260원
+100원 → 남은 금액 160원
+100원 → 남은 금액 60원
+50원 → 남은 금액 10원
+10원 → 남은 금액 0원
+동전 6개</pre>
+            </div>
+            <p class="code-desc">
+                동전이 400, 300, 100원이고 600원을 만들면 이 코드는 400+100+100으로 3개를 씁니다. 300+300이면 2개이므로 탐욕법이 항상 최소는 아닙니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

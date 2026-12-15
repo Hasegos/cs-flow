@@ -1,0 +1,54 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: counter++ 끼어들기, 뮤텍스, 세마포어 확인하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.concurrent.Semaphore;
+<span class="kw">import</span> java.util.concurrent.locks.ReentrantLock;
+
+<span class="kw">public class</span> <span class="fn">ProcessSync</span> {
+    <span class="kw">static int</span> counter = <span class="num">0</span>;
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> InterruptedException {
+        <span class="kw">int</span> r1 = counter, r2 = counter;
+        counter = r1 + <span class="num">1</span>;
+        counter = r2 + <span class="num">1</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"끼어들기: counter = "</span> + counter + <span class="st">" (기대 2)"</span>);
+
+        counter = <span class="num">0</span>;
+        ReentrantLock lock = <span class="kw">new</span> ReentrantLock();
+        Runnable inc = () -&gt; {
+            lock.<span class="fn">lock</span>();
+            <span class="kw">try</span> { counter++; } <span class="kw">finally</span> { lock.<span class="fn">unlock</span>(); }
+        };
+        Thread t1 = <span class="kw">new</span> Thread(inc), t2 = <span class="kw">new</span> Thread(inc);
+        t1.<span class="fn">start</span>(); t2.<span class="fn">start</span>();
+        t1.<span class="fn">join</span>(); t2.<span class="fn">join</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"뮤텍스: counter = "</span> + counter + <span class="st">" (기대 2)"</span>);
+
+        Semaphore s = <span class="kw">new</span> Semaphore(<span class="num">2</span>);
+        s.<span class="fn">acquire</span>();
+        s.<span class="fn">acquire</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"S=2, T1 · T2 입장 뒤 T3 입장: "</span> + s.<span class="fn">tryAcquire</span>());
+        s.<span class="fn">release</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"T1 반납 뒤 T3 입장: "</span> + s.<span class="fn">tryAcquire</span>());
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>끼어들기: counter = 1 (기대 2)
+뮤텍스: counter = 2 (기대 2)
+S=2, T1 · T2 입장 뒤 T3 입장: false
+T1 반납 뒤 T3 입장: true</pre>
+            </div>
+            <p class="code-desc">
+                첫 블록은 시각화의 경쟁 상태를 순서대로 재현합니다. 두 스레드가 같은 값 0을 읽고 각자 1을 쓰면 더했는데도 counter는 1입니다.
+                뮤텍스(<code>ReentrantLock</code>)로 읽기 · 더하기 · 쓰기를 감싸면 한 번에 한 스레드만 들어가서 2가 됩니다. <code>finally</code>에서 unlock해야 예외가 나도 잠금이 풀립니다.
+                세마포어는 자리가 둘이라 두 스레드가 들어오면 세 번째는 막히고, 한 자리가 반납되면 들어갑니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

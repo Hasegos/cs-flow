@@ -1,0 +1,33 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): 인덱스 전후의 실행 계획</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+c.<span class="fn">execute</span>(<span class="st">"CREATE TABLE scores(v INTEGER)"</span>)
+values = &#91;(v,) <span class="kw">for</span> v <span class="kw">in</span> (<span class="num">12</span>, <span class="num">23</span>, <span class="num">29</span>, <span class="num">34</span>, <span class="num">41</span>, <span class="num">47</span>, <span class="num">58</span>)]
+c.<span class="fn">executemany</span>(<span class="st">"INSERT INTO scores VALUES (?)"</span>, values)
+
+<span class="kw">def</span> <span class="fn">plan</span>(label):
+    sql = <span class="st">"EXPLAIN QUERY PLAN SELECT * FROM scores WHERE v = 41"</span>
+    <span class="fn">print</span>(label, [row[<span class="num">3</span>] <span class="kw">for</span> row <span class="kw">in</span> c.<span class="fn">execute</span>(sql)])
+
+<span class="fn">plan</span>(<span class="st">"인덱스 없음:"</span>)
+c.<span class="fn">execute</span>(<span class="st">"CREATE INDEX idx_v ON scores(v)"</span>)
+<span class="fn">plan</span>(<span class="st">"인덱스 있음:"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>인덱스 없음: ['SCAN scores']
+인덱스 있음: ['SEARCH scores USING COVERING INDEX idx_v (v=?)']</pre>
+            </div>
+            <p class="code-desc">
+                값 7개짜리 표에서 <code>v = 41</code>을 찾는 실행 계획을 인덱스 전후로 비교합니다. 인덱스가 없으면 <code>SCAN</code>으로 7개 값을 모두 비교하고, <code>CREATE INDEX</code> 뒤에는 <code>SEARCH ... USING COVERING INDEX</code>로 바뀌어 B-Tree를 타고 내려갑니다. SQLite의 인덱스도 B-Tree라서 시각화처럼 경계값을 비교해 필요한 리프만 읽습니다. 7개짜리 표에서는 차이가 작지만 행이 늘수록 SCAN은 비례해 커지고 SEARCH는 거의 그대로입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

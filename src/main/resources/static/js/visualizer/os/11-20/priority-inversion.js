@@ -40,17 +40,17 @@
     };
 
     var GOALS = [
-        'H 가 lock 을 얻지 못해 기다리게 되는 과정',
-        '중간 우선순위 M 이 H 를 막는 우선순위 역전',
-        '우선순위 상속으로 H 의 대기가 줄어드는 이유'
+        'H가 lock을 얻지 못해 기다리게 되는 과정',
+        '중간 우선순위 M이 H를 막는 우선순위 역전',
+        '우선순위 상속으로 H의 대기가 줄어드는 이유'
     ];
 
     var STEPS = [
         {
             key: 'step-0', name: 'L 획득', kind: '원리', goal: 0,
-            title: 'L 이 lock 을 잡습니다',
-            body: '단일 CPU 에서 낮은 우선순위 <code>L</code> 이 공유 lock 을 획득하고 임계 구역에 들어갑니다.',
-            chart: 'A', upto: 1, fresh: 0, note: 'L 이 lock 을 잡고 실행합니다',
+            title: 'L이 lock을 잡습니다',
+            body: '단일 CPU에서 낮은 우선순위 <code>L</code>이 공유 lock을 획득하고 임계 구역에 들어갑니다.',
+            chart: 'A', upto: 1, fresh: 0, note: 'L이 lock을 잡고 실행합니다',
             hud: [
                 ['lock 소유자', 'L', ''],
                 ['H 대기', '0 칸', ''],
@@ -59,10 +59,10 @@
         },
         {
             key: 'step-1', name: 'H 대기', kind: '원리', goal: 0,
-            title: 'H 가 lock 앞에서 기다립니다',
-            body: '높은 <code>H</code> 가 도착해 선점하지만 같은 lock 을 얻지 못하고 블록됩니다. lock 을 쥔 L 이 다시 실행되어야 '
+            title: 'H가 lock 앞에서 기다립니다',
+            body: '높은 <code>H</code>가 도착해 선점하지만 같은 lock을 얻지 못하고 블록됩니다. lock을 쥔 L이 다시 실행되어야 '
                 + '합니다.',
-            chart: 'A', upto: 2, fresh: 1, note: 'H 가 도착했지만 lock 을 못 얻습니다',
+            chart: 'A', upto: 2, fresh: 1, note: 'H가 도착했지만 lock을 못 얻습니다',
             hud: [
                 ['lock 소유자', 'L', ''],
                 ['H 대기', '1 칸', 'warn'],
@@ -70,68 +70,68 @@
             ],
             deltas: [
                 ['+', 'H 도착 → lock 대기'],
-                ['~', 'H 의 진행이 L 에게 달렸다']
+                ['~', 'H의 진행이 L에게 달렸다']
             ]
         },
         {
             key: 'step-2', name: 'M 선점', kind: '원리', goal: 1,
-            title: 'M 이 L 을 선점합니다',
-            body: 'lock 이 필요 없는 중간 <code>M</code> 이 도착해 L 보다 우선순위가 높다는 이유로 L 을 선점합니다. '
-                + 'L 은 lock 을 쥔 채 멈추고 H 는 계속 기다립니다.',
-            chart: 'A', upto: 4, fresh: 2, note: 'lock 이 필요 없는 M 이 L 을 밀어냅니다',
+            title: 'M이 L을 선점합니다',
+            body: 'lock이 필요 없는 중간 <code>M</code>이 도착해 L보다 우선순위가 높다는 이유로 L을 선점합니다. '
+                + 'L은 lock을 쥔 채 멈추고 H는 계속 기다립니다.',
+            chart: 'A', upto: 4, fresh: 2, note: 'lock이 필요 없는 M이 L을 밀어냅니다',
             hud: [
                 ['lock 소유자', 'L (정지)', 'warn'],
                 ['H 대기', '3 칸', 'warn'],
                 ['실행 중', 'M', '']
             ],
             deltas: [
-                ['~', 'M 이 2 칸 동안 CPU 사용'],
-                ['-', 'L 이 lock 을 풀지 못한다']
+                ['~', 'M이 2 칸 동안 CPU 사용'],
+                ['-', 'L이 lock을 풀지 못한다']
             ],
             callout: {
                 kind: 'warn',
                 title: '함정',
-                body: 'M 은 H 와 아무 관계가 없는데도 H 의 실행을 늦추고 있습니다.'
+                body: 'M은 H와 아무 관계가 없는데도 H의 실행을 늦추고 있습니다.'
             }
         },
         {
             key: 'step-3', name: '역전', kind: '함정', goal: 1,
             title: '우선순위가 뒤집힙니다',
-            body: 'M 이 끝나야 L 이 실행해 lock 을 풀 수 있어 H 의 대기가 길어집니다. 우선순위가 가장 높은 H 가 '
-                + '가장 낮은 L 과 M 뒤에서 가장 늦게 끝납니다.',
-            chart: 'A', upto: 6, fresh: 4, note: 'H 가 4 칸 대기: M 때문에 순서가 뒤집힘', tone: 'bad',
+            body: 'M이 끝나야 L이 실행해 lock을 풀 수 있어 H의 대기가 길어집니다. 우선순위가 가장 높은 H가 '
+                + '가장 낮은 L과 M 뒤에서 가장 늦게 끝납니다.',
+            chart: 'A', upto: 6, fresh: 4, note: 'H가 4 칸 대기: M 때문에 순서가 뒤집힘', tone: 'bad',
             hud: [
                 ['lock 소유자', 'L', ''],
                 ['H 대기', '4 칸', 'bad'],
                 ['실행 중', 'H', '']
             ],
             deltas: [
-                ['-', 'H 대기 4 칸 (M 의 2 칸 포함)'],
-                ['+', 'L 이 unlock 한 뒤에야 H 실행']
+                ['-', 'H 대기 4 칸 (M의 2 칸 포함)'],
+                ['+', 'L이 unlock한 뒤에야 H 실행']
             ]
         },
         {
             key: 'step-4', name: '상속 적용', kind: '원리', goal: 2,
             title: '우선순위 상속을 적용합니다',
-            body: '같은 상황에서 H 가 블록되면 lock 소유자 <code>L</code> 이 H 의 우선순위를 임시로 물려받습니다. '
-                + '이제 M 이 도착해도 L 을 선점하지 못합니다.',
-            chart: 'B', upto: 3, fresh: 0, note: 'L 이 H 의 우선순위를 상속해 계속 실행',
+            body: '같은 상황에서 H가 블록되면 lock 소유자 <code>L</code>이 H의 우선순위를 임시로 물려받습니다. '
+                + '이제 M이 도착해도 L을 선점하지 못합니다.',
+            chart: 'B', upto: 3, fresh: 0, note: 'L이 H의 우선순위를 상속해 계속 실행',
             hud: [
                 ['lock 소유자', 'L (우선순위 높음)', 'good'],
                 ['H 대기', '2 칸', 'warn'],
                 ['실행 중', 'L', '']
             ],
             deltas: [
-                ['+', 'L 의 우선순위 임시 상승'],
-                ['+', 'M 이 L 을 선점하지 못함']
+                ['+', 'L의 우선순위 임시 상승'],
+                ['+', 'M이 L을 선점하지 못함']
             ]
         },
         {
             key: 'step-5', name: '빠른 해제', kind: '원리', goal: 2,
-            title: 'L 이 빨리 lock 을 풉니다',
-            body: 'L 이 M 에게 밀리지 않고 lock 을 풉니다. H 가 lock 을 얻어 실행되고, L 은 원래 우선순위로 돌아갑니다. '
-                + 'M 은 H 가 끝난 뒤에 실행됩니다.',
-            chart: 'B', upto: 6, fresh: 3, note: 'unlock 뒤 H 가 바로 실행: 대기 2 칸', tone: 'ok',
+            title: 'L이 빨리 lock을 풉니다',
+            body: 'L이 M에게 밀리지 않고 lock을 풉니다. H가 lock을 얻어 실행되고, L은 원래 우선순위로 돌아갑니다. '
+                + 'M은 H가 끝난 뒤에 실행됩니다.',
+            chart: 'B', upto: 6, fresh: 3, note: 'unlock 뒤 H가 바로 실행: 대기 2 칸', tone: 'ok',
             hud: [
                 ['lock 소유자', 'H', 'good'],
                 ['H 대기', '2 칸', 'good'],
@@ -139,23 +139,23 @@
             ],
             deltas: [
                 ['~', 'H 대기: 4 칸 → 2 칸'],
-                ['+', 'H 가 M 보다 먼저 끝난다']
+                ['+', 'H가 M보다 먼저 끝난다']
             ]
         },
         {
             key: 'summary', name: '정리', kind: '트레이드오프', goal: 2,
-            title: '상속은 M 의 간섭을 줄입니다',
-            body: '상속은 임계 구역을 없애지 않고 불필요한 M 의 간섭을 줄입니다. 우선순위 상한(priority ceiling)도 같은 문제를 푸는 '
+            title: '상속은 M의 간섭을 줄입니다',
+            body: '상속은 임계 구역을 없애지 않고 불필요한 M의 간섭을 줄입니다. 우선순위 상한(priority ceiling)도 같은 문제를 푸는 '
                 + '대안입니다.',
             chart: 'B', upto: 6, fresh: 6, note: '상속으로 H 대기 4 칸 → 2 칸', tone: 'ok',
             hud: [
                 ['상속 없음', 'H 대기 4 칸', 'bad'],
                 ['상속 있음', 'H 대기 2 칸', 'good'],
-                ['남는 대기', 'L 의 임계 구역', '']
+                ['남는 대기', 'L의 임계 구역', '']
             ],
             deltas: [
                 ['~', '대기: 4 칸 → 2 칸'],
-                ['-', 'lock 을 쥔 L 이 끝날 때까지는 기다려야 한다']
+                ['-', 'lock을 쥔 L이 끝날 때까지는 기다려야 한다']
             ],
             callout: {
                 kind: 'insight',
@@ -250,7 +250,7 @@
                 x1: timeX(0), y1: ly, x2: timeX(lockEnd), y2: ly, tone: 'ok', w: 3, op: 0.9
             });
             k.text(svg, {
-                x: timeX(lockEnd / 2), y: ly + 16, text: 'L 이 lock 보유', size: 9, tone: 'ok',
+                x: timeX(lockEnd / 2), y: ly + 16, text: 'L이 lock 보유', size: 9, tone: 'ok',
                 plate: true
             });
             if (step.chart === 'B' && step.upto > 2) {

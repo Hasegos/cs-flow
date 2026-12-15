@@ -1,0 +1,44 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): 일반 뷰와 저장된 결과표의 갱신 시점</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+c.<span class="fn">executescript</span>(<span class="st">'''
+CREATE TABLE sales(region TEXT, amount INT);
+INSERT INTO sales VALUES ('KR', 150), ('KR', 200), ('US', 200);
+CREATE VIEW sales_view AS
+    SELECT region, SUM(amount) AS total FROM sales GROUP BY region;
+CREATE TABLE sales_mv AS SELECT * FROM sales_view;
+'''</span>)
+
+<span class="kw">def</span> <span class="fn">show</span>(label):
+    <span class="kw">for</span> name <span class="kw">in</span> (<span class="st">"sales_view"</span>, <span class="st">"sales_mv"</span>):
+        rows = c.<span class="fn">execute</span>(<span class="st">"SELECT * FROM "</span> + name + <span class="st">" ORDER BY region"</span>).<span class="fn">fetchall</span>()
+        <span class="fn">print</span>(label, name, rows)
+
+<span class="fn">show</span>(<span class="st">"처음"</span>)
+c.<span class="fn">execute</span>(<span class="st">"INSERT INTO sales VALUES ('KR', 150)"</span>)
+<span class="fn">show</span>(<span class="st">"KR 150 추가 뒤"</span>)
+c.<span class="fn">executescript</span>(<span class="st">"DELETE FROM sales_mv; INSERT INTO sales_mv SELECT * FROM sales_view;"</span>)
+<span class="fn">show</span>(<span class="st">"REFRESH 뒤"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>처음 sales_view &#91;('KR', 350), ('US', 200)]
+처음 sales_mv &#91;('KR', 350), ('US', 200)]
+KR 150 추가 뒤 sales_view &#91;('KR', 500), ('US', 200)]
+KR 150 추가 뒤 sales_mv &#91;('KR', 350), ('US', 200)]
+REFRESH 뒤 sales_view &#91;('KR', 500), ('US', 200)]
+REFRESH 뒤 sales_mv &#91;('KR', 500), ('US', 200)]</pre>
+            </div>
+            <p class="code-desc">
+                일반 뷰(<code>sales_view</code>)는 SELECT 정의만 저장하므로 조회할 때마다 원본에서 다시 계산합니다. SQLite에는 구체화 뷰가 없어서 <code>CREATE TABLE ... AS SELECT</code>로 만든 <code>sales_mv</code> 표가 그 역할을 합니다(PostgreSQL의 <code>CREATE MATERIALIZED VIEW</code>와 같은 동작을 흉내 낸 것입니다). 원본에 KR 150을 넣으면 뷰는 곧바로 500이 되지만 저장본은 350에 머뭅니다. 지웠다 다시 채우는 마지막 단계가 <code>REFRESH</code>에 해당하고, 그제야 저장본도 500이 됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

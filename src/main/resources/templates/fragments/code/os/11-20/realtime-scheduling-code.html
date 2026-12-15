@@ -1,0 +1,77 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 같은 주기 작업 T1 · T2를 RM과 EDF로 한 칸씩 실행하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">RealtimeScheduling</span> {
+    <span class="kw">static class</span> <span class="fn">Job</span> {
+        String name;
+        <span class="kw">int</span> period, deadline, left, release, finish;
+
+        <span class="fn">Job</span>(String name, <span class="kw">int</span> cost, <span class="kw">int</span> period, <span class="kw">int</span> release) {
+            <span class="kw">this</span>.name = name;
+            <span class="kw">this</span>.left = cost;
+            <span class="kw">this</span>.period = period;
+            <span class="kw">this</span>.release = release;
+            <span class="kw">this</span>.deadline = release + period;
+        }
+    }
+
+    <span class="kw">static void</span> <span class="fn">run</span>(String policy) {
+        <span class="kw">int</span>[][] task = {{<span class="num">2</span>, <span class="num">5</span>}, {<span class="num">4</span>, <span class="num">7</span>}};
+        List&lt;Job&gt; jobs = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">2</span>; i++) {
+            <span class="kw">for</span> (<span class="kw">int</span> r = <span class="num">0</span>; r &lt; <span class="num">10</span>; r += task[i][<span class="num">1</span>]) {
+                jobs.<span class="fn">add</span>(<span class="kw">new</span> <span class="fn">Job</span>(<span class="st">"T"</span> + (i + <span class="num">1</span>), task[i][<span class="num">0</span>], task[i][<span class="num">1</span>], r));
+            }
+        }
+        StringBuilder line = <span class="kw">new</span> StringBuilder();
+        <span class="kw">for</span> (<span class="kw">int</span> t = <span class="num">0</span>; t &lt; <span class="num">12</span>; t++) {
+            Job pick = <span class="kw">null</span>;
+            <span class="kw">for</span> (Job j : jobs) {
+                <span class="kw">if</span> (j.release &gt; t || j.left == <span class="num">0</span>) <span class="kw">continue</span>;
+                <span class="kw">boolean</span> better = pick == <span class="kw">null</span>
+                        || (policy.<span class="fn">equals</span>(<span class="st">"RM"</span>) ? j.period &lt; pick.period : j.deadline &lt; pick.deadline);
+                <span class="kw">if</span> (better) pick = j;
+            }
+            line.<span class="fn">append</span>(pick.name).<span class="fn">append</span>(<span class="st">' '</span>);
+            <span class="kw">if</span> (--pick.left == <span class="num">0</span>) pick.finish = t + <span class="num">1</span>;
+        }
+        System.out.<span class="fn">println</span>(policy + <span class="st">": "</span> + line);
+        <span class="kw">for</span> (Job j : jobs) {
+            <span class="kw">if</span> (j.deadline &gt; <span class="num">10</span>) <span class="kw">continue</span>;
+            String ok = j.finish &lt;= j.deadline ? <span class="st">"지킴"</span> : <span class="st">"놓침"</span>;
+            System.out.<span class="fn">println</span>(<span class="st">"  "</span> + j.name + <span class="st">" 마감 "</span> + j.deadline + <span class="st">", 완료 "</span> + j.finish + <span class="st">" "</span> + ok);
+        }
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        System.out.<span class="fn">printf</span>(<span class="st">"이용률 U = 2/5 + 4/7 = %.3f%n"</span>, <span class="num">2.0</span> / <span class="num">5</span> + <span class="num">4.0</span> / <span class="num">7</span>);
+        <span class="fn">run</span>(<span class="st">"RM"</span>);
+        <span class="fn">run</span>(<span class="st">"EDF"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>이용률 U = 2/5 + 4/7 = 0.971
+RM: T1 T1 T2 T2 T2 T1 T1 T2 T2 T2 T2 T2
+  T1 마감 5, 완료 2 지킴
+  T1 마감 10, 완료 7 지킴
+  T2 마감 7, 완료 8 놓침
+EDF: T1 T1 T2 T2 T2 T2 T1 T1 T2 T2 T2 T2
+  T1 마감 5, 완료 2 지킴
+  T1 마감 10, 완료 8 지킴
+  T2 마감 7, 완료 6 지킴</pre>
+            </div>
+            <p class="code-desc">
+                T1은 실행 5칸 중 2칸, T2는 7칸 중 4칸을 쓰므로 이용률이 97.1%입니다. 두 방식은 고르는 기준만 다릅니다. RM은 주기가 짧은 작업, EDF는 마감이 가까운 작업을 먼저 실행합니다.
+                RM은 시간 5에 새로 도착한 T1이 T2를 밀어내서 T2가 마감 7을 넘긴 8에 끝나고, EDF는 마감 7인 T2를 마감 10인 T1보다 먼저 끝내서 둘 다 지킵니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

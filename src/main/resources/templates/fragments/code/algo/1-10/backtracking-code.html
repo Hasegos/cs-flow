@@ -1,0 +1,48 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 4-Queens의 해 모두 찾기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.Arrays;
+
+<span class="kw">public class</span> <span class="fn">Queens</span> {
+    <span class="kw">static final int</span>[] col = <span class="kw">new int</span>[<span class="num">4</span>];   <span class="cm">// col[행] = 퀸이 놓인 열</span>
+
+    <span class="kw">static boolean</span> <span class="fn">safe</span>(<span class="kw">int</span> row, <span class="kw">int</span> c) {
+        <span class="kw">for</span> (<span class="kw">int</span> r = <span class="num">0</span>; r &lt; row; r++) {
+            <span class="kw">if</span> (col[r] == c || Math.<span class="fn">abs</span>(col[r] - c) == row - r) <span class="kw">return false</span>;
+        }
+        <span class="kw">return true</span>;
+    }
+
+    <span class="kw">static void</span> <span class="fn">place</span>(<span class="kw">int</span> row) {
+        <span class="kw">if</span> (row == col.length) {
+            System.out.<span class="fn">println</span>(<span class="st">"해: "</span> + Arrays.<span class="fn">toString</span>(col));
+            <span class="kw">return</span>;
+        }
+        <span class="kw">for</span> (<span class="kw">int</span> c = <span class="num">0</span>; c &lt; col.length; c++) {
+            <span class="kw">if</span> (<span class="fn">safe</span>(row, c)) {
+                col[row] = c;
+                <span class="fn">place</span>(row + <span class="num">1</span>);   <span class="cm">// 돌아오면 다음 열이 col[row] 를 덮어쓴다</span>
+            }
+        }
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">place</span>(<span class="num">0</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>해: [1, 3, 0, 2]
+해: [2, 0, 3, 1]</pre>
+            </div>
+            <p class="code-desc">
+                <code>safe</code>가 거절한 칸에서는 아래 줄로 내려가지 않습니다. 이것이 가지치기입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

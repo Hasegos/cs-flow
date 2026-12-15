@@ -1,0 +1,69 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 커넥션 풀의 연결 재사용과 대기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.concurrent.*;
+<span class="kw">import</span> java.util.concurrent.atomic.*;
+
+<span class="kw">public</span> <span class="kw">class</span> Pool {
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> POOL_SIZE = <span class="num">3</span>, REQUESTS = <span class="num">5</span>;
+    <span class="kw">static</span> AtomicInteger opened = <span class="kw">new</span> <span class="fn">AtomicInteger</span>();
+    <span class="kw">static</span> AtomicInteger waited = <span class="kw">new</span> <span class="fn">AtomicInteger</span>();
+
+    <span class="kw">static</span> <span class="kw">int</span> <span class="fn">openConnection</span>() <span class="kw">throws</span> InterruptedException {
+        Thread.<span class="fn">sleep</span>(<span class="num">100</span>);
+        <span class="kw">return</span> opened.<span class="fn">incrementAndGet</span>();
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">runRequests</span>(BlockingQueue&lt;Integer&gt; pool) <span class="kw">throws</span> Exception {
+        ExecutorService ex = Executors.<span class="fn">newFixedThreadPool</span>(REQUESTS);
+        CountDownLatch start = <span class="kw">new</span> <span class="fn">CountDownLatch</span>(<span class="num">1</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> r = <span class="num">1</span>; r &lt;= REQUESTS; r++) {
+            ex.<span class="fn">submit</span>(() -&gt; {
+                start.<span class="fn">await</span>();
+                Integer conn = pool == <span class="kw">null</span> ? Integer.<span class="fn">valueOf</span>(<span class="fn">openConnection</span>()) : pool.<span class="fn">poll</span>();
+                <span class="kw">if</span> (conn == <span class="kw">null</span>) {
+                    waited.<span class="fn">incrementAndGet</span>();
+                    conn = pool.<span class="fn">take</span>();
+                }
+                Thread.<span class="fn">sleep</span>(<span class="num">200</span>);
+                <span class="kw">if</span> (pool != <span class="kw">null</span>) pool.<span class="fn">put</span>(conn);
+                <span class="kw">return</span> <span class="kw">null</span>;
+            });
+        }
+        start.<span class="fn">countDown</span>();
+        ex.<span class="fn">shutdown</span>();
+        ex.<span class="fn">awaitTermination</span>(<span class="num">10</span>, TimeUnit.SECONDS);
+    }
+
+    <span class="kw">static</span> <span class="kw">void</span> <span class="fn">report</span>(String label) {
+        System.out.<span class="fn">println</span>(label + <span class="st">": 연결 "</span> + opened.<span class="fn">get</span>() + <span class="st">"번 맺음, 기다린 요청 "</span> + waited.<span class="fn">get</span>() + <span class="st">"건"</span>);
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        <span class="fn">runRequests</span>(<span class="kw">null</span>);
+        <span class="fn">report</span>(<span class="st">"풀 없음"</span>);
+
+        opened.<span class="fn">set</span>(<span class="num">0</span>);
+        waited.<span class="fn">set</span>(<span class="num">0</span>);
+        BlockingQueue&lt;Integer&gt; pool = <span class="kw">new</span> ArrayBlockingQueue&lt;&gt;(POOL_SIZE);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; POOL_SIZE; i++) pool.<span class="fn">put</span>(<span class="fn">openConnection</span>());
+        <span class="fn">runRequests</span>(pool);
+        <span class="fn">report</span>(<span class="st">"풀 크기 3"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>풀 없음: 연결 5번 맺음, 기다린 요청 0건
+풀 크기 3: 연결 3번 맺음, 기다린 요청 2건</pre>
+            </div>
+            <p class="code-desc">
+                요청 5개가 동시에 오는 상황을 스레드 5개로 만들었습니다. 연결을 여는 데 100ms, 쿼리에 200ms가 든다고 가정했습니다(<code>Thread.sleep</code>). 풀이 없으면 요청마다 연결을 새로 열어 5번 맺습니다. 크기 3인 풀은 연결 3개를 미리 열어 두고 <code>ArrayBlockingQueue</code>로 빌려 주고 돌려받습니다. 4번째와 5번째 요청은 빈 연결이 없어서 <code>take()</code>로 반납을 기다렸다가(기다린 요청 2건) 반납된 연결을 이어 씁니다. 연결을 맺는 횟수가 3번으로 고정되고 DB로 동시에 가는 쿼리도 3개를 넘지 않는 것이 풀의 역할입니다. JDBC 연결이 아니라 연결 번호만 주고받는 시뮬레이션이고, 실제 풀(HikariCP 등)은 사용하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

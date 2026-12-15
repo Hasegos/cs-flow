@@ -127,7 +127,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 분기 결과가 정해지기 전에 왜 미리 달려야 하는지<br>② 예측이 맞았을 때와 틀렸을 때 무엇이 달라지는지<br>③ 예측 실패로 잃는 사이클이 무엇으로 정해지는지<br>④ 파이프라인이 깊을수록 예측이 중요해지는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 분기 결과가 정해지기 전에 CPU가 한쪽을 골라 미리 달리는 이유를 봅니다. 예측이 맞으면 그대로 이어지고, 틀리면 미리 가져온 명령을 버리고 2사이클을 잃으며, 파이프라인이 깊을수록 손해가 커집니다.</span>
                         </div>
                     </div>
 
@@ -268,6 +268,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/arch/11-20/branch-prediction-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

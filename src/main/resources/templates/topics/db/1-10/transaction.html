@@ -128,7 +128,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 트랜잭션이 SQL 여러 개를 한 묶음으로 다루는 것<br>② 커밋 전의 중간 상태는 다른 트랜잭션에 보이지 않는다는 것(고립성)<br>③ 중간에 실패하면 이미 한 일도 전부 되돌아간다는 것(원자성)<br>④ 커밋하면 합계가 지켜지고(일관성) 정전에도 남는다는 것(지속성)<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 송금 하나를 트랜잭션으로 묶어, 커밋 전의 중간 상태가 다른 트랜잭션에 보이지 않는 것과 두 번째 UPDATE가 실패하면 ROLLBACK으로 전부 되돌아가는 것을 봅니다. 다시 하면 COMMIT으로 확정되고 정전에도 남아서 ACID 네 성질이 차례로 나옵니다.</span>
                         </div>
                     </div>
 
@@ -268,6 +268,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/1-10/transaction-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

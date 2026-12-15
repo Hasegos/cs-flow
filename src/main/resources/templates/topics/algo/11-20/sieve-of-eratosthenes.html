@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 남은 수에서 다음 소수를 고른다<br>② 소수의 제곱부터 배수를 지운다<br>③ 제곱근까지 검사한 뒤 남은 소수를 확인한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서는 2부터 소수를 하나씩 고르고 그 제곱부터 배수를 지웁니다. 제곱근까지만 반복해도 남은 수가 모두 소수입니다.</span>
                         </div>
                     </div>
 
@@ -260,6 +260,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/algo/11-20/sieve-of-eratosthenes-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

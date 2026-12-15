@@ -1,7 +1,7 @@
 /**
  * HTTPS · TLS 1.3 — 2.5D 시각화
  *
- * 클라이언트와 서버 사이에 CA 를 위에 두고, TCP 연결 → TLS 핸드셰이크 → 암호화된 HTTP 순으로 흐른다.
+ * 클라이언트와 서버 사이에 CA를 위에 두고, TCP 연결 → TLS 핸드셰이크 → 암호화된 HTTP 순으로 흐른다.
  * 위쪽 칩이 지금 어느 단계인지 보이고, 두 블록 아래 칸에 세션 키가 만들어지는 때를 표시한다.
  */
 (function () {
@@ -33,18 +33,18 @@
     var PHASES = ['TCP', 'TLS 핸드셰이크', 'HTTP'];
 
     var GOALS = [
-        'TLS 가 TCP 연결 위에서 시작된다는 순서',
+        'TLS가 TCP 연결 위에서 시작된다는 순서',
         'Hello 두 번으로 양쪽이 같은 세션 키를 각자 계산하는 것',
-        '인증서와 CA 로 서버가 진짜인지 확인하는 것',
-        '핸드셰이크를 닫은 뒤 세션 키로 HTTP 를 암호화해 주고받는 것'
+        '인증서와 CA로 서버가 진짜인지 확인하는 것',
+        '핸드셰이크를 닫은 뒤 세션 키로 HTTP를 암호화해 주고받는 것'
     ];
 
     var STEPS = [
         {
             key: 'init', name: '준비', kind: '원리', goal: 0,
-            title: 'HTTPS 는 HTTP 를 TLS 로 감싼 것입니다',
-            body: '브라우저가 <code>https://example.com</code> 에 접속합니다. TLS 는 TCP 위에서 돌기 때문에 '
-                + 'TCP 연결을 먼저 맺고, 그 위에서 TLS 핸드셰이크를 한 뒤에야 HTTP 를 암호화해 보냅니다.',
+            title: 'HTTPS는 HTTP를 TLS로 감싼 것입니다',
+            body: '브라우저가 <code>https://example.com</code>에 접속합니다. TLS는 TCP 위에서 돌기 때문에 '
+                + 'TCP 연결을 먼저 맺고, 그 위에서 TLS 핸드셰이크를 한 뒤에야 HTTP를 암호화해 보냅니다.',
             now: ['CLIENT', 'SERVER'], legs: [], phase: -1, keys: 0,
             hud: [
                 ['지금', '접속 시작', ''],
@@ -54,13 +54,13 @@
             callout: {
                 kind: 'insight',
                 title: '핵심',
-                body: 'TCP 가 길을 놓고, TLS 가 길 위의 내용을 암호로 감쌉니다.'
+                body: 'TCP가 길을 놓고, TLS가 길 위의 내용을 암호로 감쌉니다.'
             }
         },
         {
             key: 'tcp', name: 'TCP 연결', kind: '원리', goal: 0,
             title: '먼저 TCP 3-way 핸드셰이크로 길을 엽니다',
-            body: '443 번 포트로 <code>SYN</code> → <code>SYN+ACK</code> → <code>ACK</code> 를 주고받아 '
+            body: '443번 포트로 <code>SYN</code> → <code>SYN+ACK</code> → <code>ACK</code>를 주고받아 '
                 + 'TCP 연결을 맺습니다. 이 단계에서는 아직 암호화가 없습니다.',
             now: ['SERVER'],
             legs: [
@@ -81,7 +81,7 @@
         {
             key: 'client_hello', name: 'ClientHello', kind: '원리', goal: 1,
             title: '클라이언트가 먼저 인사합니다',
-            body: '<code>ClientHello</code> 에 지원하는 TLS 버전과 암호 스위트 목록, 클라이언트 난수, ECDHE 공개키 조각을 '
+            body: '<code>ClientHello</code>에 지원하는 TLS 버전과 암호 스위트 목록, 클라이언트 난수, ECDHE 공개키 조각을 '
                 + '담아 보냅니다. 이 메시지는 아직 평문입니다.',
             now: ['SERVER'],
             legs: [['CLIENT', 'SERVER', 'ClientHello', 'accent', 0, 0.8, 'TLS 1.3 · ECDHE 공개키']],
@@ -99,7 +99,7 @@
             key: 'server_hello', name: 'ServerHello', kind: '원리', goal: 1,
             title: '서버가 하나를 고르면 세션 키가 만들어집니다',
             body: '서버가 암호 스위트 하나와 자신의 난수, ECDHE 공개키 조각을 돌려줍니다. 양쪽이 서로의 공개키 조각을 '
-                + '갖게 되어 같은 <code>세션 키</code> 를 각자 계산할 수 있습니다. 키 자체는 오가지 않습니다.',
+                + '갖게 되어 같은 <code>세션 키</code>를 각자 계산할 수 있습니다. 키 자체는 오가지 않습니다.',
             now: ['CLIENT'],
             legs: [['SERVER', 'CLIENT', 'ServerHello', 'ok', 0, 0.8, '암호 스위트 · ECDHE 공개키']],
             phase: 1, keys: 1,
@@ -120,8 +120,8 @@
         },
         {
             key: 'certificate', name: '인증서 검증', kind: '원리', goal: 2,
-            title: '서버가 인증서를 보내고 CA 로 확인합니다',
-            body: '서버가 인증서(공개키 + CA 서명)를 보냅니다. 클라이언트는 신뢰하는 CA 의 서명인지 체인을 따라 '
+            title: '서버가 인증서를 보내고 CA로 확인합니다',
+            body: '서버가 인증서(공개키 + CA 서명)를 보냅니다. 클라이언트는 신뢰하는 CA의 서명인지 체인을 따라 '
                 + '확인해 이 서버가 진짜 <code>example.com</code> 인지 판단합니다.',
             now: ['CLIENT', 'CA'],
             legs: [
@@ -145,9 +145,9 @@
         },
         {
             key: 'finished', name: 'Finished', kind: '원리', goal: 3,
-            title: '양쪽이 Finished 로 핸드셰이크를 닫습니다',
-            body: '서버와 클라이언트가 지금까지의 핸드셰이크 전체에 대한 MAC 을 담은 <code>Finished</code> 를 서로 보내 '
-                + '중간에 바뀐 것이 없는지 확인합니다. TLS 1.3 은 이렇게 <code>1-RTT</code> 로 끝납니다.',
+            title: '양쪽이 Finished로 핸드셰이크를 닫습니다',
+            body: '서버와 클라이언트가 지금까지의 핸드셰이크 전체에 대한 MAC을 담은 <code>Finished</code>를 서로 보내 '
+                + '중간에 바뀐 것이 없는지 확인합니다. TLS 1.3은 이렇게 <code>1-RTT</code>로 끝납니다.',
             now: ['SERVER', 'CLIENT'],
             legs: [
                 ['SERVER', 'CLIENT', 'Finished', 'ok', 0, 0.4, ''],
@@ -166,8 +166,8 @@
         },
         {
             key: 'data', name: '암호화된 HTTP', kind: '원리', goal: 3,
-            title: '이제 HTTP 가 암호문으로 오갑니다',
-            body: '<code>GET /index.html</code> 과 <code>200 OK</code> 가 세션 키(AES-GCM)로 암호화되어 오갑니다. '
+            title: '이제 HTTP가 암호문으로 오갑니다',
+            body: '<code>GET /index.html</code>과 <code>200 OK</code>가 세션 키(AES-GCM)로 암호화되어 오갑니다. '
                 + '도청자는 암호문만 보고, 중간에 바꾸면 인증 태그가 어긋나 들통납니다.',
             now: ['SERVER', 'CLIENT'],
             legs: [
@@ -187,8 +187,8 @@
         {
             key: 'done', name: '정리', kind: '트레이드오프', goal: 3,
             title: '인증 · 기밀성 · 무결성이 모두 갖춰졌습니다',
-            body: '인증서가 <code>인증</code>, 세션 키 암호화가 <code>기밀성</code>, MAC 과 인증 태그가 '
-                + '<code>무결성</code> 을 맡습니다. 대가는 TCP 와 TLS 를 합친 연결 준비 시간입니다.',
+            body: '인증서가 <code>인증</code>, 세션 키 암호화가 <code>기밀성</code>, MAC과 인증 태그가 '
+                + '<code>무결성</code>을 맡습니다. 대가는 TCP와 TLS를 합친 연결 준비 시간입니다.',
             now: ['CLIENT', 'SERVER'], legs: [], phase: 3, keys: 1, guards: true,
             hud: [
                 ['인증', '인증서 · CA', 'good'],
@@ -202,7 +202,7 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: '세션 재개와 0-RTT 로 두 번째 접속부터는 준비 시간을 줄일 수 있습니다.'
+                body: '세션 재개와 0-RTT로 두 번째 접속부터는 준비 시간을 줄일 수 있습니다.'
             }
         }
     ];
@@ -238,7 +238,7 @@
     }
 
     /**
-     * 두 블록 옆면을 잇는 선. off 만큼 옆으로 비껴 오가는 두 선이 겹치지 않게 한다.
+     * 두 블록 옆면을 잇는 선. off만큼 옆으로 비껴 오가는 두 선이 겹치지 않게 한다.
      *
      * @param a 출발 블록
      * @param b 도착 블록
@@ -256,7 +256,7 @@
 
     window.CsFlow.viz25.stage({
         mount: mount,
-        title: 'HTTPS 와 TLS',
+        title: 'HTTPS와 TLS',
         pad: 16,
         aspect: 1.25,
         minW: 440,
@@ -269,8 +269,8 @@
         ],
 
         /**
-         * 클라이언트 · 서버 · CA 를 삼각형으로 놓고 메시지 고리를 보낸다.
-         * 위쪽 칩으로 TCP · TLS · HTTP 의 진행을 보이고, 두 블록 아래 칸에 세션 키가 생기는 때를 표시한다.
+         * 클라이언트 · 서버 · CA를 삼각형으로 놓고 메시지 고리를 보낸다.
+         * 위쪽 칩으로 TCP · TLS · HTTP의 진행을 보이고, 두 블록 아래 칸에 세션 키가 생기는 때를 표시한다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계

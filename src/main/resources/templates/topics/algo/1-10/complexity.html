@@ -126,7 +126,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 입력이 커질 때 연산 횟수가 자라는 속도가 복잡도마다 다르다는 것<br>② O(n²) 과 O(2ⁿ) 이 O(n) 과 갈라지는 지점<br>③ n 이 커질수록 차이가 눈금 밖으로 벌어져 빅오가 필요한 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서는 입력 n이 커질 때 연산 횟수가 복잡도마다 다른 속도로 자랍니다. O(n²)과 O(2ⁿ)이 O(n)에서 갈라지는 지점을 찾아 보세요.</span>
                         </div>
                     </div>
 
@@ -259,6 +259,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/algo/1-10/complexity-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

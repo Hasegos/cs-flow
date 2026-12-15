@@ -1,0 +1,78 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: namespace별 PID 시야와 cgroup 메모리 · CPU 상한을 모델로 확인하기</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">CgroupsNamespaces</span> {
+    <span class="kw">record</span> <span class="fn">Proc</span>(<span class="kw">int</span> host, <span class="kw">int</span> pid, String name, <span class="kw">int</span> ns) {}
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Proc[] procs = {
+            <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">1</span>, <span class="num">1</span>, <span class="st">"systemd"</span>, <span class="num">0</span>), <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">412</span>, <span class="num">412</span>, <span class="st">"sshd"</span>, <span class="num">0</span>),
+            <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">3001</span>, <span class="num">1</span>, <span class="st">"app"</span>, <span class="num">1</span>), <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">3002</span>, <span class="num">2</span>, <span class="st">"worker"</span>, <span class="num">1</span>),
+            <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">3101</span>, <span class="num">1</span>, <span class="st">"db"</span>, <span class="num">2</span>), <span class="kw">new</span> <span class="fn">Proc</span>(<span class="num">3102</span>, <span class="num">2</span>, <span class="st">"cache"</span>, <span class="num">2</span>)
+        };
+        String[] view = {<span class="st">"호스트"</span>, <span class="st">"컨테이너 A"</span>, <span class="st">"컨테이너 B"</span>};
+        <span class="kw">for</span> (<span class="kw">int</span> ns = <span class="num">0</span>; ns &lt; <span class="num">3</span>; ns++) {
+            StringBuilder sb = <span class="kw">new</span> StringBuilder(view[ns] + <span class="st">" 시야:"</span>);
+            <span class="kw">for</span> (Proc p : procs) {
+                <span class="kw">if</span> (ns != <span class="num">0</span> &amp;&amp; p.<span class="fn">ns</span>() != ns) <span class="kw">continue</span>;
+                <span class="kw">int</span> shown = ns == <span class="num">0</span> ? p.<span class="fn">host</span>() : p.<span class="fn">pid</span>();
+                sb.<span class="fn">append</span>(<span class="st">' '</span>).<span class="fn">append</span>(p.<span class="fn">name</span>()).<span class="fn">append</span>(<span class="st">'='</span>).<span class="fn">append</span>(shown);
+            }
+            System.out.<span class="fn">println</span>(sb);
+        }
+
+        <span class="kw">int</span> limit = <span class="num">512</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> used : <span class="kw">new int</span>[] {<span class="num">256</span>, <span class="num">512</span>, <span class="num">640</span>}) {
+            String result = used &gt; limit ? <span class="st">"상한 초과, OOM killer가 그룹 안의 프로세스 종료"</span>
+                    : used == limit ? <span class="st">"상한에 닿음"</span> : <span class="st">"정상"</span>;
+            System.out.<span class="fn">printf</span>(<span class="st">"메모리 %dMB / %dMB (%d%%): %s%n"</span>, used, limit, used * <span class="num">100</span> / limit, result);
+        }
+
+        <span class="kw">int</span> period = <span class="num">100_000</span>, quota = <span class="num">50_000</span>;
+        <span class="kw">int</span> run = <span class="num">100</span> * quota / period;
+        System.out.<span class="fn">printf</span>(<span class="st">"CPU 요구 100%% -&gt; 실행 %d%%, 멈춤 %d%%%n"</span>, run, <span class="num">100</span> - run);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>호스트 시야: systemd=1 sshd=412 app=3001 worker=3002 db=3101 cache=3102
+컨테이너 A 시야: app=1 worker=2
+컨테이너 B 시야: db=1 cache=2
+메모리 256MB / 512MB (50%): 정상
+메모리 512MB / 512MB (100%): 상한에 닿음
+메모리 640MB / 512MB (125%): 상한 초과, OOM killer가 그룹 안의 프로세스 종료
+CPU 요구 100% -> 실행 50%, 멈춤 50%</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 숫자를 모델로 옮긴 코드입니다. namespace는 같은 프로세스를 어느 번호로 보여 주는지를 정해서, 호스트에서 3001인 app이 컨테이너 A 안에서는 PID 1입니다.
+                cgroup은 쓸 수 있는 양을 정합니다. 메모리 상한 512MB를 넘기면 그 그룹 안에서 프로세스가 종료되고, CPU는 100ms 주기마다 50ms만 허용해서 100%를 요구해도 50%만 실행됩니다.
+                실제 커널의 동작이 아니라 규칙을 흉내 낸 계산이라 실행 환경과 관계없이 같은 값이 나옵니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">셸: PID namespace 만들고 cgroup v2로 상한 걸기</p>
+            <div class="code-block">
+<pre><span class="cm"># 새 PID namespace 안에서 셸 실행 (root 권한 필요)</span>
+sudo unshare --pid --fork --mount-proc bash
+echo &#36;&#36;             <span class="cm"># 1  ← 새 namespace의 첫 프로세스</span>
+
+<span class="cm"># cgroup v2 그룹을 만들고 메모리 512MiB, CPU 50% 상한 걸기</span>
+sudo mkdir /sys/fs/cgroup/demo
+echo <span class="num">536870912</span>   | sudo tee /sys/fs/cgroup/demo/memory.max
+echo <span class="st">"50000 100000"</span> | sudo tee /sys/fs/cgroup/demo/cpu.max
+echo &#36;&#36; | sudo tee /sys/fs/cgroup/demo/cgroup.procs</pre>
+            </div>
+            <p class="code-desc">
+                위 모델이 실제 리눅스에서 하는 일입니다. <code>unshare --pid --fork</code>로 띄운 셸은 새 PID namespace의 첫 프로세스라 자기 PID가 1로 보입니다.
+                cgroup v2에서는 <code>/sys/fs/cgroup</code> 아래 디렉터리를 만드는 것이 그룹을 만드는 일이고, <code>memory.max</code>(바이트)와 <code>cpu.max</code>(쿼터와 주기, µs)에 값을 쓰면 상한이 걸립니다.
+                이 명령은 root 권한이 필요한 리눅스 명령이라 실행하지 못해 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

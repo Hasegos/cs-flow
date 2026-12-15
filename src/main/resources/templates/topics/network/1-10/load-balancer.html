@@ -126,7 +126,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 로드 밸런서가 서버 앞에서 요청을 나눠 주는 구조<br>② Round Robin · Least Connection · IP Hash 가 서버를 고르는 기준의 차이<br>③ 헬스 체크가 죽은 서버를 풀에서 빼고 요청을 우회시키는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 로드 밸런서가 서버 앞에서 요청을 나눠 주는 구조와, Round Robin, Least Connection, IP Hash가 서버를 고르는 기준의 차이를 봅니다. 헬스 체크가 죽은 서버를 풀에서 빼고 요청을 우회시킵니다.</span>
                         </div>
                     </div>
 
@@ -259,6 +259,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/1-10/load-balancer-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -1,0 +1,101 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 프로세스 상태 전이를 허용된 길로만 따라가기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">ProcessStates</span> {
+    <span class="kw">enum</span> State { NEW, READY, RUNNING, WAITING, TERMINATED }
+
+    <span class="kw">static final</span> Map&lt;State, Set&lt;State&gt;&gt; NEXT = Map.<span class="fn">of</span>(
+            State.NEW, Set.<span class="fn">of</span>(State.READY),
+            State.READY, Set.<span class="fn">of</span>(State.RUNNING),
+            State.RUNNING, Set.<span class="fn">of</span>(State.READY, State.WAITING, State.TERMINATED),
+            State.WAITING, Set.<span class="fn">of</span>(State.READY),
+            State.TERMINATED, Set.<span class="fn">of</span>());
+
+    <span class="kw">static</span> State state = State.NEW;
+    <span class="kw">static int</span> cpuMs = <span class="num">0</span>;
+
+    <span class="kw">static void</span> <span class="fn">go</span>(State to) {
+        <span class="kw">if</span> (!NEXT.<span class="fn">get</span>(state).<span class="fn">contains</span>(to)) {
+            System.out.<span class="fn">println</span>(state + <span class="st">" -&gt; "</span> + to + <span class="st">" 불가"</span>);
+            <span class="kw">return</span>;
+        }
+        <span class="kw">if</span> (to == State.RUNNING) cpuMs += <span class="num">12</span>;
+        System.out.<span class="fn">println</span>(state + <span class="st">" -&gt; "</span> + to + <span class="st">" (PID 1024, CPU "</span> + cpuMs + <span class="st">"ms)"</span>);
+        state = to;
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="fn">go</span>(State.READY);
+        <span class="fn">go</span>(State.RUNNING);
+        <span class="fn">go</span>(State.WAITING);
+        <span class="fn">go</span>(State.RUNNING);
+        <span class="fn">go</span>(State.READY);
+        <span class="fn">go</span>(State.RUNNING);
+        <span class="fn">go</span>(State.READY);
+        <span class="fn">go</span>(State.RUNNING);
+        <span class="fn">go</span>(State.TERMINATED);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>NEW -> READY (PID 1024, CPU 0ms)
+READY -> RUNNING (PID 1024, CPU 12ms)
+RUNNING -> WAITING (PID 1024, CPU 12ms)
+WAITING -> RUNNING 불가
+WAITING -> READY (PID 1024, CPU 12ms)
+READY -> RUNNING (PID 1024, CPU 24ms)
+RUNNING -> READY (PID 1024, CPU 24ms)
+READY -> RUNNING (PID 1024, CPU 36ms)
+RUNNING -> TERMINATED (PID 1024, CPU 36ms)</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 PID 1024가 지나는 순서 그대로입니다. RUNNING이 될 때마다 CPU 시간이 12ms씩 늘어서 마지막에 36ms가 됩니다.
+                I/O를 기다리던 WAITING에서는 곧바로 RUNNING으로 갈 수 없고 반드시 READY를 거쳐야 하므로 두 번째 시도는 막힙니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">C: fork() · exec() · wait()로 자식 프로세스 만들기</p>
+            <div class="code-block">
+<pre><span class="kw">#include</span> <span class="st">&lt;stdio.h&gt;</span>
+<span class="kw">#include</span> <span class="st">&lt;unistd.h&gt;</span>
+<span class="kw">#include</span> <span class="st">&lt;sys/wait.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    pid_t pid = <span class="fn">fork</span>();
+
+    <span class="kw">if</span> (pid &lt; <span class="num">0</span>) {
+        <span class="fn">perror</span>(<span class="st">"fork failed"</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    } <span class="kw">else if</span> (pid == <span class="num">0</span>) {
+        <span class="fn">printf</span>(<span class="st">"Child  PID=%d, Parent PID=%d\n"</span>, <span class="fn">getpid</span>(), <span class="fn">getppid</span>());
+        <span class="kw">char</span> *args[] = { <span class="st">"ls"</span>, <span class="st">"-l"</span>, <span class="kw">NULL</span> };
+        <span class="fn">execvp</span>(args[<span class="num">0</span>], args);
+        <span class="fn">perror</span>(<span class="st">"exec failed"</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    } <span class="kw">else</span> {
+        <span class="fn">printf</span>(<span class="st">"Parent PID=%d, Child PID=%d\n"</span>, <span class="fn">getpid</span>(), pid);
+        <span class="kw">int</span> status;
+        <span class="fn">waitpid</span>(pid, &amp;status, <span class="num">0</span>);
+        <span class="kw">if</span> (<span class="fn">WIFEXITED</span>(status)) {
+            <span class="fn">printf</span>(<span class="st">"Child exited with code %d\n"</span>, <span class="fn">WEXITSTATUS</span>(status));
+        }
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre>
+            </div>
+            <p class="code-desc">
+                fork()는 부모를 복제해 자식을 만들고, 반환값이 0이면 자식이고 양수이면 부모가 받은 자식의 PID입니다. execvp()는 자식의 프로그램을 ls로 갈아 끼우고 PID는 그대로 둡니다.
+                부모가 waitpid()로 자식의 종료를 수거해야 자식의 PCB가 지워집니다. 수거하지 않으면 자식이 좀비로 남습니다.
+                이 코드는 리눅스 시스템 콜이라 Windows에서는 실행하지 못해 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

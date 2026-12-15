@@ -1,8 +1,8 @@
 /**
  * TCP 혼잡 제어 — 2.5D 시각화
  *
- * 송신자 · 라우터 · 수신자를 놓고 cwnd 가 Slow Start 로 늘고, 중복 ACK 와 타임아웃을 만나 줄어드는 과정을 따른다.
- * 아래 막대 열이 RTT 마다 커진 윈도 크기를 쌓아 올려 톱니 모양 변화를 보인다.
+ * 송신자 · 라우터 · 수신자를 놓고 cwnd가 Slow Start로 늘고, 중복 ACK와 타임아웃을 만나 줄어드는 과정을 따른다.
+ * 아래 막대 열이 RTT마다 커진 윈도 크기를 쌓아 올려 톱니 모양 변화를 보인다.
  */
 (function () {
     'use strict';
@@ -22,7 +22,7 @@
     ];
 
     var GOALS = [
-        'Slow Start 의 지수 증가와 혼잡 회피의 선형 증가',
+        'Slow Start의 지수 증가와 혼잡 회피의 선형 증가',
         '중복 ACK 세 번을 받았을 때 윈도를 줄이고 회복하는 과정',
         '타임아웃의 대응과 혼잡 윈도 · 수신 윈도의 역할 차이'
     ];
@@ -139,8 +139,8 @@
         ],
 
         /**
-         * 송신자 · 라우터 · 수신자를 한 줄로 잇고, 지금 오가는 신호와 각자의 상태 값을 적는다. 아래에는 RTT 마다의 cwnd 를 막대로 세워 지금 단계까지
-         * 도달한 막대만 채우고, ssthresh 는 점선으로 가로지른다.
+         * 송신자 · 라우터 · 수신자를 한 줄로 잇고, 지금 오가는 신호와 각자의 상태 값을 적는다. 아래에는 RTT 마다의 cwnd를 막대로 세워 지금 단계까지
+         * 도달한 막대만 채우고, ssthresh는 점선으로 가로지른다.
          *
          * @param svg 그릴 SVG 루트
          * @param step 지금 단계
@@ -166,7 +166,7 @@
              *
              * @param from 출발 블록
              * @param to 도착 블록
-             * @param o 선 옵션 (link 에 그대로 넘긴다)
+             * @param o 선 옵션 (link에 그대로 넘긴다)
              * @returns 선 옵션에 끝점을 더한 객체
              */
             function wire(from, to, o) {
@@ -229,7 +229,7 @@
             var before = prev ? LIMITS[STEPS.indexOf(prev)] : -1;
             var left = (-(WINDOWS.length - 1) * BAR_GAP) / 2;
             k.text(svg, {
-                x: 0, y: 12, text: 'RTT 마다 cwnd (MSS) · 점선은 ssthresh', size: 10, bold: true
+                x: 0, y: 12, text: 'RTT마다 cwnd (MSS) · 점선은 ssthresh', size: 10, bold: true
             });
             k.line(svg, {
                 x1: left - 16, y1: BASE + 2, x2: -left + 16, y2: BASE + 2, w: 1.5, op: 0.6

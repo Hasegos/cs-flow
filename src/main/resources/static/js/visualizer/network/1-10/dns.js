@@ -1,7 +1,7 @@
 /**
  * DNS — 2.5D 시각화
  *
- * 로컬 리졸버를 가운데 두고 루트 · TLD · 권한 서버를 차례로 물어 가며 example.com 의 IP 를 찾는다.
+ * 로컬 리졸버를 가운데 두고 루트 · TLD · 권한 서버를 차례로 물어 가며 example.com의 IP를 찾는다.
  * 리졸버 아래 칩 세 개가 도메인을 오른쪽부터 풀어 가는 진행을 보이고, 마지막에 캐시 히트로 끝낸다.
  */
 (function () {
@@ -42,15 +42,15 @@
 
     var GOALS = [
         '브라우저가 리졸버에게 한 번만 묻고, 리졸버가 대신 돌아다니는 구조',
-        '루트 → TLD → 권한 서버로 범위가 좁아지며 IP 에 닿는 순서',
+        '루트 → TLD → 권한 서버로 범위가 좁아지며 IP에 닿는 순서',
         '답을 TTL 동안 캐시해 다음 질의를 짧게 끝내는 것'
     ];
 
     var STEPS = [
         {
             key: 'init', name: '질의 시작', kind: '원리', goal: 0,
-            title: '브라우저가 example.com 을 입력받았습니다',
-            body: 'OS 는 먼저 <code>/etc/hosts</code> 와 브라우저 캐시를 봅니다. 거기에 없으면 설정된 '
+            title: '브라우저가 example.com을 입력받았습니다',
+            body: 'OS는 먼저 <code>/etc/hosts</code>와 브라우저 캐시를 봅니다. 거기에 없으면 설정된 '
                 + '로컬 DNS 리졸버(보통 ISP 제공)에게 물어야 합니다.',
             now: ['CLIENT'], flow: [], res: 0, cache: 0, fx: null,
             hud: [
@@ -66,8 +66,8 @@
         },
         {
             key: 'client_to_local', name: '리졸버에 질의', kind: '원리', goal: 0,
-            title: '클라이언트가 로컬 DNS 에 묻습니다',
-            body: '브라우저가 리졸버에게 "example.com 의 IP 가 무엇인가요?" 하고 묻습니다. '
+            title: '클라이언트가 로컬 DNS에 묻습니다',
+            body: '브라우저가 리졸버에게 "example.com의 IP가 무엇인가요?" 하고 묻습니다. '
                 + '보통 UDP 53번 포트를 씁니다. 리졸버 캐시에도 없으면 직접 찾아 나섭니다.',
             now: ['LOCAL'],
             flow: [['CLIENT', 'LOCAL', 'example.com ?', 'accent', 0, 0.8]],
@@ -83,8 +83,8 @@
         },
         {
             key: 'root', name: '루트 서버', kind: '원리', goal: 1,
-            title: '루트는 답을 모르고 .com 을 알려 줍니다',
-            body: '리졸버가 루트 서버에 묻습니다. 루트 서버 주소는 리졸버에 미리 들어 있습니다. 루트는 IP 를 모르지만 '
+            title: '루트는 답을 모르고 .com을 알려 줍니다',
+            body: '리졸버가 루트 서버에 묻습니다. 루트 서버 주소는 리졸버에 미리 들어 있습니다. 루트는 IP를 모르지만 '
                 + '<code>.com</code> TLD 네임서버가 어디인지는 압니다.',
             now: ['ROOT', 'LOCAL'],
             flow: [
@@ -103,13 +103,13 @@
         },
         {
             key: 'tld', name: 'TLD 서버', kind: '원리', goal: 1,
-            title: 'TLD 는 권한 서버를 알려 줍니다',
-            body: '리졸버가 <code>.com</code> TLD 서버에 같은 질문을 합니다. TLD 서버도 IP 는 모르지만 '
-                + 'example.com 을 관리하는 권한 네임서버의 주소는 압니다.',
+            title: 'TLD는 권한 서버를 알려 줍니다',
+            body: '리졸버가 <code>.com</code> TLD 서버에 같은 질문을 합니다. TLD 서버도 IP는 모르지만 '
+                + 'example.com을 관리하는 권한 네임서버의 주소는 압니다.',
             now: ['TLD', 'LOCAL'],
             flow: [
                 ['LOCAL', 'TLD', 'example.com ?', 'bad', 0, 0.4],
-                ['TLD', 'LOCAL', 'ns1.example.com 은 여기', 'bad', 0.5, 0.9]
+                ['TLD', 'LOCAL', 'ns1.example.com은 여기', 'bad', 0.5, 0.9]
             ],
             res: 2, cache: 0, fx: null,
             hud: [
@@ -123,9 +123,9 @@
         },
         {
             key: 'auth', name: '권한 서버', kind: '원리', goal: 1,
-            title: '권한 서버가 진짜 IP 를 답합니다',
+            title: '권한 서버가 진짜 IP를 답합니다',
             body: '리졸버가 권한 서버에 A 레코드를 묻습니다. 이 서버는 도메인의 레코드를 직접 갖고 있어서 '
-                + '<code>93.184.216.34</code> 와 TTL <code>3600</code> 을 돌려줍니다.',
+                + '<code>93.184.216.34</code>와 TTL <code>3600</code>을 돌려줍니다.',
             now: ['AUTH', 'LOCAL'],
             flow: [
                 ['LOCAL', 'AUTH', 'A 레코드 ?', 'calm', 0, 0.4],
@@ -154,13 +154,13 @@
             ],
             deltas: [
                 ['+', '캐시: 비어 있음 → example.com'],
-                ['~', 'TTL 이 지나면 다시 질의']
+                ['~', 'TTL이 지나면 다시 질의']
             ]
         },
         {
             key: 'local_to_client', name: '클라이언트에 응답', kind: '원리', goal: 2,
-            title: '리졸버가 브라우저에 IP 를 돌려줍니다',
-            body: '리졸버가 최종 IP 를 브라우저에 전달합니다. 브라우저는 이 주소로 TCP 연결을 시작합니다. '
+            title: '리졸버가 브라우저에 IP를 돌려줍니다',
+            body: '리졸버가 최종 IP를 브라우저에 전달합니다. 브라우저는 이 주소로 TCP 연결을 시작합니다. '
                 + '브라우저가 한 번 물어 한 번 답을 받았을 뿐, 중간 과정은 보이지 않았습니다.',
             now: ['CLIENT'],
             flow: [['LOCAL', 'CLIENT', '93.184.216.34', 'accent', 0, 0.8]],
@@ -178,7 +178,7 @@
             key: 'cached', name: '캐시 히트', kind: '트레이드오프', goal: 2,
             title: '다음 질의는 리졸버 캐시에서 끝납니다',
             body: 'TTL 안에 같은 이름을 다시 물으면 리졸버가 캐시로 바로 답합니다. 루트 · TLD · 권한 서버는 '
-                + '건드리지 않습니다. 대신 레코드를 바꿔도 TTL 이 지나야 반영됩니다.',
+                + '건드리지 않습니다. 대신 레코드를 바꿔도 TTL이 지나야 반영됩니다.',
             now: ['CLIENT', 'LOCAL'],
             flow: [
                 ['CLIENT', 'LOCAL', 'example.com ?', 'accent', 0, 0.4],
@@ -197,7 +197,7 @@
             callout: {
                 kind: 'tip',
                 title: '알아두면 좋아요',
-                body: 'IP 를 옮기기 전에 TTL 을 미리 낮춰 두면 전환이 빨라집니다.'
+                body: 'IP를 옮기기 전에 TTL을 미리 낮춰 두면 전환이 빨라집니다.'
             }
         }
     ];
@@ -233,7 +233,7 @@
     }
 
     /**
-     * 두 블록 옆면을 잇는 선. off 만큼 옆으로 비껴 오가는 두 선이 겹치지 않게 한다.
+     * 두 블록 옆면을 잇는 선. off만큼 옆으로 비껴 오가는 두 선이 겹치지 않게 한다.
      *
      * @param a 출발 블록
      * @param b 도착 블록

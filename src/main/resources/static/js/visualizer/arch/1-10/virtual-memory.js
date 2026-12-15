@@ -38,8 +38,8 @@
     var ORDER = ['cpu', 'tlb', 'ram', 'pt', 'disk'];
 
     var GOALS = [
-        '가상 주소가 VPN 과 Offset 으로 나뉘는 것',
-        'TLB 를 먼저 보는 이유',
+        '가상 주소가 VPN과 Offset으로 나뉘는 것',
+        'TLB를 먼저 보는 이유',
         'TLB 미스와 페이지 폴트가 다른 것',
         '폴트 한 번에 드는 비용'
     ];
@@ -48,8 +48,8 @@
         {
             key: 'split', name: '주소 쪼개기', kind: '원리', goal: 0,
             title: '가상 주소를 둘로 나눕니다',
-            body: 'CPU 는 물리 주소가 아니라 가상 주소로 요청합니다. 하드웨어는 이 주소를 페이지 번호(VPN)와 '
-                + '페이지 안의 위치(Offset)로 나눠, VPN 만 물리 프레임 번호(PFN)로 바꾸고 Offset 은 그대로 붙입니다. '
+            body: 'CPU는 물리 주소가 아니라 가상 주소로 요청합니다. 하드웨어는 이 주소를 페이지 번호(VPN)와 '
+                + '페이지 안의 위치(Offset)로 나눠, VPN만 물리 프레임 번호(PFN)로 바꾸고 Offset은 그대로 붙입니다. '
                 + '페이지 크기는 보통 <code>4KB</code>입니다.',
             path: ['cpu'], vpn: 'VPN 1',
             hud: [
@@ -65,9 +65,9 @@
         },
         {
             key: 'tlbhit', name: 'TLB 히트', kind: '원리', goal: 1,
-            title: 'TLB 에 답이 있으면',
-            body: '가상 주소 <code>0x1000</code> 을 요청합니다. TLB 에 VPN 1 → PFN 5 가 들어 있어 히트입니다. '
-                + '페이지 테이블을 보지 않고 물리 주소 <code>0x5000</code> 으로 바꿔 바로 물리 메모리에 접근합니다.',
+            title: 'TLB에 답이 있으면',
+            body: '가상 주소 <code>0x1000</code>을 요청합니다. TLB에 VPN 1 → PFN 5가 들어 있어 히트입니다. '
+                + '페이지 테이블을 보지 않고 물리 주소 <code>0x5000</code>으로 바꿔 바로 물리 메모리에 접근합니다.',
             path: ['cpu', 'tlb', 'ram'], vpn: 'VPN 1',
             hud: [
                 ['가상 주소', '0x1000', ''],
@@ -80,8 +80,8 @@
         },
         {
             key: 'tlbmiss', name: 'TLB 미스', kind: '원리', goal: 2,
-            title: 'TLB 에 없으면 표를 봅니다',
-            body: '<code>0x2000</code> 은 TLB 에 없습니다(미스). 페이지 테이블에서 VPN 2 → PFN 8 을 찾아 TLB 에 '
+            title: 'TLB에 없으면 표를 봅니다',
+            body: '<code>0x2000</code>은 TLB에 없습니다(미스). 페이지 테이블에서 VPN 2 → PFN 8을 찾아 TLB에 '
                 + '채워 넣고 물리 메모리에 접근합니다. 데이터는 이미 메모리에 있으니 디스크는 건드리지 않습니다.',
             path: ['cpu', 'tlb', 'pt', 'tlb', 'ram'], vpn: 'VPN 2', fail: 'tlb', failT: 0.25,
             hud: [
@@ -91,7 +91,7 @@
             ],
             deltas: [
                 ['~', '들른 곳: TLB → 페이지 테이블 → 물리 메모리'],
-                ['+', 'TLB 에 VPN 2 → PFN 8 등록']
+                ['+', 'TLB에 VPN 2 → PFN 8 등록']
             ],
             callout: {
                 kind: 'tip',
@@ -103,7 +103,7 @@
         {
             key: 'tlbhit2', name: '다시 히트', kind: '원리', goal: 2,
             title: '같은 페이지를 다시',
-            body: '같은 <code>0x2000</code> 을 다시 요청합니다. 방금 TLB 에 채워 둔 변환이 있으니 이번에는 '
+            body: '같은 <code>0x2000</code>을 다시 요청합니다. 방금 TLB에 채워 둔 변환이 있으니 이번에는 '
                 + '페이지 테이블을 보지 않습니다. 지역성 덕분에 TLB 히트율은 대체로 아주 높습니다.',
             path: ['cpu', 'tlb', 'ram'], vpn: 'VPN 2',
             hud: [
@@ -113,14 +113,14 @@
             ],
             deltas: [
                 ['~', '페이지 테이블 조회: 1회 → 0회'],
-                ['+', '같은 주소를 두 번째부터는 TLB 에서 끝냅니다']
+                ['+', '같은 주소를 두 번째부터는 TLB에서 끝냅니다']
             ]
         },
         {
             key: 'fault', name: '페이지 폴트', kind: '함정', goal: 3,
             title: '메모리에 페이지가 없을 때',
-            body: '<code>0x3000</code> 은 TLB 에도 페이지 테이블에도 쓸 수 있는 매핑이 없습니다. CPU 가 예외를 올리고, '
-                + '운영체제가 디스크에서 페이지를 읽어 빈 프레임에 올린 뒤 페이지 테이블과 TLB 를 갱신하고 '
+            body: '<code>0x3000</code>은 TLB에도 페이지 테이블에도 쓸 수 있는 매핑이 없습니다. CPU가 예외를 올리고, '
+                + '운영체제가 디스크에서 페이지를 읽어 빈 프레임에 올린 뒤 페이지 테이블과 TLB를 갱신하고 '
                 + '폴트가 났던 명령어를 처음부터 다시 실행합니다.',
             path: ['cpu', 'tlb', 'pt', 'disk', 'ram'],
             vpn: 'VPN 3', fail: 'pt', failT: 0.5,
@@ -159,8 +159,8 @@
      * 블록에서 길이 드나드는 자리.
      *
      * @param key 블록 이름
-     * @param dx -1 은 왼쪽, 1 은 오른쪽, 0 은 가운데
-     * @param dy -1 은 윗면, 1 은 바닥면
+     * @param dx -1은 왼쪽, 1은 오른쪽, 0은 가운데
+     * @param dy -1은 윗면, 1은 바닥면
      * @returns 점 { x, y }
      */
     function port(key, dx, dy) {
@@ -211,7 +211,7 @@
         goals: GOALS,
         steps: STEPS,
         legend: [
-            { tone: 'accent', text: 'CPU 와 주소 변환' },
+            { tone: 'accent', text: 'CPU와 주소 변환' },
             { tone: 'calm', text: '페이지 테이블' },
             { tone: 'ok', text: '물리 메모리' },
             { tone: 'warn', text: '디스크(스왑)' }

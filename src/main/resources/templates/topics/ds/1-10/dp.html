@@ -108,7 +108,7 @@
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">시간·공간 트레이드오프</h3>
-                            <p class="overview-card__desc">메모이제이션·타뷸레이션 모두 시간복잡도를 O(2ⁿ)에서 O(n)으로 낮추는 대신, 결과를 저장할 공간(캐시 또는 표)이 추가로 필요합니다 — 전형적인 시간과 공간을 맞바꾸는 전략입니다.</p>
+                            <p class="overview-card__desc">메모이제이션·타뷸레이션 모두 시간복잡도를 O(2ⁿ)에서 O(n)으로 낮추는 대신, 결과를 저장할 공간(캐시 또는 표)이 추가로 필요합니다. 전형적인 시간과 공간을 맞바꾸는 전략입니다.</p>
                         </div>
                     </div>
 
@@ -131,7 +131,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 재귀 호출이 쌓이고 반환되는 순서를 따른다<br>② 같은 부분 문제가 반복 계산되는 것을 찾는다<br>③ 계산 결과를 저장해야 하는 이유를 이해한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 fib(5)의 재귀 호출을 따라가며 같은 부분 문제가 여러 번 다시 계산되는 곳을 찾습니다. 총 호출 15번 중 9번이 이미 계산한 값을 다시 계산한 것이고, 계산 결과를 저장해야 하는 이유가 여기서 나옵니다.</span>
                         </div>
                     </div>
 
@@ -248,6 +248,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/ds/1-10/dp-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -1,0 +1,63 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): 쿼리 실행 횟수로 보는 N+1</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+c.<span class="fn">executescript</span>(<span class="st">'''
+CREATE TABLE teams(id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE members(id INTEGER PRIMARY KEY, team_id INT, name TEXT);
+'''</span>)
+<span class="kw">for</span> t <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    c.<span class="fn">execute</span>(<span class="st">"INSERT INTO teams VALUES (?, ?)"</span>, (t, <span class="st">"팀"</span> + <span class="fn">str</span>(t)))
+    <span class="kw">for</span> m <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+        c.<span class="fn">execute</span>(<span class="st">"INSERT INTO members(team_id, name) VALUES (?, ?)"</span>, (t, <span class="st">"멤버%d-%d"</span> % (t, m)))
+
+count = [<span class="num">0</span>]
+<span class="kw">def</span> <span class="fn">trace</span>(sql):
+    count[<span class="num">0</span>] += <span class="num">1</span>
+c.<span class="fn">set_trace_callback</span>(trace)
+
+<span class="kw">def</span> <span class="fn">lazy</span>():
+    total = <span class="num">0</span>
+    <span class="kw">for</span> (team_id,) <span class="kw">in</span> c.<span class="fn">execute</span>(<span class="st">"SELECT id FROM teams"</span>).<span class="fn">fetchall</span>():
+        sql = <span class="st">"SELECT * FROM members WHERE team_id = ?"</span>
+        total += <span class="fn">len</span>(c.<span class="fn">execute</span>(sql, (team_id,)).<span class="fn">fetchall</span>())
+    <span class="kw">return</span> total
+
+<span class="kw">def</span> <span class="fn">joined</span>():
+    sql = <span class="st">"SELECT t.id, m.name FROM teams t JOIN members m ON m.team_id = t.id"</span>
+    <span class="kw">return</span> <span class="fn">len</span>(c.<span class="fn">execute</span>(sql).<span class="fn">fetchall</span>())
+
+<span class="kw">def</span> <span class="fn">batch</span>():
+    ids = [r[<span class="num">0</span>] <span class="kw">for</span> r <span class="kw">in</span> c.<span class="fn">execute</span>(<span class="st">"SELECT id FROM teams"</span>)]
+    marks = <span class="st">","</span>.<span class="fn">join</span>(<span class="st">"?"</span> * <span class="fn">len</span>(ids))
+    sql = <span class="st">"SELECT * FROM members WHERE team_id IN ("</span> + marks + <span class="st">")"</span>
+    <span class="kw">return</span> <span class="fn">len</span>(c.<span class="fn">execute</span>(sql, ids).<span class="fn">fetchall</span>())
+
+variants = [
+    (<span class="st">"팀마다 따로 조회"</span>, lazy),
+    (<span class="st">"JOIN 한 번"</span>, joined),
+    (<span class="st">"IN으로 묶어 조회"</span>, batch),
+]
+<span class="kw">for</span> label, work <span class="kw">in</span> variants:
+    count[<span class="num">0</span>] = <span class="num">0</span>
+    members = <span class="fn">work</span>()
+    <span class="fn">print</span>(label, <span class="st">"-&gt;"</span>, count[<span class="num">0</span>], <span class="st">"회, 읽은 멤버"</span>, members)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>팀마다 따로 조회 -&gt; 6 회, 읽은 멤버 15
+JOIN 한 번 -&gt; 1 회, 읽은 멤버 15
+IN으로 묶어 조회 -&gt; 2 회, 읽은 멤버 15</pre>
+            </div>
+            <p class="code-desc">
+                팀 5개와 팀마다 멤버 3명을 넣고, SQLite가 실행한 SQL 문의 수를 <code>set_trace_callback</code>으로 셉니다. 팀 목록 1회에 팀마다 멤버를 따로 조회하면 1 + 5 = 6회가 되고, 이것이 N+1입니다. JOIN으로 한 번에 가져오면 1회, 팀 목록 1회와 <code>WHERE team_id IN (...)</code> 1회로 나누면 2회입니다. 세 방식 모두 읽은 멤버는 15명으로 같습니다. 팀이 늘면 N+1의 쿼리 수만 따라서 늘어납니다. JPA의 지연 로딩과 JOIN FETCH는 여기서 실행하지 않았고, 같은 접근을 SQL로 직접 쓴 것입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

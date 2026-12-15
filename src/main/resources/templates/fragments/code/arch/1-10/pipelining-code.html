@@ -1,0 +1,46 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 5단계 파이프라인의 클럭 표</p>
+            <div class="code-block">
+<pre><span class="kw">public</span> <span class="kw">class</span> <span class="fn">Pipeline</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        String[] stages = {<span class="st">"IF"</span>, <span class="st">"ID"</span>, <span class="st">"EX"</span>, <span class="st">"MEM"</span>, <span class="st">"WB"</span>};
+        String[] ops = {<span class="st">"LOAD R1"</span>, <span class="st">"ADD R2"</span>, <span class="st">"STORE R2"</span>, <span class="st">"SUB R3"</span>};
+        <span class="kw">int</span> cycles = ops.length + stages.length - <span class="num">1</span>;
+
+        StringBuilder head = <span class="kw">new</span> <span class="fn">StringBuilder</span>(String.<span class="fn">format</span>(<span class="st">"%-12s"</span>, <span class="st">"클럭"</span>));
+        <span class="kw">for</span> (<span class="kw">int</span> c = <span class="num">1</span>; c &lt;= cycles; c++) head.<span class="fn">append</span>(String.<span class="fn">format</span>(<span class="st">"%-4d"</span>, c));
+        System.out.<span class="fn">println</span>(head);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; ops.length; i++) {
+            StringBuilder row = <span class="kw">new</span> <span class="fn">StringBuilder</span>(String.<span class="fn">format</span>(<span class="st">"I%d %-9s"</span>, i + <span class="num">1</span>, ops[i]));
+            <span class="kw">for</span> (<span class="kw">int</span> c = <span class="num">1</span>; c &lt;= cycles; c++) {
+                <span class="kw">int</span> s = c - <span class="num">1</span> - i;
+                row.<span class="fn">append</span>(String.<span class="fn">format</span>(<span class="st">"%-4s"</span>, s &gt;= <span class="num">0</span> &amp;&amp; s &lt; stages.length ? stages[s] : <span class="st">"."</span>));
+            }
+            System.out.<span class="fn">println</span>(row);
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"파이프라인: "</span> + cycles + <span class="st">"클럭 (N + k - 1 = "</span> + ops.length + <span class="st">" + "</span>
+                + stages.length + <span class="st">" - 1)"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"순차 실행: "</span> + ops.length * stages.length + <span class="st">"클럭"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>클럭          1   2   3   4   5   6   7   8   
+I1 LOAD R1  IF  ID  EX  MEM WB  .   .   .   
+I2 ADD R2   .   IF  ID  EX  MEM WB  .   .   
+I3 STORE R2 .   .   IF  ID  EX  MEM WB  .   
+I4 SUB R3   .   .   .   IF  ID  EX  MEM WB  
+파이프라인: 8클럭 (N + k - 1 = 4 + 5 - 1)
+순차 실행: 20클럭</pre>
+            </div>
+            <p class="code-desc">
+                명령어 4개가 IF, ID, EX, MEM, WB 5칸을 지나는 모습을 클럭마다 표로 찍었습니다. 한 클럭에 서로 다른 칸을 쓰는 명령어가 겹쳐서 4개가 8클럭에 끝나고(<code>N + k - 1</code> = 4 + 5 - 1), 순차 실행이면 20클럭이 듭니다. 명령어 하나의 지연시간은 여전히 5클럭입니다. 의존성 때문에 멈추는 스톨은 이 표에 넣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

@@ -1,0 +1,56 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): JOIN 종류별 결과 행 수</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>)
+c.<span class="fn">executescript</span>(<span class="st">'''
+CREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE orders(id INTEGER PRIMARY KEY, user_id INTEGER);
+INSERT INTO users VALUES (1, '민준'), (2, '서연'), (3, '지우');
+INSERT INTO orders VALUES (101, 1), (102, 1), (103, 2);
+'''</span>)
+
+queries = [
+    (<span class="st">"INNER JOIN"</span>, <span class="st">"FROM users u JOIN orders o ON o.user_id = u.id"</span>),
+    (<span class="st">"LEFT JOIN"</span>, <span class="st">"FROM users u LEFT JOIN orders o ON o.user_id = u.id"</span>),
+    (<span class="st">"CROSS JOIN"</span>, <span class="st">"FROM users u CROSS JOIN orders o"</span>),
+]
+<span class="kw">for</span> title, source <span class="kw">in</span> queries:
+    rows = c.<span class="fn">execute</span>(<span class="st">"SELECT u.name, o.id "</span> + source).<span class="fn">fetchall</span>()
+    <span class="fn">print</span>(title, <span class="fn">len</span>(rows), <span class="st">"행"</span>)
+    <span class="kw">for</span> name, order_id <span class="kw">in</span> rows:
+        <span class="fn">print</span>(name, <span class="st">"|"</span>, <span class="st">"NULL"</span> <span class="kw">if</span> order_id <span class="kw">is</span> <span class="kw">None</span> <span class="kw">else</span> order_id)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>INNER JOIN 3 행
+민준 | 101
+민준 | 102
+서연 | 103
+LEFT JOIN 4 행
+민준 | 101
+민준 | 102
+서연 | 103
+지우 | NULL
+CROSS JOIN 9 행
+민준 | 101
+민준 | 102
+민준 | 103
+서연 | 101
+서연 | 102
+서연 | 103
+지우 | 101
+지우 | 102
+지우 | 103</pre>
+            </div>
+            <p class="code-desc">
+                users 3행과 orders 3행을 <code>user_id</code>로 잇습니다. INNER JOIN은 짝이 있는 3행만 남기고, 민준은 주문이 둘이라 두 번 나옵니다. LEFT JOIN은 주문이 없는 지우도 남기고 오른쪽 값을 NULL로 채워 4행이 됩니다. CROSS JOIN은 조건 없이 3 × 3 = 9행입니다. 결과 행 수가 3, 4, 9로 달라지는 것이 시각화의 마지막 단계와 같습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

@@ -1,0 +1,78 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 이진 트리의 전위 · 중위 · 후위 순회와 높이</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">Tree</span> {
+    <span class="kw">static class</span> <span class="fn">Node</span> {
+        <span class="kw">int</span> value;
+        Node left, right;
+
+        <span class="fn">Node</span>(<span class="kw">int</span> value, Node left, Node right) {
+            <span class="kw">this</span>.value = value;
+            <span class="kw">this</span>.left = left;
+            <span class="kw">this</span>.right = right;
+        }
+    }
+
+    <span class="kw">static void</span> <span class="fn">pre</span>(Node n, List&lt;Integer&gt; out) {
+        <span class="kw">if</span> (n == <span class="kw">null</span>) <span class="kw">return</span>;
+        out.<span class="fn">add</span>(n.value);
+        <span class="fn">pre</span>(n.left, out);
+        <span class="fn">pre</span>(n.right, out);
+    }
+
+    <span class="kw">static void</span> <span class="fn">in</span>(Node n, List&lt;Integer&gt; out) {
+        <span class="kw">if</span> (n == <span class="kw">null</span>) <span class="kw">return</span>;
+        <span class="fn">in</span>(n.left, out);
+        out.<span class="fn">add</span>(n.value);
+        <span class="fn">in</span>(n.right, out);
+    }
+
+    <span class="kw">static void</span> <span class="fn">post</span>(Node n, List&lt;Integer&gt; out) {
+        <span class="kw">if</span> (n == <span class="kw">null</span>) <span class="kw">return</span>;
+        <span class="fn">post</span>(n.left, out);
+        <span class="fn">post</span>(n.right, out);
+        out.<span class="fn">add</span>(n.value);
+    }
+
+    <span class="kw">static int</span> <span class="fn">height</span>(Node n) {
+        <span class="kw">return</span> n == <span class="kw">null</span> ? -<span class="num">1</span> : <span class="num">1</span> + Math.<span class="fn">max</span>(<span class="fn">height</span>(n.left), <span class="fn">height</span>(n.right));
+    }
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        Node root = <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">50</span>,
+                <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">30</span>, <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">20</span>, <span class="kw">null</span>, <span class="kw">null</span>), <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">40</span>, <span class="kw">null</span>, <span class="kw">null</span>)),
+                <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">70</span>, <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">60</span>, <span class="kw">null</span>, <span class="kw">null</span>), <span class="kw">new</span> <span class="fn">Node</span>(<span class="num">80</span>, <span class="kw">null</span>, <span class="kw">null</span>)));
+        List&lt;Integer&gt; out = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="fn">pre</span>(root, out);
+        System.out.<span class="fn">println</span>(<span class="st">"전위: "</span> + out);
+        out.<span class="fn">clear</span>();
+        <span class="fn">in</span>(root, out);
+        System.out.<span class="fn">println</span>(<span class="st">"중위: "</span> + out);
+        out.<span class="fn">clear</span>();
+        <span class="fn">post</span>(root, out);
+        System.out.<span class="fn">println</span>(<span class="st">"후위: "</span> + out);
+        System.out.<span class="fn">println</span>(<span class="st">"높이 "</span> + <span class="fn">height</span>(root) + <span class="st">", 서브트리 30의 높이 "</span> + <span class="fn">height</span>(root.left));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>전위: [50, 30, 20, 40, 70, 60, 80]
+중위: [20, 30, 40, 50, 60, 70, 80]
+후위: [20, 40, 30, 60, 80, 70, 50]
+높이 2, 서브트리 30의 높이 1</pre>
+            </div>
+            <p class="code-desc">
+                세 순회는 왼쪽과 오른쪽 서브트리에 같은 일을 시키는 재귀 함수이고, 루트를 언제 방문하느냐만 다릅니다. 전위는 먼저(50 → 30 → 20 …), 중위는 가운데(20 → 30 → 40 → 50 …), 후위는 맨 나중(… 70 → 50)입니다.
+                노드를 한 번씩만 방문하므로 어느 순회든 O(n)입니다. 이 트리는 값이 왼쪽 &lt; 부모 &lt; 오른쪽으로 놓여 있어서 중위 순회가 오름차순으로 나옵니다.
+                30을 루트로 한 서브트리(30, 20, 40)도 그 자체로 높이 1짜리 이진 트리라서 같은 함수를 그대로 쓸 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

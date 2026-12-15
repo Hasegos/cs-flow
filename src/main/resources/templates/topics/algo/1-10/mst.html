@@ -127,7 +127,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 가중치가 작은 간선부터 확인한다<br>② 서로 다른 집합을 잇는 간선만 추가한다<br>③ 사이클을 제외해 최소 신장 트리를 완성한다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서는 크루스칼 알고리즘이 가중치가 작은 간선부터 고릅니다. 이미 이어진 두 정점을 잇는 간선은 사이클이 되므로 건너뜁니다.</span>
                         </div>
                     </div>
 
@@ -240,6 +240,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/algo/1-10/mst-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

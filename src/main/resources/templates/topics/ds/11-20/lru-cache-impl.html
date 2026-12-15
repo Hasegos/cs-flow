@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 해시맵과 이중 연결 리스트의 역할을 구분한다<br>② 읽은 항목이 MRU 쪽으로 이동하는 것을 본다<br>③ MRU와 LRU의 위치를 읽는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 키 1, 2, 3을 넣고 2를 읽으면 해시맵이 노드를 바로 찾고 이중 연결 리스트가 2를 맨 앞으로 옮기는 것을 봅니다. 맨 오른쪽의 키 1이 다음 삽입에서 버려질 LRU입니다.</span>
                         </div>
                     </div>
 
@@ -257,6 +257,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/ds/11-20/lru-cache-impl-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

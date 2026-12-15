@@ -1,0 +1,43 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 로드 밸런서의 서버 선택 규칙</p>
+            <div class="code-block">
+<pre>servers = [<span class="st">"S1"</span>, <span class="st">"S2"</span>, <span class="st">"S3"</span>]
+<span class="fn">print</span>(<span class="st">"Round Robin 요청 1~6:"</span>, [servers[i % <span class="num">3</span>] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">6</span>)])
+
+conns = {<span class="st">"S1"</span>: <span class="num">2</span>, <span class="st">"S2"</span>: <span class="num">1</span>, <span class="st">"S3"</span>: <span class="num">1</span>}
+<span class="fn">print</span>(<span class="st">"Least Connection:"</span>, <span class="fn">min</span>(servers, key=<span class="kw">lambda</span> s: conns[s]), <span class="st">"(연결 수"</span>, conns, <span class="st">")"</span>)
+
+<span class="kw">def</span> <span class="fn">ip_hash</span>(ip):
+    h = <span class="num">0</span>
+    <span class="kw">for</span> ch <span class="kw">in</span> ip:
+        h = (h * <span class="num">31</span> + <span class="fn">ord</span>(ch)) &amp; 0xFFFF
+    <span class="kw">return</span> h % <span class="num">3</span>
+
+<span class="kw">for</span> ip <span class="kw">in</span> (<span class="st">"10.0.0.5"</span>, <span class="st">"10.0.0.5"</span>, <span class="st">"10.0.0.9"</span>):
+    <span class="fn">print</span>(<span class="st">"IP Hash"</span>, ip, <span class="st">"-&gt;"</span>, servers[<span class="fn">ip_hash</span>(ip)])
+
+alive = {<span class="st">"S1"</span>: <span class="kw">True</span>, <span class="st">"S2"</span>: <span class="kw">False</span>, <span class="st">"S3"</span>: <span class="kw">True</span>}
+pool = [s <span class="kw">for</span> s <span class="kw">in</span> servers <span class="kw">if</span> alive[s]]
+<span class="fn">print</span>(<span class="st">"S2 헬스 체크 실패 후 풀:"</span>, pool)
+<span class="fn">print</span>(<span class="st">"Round Robin 요청 7~10:"</span>, [pool[i % <span class="fn">len</span>(pool)] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>)])</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>Round Robin 요청 1~6: ['S1', 'S2', 'S3', 'S1', 'S2', 'S3']
+Least Connection: S2 (연결 수 {'S1': 2, 'S2': 1, 'S3': 1} )
+IP Hash 10.0.0.5 -&gt; S2
+IP Hash 10.0.0.5 -&gt; S2
+IP Hash 10.0.0.9 -&gt; S3
+S2 헬스 체크 실패 후 풀: ['S1', 'S3']
+Round Robin 요청 7~10: ['S1', 'S3', 'S1', 'S3']</pre>
+            </div>
+            <p class="code-desc">
+                시각화의 세 알고리즘을 같은 서버 S1, S2, S3에 적용했습니다. Round Robin은 서버 상태와 무관하게 S1, S2, S3를 돌아가며 보냅니다. Least Connection은 활성 연결 수가 가장 적은 서버를 고르고, 동률(S2와 S3 모두 1)이면 앞의 S2를 고릅니다. IP Hash는 같은 클라이언트 IP가 항상 같은 서버로 가고 다른 IP는 다른 서버로 갈 수 있습니다. 헬스 체크에 실패한 서버를 풀에서 빼면 나머지 서버로만 요청이 돌아갑니다. 실제 로드 밸런서의 네트워크 전달이 아니라 선택 규칙만 실행했습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

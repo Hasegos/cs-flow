@@ -100,7 +100,7 @@
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">삭제 3케이스</h3>
-                            <p class="overview-card__desc">① 리프 노드: 단순 제거. ② 자식이 1개: 삭제 노드의 부모와 자식을 직접 연결. ③ 자식이 2개: 중위 후계자(Inorder Successor — 오른쪽 서브트리의 최솟값)로 삭제 노드의 값을 대체한 뒤 후계자를 삭제합니다.</p>
+                            <p class="overview-card__desc">① 리프 노드: 단순 제거. ② 자식이 1개: 삭제 노드의 부모와 자식을 직접 연결. ③ 자식이 2개: 중위 후계자(Inorder Successor, 오른쪽 서브트리의 최솟값)로 삭제 노드의 값을 대체한 뒤 후계자를 삭제합니다.</p>
                         </div>
                         <div class="overview-card">
                             <h3 class="overview-card__title">불균형과 편향 트리</h3>
@@ -131,7 +131,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 왼쪽 &lt; 부모 &lt; 오른쪽 규칙과 탐색에서 비교마다 절반을 버리는 것<br>② 삽입이 탐색으로 빈 자리를 찾아 잎으로 붙는 것<br>③ 정렬된 순서로 넣으면 트리가 한 줄이 되어 O(n) 이 되는 것<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 40을 찾고 65를 넣어 보며 비교마다 절반을 버리는 것을 봅니다. 정렬된 순서로 넣으면 트리가 한 줄로 서서 탐색이 O(n)이 되는 것도 확인합니다.</span>
                         </div>
                     </div>
 
@@ -252,6 +252,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/ds/1-10/bst-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

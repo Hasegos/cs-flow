@@ -1,0 +1,48 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 12.375f의 부호 · 지수 · 가수 분해</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.math.BigDecimal;
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="fn">Ieee754</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">float</span> value = <span class="num">12</span>.375f;
+        <span class="kw">int</span> bits = Float.<span class="fn">floatToIntBits</span>(value);
+        <span class="kw">int</span> sign = bits &gt;&gt;&gt; <span class="num">31</span>;
+        <span class="kw">int</span> exponent = (bits &gt;&gt;&gt; <span class="num">23</span>) &amp; 0xFF;
+        <span class="kw">int</span> mantissa = bits &amp; 0x7FFFFF;
+
+        String binary = String.<span class="fn">format</span>(<span class="st">"%32s"</span>, Integer.<span class="fn">toBinaryString</span>(bits)).<span class="fn">replace</span>(<span class="st">' '</span>, <span class="st">'0'</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"비트: "</span> + binary);
+        System.out.<span class="fn">println</span>(<span class="st">"부호 "</span> + sign + <span class="st">" | 지수 "</span> + binary.<span class="fn">substring</span>(<span class="num">1</span>, <span class="num">9</span>) + <span class="st">" = "</span> + exponent
+                + <span class="st">" | 가수 "</span> + binary.<span class="fn">substring</span>(<span class="num">9</span>));
+
+        <span class="kw">double</span> fraction = <span class="num">1</span> + mantissa / (<span class="kw">double</span>) (<span class="num">1</span> &lt;&lt; <span class="num">23</span>);
+        <span class="kw">int</span> power = exponent - <span class="num">127</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"(-1)^"</span> + sign + <span class="st">" x "</span> + fraction + <span class="st">" x 2^"</span> + power);
+        <span class="kw">double</span> rebuilt = (sign == <span class="num">0</span> ? <span class="num">1</span> : -<span class="num">1</span>) * fraction * Math.<span class="fn">pow</span>(<span class="num">2</span>, power);
+        System.out.<span class="fn">println</span>(<span class="st">"= "</span> + rebuilt);
+
+        System.out.<span class="fn">println</span>(<span class="st">"float 0.1f의 실제 값: "</span> + <span class="kw">new</span> <span class="fn">BigDecimal</span>(<span class="num">0</span>.1f));
+        System.out.<span class="fn">println</span>(<span class="st">"0.1 + 0.2 == 0.3 ? "</span> + (<span class="num">0.1</span> + <span class="num">0.2</span> == <span class="num">0.3</span>));
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>비트: 01000001010001100000000000000000
+부호 0 | 지수 10000010 = 130 | 가수 10001100000000000000000
+(-1)^0 x 1.546875 x 2^3
+= 12.375
+float 0.1f의 실제 값: 0.100000001490116119384765625
+0.1 + 0.2 == 0.3 ? false</pre>
+            </div>
+            <p class="code-desc">
+                <code>12.375f</code>의 32비트는 부호 0, 지수 <code>10000010</code>(130), 가수 <code>1000110...</code>로 나뉩니다. 지수에서 바이어스 127을 빼면 3이고, 가수는 생략된 앞의 1을 붙여 1.546875가 되어 <code>(+1) × 1.546875 × 2<sup>3</sup> = 12.375</code>가 됩니다. 시각화의 비트와 값이 같습니다. 마지막 두 줄은 함정입니다. 0.1은 2진수로 끝나지 않아 <code>0.1f</code>에는 0.100000001490116...이 들어 있고, double에서도 <code>0.1 + 0.2 == 0.3</code>이 false가 됩니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

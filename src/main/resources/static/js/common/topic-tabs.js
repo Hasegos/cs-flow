@@ -1,10 +1,21 @@
 /**
- * 토픽 탭 전환과 다음 단계 버튼
+ * 토픽 정의 문장, 탭 전환, 다음 단계 버튼, 코드 예제 꾸밈
  *
- * 토픽 화면의 탭(큰 그림 · 작동 원리 · 퀴즈)을 바꾸고 다음 단계로 넘긴다. 토픽 화면에서만 읽는다.
+ * 제목 아래에 설명 첫 문장을 보여주고, 탭(큰 그림 · 작동 원리 · 퀴즈)을 바꾸고 다음 단계로 넘긴다.
+ * 코드 예제에는 설명 문단, 언어 이름, 복사 단추, 긴 코드 접기를 붙인다. 토픽 화면에서만 읽는다.
  */
 (function () {
     'use strict';
+
+    /* ===================== 제목 아래 정의 한 문장 ===================== */
+    const title = document.querySelector('.topic-hero__title');
+    const description = document.querySelector('meta[name="description"]');
+    if (title && description) {
+        const summary = document.createElement('p');
+        summary.className = 'topic-hero__summary';
+        summary.textContent = description.content.split(/(?<=다\.)\s/)[0];
+        title.after(summary);
+    }
 
     /* ===================== 탭 전환 ===================== */
     const tabBtns = document.querySelectorAll('.topic-tabs__btn');
@@ -108,13 +119,15 @@
 
         window.addEventListener('popstate', function () {
             const hash = window.location.hash.replace('#', '');
-            activateTab(TAB_ALIAS[hash] || hash || tabBtns[0].dataset.tab, { scroll: false });
+            activateTab(TAB_ALIAS[hash] || hash || 'visualizer', { scroll: false });
         });
 
         syncTabState();
 
         const initial = window.location.hash.replace('#', '');
-        if (initial) {
+        if (!initial) {
+            activateTab('visualizer', { scroll: false });
+        } else {
             const target = TAB_ALIAS[initial] || initial;
             activateTab(target, { scroll: false });
             if (target !== initial && window.history.replaceState) {
@@ -166,4 +179,62 @@
             panel.appendChild(bar);
         });
     }
+
+    /* ===================== 코드 예제: 설명 문단 ===================== */
+    document.querySelectorAll('.code-desc').forEach(function (desc) {
+        const lines = desc.innerHTML.split(/<br\s*\/?>|\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) return;
+        desc.replaceWith(...lines.map(function (line) {
+            const paragraph = desc.cloneNode(false);
+            paragraph.innerHTML = line;
+            return paragraph;
+        }));
+    });
+
+    /* ===================== 코드 예제: 언어 이름, 복사, 긴 코드 접기 ===================== */
+    document.querySelectorAll('.code-block-wrap').forEach(function (wrap) {
+        const box = wrap.querySelector('.code-block');
+        const label = wrap.querySelector('.code-block-label');
+        if (!box || !label) return;
+
+        const at = label.textContent.indexOf(': ');
+        if (at > 0) {
+            const lang = document.createElement('div');
+            lang.className = 'code-lang';
+            lang.textContent = label.textContent.slice(0, at);
+            label.textContent = label.textContent.slice(at + 2);
+
+            const copy = document.createElement('button');
+            copy.type = 'button';
+            copy.className = 'code-lang__copy';
+            copy.textContent = '복사';
+            copy.addEventListener('click', function () {
+                navigator.clipboard.writeText(box.textContent.trim()).then(function () {
+                    copy.textContent = '복사됨';
+                }, function () {
+                    copy.textContent = '복사 실패';
+                }).finally(function () {
+                    setTimeout(function () {
+                        copy.textContent = '복사';
+                    }, 1500);
+                });
+            });
+            lang.append(copy);
+            box.before(lang);
+        }
+        if (box.textContent.trim().split('\n').length <= 40) return;
+
+        box.classList.add('code-block--clip');
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'code-block__more';
+        more.textContent = '전체 코드 펼치기';
+        more.setAttribute('aria-expanded', 'false');
+        more.addEventListener('click', function () {
+            const open = !box.classList.toggle('code-block--clip');
+            more.textContent = open ? '접기' : '전체 코드 펼치기';
+            more.setAttribute('aria-expanded', String(open));
+        });
+        box.after(more);
+    });
 })();

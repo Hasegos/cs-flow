@@ -1,0 +1,59 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: SQLite WAL에서 트랜잭션 안 읽기와 문장 단위 읽기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> os
+<span class="kw">import</span> sqlite3
+<span class="kw">import</span> tempfile
+
+<span class="kw">with</span> tempfile.<span class="fn">TemporaryDirectory</span>() <span class="kw">as</span> folder:
+    path = os.path.<span class="fn">join</span>(folder, <span class="st">"bank.db"</span>)
+
+    <span class="kw">def</span> <span class="fn">connect</span>():
+        db = sqlite3.<span class="fn">connect</span>(path, isolation_level=<span class="kw">None</span>)
+        db.<span class="fn">execute</span>(<span class="st">"PRAGMA journal_mode=WAL"</span>)
+        <span class="kw">return</span> db
+
+    <span class="kw">def</span> <span class="fn">balance</span>(db, account):
+        <span class="kw">return</span> db.<span class="fn">execute</span>(<span class="st">"SELECT balance FROM account WHERE id = ?"</span>, (account,)).<span class="fn">fetchone</span>()[<span class="num">0</span>]
+
+    setup = <span class="fn">connect</span>()
+    setup.<span class="fn">execute</span>(<span class="st">"CREATE TABLE account (id INTEGER PRIMARY KEY, balance INTEGER)"</span>)
+    setup.<span class="fn">execute</span>(<span class="st">"INSERT INTO account VALUES (1, 1000), (2, 1000)"</span>)
+
+    t1, t2 = <span class="fn">connect</span>(), <span class="fn">connect</span>()
+    t1.<span class="fn">execute</span>(<span class="st">"BEGIN"</span>)
+    first = <span class="fn">balance</span>(t1, <span class="num">1</span>)
+    t2.<span class="fn">execute</span>(<span class="st">"BEGIN"</span>)
+    t2.<span class="fn">execute</span>(<span class="st">"UPDATE account SET balance = 500 WHERE id = 1"</span>)
+    <span class="fn">print</span>(<span class="st">f"T2가 500으로 수정, 아직 커밋 전  | T1 읽기: {balance(t1, 1)}  (미커밋 값은 보이지 않음)"</span>)
+    t2.<span class="fn">execute</span>(<span class="st">"COMMIT"</span>)
+    <span class="fn">print</span>(<span class="st">f"T2 커밋 뒤, T1은 같은 트랜잭션   | T1 읽기: {balance(t1, 1)}  (처음 읽은 {first} 유지)"</span>)
+    t1.<span class="fn">execute</span>(<span class="st">"COMMIT"</span>)
+    <span class="fn">print</span>(<span class="st">f"T1 커밋 뒤 새 트랜잭션           | T1 읽기: {balance(t1, 1)}"</span>)
+
+    <span class="fn">print</span>(<span class="st">"--- 문장마다 따로 읽을 때"</span>)
+    t3, t4 = <span class="fn">connect</span>(), <span class="fn">connect</span>()
+    before = <span class="fn">balance</span>(t3, <span class="num">2</span>)
+    t4.<span class="fn">execute</span>(<span class="st">"UPDATE account SET balance = 500 WHERE id = 2"</span>)
+    <span class="fn">print</span>(<span class="st">f"T3 첫 읽기 {before}, T4가 500으로 바꿔 자동 커밋, T3 다시 읽기 {balance(t3, 2)}"</span>)
+    <span class="kw">for</span> db <span class="kw">in</span> (setup, t1, t2, t3, t4):
+        db.<span class="fn">close</span>()</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>T2가 500으로 수정, 아직 커밋 전  | T1 읽기: 1000  (미커밋 값은 보이지 않음)
+T2 커밋 뒤, T1은 같은 트랜잭션   | T1 읽기: 1000  (처음 읽은 1000 유지)
+T1 커밋 뒤 새 트랜잭션           | T1 읽기: 500
+--- 문장마다 따로 읽을 때
+T3 첫 읽기 1000, T4가 500으로 바꿔 자동 커밋, T3 다시 읽기 500</pre>
+            </div>
+            <p class="code-desc">
+                SQLite에는 PostgreSQL처럼 격리 수준을 고르는 옵션이 없고, WAL 모드에서 트랜잭션 안의 읽기는 시작 시점의 스냅샷을 봅니다. T2가 500으로 수정해 커밋한 뒤에도 T1의 같은 트랜잭션 안 읽기는 계속 <code>1000</code>이어서 Repeatable Read와 같은 모습이고, 문장마다 따로 읽는 T3는 다른 연결이 커밋한 값을 바로 읽어 Read Committed와 같은 모습입니다. SQLite는 커밋 전 값을 다른 연결에 보여 주지 않으므로 Read Uncommitted의 더티 리드와 Serializable의 직렬화 실패 재시도는 실행하지 않았습니다. PostgreSQL에서의 동작도 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

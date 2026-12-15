@@ -82,7 +82,7 @@
                     <p class="overview__lead">
                         자료구조의 그래프 토픽에서는 그래프의 구조와 인접 행렬·인접 리스트 표현, BFS·DFS 각각의 동작을 따로 살펴봤다면,
                         여기서는 <strong>완전히 같은 그래프를 BFS와 DFS로 동시에 탐색했을 때 방문 순서가 왜, 어떻게 달라지는지</strong>를 비교합니다.
-                        핵심은 딱 하나 — <strong>큐(Queue)를 쓰느냐, 스택(Stack)을 쓰느냐</strong>입니다.
+                        핵심은 딱 하나, <strong>큐(Queue)를 쓰느냐 스택(Stack)을 쓰느냐</strong>입니다.
                     </p>
 
                     <div class="overview__grid">
@@ -127,7 +127,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 큐로 가까운 노드부터 층마다 훑는 BFS<br>② 스택으로 한 갈래를 끝까지 파고드는 DFS<br>③ 같은 그래프라도 자료구조에 따라 방문 순서가 달라지는 이유<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>같은 트리를 큐로 훑으면 층마다 넓게, 스택으로 훑으면 한 갈래를 끝까지 깊게 갑니다. 작동 원리 탭에서 두 방문 순서가 어디서 갈라지는지 볼 수 있습니다.</span>
                         </div>
                     </div>
 
@@ -244,6 +244,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/algo/1-10/bfs-dfs-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -133,7 +133,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 비트 연산자가 자리마다 한꺼번에 일한다는 것<br>② 시프트가 2의 거듭제곱 곱셈 · 나눗셈이 되는 이유<br>③ n &amp; (n - 1) 이 가장 낮은 1 을 지우는 이유<br>④ 정수 하나로 집합을 다루는 비트마스크<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서는 &amp;, |, ^, 시프트가 8비트 자리마다 한꺼번에 계산되는 모습을 봅니다. n &amp; (n - 1)이 가장 낮은 1을 지우는 이유와, 정수 하나로 집합을 다루는 비트마스크가 이어집니다.</span>
                         </div>
                     </div>
 
@@ -273,6 +273,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/algo/11-20/bit-manipulation-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

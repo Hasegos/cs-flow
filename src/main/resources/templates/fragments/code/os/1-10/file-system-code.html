@@ -1,0 +1,47 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: /home/user/hello.txt를 inode로 찾고 FAT 사슬로 따라가기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">FileSystem</span> {
+    <span class="kw">static final</span> Map&lt;Integer, Map&lt;String, Integer&gt;&gt; DIR = Map.<span class="fn">of</span>(
+            <span class="num">2</span>, Map.<span class="fn">of</span>(<span class="st">"home"</span>, <span class="num">7</span>),
+            <span class="num">7</span>, Map.<span class="fn">of</span>(<span class="st">"user"</span>, <span class="num">23</span>),
+            <span class="num">23</span>, Map.<span class="fn">of</span>(<span class="st">"hello.txt"</span>, <span class="num">91</span>));
+    <span class="kw">static final</span> Map&lt;Integer, <span class="kw">int</span>[]&gt; BLOCKS = Map.<span class="fn">of</span>(<span class="num">91</span>, <span class="kw">new int</span>[] {<span class="num">142</span>, <span class="num">143</span>});
+    <span class="kw">static final</span> Map&lt;Integer, Integer&gt; FAT = Map.<span class="fn">of</span>(<span class="num">3</span>, <span class="num">7</span>, <span class="num">7</span>, <span class="num">12</span>, <span class="num">12</span>, -<span class="num">1</span>);
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        <span class="kw">int</span> inode = <span class="num">2</span>;
+        StringBuilder trail = <span class="kw">new</span> StringBuilder(<span class="st">"inode "</span> + inode);
+        <span class="kw">for</span> (String name : <span class="st">"home/user/hello.txt"</span>.<span class="fn">split</span>(<span class="st">"/"</span>)) {
+            inode = DIR.<span class="fn">get</span>(inode).<span class="fn">get</span>(name);
+            trail.<span class="fn">append</span>(<span class="st">" -&gt; "</span>).<span class="fn">append</span>(name).<span class="fn">append</span>(<span class="st">" = inode "</span>).<span class="fn">append</span>(inode);
+        }
+        System.out.<span class="fn">println</span>(trail);
+        System.out.<span class="fn">println</span>(<span class="st">"데이터 블록: "</span> + Arrays.<span class="fn">toString</span>(BLOCKS.<span class="fn">get</span>(inode)));
+
+        StringBuilder chain = <span class="kw">new</span> StringBuilder();
+        <span class="kw">for</span> (<span class="kw">int</span> c = <span class="num">3</span>; c != -<span class="num">1</span>; c = FAT.<span class="fn">get</span>(c)) chain.<span class="fn">append</span>(c).<span class="fn">append</span>(<span class="st">" -&gt; "</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"FAT 사슬: "</span> + chain + <span class="st">"EOF"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>inode 2 -> home = inode 7 -> user = inode 23 -> hello.txt = inode 91
+데이터 블록: [142, 143]
+FAT 사슬: 3 -> 7 -> 12 -> EOF</pre>
+            </div>
+            <p class="code-desc">
+                inode 방식은 루트 inode 2에서 출발해 디렉터리 항목(이름과 inode 번호의 짝)을 한 마디씩 따라가고, 마지막 inode 91의 블록 포인터에서 데이터 블록 142 · 143을 얻습니다.
+                FAT 방식은 시작 클러스터 3에서 표의 다음 칸을 읽어야 다음 위치를 알 수 있어서 3 → 7 → 12 순서로만 갈 수 있습니다.
+                실제 파일은 <code>Files.readAttributes()</code>로 크기와 시간을 읽을 수 있지만, inode 번호는 유닉스 계열에서만 보입니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

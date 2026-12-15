@@ -1,0 +1,59 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 워커 3개와 작업 7개를 한 칸씩 배정하고 실제 풀로도 돌려 보기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+<span class="kw">import</span> java.util.concurrent.*;
+
+<span class="kw">public class</span> <span class="fn">ThreadPool</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> InterruptedException {
+        <span class="kw">int</span>[][] task = {{<span class="num">0</span>, <span class="num">3</span>}, {<span class="num">0</span>, <span class="num">3</span>}, {<span class="num">0</span>, <span class="num">3</span>}, {<span class="num">1</span>, <span class="num">2</span>}, {<span class="num">1</span>, <span class="num">2</span>}, {<span class="num">2</span>, <span class="num">1</span>}, {<span class="num">3</span>, <span class="num">2</span>}};
+        <span class="kw">int</span>[] job = <span class="kw">new int</span>[<span class="num">3</span>], until = <span class="kw">new int</span>[<span class="num">3</span>];
+        Deque&lt;Integer&gt; queue = <span class="kw">new</span> ArrayDeque&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> t = <span class="num">0</span>; t &lt;= <span class="num">6</span>; t++) {
+            <span class="kw">for</span> (<span class="kw">int</span> w = <span class="num">0</span>; w &lt; <span class="num">3</span>; w++) <span class="kw">if</span> (job[w] &gt; <span class="num">0</span> &amp;&amp; until[w] == t) job[w] = <span class="num">0</span>;
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; task.length; i++) <span class="kw">if</span> (task[i][<span class="num">0</span>] == t) queue.<span class="fn">add</span>(i + <span class="num">1</span>);
+            <span class="kw">for</span> (<span class="kw">int</span> w = <span class="num">0</span>; w &lt; <span class="num">3</span> &amp;&amp; !queue.<span class="fn">isEmpty</span>(); w++) {
+                <span class="kw">if</span> (job[w] != <span class="num">0</span>) <span class="kw">continue</span>;
+                job[w] = queue.<span class="fn">poll</span>();
+                until[w] = t + task[job[w] - <span class="num">1</span>][<span class="num">1</span>];
+            }
+            System.out.<span class="fn">println</span>(<span class="st">"t="</span> + t + <span class="st">" 큐 "</span> + queue
+                    + <span class="st">" | W1="</span> + job[<span class="num">0</span>] + <span class="st">" W2="</span> + job[<span class="num">1</span>] + <span class="st">" W3="</span> + job[<span class="num">2</span>]);
+        }
+
+        ExecutorService pool = Executors.<span class="fn">newFixedThreadPool</span>(<span class="num">3</span>);
+        Set&lt;String&gt; names = <span class="kw">new</span> ConcurrentSkipListSet&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">7</span>; i++) {
+            pool.<span class="fn">submit</span>(() -&gt; {
+                names.<span class="fn">add</span>(Thread.<span class="fn">currentThread</span>().<span class="fn">getName</span>());
+                <span class="kw">try</span> { Thread.<span class="fn">sleep</span>(<span class="num">100</span>); } <span class="kw">catch</span> (InterruptedException e) { }
+            });
+        }
+        pool.<span class="fn">shutdown</span>();
+        pool.<span class="fn">awaitTermination</span>(<span class="num">5</span>, TimeUnit.SECONDS);
+        System.out.<span class="fn">println</span>(<span class="st">"작업 7개를 처리한 스레드: "</span> + names);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>t=0 큐 [] | W1=1 W2=2 W3=3
+t=1 큐 [4, 5] | W1=1 W2=2 W3=3
+t=2 큐 [4, 5, 6] | W1=1 W2=2 W3=3
+t=3 큐 [7] | W1=4 W2=5 W3=6
+t=4 큐 [] | W1=4 W2=5 W3=7
+t=5 큐 [] | W1=0 W2=0 W3=7
+t=6 큐 [] | W1=0 W2=0 W3=0
+작업 7개를 처리한 스레드: [pool-1-thread-1, pool-1-thread-2, pool-1-thread-3]</pre>
+            </div>
+            <p class="code-desc">
+                위쪽은 시각화의 배정을 칸 단위로 따라갑니다. 작업 1~3은 시간 0에 워커 셋을 채우고 4 · 5 · 6은 큐에서 기다리다가, 시간 3에 앞 작업이 끝나면 큐 앞에서부터 나눠 받습니다. 7은 시간 4에 1칸짜리 작업 6을 끝낸 W3이 이어받아 시간 6에 모두 끝납니다.
+                아래쪽은 실제 <code>newFixedThreadPool(3)</code>에 작업 7개를 내는 코드로, 스레드가 7개 만들어지지 않고 3개만 번갈아 쓰입니다. 작업을 다 낸 풀은 <code>shutdown()</code>으로 닫아야 프로그램이 끝납니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

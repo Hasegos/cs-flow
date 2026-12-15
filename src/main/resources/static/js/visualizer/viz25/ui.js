@@ -183,6 +183,43 @@
         root.appendChild(cols);
         mount.appendChild(root);
 
+        var topicArea = mount.closest ? mount.closest('.topic-visualizer') : null;
+        var scriptList = null;
+        if (topicArea) {
+            scriptList = h('ol', 'viz-script__list');
+            var heading = h('h2', 'viz-script__heading', '단계별 해설');
+            var toggle = h('span', 'viz-script__toggle', steps.length + '단계 ');
+            topicArea.appendChild(h('section', 'viz-script', [
+                h('details', null, [h('summary', 'viz-script__summary', [heading, toggle]), scriptList])
+            ]));
+        }
+
+        /**
+         * 단계별 해설 목록을 지금 단계 데이터로 쓴다. 제목을 누르면 그림이 그 단계로 간다.
+         */
+        function fillScript() {
+            if (!scriptList) return;
+            scriptList.textContent = '';
+            steps.forEach(function (s, i) {
+                var go = h('button', 'viz-script__go'), body = h('p', 'viz-script__text');
+                go.type = 'button';
+                rich(go, s.title || s.name);
+                go.addEventListener('click', function () {
+                    env.onStep(i);
+                    stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+                rich(body, s.body);
+                var item = h('li', null, [h('h3', 'viz-script__title', [go]), body]);
+                if (s.callout) {
+                    var note = h('p', 'viz-script__text');
+                    rich(note, s.callout.title + ': ' + s.callout.body);
+                    item.appendChild(note);
+                }
+                scriptList.appendChild(item);
+            });
+        }
+        fillScript();
+
         /**
          * 무대 안에서 선택자에 맞는 첫 요소를 찾는다.
          *
@@ -209,6 +246,19 @@
             li.appendChild(b);
             stepsEl.appendChild(li);
         });
+
+        /**
+         * 단계 막대의 이름과 툴팁을 지금 단계 데이터로 다시 쓴다.
+         */
+        function fillSteps() {
+            var buttons = stepsEl.querySelectorAll('button');
+            steps.forEach(function (s, i) {
+                var label = buttons[i].querySelector('.viz__lbl');
+                buttons[i].title = s.title || s.name;
+                label.textContent = '';
+                rich(label, s.name);
+            });
+        }
         if (cfg.goals) {
             cfg.goals.forEach(function (g) {
                 var text = h('span');
@@ -263,7 +313,8 @@
         }
 
         return {
-            barN: barN, camG: camG, fitPaper: fitPaper, fitStage: fitStage, fitWidth: fitWidth,
+            barN: barN, camG: camG, fillScript: fillScript, fillSteps: fillSteps, fitPaper: fitPaper, fitStage: fitStage,
+            fitWidth: fitWidth, scriptList: scriptList,
             hud: hud, leftCol: leftCol, legendEl: legendEl,
             padBack: padBack, padNext: padNext, padPlay: padPlay, padReset: padReset,
             panel: panel, placePanel: placePanel, q: q, root: root, sceneG: sceneG,

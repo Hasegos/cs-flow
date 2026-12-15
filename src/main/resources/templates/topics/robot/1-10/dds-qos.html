@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① QoS 가 발행자는 제공하고 구독자는 요청하는 약속이라는 것<br>② 요청이 제공으로 충족돼야 연결된다는 규칙<br>③ 맞지 않으면 오류 없이 데이터만 끊긴다는 것<br>④ 내구성이 늦게 온 구독자의 지난 값 수신을 가르는 방식<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 QoS가 발행자는 제공하고 구독자는 요청하는 약속이라는 것과, 요청이 제공으로 충족돼야 연결된다는 규칙을 봅니다. 맞지 않으면 오류 없이 데이터만 끊기고, 내구성 설정이 늦게 온 구독자가 지난 값을 받을지를 가릅니다.</span>
                         </div>
                     </div>
 
@@ -244,6 +244,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/robot/1-10/dds-qos-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

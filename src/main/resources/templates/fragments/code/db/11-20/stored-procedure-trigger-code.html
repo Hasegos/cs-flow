@@ -1,0 +1,51 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python (SQLite): 트리거가 남기는 감사 기록과 롤백</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> sqlite3
+
+c = sqlite3.<span class="fn">connect</span>(<span class="st">":memory:"</span>, isolation_level=<span class="kw">None</span>)
+c.<span class="fn">executescript</span>(<span class="st">'''
+CREATE TABLE accounts(name TEXT PRIMARY KEY, balance INT CHECK (balance &lt;= 250));
+CREATE TABLE audit(name TEXT, old INT, new INT);
+CREATE TRIGGER log_update AFTER UPDATE OF balance ON accounts
+BEGIN
+    INSERT INTO audit VALUES (OLD.name, OLD.balance, NEW.balance);
+END;
+INSERT INTO accounts VALUES ('A', 200), ('B', 100);
+'''</span>)
+
+<span class="kw">def</span> <span class="fn">transfer</span>(amount):
+    <span class="kw">try</span>:
+        c.<span class="fn">execute</span>(<span class="st">"BEGIN"</span>)
+        c.<span class="fn">execute</span>(<span class="st">"UPDATE accounts SET balance = balance - ? WHERE name = 'A'"</span>, (amount,))
+        c.<span class="fn">execute</span>(<span class="st">"UPDATE accounts SET balance = balance + ? WHERE name = 'B'"</span>, (amount,))
+        c.<span class="fn">execute</span>(<span class="st">"COMMIT"</span>)
+        <span class="fn">print</span>(<span class="st">"이체"</span>, amount, <span class="st">"성공"</span>)
+    <span class="kw">except</span> sqlite3.IntegrityError <span class="kw">as</span> e:
+        c.<span class="fn">execute</span>(<span class="st">"ROLLBACK"</span>)
+        <span class="fn">print</span>(<span class="st">"이체"</span>, amount, <span class="st">"실패:"</span>, e)
+    <span class="fn">print</span>(<span class="st">"  잔액"</span>, c.<span class="fn">execute</span>(<span class="st">"SELECT * FROM accounts ORDER BY name"</span>).<span class="fn">fetchall</span>())
+    <span class="fn">print</span>(<span class="st">"  감사 기록"</span>, c.<span class="fn">execute</span>(<span class="st">"SELECT * FROM audit"</span>).<span class="fn">fetchall</span>())
+
+<span class="fn">transfer</span>(<span class="num">100</span>)
+<span class="fn">transfer</span>(<span class="num">100</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7, SQLite 3.50.4)</p>
+            <div class="code-block">
+<pre>이체 100 성공
+  잔액 &#91;('A', 100), ('B', 200)]
+  감사 기록 &#91;('A', 200, 100), ('B', 100, 200)]
+이체 100 실패: CHECK constraint failed: balance &lt;= 250
+  잔액 &#91;('A', 100), ('B', 200)]
+  감사 기록 &#91;('A', 200, 100), ('B', 100, 200)]</pre>
+            </div>
+            <p class="code-desc">
+                <code>UPDATE OF balance</code>에 연결한 트리거가 애플리케이션이 부르지 않아도 잔액이 바뀔 때마다 <code>audit</code> 표에 기록을 남깁니다. 첫 이체는 두 UPDATE에서 감사 기록 2건이 쌓입니다. 두 번째 이체는 A를 100 줄인 뒤 B가 300이 되어 CHECK(최대 250)에 걸려 실패하는데, 그 사이에 쌓인 감사 기록도 같은 트랜잭션이라 <code>ROLLBACK</code>과 함께 사라져 여전히 2건입니다. SQLite에는 저장 프로시저(<code>CALL</code>)가 없어서 프로시저는 실행하지 않았고, 이체 로직은 Python 함수로 대신했습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

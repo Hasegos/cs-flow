@@ -136,7 +136,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 장치가 느려서 생기는 문제와 폴링의 낭비<br>② 인터럽트가 기다리는 시간을 돌려주는 방식<br>③ DMA 가 데이터 이동까지 가져가는 구조<br>④ 세 방식이 CPU 를 얼마나 쓰는지의 차이<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 느린 장치 때문에 생기는 문제와 폴링의 낭비를 보고, 인터럽트가 기다리는 시간을 돌려주는 방식과 DMA가 데이터 이동까지 가져가는 구조를 비교합니다. 세 방식이 CPU를 얼마나 쓰는지가 다릅니다.</span>
                         </div>
                     </div>
 
@@ -258,6 +258,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/arch/1-10/io-methods-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

@@ -1,0 +1,42 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 스레드마다 따로 갖는 변수와 함께 쓰는 counter</p>
+            <div class="code-block">
+<pre><span class="kw">public class</span> <span class="fn">ThreadShare</span> {
+    <span class="kw">static int</span> shared = <span class="num">0</span>;
+
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> InterruptedException {
+        <span class="kw">int</span>[] locals = <span class="kw">new int</span>[<span class="num">2</span>];
+        Object lock = <span class="kw">new</span> Object();
+        Thread[] threads = <span class="kw">new</span> Thread[<span class="num">2</span>];
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; <span class="num">2</span>; i++) {
+            <span class="kw">int</span> id = i;
+            threads[i] = <span class="kw">new</span> Thread(() -&gt; {
+                <span class="kw">int</span> local = <span class="num">0</span>;
+                local++;
+                <span class="kw">synchronized</span> (lock) { shared++; }
+                locals[id] = local;
+            }, <span class="st">"T"</span> + (i + <span class="num">1</span>));
+            threads[i].<span class="fn">start</span>();
+        }
+        <span class="kw">for</span> (Thread t : threads) t.<span class="fn">join</span>();
+        System.out.<span class="fn">println</span>(<span class="st">"스택 변수 local: T1="</span> + locals[<span class="num">0</span>] + <span class="st">", T2="</span> + locals[<span class="num">1</span>]);
+        System.out.<span class="fn">println</span>(<span class="st">"공유 counter = "</span> + shared + <span class="st">" (기대 2)"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>스택 변수 local: T1=1, T2=1
+공유 counter = 2 (기대 2)</pre>
+            </div>
+            <p class="code-desc">
+                지역 변수 <code>local</code>은 스레드마다 자기 스택에 하나씩 있어서 둘 다 1입니다. 정적 변수 <code>shared</code>는 Heap과 Data 영역에 하나만 있어서 두 스레드가 같이 올려 2가 됩니다.
+                <code>shared++</code>는 읽기 · 더하기 · 쓰기 세 동작이라 <code>synchronized</code>로 감싸지 않으면 시각화처럼 갱신이 사라져 1이 나올 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

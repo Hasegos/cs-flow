@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 명시적 CALL의 실행 경로<br>② UPDATE가 트리거를 실행하는 시점<br>③ 실패 시 함께 롤백되는 변경<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 프로시저를 CALL로 명시적으로 실행하는 경로와, UPDATE가 트리거를 자동으로 실행하는 시점을 봅니다. 중간에 실패하면 같은 트랜잭션의 변경이 함께 롤백됩니다.</span>
                         </div>
                     </div>
 
@@ -259,6 +259,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/11-20/stored-procedure-trigger-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

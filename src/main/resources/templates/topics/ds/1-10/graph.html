@@ -132,7 +132,7 @@
                         </div>
                         <div class="overview-point">
                             <span class="overview-point__dot"></span>
-                            <span><strong>이 시각화에서 확인할 것</strong>: <br>① 정점과 간선을 구분한다<br>② 연결 관계에서 이웃 정점과 차수를 읽는다<br>③ 간선을 따라 돌아오는 사이클을 찾는다<br>→ 버튼으로 한 단계씩 넘기며 확인하세요.</span>
+                            <span>작동 원리 탭에서 정점 B의 이웃과 차수를 읽고, 간선을 따라 A에서 출발해 A로 돌아오는 사이클을 찾습니다.</span>
                         </div>
                     </div>
 
@@ -253,6 +253,8 @@
                 <div class="topic-visualizer">
                     <div class="topic-visualizer__area" id="visualizer-container"></div>
                 </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/ds/1-10/graph-code :: code}"></th:block>
             </div>
 
             <!-- 탭 3: 퀴즈 -->

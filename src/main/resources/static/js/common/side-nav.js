@@ -12,8 +12,8 @@
     const navEl = document.querySelector('.side-nav');
 
     if (navEl) {
-        const accent = navEl.style.getPropertyValue('--subject-accent');
-        if (accent) document.documentElement.style.setProperty('--subject-accent', accent.trim());
+        const accent = navEl.style.getPropertyValue('--subject-raw');
+        if (accent) document.documentElement.style.setProperty('--subject-raw', accent.trim());
     }
 
     const navToggle = document.getElementById('sideNavToggle');

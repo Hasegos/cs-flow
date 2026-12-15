@@ -80,32 +80,6 @@
     }
 
     /**
-     * 오른쪽 화살표 아이콘 SVG 를 만든다.
-     *
-     * @returns 만든 SVG 요소
-     */
-    function arrowIcon() {
-        var ns  = 'http://www.w3.org/2000/svg';
-        var svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-width', '2');
-        svg.setAttribute('stroke-linecap', 'round');
-        svg.setAttribute('stroke-linejoin', 'round');
-        var line = document.createElementNS(ns, 'line');
-        line.setAttribute('x1', '5');
-        line.setAttribute('y1', '12');
-        line.setAttribute('x2', '19');
-        line.setAttribute('y2', '12');
-        var poly = document.createElementNS(ns, 'polyline');
-        poly.setAttribute('points', '12 5 19 12 12 19');
-        svg.appendChild(line);
-        svg.appendChild(poly);
-        return svg;
-    }
-
-    /**
      * 토픽 카드 하나를 만든다.
      *
      * @param entry { topic, rec } 토픽과 그 학습 기록
@@ -130,12 +104,8 @@
         if (rec.bm) stats.appendChild(el('span', 'topic-card__stat', '북마크'));
         body.appendChild(stats);
 
-        var arrow = el('div', 'topic-card__arrow');
-        arrow.appendChild(arrowIcon());
-
         a.appendChild(num);
         a.appendChild(body);
-        a.appendChild(arrow);
         return a;
     }
 

@@ -1,0 +1,81 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 페이지 4개를 모두 복사할 때와 COW로 공유할 때 프레임 세기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.*;
+
+<span class="kw">public class</span> <span class="fn">CopyOnWrite</span> {
+    <span class="kw">public static void</span> <span class="fn">main</span>(String[] args) {
+        List&lt;String&gt; frames = <span class="kw">new</span> ArrayList&lt;&gt;(List.<span class="fn">of</span>(<span class="st">"p0"</span>, <span class="st">"p1"</span>, <span class="st">"p2"</span>, <span class="st">"p3"</span>));
+        <span class="kw">int</span>[] parent = {<span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+        System.out.<span class="fn">println</span>(<span class="st">"fork 전: 프레임 "</span> + frames.<span class="fn">size</span>() + <span class="st">"개"</span>);
+
+        List&lt;String&gt; eager = <span class="kw">new</span> ArrayList&lt;&gt;(frames);
+        <span class="kw">for</span> (<span class="kw">int</span> p : parent) eager.<span class="fn">add</span>(eager.<span class="fn">get</span>(p));
+        System.out.<span class="fn">println</span>(<span class="st">"모두 복사: 프레임 "</span> + eager.<span class="fn">size</span>() + <span class="st">"개, 복사한 페이지 4개"</span>);
+
+        <span class="kw">int</span>[] child = parent.<span class="fn">clone</span>();
+        <span class="kw">int</span> copied = <span class="num">0</span>;
+        System.out.<span class="fn">println</span>(<span class="st">"COW fork: 프레임 "</span> + frames.<span class="fn">size</span>() + <span class="st">"개, 복사한 페이지 "</span> + copied + <span class="st">"개"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"자식이 P2 읽기: "</span> + frames.<span class="fn">get</span>(child[<span class="num">2</span>]) + <span class="st">" (복사 없음)"</span>);
+
+        <span class="kw">int</span> sharing = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="kw">int</span> f : parent) <span class="kw">if</span> (f == child[<span class="num">2</span>]) sharing++;
+        <span class="kw">for</span> (<span class="kw">int</span> f : child) <span class="kw">if</span> (f == child[<span class="num">2</span>]) sharing++;
+        <span class="kw">if</span> (sharing &gt; <span class="num">1</span>) {
+            frames.<span class="fn">add</span>(frames.<span class="fn">get</span>(child[<span class="num">2</span>]));
+            child[<span class="num">2</span>] = frames.<span class="fn">size</span>() - <span class="num">1</span>;
+            copied++;
+        }
+        frames.<span class="fn">set</span>(child[<span class="num">2</span>], <span class="st">"p2'"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"자식이 P2에 쓴 뒤: 프레임 "</span> + frames.<span class="fn">size</span>() + <span class="st">"개, 복사한 페이지 "</span> + copied + <span class="st">"개"</span>);
+        System.out.<span class="fn">println</span>(<span class="st">"부모 P2 = "</span> + frames.<span class="fn">get</span>(parent[<span class="num">2</span>]) + <span class="st">" (F"</span> + parent[<span class="num">2</span>] + <span class="st">"), 자식 P2 = "</span>
+                + frames.<span class="fn">get</span>(child[<span class="num">2</span>]) + <span class="st">" (F"</span> + child[<span class="num">2</span>] + <span class="st">")"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>fork 전: 프레임 4개
+모두 복사: 프레임 8개, 복사한 페이지 4개
+COW fork: 프레임 4개, 복사한 페이지 0개
+자식이 P2 읽기: p2 (복사 없음)
+자식이 P2에 쓴 뒤: 프레임 5개, 복사한 페이지 1개
+부모 P2 = p2 (F2), 자식 P2 = p2' (F4)</pre>
+            </div>
+            <p class="code-desc">
+                <code>parent</code>와 <code>child</code>는 페이지 번호에서 프레임 번호로 가는 페이지 테이블입니다. fork 때 테이블만 복제하면 두 테이블이 같은 프레임 F0~F3을 가리키므로 프레임은 4개 그대로입니다.
+                읽기는 프레임을 건드리지 않고, 쓰려는 순간 그 프레임을 두 테이블이 함께 가리키고 있으면 새 프레임 F4에 복사해서 자식의 P2만 옮깁니다. 그래서 부모의 P2는 그대로이고 복사한 페이지는 1개입니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">C: fork 뒤 쓰기는 서로 보이지 않는다</p>
+            <div class="code-block">
+<pre><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;unistd.h&gt;
+<span class="kw">#include</span> &lt;sys/wait.h&gt;
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+    <span class="kw">int</span> x = <span class="num">10</span>;
+    pid_t pid = <span class="fn">fork</span>();
+
+    <span class="kw">if</span> (pid == <span class="num">0</span>) {
+        x = <span class="num">99</span>;
+        <span class="fn">printf</span>(<span class="st">"child  x=%d\n"</span>, x);
+        <span class="kw">return</span> <span class="num">0</span>;
+    }
+    <span class="fn">wait</span>(<span class="kw">NULL</span>);
+    <span class="fn">printf</span>(<span class="st">"parent x=%d\n"</span>, x);
+}</pre>
+            </div>
+            <p class="code-desc">
+                실제 운영체제에서 같은 일이 일어나는 코드입니다. 자식이 x에 99를 쓰는 순간 페이지 폴트가 나고 커널이 그 페이지를 복사하므로 부모가 출력하는 x는 10 그대로입니다.
+                이 코드는 리눅스 시스템 콜이라 Windows에서는 실행하지 못해 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
