@@ -246,6 +246,19 @@
             li.appendChild(b);
             stepsEl.appendChild(li);
         });
+
+        /**
+         * 단계 막대의 이름과 툴팁을 지금 단계 데이터로 다시 쓴다.
+         */
+        function fillSteps() {
+            var buttons = stepsEl.querySelectorAll('button');
+            steps.forEach(function (s, i) {
+                var label = buttons[i].querySelector('.viz__lbl');
+                buttons[i].title = s.title || s.name;
+                label.textContent = '';
+                rich(label, s.name);
+            });
+        }
         if (cfg.goals) {
             cfg.goals.forEach(function (g) {
                 var text = h('span');
@@ -300,7 +313,7 @@
         }
 
         return {
-            barN: barN, camG: camG, fillScript: fillScript, fitPaper: fitPaper, fitStage: fitStage,
+            barN: barN, camG: camG, fillScript: fillScript, fillSteps: fillSteps, fitPaper: fitPaper, fitStage: fitStage,
             fitWidth: fitWidth, scriptList: scriptList,
             hud: hud, leftCol: leftCol, legendEl: legendEl,
             padBack: padBack, padNext: padNext, padPlay: padPlay, padReset: padReset,
