@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${topic.pageTitle()}">PID 제어 | CS 지식 정리 - CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main>
+        <!-- hero -->
+        <section class="topic-hero">
+            <div class="topic-hero__inner">
+
+                <nav class="topic-breadcrumb">
+                    <a th:href="@{/}" class="topic-breadcrumb__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        홈
+                    </a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <a th:href="@{/robot}" class="topic-breadcrumb__link">로봇 · 임베디드</a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">PID 제어</span>
+                </nav>
+
+                <h1 class="topic-hero__title" th:text="${topic.title}">PID 제어</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
+
+                <div class="topic-tags">
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
+                </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
+
+                <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
+                    <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="topic-like__count" th:text="${likeCount}">0</span>
+                </button>
+                <div class="topic-share">
+                    <button type="button" class="topic-share__btn topic-share__btn--copy" aria-label="링크 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="topic-share__btn topic-share__btn--kakao" aria-label="카카오톡 공유">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="topic-tabs">
+            <div class="topic-tabs__inner">
+                <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
+                <button class="topic-tabs__btn" data-tab="visualizer">작동 원리</button>
+                <button th:if="${not #lists.isEmpty(quizQuestions)}" class="topic-tabs__btn" data-tab="quiz">퀴즈</button>
+            </div>
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
+            <div class="topic-panel is-active" id="panel-overview">
+                <div class="overview">
+
+                    <p class="overview__lead">
+                        로봇 관절을 90°로 돌리라고 명령했다고 해 보겠습니다. 모터에 힘을 약하게 주면 목표에 못 닿고, 세게 주면 목표를 지나쳐 갔다가 돌아옵니다. 이럴 때 센서로 현재 값을 재서 목표와의 차이, 즉 <strong>오차</strong>를 보고 출력을 계속 고쳐 가는 방식이 <strong>피드백 제어</strong>이고, 오차를 세 가지 방식으로 보는 대표적인 방법이 <strong>PID 제어</strong>입니다.
+                    </p>
+                    <p class="overview__lead">
+                        이 토픽에서는 중력 부하가 걸린 관절을 목표 각도로 보내는 시뮬레이션으로, 비례(P) · 적분(I) · 미분(D) 항을 하나씩 더할 때 각도 응답이 어떻게 달라지는지 단계별로 보고, 게인을 맞추는 데 균형이 필요한 이유를 정리합니다.
+                    </p>
+
+                    <div class="overview__grid">
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">피드백 제어</h3>
+                            <p class="overview-card__desc">센서로 현재 값을 재서 목표와 비교하고, 그 차이(오차 = 목표 − 측정)로 출력을 정하는 방식입니다. 출력이 바뀌면 측정값이 바뀌고 다시 오차가 계산되는 일이 반복됩니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">비례 P</h3>
+                            <p class="overview-card__desc">지금의 오차에 비례해 출력을 냅니다(Kp × 오차). 오차가 클수록 세게 밀고 작을수록 약하게 밉니다. 혼자 쓰면 일정한 부하 앞에서 오차가 남습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">적분 I</h3>
+                            <p class="overview-card__desc">오차를 시간에 걸쳐 쌓은 값에 비례해 출력을 더합니다(Ki × 누적합). 오차가 남아 있는 동안 값이 계속 커져서 남는 오차를 없앱니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">미분 D</h3>
+                            <p class="overview-card__desc">오차의 변화율에 비례해 출력을 더합니다(Kd × 변화율). 오차가 빠르게 줄어들 때 출력을 깎아 브레이크처럼 오버슈트와 흔들림을 줄입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">정상상태 오차와 오버슈트</h3>
+                            <p class="overview-card__desc">정상상태 오차는 충분히 기다려도 남는 오차이고, 오버슈트는 목표를 지나쳐 올라갔다가 돌아오는 정도입니다. 둘 다 게인으로 조절하는 대상입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">게인 튜닝</h3>
+                            <p class="overview-card__desc">Kp, Ki, Kd 세 숫자를 게인이라 합니다. 알맞은 값은 제어 대상의 질량, 마찰, 지연에 따라 달라서 시험하며 맞춥니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>P는 지금, I는 쌓인 것, D는 변하는 속도를 봅니다</strong>: 같은 오차 하나에서 현재 크기, 지나간 합, 변화율 세 가지를 뽑아 더하는 것이 PID입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>P만으로는 일정한 부하 앞에서 오차가 남습니다</strong>: 오차가 0이면 P 출력도 0이라서, 부하를 이기는 출력을 내려면 오차가 남아 있어야 합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>I는 오차를 없애는 대신 흔들림을 키웁니다</strong>: 오차가 남는 동안 값이 쌓이므로 목표에 닿고 나서도 쌓인 만큼 더 지나칩니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>D는 브레이크지만 너무 세면 둔해집니다</strong>: 변화율을 쓰기 때문에 반응이 느려지고, 센서 잡음이 있으면 출력이 크게 흔들립니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span>작동 원리 탭에서 오차가 생기는 순서부터 P, 남는 오차, I, D, 게인 균형까지 관절 각도 곡선으로 따라가 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
+                        PID 제어의 형태는 1922년 니콜라이 미노르스키가 미 해군의 배 자동 조타를 연구하며 이론으로 정리했습니다. 키를 잡은 조타수가 목표 방향과의 차이, 그 차이가 쌓인 정도, 방향이 바뀌는 속도를 함께 보고 키를 조절하는 모습을 바탕으로 했습니다. 이후 공정 제어에서 널리 쓰였고, 지글러와 니콜스의 방법 같은 경험적 게인 설정법도 나왔습니다. 지금은 모터 속도, 온도, 로봇 관절처럼 값을 목표에 맞춰 유지하는 곳에서 흔히 쓰입니다.
+                    </p>
+
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>설정</strong>: 관절은 질량 1, 마찰 1이고 아래로 중력 부하 20이 걸립니다. 목표는 90°이고 0.05초마다 계산합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>P (Kp 6)</strong>: 최대 131.3°까지 지나친 뒤 60초 뒤 86.7°에 멈춥니다. 남은 오차 3.3°는 부하 20 ÷ Kp 6과 같습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>P + I (Ki 3)</strong>: 60초 뒤 90.0°로 오차가 사라지지만 최대 155.4°까지 더 크게 지나치고 정착에 14.5초가 걸립니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>P + I + D (Kd 3)</strong>: 최대 각도가 110.1°로 줄고 5.2초에 정착합니다. 정착은 각도가 90°의 ±2% 안에 계속 머무는 첫 시각입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Kd 8</strong>: 1초 때 각도가 Kd 3의 84.6°에서 51.8°로 느려지고 최대 각도는 113.6°로 줄지 않으며 정착은 12.05초로 늦어집니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>I를 넣으면 더 정확하니 항상 좋다</strong>: 남는 오차는 없어지지만 오버슈트가 커집니다. 이 토픽의 시뮬레이션에서 최대 각도가 131.3°에서 155.4°로 늘었습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>D를 키우면 흔들림이 항상 줄어든다</strong>: Kd를 3에서 8로 올리자 반응이 느려지고 최대 각도도 110.1°에서 113.6°로 오히려 늘었습니다. 센서 잡음이 있으면 D 항이 그 잡음을 키우기도 합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>PID 게인은 공식으로 정해진다</strong>: 경험적 방법으로 시작값은 얻을 수 있지만, 제어 대상마다 특성이 달라 시험하며 조정합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>목표에 닿으면 출력이 0이 된다</strong>: 부하가 있으면 멈춰 있는 동안에도 부하를 이기는 출력이 필요합니다. 이 예제에서는 90°에 멈췄을 때 I 항이 그 출력 20을 들고 있습니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
+
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>로봇 관절</strong>: 엔코더 같은 각도 센서로 현재 각도를 재고, 목표 각도와의 오차로 모터에 줄 토크나 전류를 PID로 정합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>ros2_control</strong>: control_toolbox 패키지에 PID 구현이 있고, 적분 와인드업을 막는 anti-windup 전략(NONE, BACK_CALCULATION, CONDITIONAL_INTEGRATION)을 고를 수 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>제어 주기</strong>: 계산은 일정한 주기로 반복되고 적분과 미분이 그 주기를 시간 단위로 씁니다. 주기가 흔들리면 두 항이 어긋나서 실시간 스케줄링이 중요해집니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>출력 한계</strong>: 모터에는 낼 수 있는 최대 출력이 있어서 출력을 그 범위로 제한하고, 한계에 걸린 동안 적분이 쌓이지 않게 해야 합니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a>: 센서 값을 토픽으로 받아 제어 출력을 내는 노드 구조를 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/os/realtime-scheduling}">실시간 스케줄링</a>: 제어 주기를 일정하게 지키는 스케줄링을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/ros2-service-action}">ROS2 서비스 vs 액션</a>: 목표 각도를 보내고 진행 상황을 받는 액션 통신을 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
+
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>위키백과</strong>: <a href="https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller" target="_blank" rel="noopener">PID controller</a>, <a href="https://en.wikipedia.org/wiki/Integral_windup" target="_blank" rel="noopener">Integral windup</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>ROS 2</strong>: <a href="https://control.ros.org" target="_blank" rel="noopener">ros2_control 문서</a>, <a href="https://github.com/ros-controls/control_toolbox" target="_blank" rel="noopener">control_toolbox</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 작동 원리 -->
+            <div class="topic-panel" id="panel-visualizer">
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
+                </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/robot/1-10/pid-control-code :: code}"></th:block>
+            </div>
+
+            <!-- 탭 3: 퀴즈 -->
+            <div class="topic-panel" id="panel-quiz" th:if="${not #lists.isEmpty(quizQuestions)}">
+                <th:block th:replace="~{fragments/quiz :: quiz}"></th:block>
+            </div>
+
+        </div>
+
+        <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
+
+        <!-- 연관 개념 -->
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">관련 개념</p>
+            <div class="related__grid">
+                <a th:each="related : ${relatedTopics}"
+                   th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
+                   class="related-card">
+                    <div>
+                        <p class="related-card__subject" th:text="${related.subject.name}">과목</p>
+                        <p class="related-card__title" th:text="${related.title}">토픽 제목</p>
+                    </div>
+                    <svg class="related-card__arrow" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/robot/1-10/pid-control.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
+</body>
+</html>

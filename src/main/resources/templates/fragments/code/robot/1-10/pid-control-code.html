@@ -1,0 +1,59 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 중력 부하가 걸린 관절의 PID 시뮬레이션</p>
+            <div class="code-block">
+<pre>DT = <span class="num">0.05</span>
+TARGET = <span class="num">90.0</span>
+MASS, FRICTION, GRAVITY = <span class="num">1.0</span>, <span class="num">1.0</span>, <span class="num">20.0</span>
+
+
+<span class="kw">def</span> <span class="fn">simulate</span>(kp, ki, kd, seconds=<span class="num">60.0</span>):
+    angle = speed = integral = <span class="num">0.0</span>
+    prev_error = TARGET - angle
+    trace = []
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">int</span>(seconds / DT)):
+        error = TARGET - angle
+        integral += error * DT
+        derivative = (error - prev_error) / DT
+        prev_error = error
+        torque = kp * error + ki * integral + kd * derivative
+        accel = (torque - FRICTION * speed - GRAVITY) / MASS
+        speed += accel * DT
+        angle += speed * DT
+        trace.<span class="fn">append</span>(angle)
+    <span class="kw">return</span> trace
+
+
+<span class="kw">def</span> <span class="fn">settle_time</span>(trace):
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(trace)):
+        <span class="kw">if</span> <span class="fn">all</span>(<span class="fn">abs</span>(x - TARGET) &lt;= TARGET * <span class="num">0.02</span> <span class="kw">for</span> x <span class="kw">in</span> trace[i:]):
+            <span class="kw">return</span> (i + <span class="num">1</span>) * DT
+    <span class="kw">return</span> <span class="kw">None</span>
+
+
+<span class="kw">for</span> name, gains <span class="kw">in</span> [(<span class="st">"P"</span>, (<span class="num">6</span>, <span class="num">0</span>, <span class="num">0</span>)), (<span class="st">"PI"</span>, (<span class="num">6</span>, <span class="num">3</span>, <span class="num">0</span>)), (<span class="st">"PID"</span>, (<span class="num">6</span>, <span class="num">3</span>, <span class="num">3</span>)), (<span class="st">"PID Kd=8"</span>, (<span class="num">6</span>, <span class="num">3</span>, <span class="num">8</span>))]:
+    trace = <span class="fn">simulate</span>(*gains)
+    at = <span class="kw">lambda</span> s: trace[<span class="fn">int</span>(s / DT) - <span class="num">1</span>]
+    settle = <span class="fn">settle_time</span>(trace)
+    <span class="fn">print</span>(<span class="st">f"{name:9s} 1s={at(1):6.1f} 2s={at(2):6.1f} 4s={at(4):6.1f} 60s={at(60):6.1f}"</span>
+          <span class="st">f" peak={max(trace):6.1f} settle={'-' if settle is None else format(settle, '.2f') + 's'}"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>P         1s= 120.9 2s=  86.7 4s=  97.8 60s=  86.7 peak= 131.3 settle=-
+PI        1s= 141.6 2s=  84.3 4s= 121.6 60s=  90.0 peak= 155.4 settle=14.50s
+PID       1s=  84.6 2s= 110.1 4s=  95.7 60s=  90.0 peak= 110.1 settle=5.20s
+PID Kd=8  1s=  51.8 2s=  89.5 4s= 113.6 60s=  90.0 peak= 113.6 settle=12.05s</pre>
+            </div>
+            <p class="code-desc">
+                관절은 질량 1, 마찰 1이고 아래로 부하 20이 걸려 있어서, 목표 90°에 멈춰 있으려면 출력이 계속 20을 내야 합니다. 0.05초마다 오차, 오차의 누적합(<code>integral</code>), 오차의 변화율(<code>derivative</code>)을 구해 세 항을 더한 토크를 관절에 가합니다.
+                P만 쓰면(Kp 6) 최대 131.3°까지 지나친 뒤 86.7°에 멈춥니다. 멈추면 <code>6 × 오차 = 20</code>이어야 하니 오차가 20 ÷ 6 ≈ 3.3°로 남습니다. I를 더하면(Ki 3) 오차는 0이 되지만 최대 155.4°까지 더 크게 지나치고 정착에 14.5초가 걸립니다.
+                D를 더하면(Kd 3) 최대 각도가 110.1°로 줄고 5.2초에 정착합니다. Kd를 8로 올리면 1초 때 각도가 51.8°로 느려지고 최대 각도도 113.6°라 줄지 않으며 정착은 12.05초로 늦어집니다. 정착은 각도가 90°의 ±2%(88.2° ~ 91.8°) 안에 계속 머무는 첫 시각이고, 60초 안에 들지 못하면 <code>-</code>입니다.
+                관절을 질량과 마찰만 있는 단순한 모델로 계산한 값이라, 실제 로봇은 모터 특성과 센서 지연이 더해져 같은 게인으로 같은 모양이 나오지 않습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
