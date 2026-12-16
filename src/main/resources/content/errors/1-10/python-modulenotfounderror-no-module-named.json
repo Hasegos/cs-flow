@@ -3,6 +3,7 @@
   "order": 1,
   "category": "python",
   "title": "Python: ModuleNotFoundError: No module named 에러",
+  "metaDescription": "import가 모듈을 찾지 못할 때 납니다. 모듈 검색 경로(sys.path)는 실행한 스크립트 폴더, PYTHONPATH, 설치 기본 경로로 채워집니다.",
   "errorMessage": "ModuleNotFoundError: No module named '<모듈 이름>'",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

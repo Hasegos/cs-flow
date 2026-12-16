@@ -4,6 +4,7 @@
   "category": "java",
   "title": "Java: java.lang.OutOfMemoryError: Java heap space 에러",
   "seoTitle": "Java OutOfMemoryError: heap space",
+  "metaDescription": "객체를 힙에 할당할 수 없을 때 나는 에러입니다. 힙 크기(-Xms, -Xmx)를 늘리고, 누수가 의심되면 객체 참조를 점검합니다.",
   "errorMessage": "java.lang.OutOfMemoryError: Java heap space",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

@@ -4,6 +4,7 @@
   "category": "git",
   "title": "Git: fatal: not a git repository (or any of the parent directories): .git 에러",
   "seoTitle": "Git fatal: not a git repository 에러",
+  "metaDescription": "Git 저장소가 아닌 폴더에서 명령을 실행하면 납니다. 저장소 폴더로 이동하거나, 새 저장소라면 git init 을 실행합니다.",
   "errorMessage": "fatal: not a git repository (or any of the parent directories): .git",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

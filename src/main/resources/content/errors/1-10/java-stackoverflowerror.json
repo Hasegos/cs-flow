@@ -3,6 +3,7 @@
   "order": 9,
   "category": "algorithm",
   "title": "Java: java.lang.StackOverflowError 에러",
+  "metaDescription": "재귀가 너무 깊어 스택이 넘칠 때 던져집니다. 재귀에 종료 조건을 두거나 반복문으로 바꿉니다.",
   "errorMessage": "java.lang.StackOverflowError",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

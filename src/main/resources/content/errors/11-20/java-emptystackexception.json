@@ -3,6 +3,7 @@
   "order": 20,
   "category": "algorithm",
   "title": "Java: java.util.EmptyStackException 에러",
+  "metaDescription": "비어 있는 Stack에서 pop()이나 peek()를 호출하면 납니다. 꺼내기 전에 스택이 비어 있는지 검사합니다.",
   "errorMessage": "java.util.EmptyStackException",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

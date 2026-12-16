@@ -210,12 +210,15 @@ public class ErrorEntryService {
     }
 
     /**
-     * 항목 페이지의 meta description 문구를 만든다. 에러 메시지 첫 줄을 그대로 넣는다.
+     * 항목 페이지의 meta description 문구를 만든다. 항목에 설명이 있으면 그것을, 없으면 에러 메시지 첫 줄을 넣은 기본 문장을 쓴다.
      *
      * @param entry 대상 항목
-     * @return 검색 결과에 보일 한 문장
+     * @return 검색 결과에 보일 문장
      */
     private String describe(ErrorEntryView entry) {
+        if (entry.metaDescription() != null && !entry.metaDescription().isBlank()) {
+            return entry.metaDescription();
+        }
         String firstLine = entry.errorMessage().strip().lines().findFirst().orElse("").strip();
         if (firstLine.length() > DESCRIPTION_MESSAGE_MAX) {
             firstLine = firstLine.substring(0, DESCRIPTION_MESSAGE_MAX) + "…";

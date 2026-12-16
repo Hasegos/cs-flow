@@ -4,6 +4,7 @@
   "category": "algorithm",
   "title": "Python: RuntimeError: dictionary changed size during iteration 에러",
   "seoTitle": "Python dictionary changed size 에러",
+  "metaDescription": "딕셔너리를 순회하는 동안 항목을 추가하거나 삭제하면 납니다. 순회 중에는 딕셔너리를 바꾸지 않습니다.",
   "errorMessage": "RuntimeError: dictionary changed size during iteration",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

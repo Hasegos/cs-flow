@@ -3,6 +3,7 @@
   "order": 19,
   "category": "algorithm",
   "title": "Python: IndexError: pop from empty list 에러",
+  "metaDescription": "빈 리스트에서 pop()을 호출하면 납니다. 꺼내기 전에 리스트가 비어 있는지 검사합니다.",
   "errorMessage": "IndexError: pop from empty list",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

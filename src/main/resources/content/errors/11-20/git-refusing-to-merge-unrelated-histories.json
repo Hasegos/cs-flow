@@ -4,6 +4,7 @@
   "category": "git",
   "title": "Git: fatal: refusing to merge unrelated histories 에러",
   "seoTitle": "Git refusing to merge unrelated histories 에러",
+  "metaDescription": "공통 조상이 없는 두 히스토리를 병합하려 하면 납니다. --allow-unrelated-histories 로 병합할 수 있지만 붙이기 전에 합쳐도 되는지 확인합니다.",
   "errorMessage": "fatal: refusing to merge unrelated histories",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

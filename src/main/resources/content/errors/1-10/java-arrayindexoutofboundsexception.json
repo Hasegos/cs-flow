@@ -4,6 +4,7 @@
   "category": "algorithm",
   "title": "Java: ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3 에러",
   "seoTitle": "Java ArrayIndexOutOfBoundsException",
+  "metaDescription": "배열 크기를 넘거나 음수인 인덱스로 접근하면 납니다. 접근 전에 인덱스가 0 이상이고 length보다 작은지 확인합니다.",
   "errorMessage": "java.lang.ArrayIndexOutOfBoundsException: Index <인덱스> out of bounds for length <길이>",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

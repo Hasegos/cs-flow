@@ -149,6 +149,35 @@
         if (window.scrollY > natural) window.scrollTo(0, Math.max(0, natural));
     }
 
+    /* ===================== 작동 원리 자동 재생 ===================== */
+    const vizPanel = document.getElementById('panel-visualizer');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let autoPlayed = false;
+
+    /**
+     * 작동 원리 탭이 열려 있으면 시각화를 처음 한 번만 자동 재생한다. 끝 단계 다음에는 처음부터 다시 돈다.
+     * 움직임 줄이기를 켠 사용자는 재생하지 않는다.
+     */
+    function autoPlayViz() {
+        if (autoPlayed || !vizPanel || reduceMotion.matches || !vizPanel.classList.contains('is-active')) return;
+        const play = vizPanel.querySelector('[aria-label="재생"]');
+        if (!play) return;
+        autoPlayed = true;
+        vizPanel.setAttribute('data-viz-loop', '');
+        play.click();
+    }
+
+    if (vizPanel) {
+        window.addEventListener('load', autoPlayViz);
+        window.addEventListener('csflow-tab', function (e) {
+            if (e.detail.tab === 'visualizer') autoPlayViz();
+            else window.dispatchEvent(new Event('csflow-viz-pause'));
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) window.dispatchEvent(new Event('csflow-viz-pause'));
+        });
+    }
+
     /* ===================== 다음 단계 버튼 ===================== */
     if (tabBtns.length > 1) {
         const nextTopicMeta = document.querySelector('meta[name="csflow-next-topic"]');

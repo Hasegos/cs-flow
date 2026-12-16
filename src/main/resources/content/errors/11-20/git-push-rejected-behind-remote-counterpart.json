@@ -4,6 +4,7 @@
   "category": "git",
   "title": "Git: error: failed to push some refs (tip of your current branch is behind) 에러",
   "seoTitle": "Git push rejected 에러",
+  "metaDescription": "현재 브랜치가 원격보다 뒤처져 push가 거부될 때 나는 에러입니다. 안내대로 git pull 로 원격 변경을 통합한 뒤 다시 push 합니다.",
   "errorMessage": "error: failed to push some refs to '<원격 URL>'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

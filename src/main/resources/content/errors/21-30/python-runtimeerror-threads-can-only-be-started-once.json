@@ -4,6 +4,7 @@
   "category": "python",
   "title": "Python: RuntimeError: threads can only be started once 에러",
   "seoTitle": "Python threads started once 에러",
+  "metaDescription": "같은 Thread 객체에 start()를 두 번 호출하면 납니다. 스레드는 한 번만 시작할 수 있어서 실행마다 새 Thread 객체를 만듭니다.",
   "errorMessage": "RuntimeError: threads can only be started once",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

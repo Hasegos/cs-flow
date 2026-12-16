@@ -3,6 +3,7 @@
   "order": 6,
   "category": "algorithm",
   "title": "Python: KeyError: 'x' 에러",
+  "metaDescription": "딕셔너리에 없는 키를 찾으면 납니다. dict.get(키)는 키가 없을 때 예외 대신 None을 돌려줍니다.",
   "errorMessage": "KeyError: <키의 repr>",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,
