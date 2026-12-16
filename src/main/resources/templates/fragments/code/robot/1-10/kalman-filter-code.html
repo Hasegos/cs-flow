@@ -1,0 +1,66 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 일정 속도 로봇의 1차원 칼만 필터</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> math
+
+START, VELOCITY = <span class="num">4.0</span>, <span class="num">2.0</span>
+Q, R = <span class="num">0.1</span>, <span class="num">4.0</span>
+MEASUREMENTS = [<span class="num">1.6</span>, <span class="num">6.8</span>, <span class="num">10.0</span>, <span class="num">9.0</span>, <span class="num">9.3</span>, <span class="num">13.9</span>, <span class="num">17.0</span>, <span class="num">20.2</span>, <span class="num">17.6</span>, <span class="num">19.4</span>,
+                <span class="num">25.4</span>, <span class="num">26.9</span>, <span class="num">31.1</span>, <span class="num">32.0</span>, <span class="num">31.8</span>, <span class="num">33.5</span>, <span class="num">41.1</span>, <span class="num">37.4</span>, <span class="num">38.4</span>, <span class="num">39.7</span>]
+
+x, P = <span class="num">0.0</span>, <span class="num">25.0</span>
+meas_sq = est_sq = <span class="num">0.0</span>
+<span class="fn">print</span>(<span class="st">" k    측정    이득K    추정      P    실제"</span>)
+<span class="kw">for</span> k, z <span class="kw">in</span> <span class="fn">enumerate</span>(MEASUREMENTS):
+    <span class="kw">if</span> k &gt; <span class="num">0</span>:
+        x += VELOCITY
+        P += Q
+    gain = P / (P + R)
+    x += gain * (z - x)
+    P *= <span class="num">1</span> - gain
+    truth = START + VELOCITY * k
+    meas_sq += (z - truth) ** <span class="num">2</span>
+    est_sq += (x - truth) ** <span class="num">2</span>
+    <span class="fn">print</span>(<span class="st">f"{k:2d} {z:6.1f} {gain:8.3f} {x:7.2f} {P:6.3f} {truth:6.1f}"</span>)
+
+n = <span class="fn">len</span>(MEASUREMENTS)
+<span class="fn">print</span>(<span class="st">f"측정 오차 RMS {math.sqrt(meas_sq / n):.2f} m, 추정 오차 RMS {math.sqrt(est_sq / n):.2f} m"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre> k    측정    이득K    추정      P    실제
+ 0    1.6    0.862    1.38  3.448    4.0
+ 1    6.8    0.470    4.99  1.880    6.0
+ 2   10.0    0.331    7.98  1.325    8.0
+ 3    9.0    0.263    9.73  1.050   10.0
+ 4    9.3    0.223   11.18  0.893   12.0
+ 5   13.9    0.199   13.33  0.796   14.0
+ 6   17.0    0.183   15.63  0.732   16.0
+ 7   20.2    0.172   18.07  0.689   18.0
+ 8   17.6    0.165   19.67  0.659   20.0
+ 9   19.4    0.159   21.31  0.638   22.0
+10   25.4    0.156   23.63  0.623   24.0
+11   26.9    0.153   25.83  0.612   26.0
+12   31.1    0.151   28.32  0.605   28.0
+13   32.0    0.150   30.57  0.599   30.0
+14   31.8    0.149   32.46  0.595   32.0
+15   33.5    0.148   34.32  0.592   34.0
+16   41.1    0.148   37.02  0.590   36.0
+17   37.4    0.147   38.78  0.589   38.0
+18   38.4    0.147   40.43  0.587   40.0
+19   39.7    0.147   42.03  0.587   42.0
+측정 오차 RMS 2.10 m, 추정 오차 RMS 0.79 m</pre>
+            </div>
+            <p class="code-desc">
+                로봇이 4 m에서 출발해 초속 2 m로 달린다고 보고, 1초마다 위치 센서로 한 번씩 20번 잽니다. 측정값은 실제 위치에서 표준편차 2 m쯤 흩어진 값을 미리 뽑아 둔 것이고(<code>R = 4</code>가 그 분산), 모델이 조금 틀릴 수 있다는 뜻으로 <code>Q = 0.1</code>을 둡니다.
+                필터는 위치를 몰라 <code>x = 0</code>, 불확실성 <code>P = 25</code>로 시작합니다. 매 순간 예측(<code>x += VELOCITY</code>, <code>P += Q</code>)으로 앞서 가고, 칼만 이득 <code>gain = P / (P + R)</code>로 측정과 예측의 차이를 반영해 추정을 고친 뒤 <code>P</code>를 줄입니다.
+                첫 갱신의 이득은 0.862로 측정을 크게 따라가고, 반복할수록 P가 줄어 이득이 0.147까지 내려갑니다. 20번 동안 측정 오차의 RMS는 2.10 m이고 추정 오차의 RMS는 0.79 m입니다.
+                속도와 잡음 크기를 안다고 가정한 가장 단순한 1차원 모델이라, 실제 로봇은 위치와 속도를 함께 추정하고 모델도 이보다 복잡합니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
