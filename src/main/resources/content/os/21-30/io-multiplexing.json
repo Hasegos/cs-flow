@@ -1,0 +1,88 @@
+{
+  "subject": "os",
+  "slug": "io-multiplexing",
+  "title": "I/O 멀티플렉싱(select · epoll)",
+  "templateName": "io-multiplexing",
+  "metaDescription": "I/O 멀티플렉싱은 스레드 하나가 여러 소켓을 동시에 감시하다가 준비된 것만 처리하는 방식입니다. select, poll, epoll이 준비된 소켓을 찾는 방식과 레벨 트리거 · 엣지 트리거의 차이를 시각화로 정리했습니다.",
+  "published": true,
+  "updatedOn": "2026-12-16",
+  "order": 21,
+  "seq": 134,
+  "tags": [
+    "I/O 멀티플렉싱",
+    "select",
+    "epoll",
+    "소켓"
+  ],
+  "roles": [],
+  "exams": [],
+  "visual": {
+    "key": "os/21-30/io-multiplexing"
+  },
+  "quizzes": [
+    {
+      "id": "os.io-multiplexing.quiz1",
+      "displayOrder": 1,
+      "prompt": "select, poll, epoll 중 호출 한 번에 감시하는 소켓을 전부 훑지 않고, 커널이 미리 채워 둔 준비 목록에서 준비된 것만 돌려주는 것은?",
+      "options": [
+        "select",
+        "epoll",
+        "poll",
+        "셋 다 같다"
+      ],
+      "correctOption": "B",
+      "hint": "epoll은 감시 대상을 커널에 한 번 등록해 둡니다.",
+      "explanation": "select와 poll은 호출할 때마다 감시 대상을 커널에 넘기고 커널이 전부 훑습니다. epoll은 epoll_ctl로 관심 목록에 한 번 등록해 두고, 커널이 준비된 소켓을 준비 목록에 채워 두어 epoll_wait가 그 목록만 돌려줍니다."
+    },
+    {
+      "id": "os.io-multiplexing.quiz2",
+      "displayOrder": 2,
+      "prompt": "select를 반복문에서 쓸 때 호출 전에 감시 집합을 매번 다시 채워야 하는 이유는?",
+      "options": [
+        "커널이 소켓 번호를 바꿔서",
+        "소켓 번호가 1024를 넘어서",
+        "결과가 같은 집합에 덮어써져 준비된 것만 남아서",
+        "소켓을 닫아서"
+      ],
+      "correctOption": "C",
+      "hint": "select는 입력과 결과에 같은 집합을 씁니다.",
+      "explanation": "select가 돌아올 때 각 집합은 준비된 파일 디스크립터만 남도록 제자리에서 바뀝니다. 그래서 반복해서 쓰려면 호출 전에 집합을 다시 초기화해야 합니다. poll은 결과를 revents 필드에 따로 담아 이 일이 필요 없습니다."
+    },
+    {
+      "id": "os.io-multiplexing.quiz3",
+      "displayOrder": 3,
+      "prompt": "epoll을 엣지 트리거(EPOLLET)로 쓸 때 소켓을 읽는 방법으로 알맞은 것은?",
+      "options": [
+        "블로킹으로 두고 한 번만 read한다",
+        "알림이 올 때마다 epoll_ctl로 다시 등록한다",
+        "알림이 오면 읽지 않고 다음 epoll_wait를 기다린다",
+        "논블로킹으로 두고 EAGAIN이 나올 때까지 읽는다"
+      ],
+      "correctOption": "D",
+      "hint": "엣지 트리거는 새 데이터가 도착한 순간에만 알립니다.",
+      "explanation": "엣지 트리거는 새 데이터가 도착한 순간에만 알려서, 덜 읽고 멈추면 남은 데이터가 다음 epoll_wait에 나타나지 않습니다. 그래서 소켓을 논블로킹으로 두고 read가 EAGAIN을 돌려줄 때까지 읽어야 합니다."
+    }
+  ],
+  "interview": [
+    {
+      "id": "os.io-multiplexing.q1",
+      "question": "I/O 멀티플렉싱이 무엇이고 왜 쓰나요?",
+      "answer": "스레드 하나가 여러 파일 디스크립터(소켓)를 동시에 감시하다가 읽거나 쓸 준비가 된 것만 골라 처리하는 방식입니다. 연결마다 스레드를 두면 연결이 늘수록 스레드 메모리와 컨텍스트 스위칭 비용이 커지는데, 멀티플렉싱은 스레드 하나로 많은 연결을 다룰 수 있습니다. 준비 알림 뒤의 read는 직접 호출하므로 동기 I/O이고, 비동기 I/O와는 다릅니다."
+    },
+    {
+      "id": "os.io-multiplexing.q2",
+      "question": "select, poll, epoll은 어떻게 다른가요?",
+      "answer": "select는 fd 집합을 넘기고 번호가 1024 미만인 것만 감시하며, 결과가 같은 집합에 덮어써져 호출마다 다시 채워야 합니다. poll은 pollfd 배열을 써서 한계가 없지만 둘 다 호출마다 감시 대상 전체를 커널이 훑습니다. epoll은 epoll_ctl로 커널에 한 번 등록해 두고 epoll_wait가 준비된 것만 돌려줘 비용이 준비된 수에 비례하지만 Linux 전용입니다."
+    },
+    {
+      "id": "os.io-multiplexing.q3",
+      "question": "epoll이 항상 select보다 빠른가요?",
+      "answer": "아닙니다. epoll이 크게 앞서는 경우는 연결이 많고 대부분 유휴일 때입니다. 연결이 몇십 개로 적거나 대부분이 계속 활동 중이면 훑는 비용과 준비된 수가 비슷해 차이가 작고, 등록 호출 비용이 더 들 수도 있습니다. 또 epoll은 Linux 전용이라 BSD와 macOS는 kqueue, Windows는 IOCP를 써야 해서 이식성이 필요하면 라이브러리가 감싸 줍니다."
+    },
+    {
+      "id": "os.io-multiplexing.q4",
+      "question": "레벨 트리거와 엣지 트리거는 어떻게 다른가요?",
+      "answer": "레벨 트리거는 읽을 데이터가 남아 있는 동안 epoll_wait가 계속 준비됐다고 알립니다. 기본 동작이고 poll처럼 쓸 수 있습니다. 엣지 트리거(EPOLLET)는 새 데이터가 도착한 순간에만 한 번 알리므로 소켓을 논블로킹으로 두고 EAGAIN이 나올 때까지 읽어야 하며, 덜 읽으면 남은 데이터를 놓칩니다. 대신 불필요한 반복 알림이 줄어듭니다."
+    }
+  ]
+}
