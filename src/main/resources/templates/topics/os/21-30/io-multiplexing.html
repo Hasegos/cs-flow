@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${topic.pageTitle()}">I/O 멀티플렉싱(select · epoll) | CS 지식 정리 - CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main>
+        <!-- hero -->
+        <section class="topic-hero">
+            <div class="topic-hero__inner">
+
+                <nav class="topic-breadcrumb">
+                    <a th:href="@{/}" class="topic-breadcrumb__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        홈
+                    </a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <a th:href="@{/os}" class="topic-breadcrumb__link">운영체제</a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">I/O 멀티플렉싱(select · epoll)</span>
+                </nav>
+
+                <h1 class="topic-hero__title" th:text="${topic.title}">I/O 멀티플렉싱(select · epoll)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
+
+                <div class="topic-tags">
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
+                </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
+
+                <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
+                    <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="topic-like__count" th:text="${likeCount}">0</span>
+                </button>
+                <div class="topic-share">
+                    <button type="button" class="topic-share__btn topic-share__btn--copy" aria-label="링크 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="topic-share__btn topic-share__btn--kakao" aria-label="카카오톡 공유">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="topic-tabs">
+            <div class="topic-tabs__inner">
+                <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
+                <button class="topic-tabs__btn" data-tab="visualizer">작동 원리</button>
+                <button th:if="${not #lists.isEmpty(quizQuestions)}" class="topic-tabs__btn" data-tab="quiz">퀴즈</button>
+            </div>
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
+            <div class="topic-panel is-active" id="panel-overview">
+                <div class="overview">
+
+                    <p class="overview__lead">
+                        서버 한 대에 연결이 수천 개 붙어 있어도, 그 순간 실제로 데이터를 보내는 연결은 몇 개뿐인 경우가 많습니다. 연결마다 스레드를 두고 <code>read()</code>로 기다리게 하면 거의 놀고 있는 스레드가 메모리와 컨텍스트 스위칭 비용을 먹습니다. 스레드 하나가 여러 연결을 한꺼번에 감시하다가 <strong>준비된 연결만</strong> 처리하는 방식이 <strong>I/O 멀티플렉싱</strong>입니다.
+                    </p>
+                    <p class="overview__lead">
+                        이 토픽에서는 스레드 하나가 소켓 12개를 맡고 그중 3개에만 데이터가 와 있을 때, 하나를 기다리다 멈추는 경우와 select, poll, epoll이 준비된 소켓을 찾는 방식을 단계별로 보고, 호출 한 번에 커널이 확인하는 소켓 수가 어떻게 다른지 확인합니다.
+                    </p>
+
+                    <div class="overview__grid">
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">블로킹 I/O</h3>
+                            <p class="overview-card__desc"><code>read()</code>가 데이터가 올 때까지 스레드를 멈춰 세웁니다. 연결마다 스레드를 두면 단순하지만 연결이 늘수록 스레드 메모리와 컨텍스트 스위칭 비용이 커집니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">I/O 멀티플렉싱</h3>
+                            <p class="overview-card__desc">스레드 하나가 여러 파일 디스크립터를 한꺼번에 감시하다가 준비된 것만 처리합니다. 준비됐다는 것은 지금 읽어도 멈추지 않는다는 뜻입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">select</h3>
+                            <p class="overview-card__desc">감시할 파일 디스크립터 집합을 넘기고 커널이 전부 훑어 준비된 것을 표시합니다. 번호가 1024 미만인 것만 감시하고, 결과가 같은 집합에 덮어써져 호출마다 다시 채워야 합니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">poll</h3>
+                            <p class="overview-card__desc"><code>pollfd</code> 배열을 넘기고 결과를 <code>revents</code>에 따로 담습니다. 번호 한계는 없지만 호출마다 배열을 넘기고 커널이 전부 훑는 점은 select와 같습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">epoll</h3>
+                            <p class="overview-card__desc">감시 대상을 <code>epoll_ctl</code>로 커널의 관심 목록에 한 번 등록하고, <code>epoll_wait</code>는 커널이 채워 둔 준비 목록만 돌려줍니다. Linux 전용입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">레벨 · 엣지 트리거</h3>
+                            <p class="overview-card__desc">레벨은 읽을 데이터가 남아 있는 동안 계속 알리고, 엣지는 새 데이터가 도착한 순간에만 알립니다. 엣지는 논블로킹으로 두고 <code>EAGAIN</code>까지 읽어야 합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>스레드 하나로 많은 연결을 다룹니다</strong>: 연결마다 스레드를 만들지 않아 스레드 메모리와 전환 비용이 줄어듭니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>감시와 읽기는 따로입니다</strong>: select, poll, epoll은 준비 여부만 알려 주고, 실제 <code>read()</code>는 직접 호출합니다. 그래서 비동기 I/O가 아니라 동기 I/O입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>호출 자체는 준비된 것이 없으면 기다립니다</strong>: 감시 호출이 블로킹으로 기다리고, 준비된 소켓에서는 <code>read()</code>가 멈추지 않습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>연결이 많고 대부분 놀고 있을 때 epoll이 유리합니다</strong>: 비용이 감시하는 수가 아니라 준비된 수에 비례합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span>작동 원리 탭에서 소켓 12개를 맡은 스레드가 하나만 기다리다 멈추는 모습과, select · poll · epoll이 준비된 3개를 찾는 방식, 호출 한 번에 확인하는 소켓 수를 막대로 비교해 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
+                        1990년대 말 웹 서버가 동시 연결 1만 개를 다루는 일이 어려운 문제로 떠오르며 이른바 C10K 문제가 정리됐습니다. 연결당 스레드는 한계에 부딪혔고, select와 poll은 감시 수에 비례해 느려졌습니다. 이를 풀려고 Linux에 epoll이, BSD 계열에 kqueue가, Windows에 IOCP가 만들어졌습니다. 이후 nginx, Redis, Node.js처럼 이벤트 루프로 많은 연결을 다루는 소프트웨어가 이런 방식 위에 서 있습니다.
+                    </p>
+
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>설정</strong>: 스레드 하나가 소켓 12개를 맡고, 6 · 8 · 10번 소켓에만 데이터가 와 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>하나만 기다릴 때</strong>: 0번 소켓의 <code>read()</code>에서 멈추면 데이터가 온 3개는 읽지 못합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>select와 poll</strong>: 호출마다 커널이 12개를 모두 훑어 3개가 준비됐다고 알립니다. 소켓이 1,000개라면 호출마다 1,000개를 훑습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>epoll</strong>: 12개는 <code>epoll_ctl</code>로 한 번만 등록하고, <code>epoll_wait</code>는 준비된 3개만 돌려줍니다. 소켓이 1,000개여도 준비된 것이 3개면 돌려받는 것은 3개입니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>I/O 멀티플렉싱은 비동기 I/O다</strong>: 준비 여부만 알려 줄 뿐 데이터를 읽는 <code>read()</code>는 직접 호출하고 그동안 스레드가 일합니다. 읽기까지 커널에 맡기는 것은 다른 방식입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>epoll은 언제나 select보다 빠르다</strong>: 연결이 적거나 대부분 활동 중이면 차이가 작습니다. 연결이 많고 대부분 놀고 있을 때 크게 앞섭니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>poll이 select보다 빨라진다</strong>: poll은 번호 한계가 없고 집합을 다시 채울 필요가 없지만, 호출마다 전부 훑는 비용은 select와 같은 방향입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>엣지 트리거가 항상 낫다</strong>: 반복 알림은 줄지만 논블로킹과 <code>EAGAIN</code>까지 읽기를 지켜야 합니다. 어기면 남은 데이터를 놓칩니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>epoll은 어느 운영체제에서나 쓴다</strong>: Linux 전용입니다. BSD와 macOS는 kqueue, Windows는 IOCP를 씁니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
+
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>웹 서버와 프록시</strong>: nginx는 Linux에서 epoll로 많은 연결을 적은 프로세스로 처리합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Redis와 Node.js</strong>: 이벤트 루프가 epoll이나 kqueue 위에서 준비된 소켓의 콜백만 실행합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Java NIO와 Python asyncio</strong>: <code>Selector</code>와 <code>selectors</code> 모듈이 플랫폼에서 가장 효율적인 방식을 골라 줍니다. Linux에서는 보통 epoll입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>이식성</strong>: 직접 epoll을 부르면 Linux에 묶이므로 libuv, Netty 같은 라이브러리가 플랫폼별 방식을 감싸 줍니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/os/system-call}">시스템 콜</a>: select, poll, epoll_wait가 모두 시스템 콜이고 호출마다 커널로 넘어가는 비용을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/os/thread-pool}">스레드 풀</a>: 연결마다 스레드를 두는 방식과 풀로 제한하는 방식을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/os/context-switching}">컨텍스트 스위칭</a>: 스레드가 많을 때 전환 비용이 늘어나는 이유를 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/arch/io-methods}">입출력 방식</a>: 폴링과 인터럽트처럼 입출력이 끝났음을 알아내는 기본 방식을 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
+
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Linux man 페이지</strong>: <a href="https://man7.org/linux/man-pages/man7/epoll.7.html" target="_blank" rel="noopener">epoll(7)</a>, <a href="https://man7.org/linux/man-pages/man2/select.2.html" target="_blank" rel="noopener">select(2)</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Python 문서</strong>: <a href="https://docs.python.org/3/library/selectors.html" target="_blank" rel="noopener">selectors</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>C10K 문제</strong>: <a href="http://www.kegel.com/c10k.html" target="_blank" rel="noopener">The C10K problem</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 작동 원리 -->
+            <div class="topic-panel" id="panel-visualizer">
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
+                </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/os/21-30/io-multiplexing-code :: code}"></th:block>
+            </div>
+
+            <!-- 탭 3: 퀴즈 -->
+            <div class="topic-panel" id="panel-quiz" th:if="${not #lists.isEmpty(quizQuestions)}">
+                <th:block th:replace="~{fragments/quiz :: quiz}"></th:block>
+            </div>
+
+        </div>
+
+        <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
+
+        <!-- 연관 개념 -->
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">관련 개념</p>
+            <div class="related__grid">
+                <a th:each="related : ${relatedTopics}"
+                   th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
+                   class="related-card">
+                    <div>
+                        <p class="related-card__subject" th:text="${related.subject.name}">과목</p>
+                        <p class="related-card__title" th:text="${related.title}">토픽 제목</p>
+                    </div>
+                    <svg class="related-card__arrow" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/os/21-30/io-multiplexing.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: selectors로 준비된 소켓만 읽기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> selectors
+<span class="kw">import</span> socket
+
+sel = selectors.<span class="fn">DefaultSelector</span>()
+<span class="fn">print</span>(<span class="st">"선택된 방식:"</span>, <span class="fn">type</span>(sel).__name__)
+
+clients = {}
+<span class="kw">for</span> name <span class="kw">in</span> (<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>):
+    server_side, client_side = socket.<span class="fn">socketpair</span>()
+    sel.<span class="fn">register</span>(server_side, selectors.EVENT_READ, data=name)
+    clients[name] = client_side
+
+clients[<span class="st">"B"</span>].<span class="fn">send</span>(b<span class="st">"hello"</span>)
+clients[<span class="st">"D"</span>].<span class="fn">send</span>(b<span class="st">"world"</span>)
+
+events = sel.<span class="fn">select</span>(timeout=<span class="num">1</span>)
+<span class="kw">for</span> key, _ <span class="kw">in</span> <span class="fn">sorted</span>(events, key=<span class="kw">lambda</span> e: e[<span class="num">0</span>].data):
+    <span class="fn">print</span>(<span class="st">f"{key.data} 준비됨:"</span>, key.fileobj.<span class="fn">recv</span>(<span class="num">16</span>).<span class="fn">decode</span>())
+<span class="fn">print</span>(<span class="st">f"등록 {len(sel.get_map())}개 중 준비된 것 {len(events)}개"</span>)
+
+clients[<span class="st">"A"</span>].<span class="fn">send</span>(b<span class="st">"again"</span>)
+names = <span class="kw">lambda</span>: [key.data <span class="kw">for</span> key, _ <span class="kw">in</span> sel.<span class="fn">select</span>(timeout=<span class="num">0.1</span>)]
+<span class="fn">print</span>(<span class="st">"A 가 데이터를 보낸 뒤:"</span>, <span class="fn">names</span>())
+<span class="fn">print</span>(<span class="st">"읽지 않고 다시 호출:"</span>, <span class="fn">names</span>())
+a = <span class="fn">next</span>(key.fileobj <span class="kw">for</span> key <span class="kw">in</span> sel.<span class="fn">get_map</span>().<span class="fn">values</span>() <span class="kw">if</span> key.data == <span class="st">"A"</span>)
+a.<span class="fn">recv</span>(<span class="num">16</span>)
+<span class="fn">print</span>(<span class="st">"읽은 뒤 호출:"</span>, <span class="fn">names</span>())</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>선택된 방식: SelectSelector
+B 준비됨: hello
+D 준비됨: world
+등록 5개 중 준비된 것 2개
+A 가 데이터를 보낸 뒤: ['A']
+읽지 않고 다시 호출: ['A']
+읽은 뒤 호출: []</pre>
+            </div>
+            <p class="code-desc">
+                소켓 쌍 다섯 개의 읽는 쪽을 <code>DefaultSelector</code>에 등록하고, B와 D에만 데이터를 보낸 뒤 <code>select()</code>를 부릅니다. 돌려받은 것은 준비된 B와 D뿐이고 나머지 셋은 건드리지 않습니다. 스레드 하나가 다섯 소켓을 맡고 있지만 어느 하나를 기다리다 멈추지 않습니다.
+                A가 데이터를 보내면 다음 호출에 A가 나오고, 읽지 않고 다시 호출해도 A가 또 나옵니다. 읽을 데이터가 남아 있는 동안 계속 알리는 레벨 트리거 동작이고, <code>recv</code>로 읽은 뒤에는 목록이 비어 있습니다.
+                <code>DefaultSelector</code>는 플랫폼에서 가장 효율적인 방식을 고릅니다. 이 실행에서는 Windows라 <code>SelectSelector</code>이고, Linux에서는 epoll을 쓰는 <code>EpollSelector</code>가 됩니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">C: epoll로 여러 연결을 받는 에코 서버</p>
+            <div class="code-block">
+<pre><span class="kw">#include</span> &lt;netinet/in.h&gt;
+<span class="kw">#include</span> &lt;sys/epoll.h&gt;
+<span class="kw">#include</span> &lt;sys/socket.h&gt;
+<span class="kw">#include</span> &lt;unistd.h&gt;
+
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+    <span class="kw">int</span> listener = <span class="fn">socket</span>(AF_INET, SOCK_STREAM, <span class="num">0</span>);
+    <span class="kw">struct</span> sockaddr_in addr = {
+        .sin_family = AF_INET, .sin_port = <span class="fn">htons</span>(<span class="num">9000</span>), .sin_addr.s_addr = INADDR_ANY
+    };
+    <span class="fn">bind</span>(listener, (<span class="kw">struct</span> sockaddr *)&amp;addr, <span class="kw">sizeof</span> addr);
+    <span class="fn">listen</span>(listener, <span class="num">128</span>);
+
+    <span class="kw">int</span> ep = <span class="fn">epoll_create1</span>(<span class="num">0</span>);
+    <span class="kw">struct</span> epoll_event ev = { .events = EPOLLIN, .data.fd = listener };
+    <span class="fn">epoll_ctl</span>(ep, EPOLL_CTL_ADD, listener, &amp;ev);
+
+    <span class="kw">struct</span> epoll_event ready[<span class="num">64</span>];
+    <span class="kw">for</span> (;;) {
+        <span class="kw">int</span> n = <span class="fn">epoll_wait</span>(ep, ready, <span class="num">64</span>, -<span class="num">1</span>);
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+            <span class="kw">int</span> fd = ready[i].data.fd;
+            <span class="kw">if</span> (fd == listener) {
+                <span class="kw">int</span> conn = <span class="fn">accept</span>(listener, <span class="kw">NULL</span>, <span class="kw">NULL</span>);
+                ev.data.fd = conn;
+                <span class="fn">epoll_ctl</span>(ep, EPOLL_CTL_ADD, conn, &amp;ev);
+            } <span class="kw">else</span> {
+                <span class="kw">char</span> buf[<span class="num">512</span>];
+                ssize_t len = <span class="fn">read</span>(fd, buf, <span class="kw">sizeof</span> buf);
+                <span class="kw">if</span> (len &lt;= <span class="num">0</span>) {
+                    <span class="fn">close</span>(fd);
+                } <span class="kw">else</span> {
+                    <span class="fn">write</span>(fd, buf, len);
+                }
+            }
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-desc">
+                <code>epoll_create1</code>로 만든 인스턴스에 <code>epoll_ctl</code>로 듣는 소켓을 등록하고, <code>epoll_wait</code>가 돌려준 준비된 소켓만 처리합니다. 듣는 소켓이 준비되면 새 연결을 받아 등록하고, 연결 소켓이 준비되면 읽은 만큼 그대로 돌려보냅니다.
+                읽을 데이터가 남아 있으면 다음 <code>epoll_wait</code>에서 다시 준비됐다고 알리는 기본 레벨 트리거입니다. 연결을 닫으면 관심 목록에서도 빠집니다. 에러 처리와 부분 쓰기는 생략한 단순한 뼈대입니다.
+                이 코드는 리눅스 시스템 콜이라 Windows에서는 실행하지 못해 실행 결과를 싣지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
