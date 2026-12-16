@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${topic.pageTitle()}">ROS2 tf2 좌표 변환 | CS 지식 정리 - CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main>
+        <!-- hero -->
+        <section class="topic-hero">
+            <div class="topic-hero__inner">
+
+                <nav class="topic-breadcrumb">
+                    <a th:href="@{/}" class="topic-breadcrumb__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        홈
+                    </a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <a th:href="@{/robot}" class="topic-breadcrumb__link">로봇 · 임베디드</a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">ROS2 tf2 좌표 변환</span>
+                </nav>
+
+                <h1 class="topic-hero__title" th:text="${topic.title}">ROS2 tf2 좌표 변환</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
+
+                <div class="topic-tags">
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
+                </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
+
+                <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
+                    <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="topic-like__count" th:text="${likeCount}">0</span>
+                </button>
+                <div class="topic-share">
+                    <button type="button" class="topic-share__btn topic-share__btn--copy" aria-label="링크 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="topic-share__btn topic-share__btn--kakao" aria-label="카카오톡 공유">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="topic-tabs">
+            <div class="topic-tabs__inner">
+                <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
+                <button class="topic-tabs__btn" data-tab="visualizer">작동 원리</button>
+                <button th:if="${not #lists.isEmpty(quizQuestions)}" class="topic-tabs__btn" data-tab="quiz">퀴즈</button>
+            </div>
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
+            <div class="topic-panel is-active" id="panel-overview">
+                <div class="overview">
+
+                    <p class="overview__lead">
+                        로봇은 몸통, 바퀴, 카메라, 라이다처럼 위치가 다른 부품을 달고 있고, 부품마다 자기 기준으로 값을 잽니다. 라이다가 "정면 2 m에 장애물"이라고 해도 그 장애물이 지도의 어디인지는 라이다가 로봇의 어디에 달려 있고 로봇이 지도의 어디에 있는지를 알아야 정해집니다. 이런 좌표계(프레임) 사이의 관계를 시간과 함께 관리하는 ROS 2 라이브러리가 <strong>tf2</strong>입니다.
+                    </p>
+                    <p class="overview__lead">
+                        이 토픽에서는 map → odom → base_link → laser 네 프레임 위에서, 레이저가 본 장애물 한 점이 laser 기준 (2.0, 0.0)에서 map 기준 (4.0, 5.3)으로 바뀌는 과정을 단계별로 따라가고 정적 변환과 동적 변환이 어떻게 다른지 확인합니다.
+                    </p>
+
+                    <div class="overview__grid">
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">프레임(frame)</h3>
+                            <p class="overview-card__desc">좌표를 재는 기준입니다. map, odom, base_link, laser처럼 이름이 있고 각자 원점과 축 방향을 가집니다. 같은 점도 어느 프레임으로 재느냐에 따라 숫자가 달라집니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">변환(transform)</h3>
+                            <p class="overview-card__desc">한 프레임을 다른 프레임에 맞추는 위치(이동)와 방향(회전)입니다. 이 토픽의 평면 예제에서는 <code>(x, y, 각도)</code>이고, 실제 ROS 2는 3차원 위치와 쿼터니언을 씁니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">프레임 트리</h3>
+                            <p class="overview-card__desc">프레임은 부모 하나를 가진 트리로 이어집니다. 두 프레임이 트리에서 이어져 있기만 하면, 사이에 낀 변환들을 곱해 어떤 두 프레임 사이도 계산할 수 있습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">/tf와 /tf_static</h3>
+                            <p class="overview-card__desc">변환을 싣는 두 토픽입니다. 로봇이 움직이면 바뀌는 변환은 <code>/tf</code>로 계속, 센서 장착 위치처럼 고정인 변환은 <code>/tf_static</code>으로 한 번 보냅니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">버퍼와 시간</h3>
+                            <p class="overview-card__desc">리스너는 받은 변환을 최근 10초 정도 시간순으로 쌓아 둡니다. 그래서 "지금"뿐 아니라 센서 메시지가 찍힌 시각의 변환도 물어볼 수 있습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">lookup_transform</h3>
+                            <p class="overview-card__desc"><code>lookup_transform(목표, 원본, 시각)</code>으로 원본 프레임의 값을 목표 프레임으로 바꾸는 변환을 얻습니다. 트리를 따라 곱하거나 뒤집는 계산은 tf2가 합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>점은 그대로이고 기준만 바뀝니다</strong>: 장애물은 제자리에 있고, 어느 프레임으로 재느냐에 따라 좌표가 달라질 뿐입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>프레임은 트리입니다</strong>: 프레임마다 부모가 하나라서 두 프레임 사이의 길이 하나로 정해지고, 그 길의 변환을 곱하면 됩니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>반대 방향도 됩니다</strong>: 부모 → 자식 변환만 보내도, 거꾸로 map 점을 laser 기준으로 바꾸는 역변환을 tf2가 계산합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>시간이 함께 갑니다</strong>: 변환에는 시각이 붙어 있어서 센서가 값을 잰 그때의 로봇 위치로 바꿀 수 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span>작동 원리 탭에서 laser의 점이 base_link, odom, map으로 올라가는 과정과 한 번에 조회하는 모습, 정적 · 동적 변환의 차이를 지도 위의 프레임 축과 함께 따라가 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
+                        ROS의 좌표 변환 라이브러리 tf의 2세대가 tf2이고, ROS 2에서는 tf2가 표준입니다. 어떤 프레임을 둘지는 REP 105가 정하는데, 이동 로봇은 map, odom, base_link를 두고 map → odom → base_link 순서로 이어 붙입니다. odom은 끊김 없이 이어지지만 시간이 지나며 어긋나고, map은 어긋나지 않지만 위치를 보정할 때 값이 갑자기 튈 수 있습니다.
+                    </p>
+
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>설정</strong>: map → odom은 (3.0, 1.0)이고 회전이 없습니다. odom → base_link는 (1.0, 2.0)에 90° 돌아 있고, base_link → laser는 (0.3, 0.0)입니다. 레이저는 정면 2.0 m에서 장애물을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>laser에서 base_link로</strong>: laser 기준 (2.0, 0.0)이 base_link 기준 (2.3, 0.0)이 됩니다. 센서가 몸통 앞 0.3 m에 있어서 0.3이 더해집니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>base_link에서 odom으로</strong>: 90° 돌아 있어 몸통의 앞이 odom의 위가 되므로 (2.3, 0.0)이 (0.0, 2.3)이 되고, 로봇 위치 (1.0, 2.0)을 더해 (1.0, 4.3)입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>odom에서 map으로</strong>: (3.0, 1.0)을 더해 map 기준 (4.0, 5.3)입니다. 체인을 한 번에 곱해도 같은 값이고, 거꾸로 되돌리면 laser 기준 (2.0, 0.0)입니다. laser의 원점은 map 기준 (4.0, 3.3)에 있습니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>좌표가 바뀌었으니 장애물이 움직였다</strong>: 점은 제자리에 있고 기준 프레임만 바뀝니다. 이 예제에서 laser 기준 (2.0, 0.0)과 map 기준 (4.0, 5.3)은 같은 점입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>변환은 부모에서 자식 방향으로만 쓸 수 있다</strong>: 트리 위의 어느 두 프레임 사이도 조회할 수 있고, 반대 방향은 tf2가 역변환으로 계산합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>한 프레임에 부모를 여러 개 둘 수 있다</strong>: 프레임은 트리라서 부모가 하나입니다. 두 곳에서 같은 프레임의 부모를 발행하면 값이 번갈아 바뀌어 경로가 불안정해집니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>odom도 map처럼 정확한 위치다</strong>: odom은 끊김 없이 이어지지만 시간이 지나며 어긋나므로 먼 거리의 위치로는 map이 필요합니다. 반대로 map은 어긋나지 않는 대신 값이 갑자기 튈 수 있습니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
+
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>robot_state_publisher</strong>: 로봇 모델(URDF)에서 바퀴나 센서 같은 부품의 변환을 만들어 보냅니다. 고정 부품은 <code>/tf_static</code>, 움직이는 관절은 <code>/tf</code>로 나갑니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>내비게이션과 위치 추정</strong>: Nav2에서는 위치 추정 노드가 map → odom을, 오도메트리 노드가 odom → base_link를 발행합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>센서 메시지의 frame_id</strong>: 라이다나 카메라 메시지의 헤더에는 프레임 이름과 시각이 담겨 있어서, 받는 쪽이 이 두 값으로 변환을 조회합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>디버깅 도구</strong>: <code>ros2 run tf2_tools view_frames</code>로 트리 그림을 만들고, <code>ros2 run tf2_ros tf2_echo 원본 목표</code>로 두 프레임 사이의 값을 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a>: 변환이 <code>/tf</code> 토픽으로 흐르는 바탕이 되는 발행과 구독을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/ros2-tf2}">ROS2 tf2 좌표 변환</a>: map이나 odom 위의 로봇 위치를 추정하는 방법을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/dds-qos}">DDS QoS</a>: <code>/tf_static</code>이 늦게 켜진 리스너에게도 전달되는 방식을 이해하는 데 필요한 내구성 설정을 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
+
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>ROS 2 문서</strong>: <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Tf2.html" target="_blank" rel="noopener">About tf2</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html" target="_blank" rel="noopener">tf2 튜토리얼</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>REP 105</strong>: <a href="https://www.ros.org/reps/rep-0105.html" target="_blank" rel="noopener">Coordinate Frames for Mobile Platforms</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 작동 원리 -->
+            <div class="topic-panel" id="panel-visualizer">
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
+                </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/robot/1-10/ros2-tf2-code :: code}"></th:block>
+            </div>
+
+            <!-- 탭 3: 퀴즈 -->
+            <div class="topic-panel" id="panel-quiz" th:if="${not #lists.isEmpty(quizQuestions)}">
+                <th:block th:replace="~{fragments/quiz :: quiz}"></th:block>
+            </div>
+
+        </div>
+
+        <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
+
+        <!-- 연관 개념 -->
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">관련 개념</p>
+            <div class="related__grid">
+                <a th:each="related : ${relatedTopics}"
+                   th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
+                   class="related-card">
+                    <div>
+                        <p class="related-card__subject" th:text="${related.subject.name}">과목</p>
+                        <p class="related-card__title" th:text="${related.title}">토픽 제목</p>
+                    </div>
+                    <svg class="related-card__arrow" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/robot/1-10/ros2-tf2.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
+</body>
+</html>
