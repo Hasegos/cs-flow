@@ -1,0 +1,88 @@
+{
+  "subject": "robot",
+  "slug": "ros2-tf2",
+  "title": "ROS2 tf2 좌표 변환",
+  "templateName": "ros2-tf2",
+  "metaDescription": "tf2는 ROS 2에서 map, odom, base_link, laser 같은 좌표계 사이의 관계를 시간과 함께 관리해 점의 좌표를 다른 프레임으로 바꿔 주는 라이브러리입니다. 프레임 트리와 정적 · 동적 변환이 하는 일을 시각화로 정리했습니다.",
+  "published": true,
+  "updatedOn": "2026-12-16",
+  "order": 6,
+  "seq": 132,
+  "tags": [
+    "ROS2",
+    "tf2",
+    "좌표 변환",
+    "로봇"
+  ],
+  "roles": [],
+  "exams": [],
+  "visual": {
+    "key": "robot/1-10/ros2-tf2"
+  },
+  "quizzes": [
+    {
+      "id": "robot.ros2-tf2.quiz1",
+      "displayOrder": 1,
+      "prompt": "이 토픽의 예에서 laser 기준 (2.0, 0.0)인 장애물이 base_link 기준으로는 (2.3, 0.0)이 되는 이유는?",
+      "options": [
+        "센서가 몸통 앞 0.3 m에 달려 있어서",
+        "장애물이 0.3 m 앞으로 움직여서",
+        "좌표의 단위가 바뀌어서",
+        "로봇이 90° 돌아서"
+      ],
+      "correctOption": "A",
+      "hint": "base_link → laser 변환이 (0.3, 0.0)입니다.",
+      "explanation": "laser는 base_link의 앞쪽 0.3 m에 같은 방향으로 달려 있어서 laser 기준 값에 0.3을 더하면 base_link 기준 값입니다. 장애물은 제자리에 있고 바뀐 것은 좌표를 재는 기준 프레임뿐입니다."
+    },
+    {
+      "id": "robot.ros2-tf2.quiz2",
+      "displayOrder": 2,
+      "prompt": "base_link 기준 (2.3, 0.0)인 점을, base_link가 odom에서 (1.0, 2.0)에 있고 90° 돌아 있을 때 odom 기준으로 바꾸면?",
+      "options": [
+        "(3.3, 2.0)",
+        "(1.0, 4.3)",
+        "(1.0, -0.3)",
+        "(2.3, 0.0)"
+      ],
+      "correctOption": "B",
+      "hint": "먼저 점을 90° 돌리고 그다음 로봇의 위치를 더합니다.",
+      "explanation": "점 (2.3, 0.0)을 90° 돌리면 (0.0, 2.3)이 되고 여기에 로봇의 위치 (1.0, 2.0)을 더하면 (1.0, 4.3)입니다. 회전을 빼고 더하기만 하면 (3.3, 2.0)이 나와 틀립니다."
+    },
+    {
+      "id": "robot.ros2-tf2.quiz3",
+      "displayOrder": 3,
+      "prompt": "/tf_static 토픽으로 보내는 변환으로 알맞은 것은?",
+      "options": [
+        "로봇이 움직일 때마다 바뀌는 odom → base_link",
+        "10초마다 갱신되는 지도",
+        "센서가 몸통에 고정된 base_link → laser처럼 변하지 않는 변환",
+        "쿼터니언을 오일러 각으로 바꾼 값"
+      ],
+      "correctOption": "C",
+      "hint": "한 번만 보내도 되는 변환입니다.",
+      "explanation": "정적 변환은 시간이 지나도 값이 변하지 않아서 한 번만 /tf_static으로 보내 두면 됩니다. 로봇이 움직이는 동안 변하는 변환은 /tf로 계속 보내야 합니다."
+    }
+  ],
+  "interview": [
+    {
+      "id": "robot.ros2-tf2.q1",
+      "question": "tf2가 무엇이고 왜 쓰나요?",
+      "answer": "로봇의 좌표계(프레임) 사이 관계를 시간과 함께 보관하고 점이나 벡터를 원하는 프레임으로 바꿔 주는 ROS 2 라이브러리입니다. 센서 값은 센서 기준이라서 지도나 몸통 기준으로 쓰려면 변환이 필요한데, 변환을 직접 곱하는 대신 두 프레임 이름만 말하면 트리를 따라 알아서 계산해 줍니다."
+    },
+    {
+      "id": "robot.ros2-tf2.q2",
+      "question": "map, odom, base_link는 각각 무엇이고 왜 나누나요?",
+      "answer": "REP 105가 정한 표준 프레임입니다. base_link는 로봇 몸통에 붙어 있고, odom은 바퀴 오도메트리처럼 끊김 없이 이어지지만 시간이 지나며 어긋나는 세계 고정 프레임이며, map은 어긋나지 않지만 위치 보정 때 값이 갑자기 튈 수 있는 세계 고정 프레임입니다. 연속성이 필요한 제어는 odom을, 전역 위치가 필요한 계획은 map을 씁니다."
+    },
+    {
+      "id": "robot.ros2-tf2.q3",
+      "question": "/tf와 /tf_static은 어떻게 다른가요?",
+      "answer": "/tf는 시간에 따라 변하는 변환을 계속 보내는 토픽이고, /tf_static은 변하지 않는 변환을 한 번만 보내는 토픽입니다. 센서가 몸통에 고정된 변환처럼 변하지 않는 값은 정적으로 보내면 반복 전송을 줄일 수 있고, 늦게 켜진 리스너도 마지막 값을 받습니다."
+    },
+    {
+      "id": "robot.ros2-tf2.q4",
+      "question": "\"Lookup would require extrapolation into the future\" 오류는 왜 나고 어떻게 다루나요?",
+      "answer": "물어본 시각의 변환이 버퍼에 아직 없을 때 납니다. 센서 메시지의 시각이 최근 변환보다 새롭거나, 변환이 늦게 도착할 때 생깁니다. 가장 최근 값이면 되는 경우 Time()으로 조회하고, 메시지 시각이 필요하면 lookup_transform에 timeout을 주어 변환이 도착할 때까지 잠시 기다립니다."
+    }
+  ]
+}
