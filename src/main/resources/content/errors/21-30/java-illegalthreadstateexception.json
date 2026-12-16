@@ -3,6 +3,7 @@
   "order": 24,
   "category": "java",
   "title": "Java: java.lang.IllegalThreadStateException 에러",
+  "metaDescription": "이미 시작한 스레드에 start()를 다시 호출하면 납니다. 스레드는 한 번만 시작할 수 있어서 실행마다 새 Thread 객체를 만듭니다.",
   "errorMessage": "java.lang.IllegalThreadStateException",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

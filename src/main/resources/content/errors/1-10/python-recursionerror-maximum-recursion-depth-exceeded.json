@@ -4,6 +4,7 @@
   "category": "algorithm",
   "title": "Python: RecursionError: maximum recursion depth exceeded 에러",
   "seoTitle": "Python RecursionError",
+  "metaDescription": "재귀가 최대 깊이를 넘으면 납니다. sys.setrecursionlimit()로 한도를 올릴 수 있지만 너무 높이면 크래시할 수 있다고 공식 문서가 경고합니다.",
   "errorMessage": "RecursionError: maximum recursion depth exceeded",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

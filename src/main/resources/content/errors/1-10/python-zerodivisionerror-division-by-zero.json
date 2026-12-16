@@ -3,6 +3,7 @@
   "order": 7,
   "category": "algorithm",
   "title": "Python: ZeroDivisionError: division by zero 에러",
+  "metaDescription": "0으로 나누면 납니다. 나누기 전에 분모가 0인지 검사합니다.",
   "errorMessage": "ZeroDivisionError: division by zero",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

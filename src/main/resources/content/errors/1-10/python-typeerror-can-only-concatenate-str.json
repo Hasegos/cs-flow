@@ -4,6 +4,7 @@
   "category": "python",
   "title": "Python: TypeError: can only concatenate str (not \"int\") to str 에러",
   "seoTitle": "Python TypeError: concatenate str",
+  "metaDescription": "문자열과 숫자를 + 로 이으면 납니다. 숫자를 str()로 문자열로 바꿔서 잇습니다.",
   "errorMessage": "TypeError: can only concatenate str (not \"<타입 이름>\") to str",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

@@ -3,6 +3,7 @@
   "order": 3,
   "category": "python",
   "title": "Python: NameError: name is not defined 에러",
+  "metaDescription": "정의하지 않은 이름을 쓰면 납니다. 쓰기 전에 값을 대입해 정의하고 이름 철자가 같은지 확인합니다.",
   "errorMessage": "NameError: name '<이름>' is not defined",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,
