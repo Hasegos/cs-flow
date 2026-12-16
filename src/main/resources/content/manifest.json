@@ -1,8 +1,8 @@
 {
   "subjects": 7,
-  "topics": 132,
-  "quizzes": 398,
-  "interviews": 528,
+  "topics": 133,
+  "quizzes": 401,
+  "interviews": 532,
   "errors": 28,
   "bySubject": {
     "arch": {
@@ -36,9 +36,9 @@
       "interviews": 88
     },
     "robot": {
-      "topics": 6,
-      "quizzes": 18,
-      "interviews": 24
+      "topics": 7,
+      "quizzes": 21,
+      "interviews": 28
     }
   }
 }
