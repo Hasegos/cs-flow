@@ -4,6 +4,7 @@
   "category": "sqlite",
   "title": "SQLite: sqlite3.OperationalError: ambiguous column name 에러",
   "seoTitle": "SQLite ambiguous column name 에러",
+  "metaDescription": "여러 테이블에 같은 열 이름이 있는데 테이블 이름 없이 쓰면 납니다. 열 이름 앞에 테이블 이름을 붙입니다.",
   "errorMessage": "sqlite3.OperationalError: ambiguous column name: id",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

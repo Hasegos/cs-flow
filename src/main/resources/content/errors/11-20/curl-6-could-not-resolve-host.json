@@ -3,6 +3,7 @@
   "order": 13,
   "category": "network",
   "title": "curl: (6) Could not resolve host 에러",
+  "metaDescription": "호스트 이름을 해석하지 못할 때 나는 에러입니다. 호스트 이름의 철자와 DNS로 해석되는 이름인지 확인합니다.",
   "errorMessage": "curl: (6) Could not resolve host: <호스트>",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

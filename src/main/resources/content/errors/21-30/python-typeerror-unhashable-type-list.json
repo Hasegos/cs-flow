@@ -4,6 +4,7 @@
   "category": "algorithm",
   "title": "Python: TypeError: unhashable type: 'list' 에러 (3.14는 dict key 문구)",
   "seoTitle": "Python TypeError: unhashable type",
+  "metaDescription": "리스트를 딕셔너리 키나 집합 원소로 쓰면 납니다. 리스트 대신 튜플처럼 hashable한 값을 씁니다.",
   "errorMessage": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')\n(Python 3.13까지: TypeError: unhashable type: 'list')",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,

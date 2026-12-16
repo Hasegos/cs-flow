@@ -4,6 +4,7 @@
   "category": "web",
   "title": "Chrome CORS: has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present 에러",
   "seoTitle": "Chrome CORS 차단 에러",
+  "metaDescription": "응답에 Access-Control-Allow-Origin 헤더가 없을 때 나는 CORS 에러입니다. 서버가 보내는 응답 헤더를 확인합니다.",
   "errorMessage": "Access to <리소스 종류> at '<요청 URL>' from origin '<출처>' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": "Chrome (Chromium 152)",

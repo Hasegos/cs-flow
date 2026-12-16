@@ -4,6 +4,7 @@
   "category": "java",
   "title": "Java: NullPointerException: Cannot invoke ... because ... is null 에러",
   "seoTitle": "Java NullPointerException",
+  "metaDescription": "null인 참조에 접근하면 나는 에러로, 메시지가 어떤 값이 null인지 알려 줍니다. 메서드를 호출하기 전에 null인지 검사합니다.",
   "errorMessage": "java.lang.NullPointerException: Cannot invoke \"<메서드>\" because \"<대상>\" is null",
   "envOs": "Windows 10 (재현 환경)",
   "envDistro": null,
