@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${topic.pageTitle()}">OAuth 2.0(인가 코드 · PKCE) | CS 지식 정리 - CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main>
+        <!-- hero -->
+        <section class="topic-hero">
+            <div class="topic-hero__inner">
+
+                <nav class="topic-breadcrumb">
+                    <a th:href="@{/}" class="topic-breadcrumb__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        홈
+                    </a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <a th:href="@{/network}" class="topic-breadcrumb__link">네트워크</a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">OAuth 2.0(인가 코드 · PKCE)</span>
+                </nav>
+
+                <h1 class="topic-hero__title" th:text="${topic.title}">OAuth 2.0(인가 코드 · PKCE)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
+
+                <div class="topic-tags">
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
+                </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
+
+                <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
+                    <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="topic-like__count" th:text="${likeCount}">0</span>
+                </button>
+                <div class="topic-share">
+                    <button type="button" class="topic-share__btn topic-share__btn--copy" aria-label="링크 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="topic-share__btn topic-share__btn--kakao" aria-label="카카오톡 공유">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="topic-tabs">
+            <div class="topic-tabs__inner">
+                <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
+                <button class="topic-tabs__btn" data-tab="visualizer">작동 원리</button>
+                <button th:if="${not #lists.isEmpty(quizQuestions)}" class="topic-tabs__btn" data-tab="quiz">퀴즈</button>
+            </div>
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
+            <div class="topic-panel is-active" id="panel-overview">
+                <div class="overview">
+
+                    <p class="overview__lead">
+                        서비스에 '구글로 로그인' 버튼을 달아 두면 사용자는 내 앱에 구글 비밀번호를 입력하지 않습니다. 대신 구글이 앱에 한정된 권한만 담은 토큰을 내주고, 앱은 그 토큰으로 사용자의 정보를 요청합니다. 이렇게 <strong>비밀번호를 넘기지 않고 접근 권한만 위임</strong>하는 표준이 OAuth 2.0입니다.
+                    </p>
+                    <p class="overview__lead">
+                        이 토픽에서는 가장 널리 쓰는 인가 코드 방식을 따라갑니다. 앱이 사용자를 인가 서버로 보내고, 로그인과 동의를 거쳐 받은 일회용 코드를 토큰으로 바꾸고, 그 토큰으로 API를 호출하고 갱신하는 흐름을 단계별로 보며, PKCE가 코드를 가로챈 공격자를 막는 이유를 확인합니다.
+                    </p>
+
+                    <div class="overview__grid">
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">네 가지 역할</h3>
+                            <p class="overview-card__desc">자원의 주인인 사용자(resource owner), 자원에 접근하려는 앱(client), 사용자를 확인하고 토큰을 발급하는 인가 서버(authorization server), 토큰을 받아 자원을 내주는 리소스 서버(resource server)입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">인가 코드 방식</h3>
+                            <p class="overview-card__desc">인가 서버가 먼저 일회용 코드를 앱에 돌려주고, 앱이 그 코드를 서버끼리 토큰으로 바꿉니다. 토큰이 브라우저 주소창에 드러나지 않아 가장 권장되는 방식입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">PKCE</h3>
+                            <p class="overview-card__desc">앱이 만든 비밀값 code_verifier의 해시(code_challenge)를 인가 요청에 싣고, 토큰 요청에서 verifier를 보내 확인합니다. 코드를 가로챈 공격자가 토큰을 받지 못하게 합니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">액세스 토큰과 리프레시 토큰</h3>
+                            <p class="overview-card__desc">액세스 토큰은 리소스 서버를 호출할 때 쓰는 수명이 짧은 토큰이고, 리프레시 토큰은 새 액세스 토큰을 받는 데만 쓰는 수명이 긴 토큰입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">scope</h3>
+                            <p class="overview-card__desc">앱이 요청하는 권한의 범위입니다. 사용자는 동의 화면에서 이 범위를 보고 허락하며, 토큰은 허락된 범위의 자원에만 쓸 수 있습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">state와 redirect_uri</h3>
+                            <p class="overview-card__desc">state는 요청과 응답을 묶어 위조된 요청(CSRF)을 막는 값이고, redirect_uri는 코드를 돌려받을 주소로 인가 서버에 미리 등록한 값과 맞아야 합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>비밀번호 대신 토큰입니다</strong>: 앱은 사용자의 비밀번호를 모르고, 사용자가 허락한 범위의 토큰만 가집니다. 허락을 거두면 토큰을 폐기해 접근을 끊을 수 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>코드를 거치는 이유가 있습니다</strong>: 브라우저를 지나는 구간에는 일회용 코드만 오가고, 토큰은 앱 서버와 인가 서버가 직접 주고받아 주소창이나 기록에 토큰이 남지 않습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>토큰은 수명이 짧아야 합니다</strong>: 액세스 토큰이 새어 나가도 피해가 짧게 끝나도록 수명을 짧게 하고, 리프레시 토큰으로 이어서 갱신합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>가로챈 코드는 PKCE가 막습니다</strong>: 코드만으로는 토큰을 받을 수 없게, 앱만 아는 verifier를 함께 요구합니다. 비밀을 숨기기 어려운 모바일 앱이나 SPA에서 특히 중요합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span>작동 원리 탭에서 앱, 사용자, 인가 서버, 리소스 서버 사이로 요청과 응답이 오가는 길과, 액세스 토큰이 만료되고 갱신되는 모습을 그래프로 따라가 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
+                        OAuth 2.0은 2012년 RFC 6749로 표준화됐고, 토큰을 요청 헤더에 싣는 방법(Bearer)은 RFC 6750에, 코드 가로채기를 막는 PKCE는 2015년 RFC 7636에 정리돼 있습니다. 로그인(인증) 정보까지 표준으로 주고받으려고 OAuth 2.0 위에 만든 것이 OpenID Connect입니다. 최근에는 RFC 9700이 그동안의 보안 권고를 모아 implicit 방식은 쓰지 말라고 권고하고 비밀번호 방식은 쓰면 안 된다고 정리했습니다.
+                    </p>
+
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>code_verifier</strong>: 앱이 만든 무작위 비밀값입니다. 이 토픽의 예제는 RFC 7636 부록 B의 값 <code>dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk</code>를 씁니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>code_challenge</strong>: verifier를 SHA-256으로 해시하고 base64url로 인코딩한 값으로, 직접 계산하면 <code>E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM</code>이고 RFC의 값과 같습니다. 인가 요청에는 verifier가 아니라 이 값이 실립니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>가로챈 code로 교환</strong>: 공격자는 code만 알고 verifier를 몰라 해시가 맞지 않으므로 인가 서버가 거부합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>정상 교환</strong>: 앱은 code와 verifier를 함께 보내고, 서버가 해시를 견주어 일치하면 액세스 토큰을 발급합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>code 재사용</strong>: 한 번 쓴 code는 지워지므로 같은 code로 다시 교환하면 거부됩니다. RFC 6749도 code를 한 번만 쓰게 하고 수명은 최대 10분을 권고합니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>OAuth 2.0은 로그인 프로토콜이다</strong>: OAuth 2.0은 접근 권한을 위임하는 인가 표준입니다. 누가 로그인했는지를 표준 방식으로 알려 주는 것은 그 위에 만든 OpenID Connect의 ID 토큰입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>액세스 토큰은 JWT다</strong>: OAuth 2.0은 토큰의 형식을 정하지 않습니다. JWT를 쓰는 서비스가 많을 뿐이고, 의미 없는 무작위 문자열을 쓰고 인가 서버에 물어서 확인하는 경우도 있습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>code를 받았으면 인증이 끝난 것이다</strong>: code는 토큰과 바꾸는 일회용 표일 뿐이고, 앱은 토큰 엔드포인트에서 교환까지 마쳐야 합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>HTTPS를 쓰면 PKCE는 필요 없다</strong>: 코드 가로채기는 TLS 밖에서도 일어납니다. RFC 7636은 같은 기기의 앱 사이 통신처럼 TLS로 보호되지 않는 경로를 예로 듭니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>client secret이 있으면 안전하다</strong>: 모바일 앱이나 브라우저 앱(공개 클라이언트)은 시크릿을 코드에 넣어도 꺼내 볼 수 있어 비밀이 될 수 없습니다. 그래서 PKCE가 필요합니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
+
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>소셜 로그인</strong>: 구글, 카카오, 네이버 같은 로그인 버튼이 이 흐름으로 동작합니다. 앱은 인가 서버에 앱을 등록하고 client_id와 redirect_uri를 받아 씁니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Spring Security</strong>: <code>oauth2Login</code>은 로그인 흐름 전체를 맡고, 리소스 서버 쪽에서는 들어온 액세스 토큰을 검증합니다. 클라이언트 등록 설정만 있으면 됩니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>모바일 앱과 SPA</strong>: 시크릿을 숨길 수 없으니 시스템 브라우저로 인가 서버를 열고 PKCE를 함께 씁니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>토큰 보관과 폐기</strong>: 액세스 토큰은 짧게, 리프레시 토큰은 서버에서 폐기할 수 있게 둡니다. 탈취가 의심되면 인가 서버에서 폐기해 접근을 끊습니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/network/cookie-session-jwt}">쿠키 · 세션 · JWT</a>: 로그인 상태를 유지하는 방식과 JWT 토큰의 구조를 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/network/https-tls}">HTTPS / TLS</a>: 토큰과 코드가 오가는 길을 암호화하는 방법을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/network/cors}">CORS</a>: 브라우저 앱이 다른 출처의 API를 호출할 때의 규칙을 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
+
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>RFC</strong>: <a href="https://www.rfc-editor.org/rfc/rfc6749" target="_blank" rel="noopener">RFC 6749, The OAuth 2.0 Authorization Framework</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>RFC</strong>: <a href="https://www.rfc-editor.org/rfc/rfc7636" target="_blank" rel="noopener">RFC 7636, Proof Key for Code Exchange (PKCE)</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>RFC</strong>: <a href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener">RFC 9700, Best Current Practice for OAuth 2.0 Security</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Spring 문서</strong>: <a href="https://docs.spring.io/spring-security/reference/servlet/oauth2/login/core.html" target="_blank" rel="noopener">OAuth 2.0 Login</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 작동 원리 -->
+            <div class="topic-panel" id="panel-visualizer">
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
+                </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/network/21-30/oauth2-code :: code}"></th:block>
+            </div>
+
+            <!-- 탭 3: 퀴즈 -->
+            <div class="topic-panel" id="panel-quiz" th:if="${not #lists.isEmpty(quizQuestions)}">
+                <th:block th:replace="~{fragments/quiz :: quiz}"></th:block>
+            </div>
+
+        </div>
+
+        <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
+
+        <!-- 연관 개념 -->
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">관련 개념</p>
+            <div class="related__grid">
+                <a th:each="related : ${relatedTopics}"
+                   th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
+                   class="related-card">
+                    <div>
+                        <p class="related-card__subject" th:text="${related.subject.name}">과목</p>
+                        <p class="related-card__title" th:text="${related.title}">토픽 제목</p>
+                    </div>
+                    <svg class="related-card__arrow" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/network/21-30/oauth2.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
+</body>
+</html>
