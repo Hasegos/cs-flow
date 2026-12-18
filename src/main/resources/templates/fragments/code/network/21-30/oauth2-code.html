@@ -1,0 +1,95 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: PKCE로 인가 코드를 가로채도 토큰을 못 받는 모습</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> base64
+<span class="kw">import</span> hashlib
+
+
+<span class="kw">def</span> <span class="fn">s256</span>(verifier):
+    digest = hashlib.<span class="fn">sha256</span>(verifier.<span class="fn">encode</span>(<span class="st">"ascii"</span>)).<span class="fn">digest</span>()
+    <span class="kw">return</span> base64.<span class="fn">urlsafe_b64encode</span>(digest).<span class="fn">rstrip</span>(<span class="st">b"="</span>).<span class="fn">decode</span>(<span class="st">"ascii"</span>)
+
+
+<span class="kw">class</span> <span class="fn">AuthServer</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.codes = {}
+        self.issued = <span class="num">0</span>
+
+    <span class="kw">def</span> <span class="fn">authorize</span>(self, challenge):
+        self.issued += <span class="num">1</span>
+        code = <span class="st">f"code-{self.issued}"</span>
+        self.codes[code] = challenge
+        <span class="kw">return</span> code
+
+    <span class="kw">def</span> <span class="fn">token</span>(self, code, verifier):
+        <span class="kw">if</span> code <span class="kw">not</span> <span class="kw">in</span> self.codes:
+            <span class="kw">return</span> <span class="st">"거부: 없거나 이미 쓴 code"</span>
+        <span class="kw">if</span> <span class="fn">s256</span>(verifier) != self.codes[code]:
+            <span class="kw">return</span> <span class="st">"거부: code_verifier 불일치"</span>
+        <span class="kw">del</span> self.codes[code]
+        <span class="kw">return</span> <span class="st">"access_token 발급"</span>
+
+
+verifier = <span class="st">"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"</span>
+challenge = <span class="fn">s256</span>(verifier)
+<span class="fn">print</span>(<span class="st">"code_challenge:"</span>, challenge)
+
+server = <span class="fn">AuthServer</span>()
+code = server.<span class="fn">authorize</span>(challenge)
+<span class="fn">print</span>(<span class="st">"1. 공격자가 code만 가로채 교환:"</span>, server.<span class="fn">token</span>(code, <span class="st">"guess"</span>))
+<span class="fn">print</span>(<span class="st">"2. 앱이 code + verifier로 교환:"</span>, server.<span class="fn">token</span>(code, verifier))
+<span class="fn">print</span>(<span class="st">"3. 같은 code를 다시 교환:"</span>, server.<span class="fn">token</span>(code, verifier))</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>code_challenge: E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
+1. 공격자가 code만 가로채 교환: 거부: code_verifier 불일치
+2. 앱이 code + verifier로 교환: access_token 발급
+3. 같은 code를 다시 교환: 거부: 없거나 이미 쓴 code</pre>
+            </div>
+            <p class="code-desc">
+                <code>s256</code>은 PKCE의 <code>S256</code> 방식입니다. code_verifier를 SHA-256으로 해시하고 base64url로 인코딩해 code_challenge를 만듭니다. 예에 쓴 verifier는 RFC 7636 부록 B의 예제 값이고, 출력된 challenge도 그 문서의 값과 같습니다.
+                <code>AuthServer</code>는 인가 코드를 발급하면서 앞서 받은 challenge를 코드와 함께 기억하고, 토큰을 요청받으면 verifier를 같은 방식으로 해시해 기억해 둔 challenge와 견줍니다.
+                공격자는 code를 가로챌 수 있어도 verifier를 모르니 1번에서 거부되고, 앱은 verifier를 가지고 있어 2번에서 토큰을 받습니다. 한 번 쓴 code는 지워져서 3번처럼 다시 쓰면 거부됩니다. 사용자 인증, 만료 시간, 토큰 발급 자체는 다루지 않는 단순한 모델입니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: Spring Security로 소셜 로그인 붙이기</p>
+            <div class="code-block">
+<pre><span class="cm"># application.yml</span>
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+
+<span class="kw">@Configuration</span>
+<span class="kw">@EnableWebSecurity</span>
+<span class="kw">public</span> <span class="kw">class</span> SecurityConfig {
+
+    <span class="kw">@Bean</span>
+    <span class="kw">public</span> SecurityFilterChain <span class="fn">filterChain</span>(HttpSecurity http) <span class="kw">throws</span> Exception {
+        http
+            .<span class="fn">authorizeHttpRequests</span>(authorize -&gt; authorize
+                .<span class="fn">anyRequest</span>().<span class="fn">authenticated</span>())
+            .<span class="fn">oauth2Login</span>(Customizer.<span class="fn">withDefaults</span>());
+        <span class="kw">return</span> http.<span class="fn">build</span>();
+    }
+}</pre>
+            </div>
+            <p class="code-desc">
+                Spring Boot는 <code>spring.security.oauth2.client.registration</code> 아래의 설정으로 클라이언트를 등록하고, 등록 ID가 <code>google</code>이면 인가 서버 주소 같은 값을 알아서 채워 주어 <code>client-id</code>와 <code>client-secret</code>만 있으면 됩니다.
+                <code>oauth2Login</code>은 인가 코드 방식의 로그인 흐름을 켭니다. 로그인 요청과 인가 서버로의 리다이렉트, 돌아온 코드를 토큰으로 바꾸는 일을 Spring Security가 맡고, 기본 리다이렉트 주소는 <code>{baseUrl}/login/oauth2/code/{registrationId}</code>입니다.
+                이 주소는 인가 서버 쪽 클라이언트 설정에도 똑같이 등록해야 합니다. 이 코드는 Spring 프로젝트와 구글 클라이언트 등록이 있어야 해서 실행하지 않았습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
