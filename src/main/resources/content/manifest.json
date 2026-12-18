@@ -1,8 +1,8 @@
 {
   "subjects": 7,
-  "topics": 135,
-  "quizzes": 407,
-  "interviews": 540,
+  "topics": 136,
+  "quizzes": 410,
+  "interviews": 544,
   "errors": 28,
   "bySubject": {
     "arch": {
@@ -11,9 +11,9 @@
       "interviews": 80
     },
     "os": {
-      "topics": 21,
-      "quizzes": 63,
-      "interviews": 84
+      "topics": 22,
+      "quizzes": 66,
+      "interviews": 88
     },
     "network": {
       "topics": 24,

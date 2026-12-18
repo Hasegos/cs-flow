@@ -1,0 +1,106 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 세대별 GC가 Eden · Survivor · Old를 청소하는 모습</p>
+            <div class="code-block">
+<pre>EDEN_SIZE = <span class="num">8</span>
+TENURE = <span class="num">2</span>
+OLD_SIZE = <span class="num">6</span>
+
+eden, survivor, old = [], {}, []
+alive = <span class="fn">set</span>()
+n = <span class="num">0</span>
+copied_total = heap_total = <span class="num">0</span>
+
+<span class="kw">for</span> gc <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">5</span>):
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(EDEN_SIZE):
+        n += <span class="num">1</span>
+        eden.<span class="fn">append</span>(n)
+        <span class="kw">if</span> n % <span class="num">4</span> == <span class="num">0</span>:
+            alive.<span class="fn">add</span>(n)
+    <span class="kw">if</span> gc == <span class="num">4</span>:
+        alive -= {<span class="num">4</span>, <span class="num">8</span>, <span class="num">12</span>}
+    heap = <span class="fn">len</span>(eden) + <span class="fn">len</span>(survivor) + <span class="fn">len</span>(old)
+    moved, promoted = {}, []
+    <span class="kw">for</span> obj, age <span class="kw">in</span> <span class="fn">list</span>(survivor.<span class="fn">items</span>()) + [(o, <span class="num">0</span>) <span class="kw">for</span> o <span class="kw">in</span> eden]:
+        <span class="kw">if</span> obj <span class="kw">not</span> <span class="kw">in</span> alive:
+            <span class="kw">continue</span>
+        <span class="kw">if</span> age + <span class="num">1</span> &gt;= TENURE:
+            promoted.<span class="fn">append</span>(obj)
+        <span class="kw">else</span>:
+            moved[obj] = age + <span class="num">1</span>
+    old += promoted
+    kept = <span class="fn">len</span>(moved) + <span class="fn">len</span>(promoted)
+    freed = <span class="fn">len</span>(eden) + <span class="fn">len</span>(survivor) - kept
+    eden, survivor = [], moved
+    copied_total += kept
+    heap_total += heap
+    <span class="fn">print</span>(<span class="st">f"GC{gc} minor  힙 {heap:&gt;2}  복사 {kept}  회수 {freed}"</span>
+          <span class="st">f"  Survivor {sorted(survivor)}  Old {old}"</span>)
+    <span class="kw">if</span> <span class="fn">len</span>(old) &gt;= OLD_SIZE:
+        before = <span class="fn">len</span>(old)
+        old = [o <span class="kw">for</span> o <span class="kw">in</span> old <span class="kw">if</span> o <span class="kw">in</span> alive]
+        <span class="fn">print</span>(<span class="st">f"GC{gc} full   Old {before} → {len(old)}  Old {old}"</span>)
+
+<span class="fn">print</span>(<span class="st">f"minor GC 복사 합 {copied_total}, 힙 전체를 훑으면 {heap_total}"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>GC1 minor  힙  8  복사 2  회수 6  Survivor [4, 8]  Old []
+GC2 minor  힙 10  복사 4  회수 6  Survivor [12, 16]  Old [4, 8]
+GC3 minor  힙 12  복사 4  회수 6  Survivor [20, 24]  Old [4, 8, 12, 16]
+GC4 minor  힙 14  복사 4  회수 6  Survivor [28, 32]  Old [4, 8, 12, 16, 20, 24]
+GC4 full   Old 6 → 3  Old [16, 20, 24]
+minor GC 복사 합 14, 힙 전체를 훑으면 44</pre>
+            </div>
+            <p class="code-desc">
+                <code>alive</code>는 루트에서 닿는 객체의 번호이고, 4의 배수만 계속 참조되며 나머지는 만들자마자 쓰레기가 됩니다. 매 GC마다 Eden에 새 객체 8개를 쌓은 뒤 청소합니다.
+                청소는 <code>survivor</code>와 <code>eden</code>에서 <code>alive</code>에 있는 객체만 골라, 나이가 <code>TENURE</code>(2)에 닿으면 <code>old</code>로 승격하고 아니면 나이를 1 올려 Survivor에 남깁니다. 쓰레기는 따로 처리하지 않고 Eden을 비우는 것으로 끝납니다.
+                GC4에서는 4 · 8 · 12번의 참조를 끊어 Old에 쓰레기가 생기고, Old가 6칸을 채우면 <code>alive</code>에 없는 객체를 지워 6개를 3개로 줄입니다(Full GC). minor GC가 복사한 객체는 2 · 4 · 4 · 4개로 합이 14개이고, 힙 전체를 훑었다면 8 · 10 · 12 · 14개로 합이 44개입니다.
+                실제 HotSpot의 Survivor는 둘이 번갈아 쓰이고 승격 임계값은 상황에 따라 바뀌지만, 이 모델은 한 칸으로 단순화했습니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: 직접 돌려서 보는 minor GC 로그</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.util.ArrayList;
+<span class="kw">import</span> java.util.List;
+
+<span class="kw">public</span> <span class="kw">class</span> GcDemo {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) {
+        List&lt;<span class="kw">byte</span>[]&gt; keep = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">400</span>; i++) {
+            <span class="kw">byte</span>[] block = <span class="kw">new</span> <span class="kw">byte</span>[<span class="num">256</span> * <span class="num">1024</span>];
+            <span class="kw">if</span> (i % <span class="num">4</span> == <span class="num">0</span>) {
+                keep.<span class="fn">add</span>(block);
+            }
+            <span class="kw">if</span> (keep.<span class="fn">size</span>() &gt; <span class="num">40</span>) {
+                keep.<span class="fn">subList</span>(<span class="num">0</span>, <span class="num">10</span>).<span class="fn">clear</span>();
+            }
+        }
+        System.out.<span class="fn">println</span>(<span class="st">"살아 있는 블록 "</span> + keep.<span class="fn">size</span>() + <span class="st">"개"</span>);
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행: java -Xms64m -Xmx64m -XX:+UseSerialGC -Xlog:gc GcDemo (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>[0.059s][info][gc] Using Serial
+[0.313s][info][gc] GC(0) Pause Young (Allocation Failure) 16M-&gt;4M(61M) 3.856ms
+[0.358s][info][gc] GC(1) Pause Young (Allocation Failure) 20M-&gt;8M(61M) 41.594ms
+[0.372s][info][gc] GC(2) Pause Young (Allocation Failure) 25M-&gt;12M(61M) 6.033ms
+[0.383s][info][gc] GC(3) Pause Young (Allocation Failure) 29M-&gt;16M(61M) 5.228ms
+[0.391s][info][gc] GC(4) Pause Young (Allocation Failure) 33M-&gt;20M(61M) 5.428ms
+[0.400s][info][gc] GC(5) Pause Young (Allocation Failure) 37M-&gt;24M(61M) 5.989ms
+살아 있는 블록 40개</pre>
+            </div>
+            <p class="code-desc">
+                256KB 블록을 400개 만들고 4개 중 하나만 <code>keep</code>에 붙잡아 두며, 40개를 넘으면 오래된 10개를 놓습니다. <code>-XX:+UseSerialGC</code>는 Eden · Survivor · Old를 쓰는 가장 단순한 세대별 수집기이고, <code>-Xlog:gc</code>는 GC가 일어날 때마다 한 줄씩 남깁니다.
+                <code>Pause Young</code>은 minor GC이고 <code>16M-&gt;4M(61M)</code>은 GC 전후의 힙 사용량과 전체 크기입니다. 여섯 번 모두 Eden이 차서 일어났고 시간은 실행마다 다릅니다.
+                GC가 끝난 뒤의 크기가 4M씩 계속 늘어나는데, <code>-Xlog:gc+heap=debug,gc+age=trace</code>로 더 자세히 보면 이 실행에서 Survivor가 약 2MB(2176K)뿐이라 붙잡아 둔 블록이 담기지 않아 임계값이 1로 내려가고 Old(Tenured)로 올라갑니다. 나중에 <code>keep</code>에서 빠져도 Old의 블록은 minor GC로 치워지지 않아 Full GC 전까지 남습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
