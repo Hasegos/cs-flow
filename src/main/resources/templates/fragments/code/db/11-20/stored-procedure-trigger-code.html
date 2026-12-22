@@ -43,7 +43,7 @@ INSERT INTO accounts VALUES ('A', 200), ('B', 100);
   감사 기록 &#91;('A', 200, 100), ('B', 100, 200)]</pre>
             </div>
             <p class="code-desc">
-                <code>UPDATE OF balance</code>에 연결한 트리거가 애플리케이션이 부르지 않아도 잔액이 바뀔 때마다 <code>audit</code> 표에 기록을 남깁니다. 첫 이체는 두 UPDATE에서 감사 기록 2건이 쌓입니다. 두 번째 이체는 A를 100 줄인 뒤 B가 300이 되어 CHECK(최대 250)에 걸려 실패하는데, 그 사이에 쌓인 감사 기록도 같은 트랜잭션이라 <code>ROLLBACK</code>과 함께 사라져 여전히 2건입니다. SQLite에는 저장 프로시저(<code>CALL</code>)가 없어서 프로시저는 실행하지 않았고, 이체 로직은 Python 함수로 대신했습니다.
+                <code>UPDATE OF balance</code>에 연결한 트리거가 애플리케이션이 부르지 않아도 잔액이 바뀔 때마다 <code>audit</code> 표에 기록을 남깁니다. 첫 이체는 두 UPDATE에서 감사 기록 2건이 쌓입니다. 두 번째 이체는 A를 100 줄인 뒤 B가 300이 되어 CHECK(최대 250)에 걸려 실패하는데, 그 사이에 쌓인 감사 기록도 같은 트랜잭션이라 <code>ROLLBACK</code>과 함께 사라져 여전히 2건입니다. SQLite에는 저장 프로시저(<code>CALL</code>)가 없어서 이체 로직은 Python 함수로 대신했습니다.
             </p>
         </div>
 

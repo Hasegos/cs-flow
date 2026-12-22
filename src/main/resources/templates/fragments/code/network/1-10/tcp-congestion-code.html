@@ -45,7 +45,7 @@ RTT 18 | cwnd  7 | ssthresh  7 | 혼잡 회피
 RTT 19 | cwnd  8 | ssthresh  7 | 혼잡 회피      </pre>
             </div>
             <p class="code-desc">
-                초기 cwnd 1에서 RTT마다 두 배로 늘리는 slow start로 시작해 ssthresh 16에 닿으면 RTT마다 1씩 늘리는 혼잡 회피로 바뀝니다(1, 2, 4, 8, 16, 17, 18, 19, 20). RTT 9에 중복 ACK 세 번을 만났다고 가정하면 ssthresh와 cwnd를 절반인 10으로 줄이고 다시 1씩 늘립니다. RTT 14에 타임아웃이 나면 ssthresh를 7로, cwnd를 1로 낮춰 slow start를 다시 시작하고, 7에 닿으면 혼잡 회피로 바뀝니다. 손실이 일어나는 RTT는 직접 정해 준 단순화된 모델이고, 실제 패킷 전송이나 Reno의 세부 규칙은 실행하지 않았습니다.
+                초기 cwnd 1에서 RTT마다 두 배로 늘리는 slow start로 시작해 ssthresh 16에 닿으면 RTT마다 1씩 늘리는 혼잡 회피로 바뀝니다(1, 2, 4, 8, 16, 17, 18, 19, 20). RTT 9에 중복 ACK 세 번을 만났다고 가정하면 ssthresh와 cwnd를 절반인 10으로 줄이고 다시 1씩 늘립니다. RTT 14에 타임아웃이 나면 ssthresh를 7로, cwnd를 1로 낮춰 slow start를 다시 시작하고, 7에 닿으면 혼잡 회피로 바뀝니다. 손실이 일어나는 RTT는 직접 정해 준 단순화된 모델입니다.
             </p>
         </div>
 

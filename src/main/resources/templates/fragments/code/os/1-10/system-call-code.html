@@ -25,7 +25,6 @@
                 시각화의 open("/etc/passwd")와 같은 호출입니다. 래퍼 <code>open()</code>은 glibc가 RAX에 시스템 콜 번호를, RDI · RSI에 인자를 담고 <code>syscall</code> 명령어로 Ring 0에 들어갔다가 fd를 받아 돌려줍니다.
                 <code>syscall()</code>은 이 번호를 직접 넘기는 방법이라 커널과 아키텍처마다 번호가 다른 점에 묶입니다. x86-64에서 SYS_open은 2번이고, arm64에는 SYS_open 자체가 없습니다. 보통은 래퍼를 씁니다.
                 <code>strace ./a.out</code>으로 보면 최근 glibc는 래퍼를 <code>openat</code>으로 바꿔 부릅니다.
-                이 코드는 리눅스 시스템 콜이라 Windows에서는 실행하지 못해 실행 결과를 싣지 않았습니다.
             </p>
         </div>
 

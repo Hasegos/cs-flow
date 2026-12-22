@@ -51,7 +51,7 @@ T1 커밋 뒤 새 트랜잭션           | T1 읽기: 500
 T3 첫 읽기 1000, T4가 500으로 바꿔 자동 커밋, T3 다시 읽기 500</pre>
             </div>
             <p class="code-desc">
-                SQLite에는 PostgreSQL처럼 격리 수준을 고르는 옵션이 없고, WAL 모드에서 트랜잭션 안의 읽기는 시작 시점의 스냅샷을 봅니다. T2가 500으로 수정해 커밋한 뒤에도 T1의 같은 트랜잭션 안 읽기는 계속 <code>1000</code>이어서 Repeatable Read와 같은 모습이고, 문장마다 따로 읽는 T3는 다른 연결이 커밋한 값을 바로 읽어 Read Committed와 같은 모습입니다. SQLite는 커밋 전 값을 다른 연결에 보여 주지 않으므로 Read Uncommitted의 더티 리드와 Serializable의 직렬화 실패 재시도는 실행하지 않았습니다. PostgreSQL에서의 동작도 실행하지 않았습니다.
+                SQLite에는 PostgreSQL처럼 격리 수준을 고르는 옵션이 없고, WAL 모드에서 트랜잭션 안의 읽기는 시작 시점의 스냅샷을 봅니다. T2가 500으로 수정해 커밋한 뒤에도 T1의 같은 트랜잭션 안 읽기는 계속 <code>1000</code>이어서 Repeatable Read와 같은 모습이고, 문장마다 따로 읽는 T3는 다른 연결이 커밋한 값을 바로 읽어 Read Committed와 같은 모습입니다. SQLite는 커밋 전 값을 다른 연결에 보여 주지 않으므로 Read Uncommitted의 더티 리드와 Serializable의 직렬화 실패 재시도는 이 예제에서 볼 수 없습니다.
             </p>
         </div>
 

@@ -48,7 +48,7 @@ db.<span class="fn">execute</span>(<span class="st">"CREATE TABLE orders (month 
 읽지 않은 파티션: orders_p01, orders_p03</pre>
             </div>
             <p class="code-desc">
-                SQLite에는 선언형 파티셔닝이 없어서, <code>orders</code> 한 테이블과 월별 테이블(<code>orders_p01~p03</code>)에 같은 3,000행을 넣고 비교했습니다. <code>month = 2</code> 주문을 셀 때 전체 테이블은 3,000행을 훑고, 2월 테이블만 읽으면 1,000행을 훑습니다. VM 명령은 10,012개와 4,012개인데, 조건에 맞는 행마다 하는 일이 있어서 정확히 3분의 1은 아닙니다. 어느 파티션을 읽을지 고르는 일은 PostgreSQL 같은 DBMS가 하는 일이고, 여기서는 코드가 직접 테이블 이름을 골랐습니다. 실제 DBMS의 파티션 가지치기는 실행하지 않았습니다.
+                SQLite에는 선언형 파티셔닝이 없어서, <code>orders</code> 한 테이블과 월별 테이블(<code>orders_p01~p03</code>)에 같은 3,000행을 넣고 비교했습니다. <code>month = 2</code> 주문을 셀 때 전체 테이블은 3,000행을 훑고, 2월 테이블만 읽으면 1,000행을 훑습니다. VM 명령은 10,012개와 4,012개인데, 조건에 맞는 행마다 하는 일이 있어서 정확히 3분의 1은 아닙니다. 어느 파티션을 읽을지 고르는 일은 PostgreSQL 같은 DBMS가 하는 일이고, 여기서는 코드가 직접 테이블 이름을 골랐습니다.
             </p>
         </div>
 
