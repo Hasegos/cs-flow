@@ -1,0 +1,124 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 서버를 한 대 늘릴 때 옮겨지는 키 수 비교</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> hashlib
+
+RING = <span class="num">360</span>
+KEYS = [<span class="st">f"key-{i}"</span> <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">37</span>)]
+
+
+<span class="kw">def</span> <span class="fn">pos</span>(name):
+    <span class="kw">return</span> <span class="fn">int</span>(hashlib.<span class="fn">md5</span>(name.<span class="fn">encode</span>()).<span class="fn">hexdigest</span>(), <span class="num">16</span>) % RING
+
+
+<span class="kw">def</span> <span class="fn">ring</span>(servers, vnodes):
+    <span class="kw">return</span> <span class="fn">sorted</span>((<span class="fn">pos</span>(<span class="st">f"{s}#{i}"</span>), s) <span class="kw">for</span> s <span class="kw">in</span> servers <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(vnodes))
+
+
+<span class="kw">def</span> <span class="fn">owner</span>(key, points):
+    p = <span class="fn">pos</span>(key)
+    <span class="kw">for</span> point, server <span class="kw">in</span> points:
+        <span class="kw">if</span> point &gt;= p:
+            <span class="kw">return</span> server
+    <span class="kw">return</span> points[<span class="num">0</span>][<span class="num">1</span>]
+
+
+<span class="kw">def</span> <span class="fn">modulo</span>(key, servers):
+    <span class="kw">return</span> servers[<span class="fn">int</span>(hashlib.<span class="fn">md5</span>(key.<span class="fn">encode</span>()).<span class="fn">hexdigest</span>(), <span class="num">16</span>) % <span class="fn">len</span>(servers)]
+
+
+old, new = [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>], [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>]
+
+moved = <span class="fn">sum</span>(<span class="fn">modulo</span>(k, old) != <span class="fn">modulo</span>(k, new) <span class="kw">for</span> k <span class="kw">in</span> KEYS)
+<span class="fn">print</span>(<span class="st">f"hash % N          이동 {moved:&gt;2}개"</span>)
+<span class="kw">for</span> vnodes <span class="kw">in</span> (<span class="num">1</span>, <span class="num">8</span>):
+    before, after = <span class="fn">ring</span>(old, vnodes), <span class="fn">ring</span>(new, vnodes)
+    moved = <span class="fn">sum</span>(<span class="fn">owner</span>(k, before) != <span class="fn">owner</span>(k, after) <span class="kw">for</span> k <span class="kw">in</span> KEYS)
+    counts = [<span class="fn">sum</span>(<span class="fn">owner</span>(k, after) == s <span class="kw">for</span> k <span class="kw">in</span> KEYS) <span class="kw">for</span> s <span class="kw">in</span> new]
+    <span class="fn">print</span>(<span class="st">f"링 서버당 {vnodes}지점   이동 {moved:&gt;2}개  서버별 키 {counts}"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>hash % N          이동 26개
+링 서버당 1지점   이동 11개  서버별 키 [18, 7, 0, 11]
+링 서버당 8지점   이동  5개  서버별 키 [16, 8, 7, 5]</pre>
+            </div>
+            <p class="code-desc">
+                <code>pos</code>는 이름을 MD5로 해시해 0~359 사이 링 위치로 바꿉니다. <code>ring</code>은 서버마다 <code>A#0</code>, <code>A#1</code>처럼 이름을 달리해 <code>vnodes</code>개의 지점을 링에 올리고 위치 순으로 정렬합니다. <code>owner</code>는 키의 위치 이상인 첫 지점의 서버를 담당으로 고르고, 끝까지 없으면 링을 한 바퀴 돌아 첫 지점으로 갑니다.
+                서버를 A, B, C에서 A, B, C, D로 늘릴 때 키 36개 가운데 <code>hash % N</code>은 26개가 옮겨집니다. 링에 서버를 한 지점씩만 올리면 11개가 옮겨지고, 이 예에서는 D가 C의 구간을 통째로 가져가 C가 키를 하나도 못 가집니다. 서버당 8지점을 올리면 5개만 옮겨지고 D가 A에서 3개, B와 C에서 1개씩 가져옵니다.
+                키가 36개뿐이라 서버별 키 수는 고르지 않고, 해시 함수와 이름을 바꾸면 숫자도 달라집니다. 이 예에서는 서버 장애나 복제본은 다루지 않습니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: TreeMap으로 만든 해시 링</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> java.math.BigInteger;
+<span class="kw">import</span> java.nio.charset.StandardCharsets;
+<span class="kw">import</span> java.security.MessageDigest;
+<span class="kw">import</span> java.util.ArrayList;
+<span class="kw">import</span> java.util.List;
+<span class="kw">import</span> java.util.Map;
+<span class="kw">import</span> java.util.TreeMap;
+
+<span class="kw">public</span> <span class="kw">class</span> HashRing {
+    <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> RING = <span class="num">360</span>;
+
+    <span class="kw">static</span> <span class="kw">int</span> <span class="fn">pos</span>(String name) <span class="kw">throws</span> Exception {
+        <span class="kw">byte</span>[] digest = MessageDigest.<span class="fn">getInstance</span>(<span class="st">"MD5"</span>)
+                .<span class="fn">digest</span>(name.<span class="fn">getBytes</span>(StandardCharsets.UTF_8));
+        <span class="kw">return</span> <span class="kw">new</span> BigInteger(<span class="num">1</span>, digest).<span class="fn">mod</span>(BigInteger.<span class="fn">valueOf</span>(RING)).<span class="fn">intValue</span>();
+    }
+
+    <span class="kw">static</span> TreeMap&lt;Integer, String&gt; <span class="fn">ring</span>(List&lt;String&gt; servers, <span class="kw">int</span> vnodes) <span class="kw">throws</span> Exception {
+        TreeMap&lt;Integer, String&gt; ring = <span class="kw">new</span> TreeMap&lt;&gt;();
+        <span class="kw">for</span> (String s : servers) {
+            <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; vnodes; i++) {
+                ring.<span class="fn">putIfAbsent</span>(<span class="fn">pos</span>(s + <span class="st">"#"</span> + i), s);
+            }
+        }
+        <span class="kw">return</span> ring;
+    }
+
+    <span class="kw">static</span> String <span class="fn">owner</span>(String key, TreeMap&lt;Integer, String&gt; ring) <span class="kw">throws</span> Exception {
+        Map.Entry&lt;Integer, String&gt; e = ring.<span class="fn">ceilingEntry</span>(<span class="fn">pos</span>(key));
+        <span class="kw">return</span> (e != <span class="kw">null</span> ? e : ring.<span class="fn">firstEntry</span>()).<span class="fn">getValue</span>();
+    }
+
+    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">void</span> <span class="fn">main</span>(String[] args) <span class="kw">throws</span> Exception {
+        List&lt;String&gt; oldServers = List.<span class="fn">of</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>);
+        List&lt;String&gt; newServers = List.<span class="fn">of</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>);
+        List&lt;String&gt; keys = <span class="kw">new</span> ArrayList&lt;&gt;();
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">36</span>; i++) {
+            keys.<span class="fn">add</span>(<span class="st">"key-"</span> + i);
+        }
+        <span class="kw">for</span> (<span class="kw">int</span> vnodes : <span class="kw">new</span> <span class="kw">int</span>[] {<span class="num">1</span>, <span class="num">8</span>}) {
+            TreeMap&lt;Integer, String&gt; before = <span class="fn">ring</span>(oldServers, vnodes);
+            TreeMap&lt;Integer, String&gt; after = <span class="fn">ring</span>(newServers, vnodes);
+            <span class="kw">int</span> moved = <span class="num">0</span>;
+            <span class="kw">for</span> (String k : keys) {
+                <span class="kw">if</span> (!<span class="fn">owner</span>(k, before).<span class="fn">equals</span>(<span class="fn">owner</span>(k, after))) {
+                    moved++;
+                }
+            }
+            System.out.<span class="fn">printf</span>(<span class="st">"링 서버당 %d지점   이동 %2d개%n"</span>, vnodes, moved);
+        }
+    }
+}</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, OpenJDK 21.0.8)</p>
+            <div class="code-block">
+<pre>링 서버당 1지점   이동 11개
+링 서버당 8지점   이동  5개</pre>
+            </div>
+            <p class="code-desc">
+                <code>TreeMap</code>은 키를 정렬해 두므로 <code>ceilingEntry</code>로 키의 위치 이상인 첫 지점을 바로 찾고, 없으면 <code>firstEntry</code>로 링을 한 바퀴 돌아 첫 지점으로 갑니다. 지점을 찾는 데 O(log n)이 걸립니다.
+                같은 위치에 두 서버의 지점이 겹치면 먼저 넣은 서버가 남도록 <code>putIfAbsent</code>를 썼고, 서버를 이름 순으로 넣어 파이썬 예제의 정렬 순서와 같게 맞췄습니다. 두 언어의 결과는 11개와 5개로 같습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>
