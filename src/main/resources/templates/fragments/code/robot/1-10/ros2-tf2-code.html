@@ -118,7 +118,7 @@ rclpy.<span class="fn">spin</span>(<span class="fn">TfDemo</span>())</pre>
                 <code>StaticTransformBroadcaster</code>는 변하지 않는 <code>base_link</code> → <code>laser</code>를 <code>/tf_static</code>으로 한 번 보내고, <code>TransformBroadcaster</code>는 0.1초마다 <code>map</code> → <code>odom</code>과 <code>odom</code> → <code>base_link</code>를 <code>/tf</code>로 보냅니다.
                 <code>TransformStamped</code>의 <code>header.frame_id</code>가 부모, <code>child_frame_id</code>가 자식이고, 평면 회전은 z축 회전각 <code>yaw</code>를 <code>sin(yaw / 2)</code>, <code>cos(yaw / 2)</code>로 쿼터니언의 z, w에 넣습니다.
                 <code>lookup_transform('map', 'laser', Time())</code>은 가장 최근 변환으로 laser의 값을 map으로 바꾸는 변환을 얻고, 아직 변환이 도착하지 않았거나 프레임이 없으면 <code>TransformException</code>이 나서 잡아 줍니다. 값은 위 계산과 같은 (4.0, 3.3)이 나와야 합니다.
-                ROS 2 환경이 없어 이 코드는 실행하지 않았습니다. 실행하려면 ROS 2 Jazzy와 <code>tf2_ros</code> 패키지가 필요합니다.
+                실행하려면 ROS 2 Jazzy와 <code>tf2_ros</code> 패키지가 필요합니다.
             </p>
         </div>
 

@@ -70,7 +70,6 @@ echo &#36;&#36; | sudo tee /sys/fs/cgroup/demo/cgroup.procs</pre>
             <p class="code-desc">
                 위 모델이 실제 리눅스에서 하는 일입니다. <code>unshare --pid --fork</code>로 띄운 셸은 새 PID namespace의 첫 프로세스라 자기 PID가 1로 보입니다.
                 cgroup v2에서는 <code>/sys/fs/cgroup</code> 아래 디렉터리를 만드는 것이 그룹을 만드는 일이고, <code>memory.max</code>(바이트)와 <code>cpu.max</code>(쿼터와 주기, µs)에 값을 쓰면 상한이 걸립니다.
-                이 명령은 root 권한이 필요한 리눅스 명령이라 실행하지 못해 실행 결과를 싣지 않았습니다.
             </p>
         </div>
 

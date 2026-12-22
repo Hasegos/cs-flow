@@ -87,7 +87,7 @@ spring:
             <p class="code-desc">
                 Spring Boot는 <code>spring.security.oauth2.client.registration</code> 아래의 설정으로 클라이언트를 등록하고, 등록 ID가 <code>google</code>이면 인가 서버 주소 같은 값을 알아서 채워 주어 <code>client-id</code>와 <code>client-secret</code>만 있으면 됩니다.
                 <code>oauth2Login</code>은 인가 코드 방식의 로그인 흐름을 켭니다. 로그인 요청과 인가 서버로의 리다이렉트, 돌아온 코드를 토큰으로 바꾸는 일을 Spring Security가 맡고, 기본 리다이렉트 주소는 <code>{baseUrl}/login/oauth2/code/{registrationId}</code>입니다.
-                이 주소는 인가 서버 쪽 클라이언트 설정에도 똑같이 등록해야 합니다. 이 코드는 Spring 프로젝트와 구글 클라이언트 등록이 있어야 해서 실행하지 않았습니다.
+                이 주소는 인가 서버 쪽 클라이언트 설정에도 똑같이 등록해야 합니다.
             </p>
         </div>
 
