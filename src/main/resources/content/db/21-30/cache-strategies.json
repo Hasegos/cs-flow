@@ -1,0 +1,88 @@
+{
+  "subject": "db",
+  "slug": "cache-strategies",
+  "title": "캐시 전략(Cache-Aside · Write-Through)",
+  "templateName": "cache-strategies",
+  "metaDescription": "캐시 전략은 자주 읽는 데이터를 빠른 저장소에 두고 DB와 어떻게 맞출지 정하는 방법입니다. cache-aside, write-through, write-back이 읽기와 쓰기를 처리하는 방식과 낡은 값, DB 접근 수의 차이를 시각화로 정리했습니다.",
+  "published": true,
+  "updatedOn": "2026-12-16",
+  "order": 23,
+  "seq": 135,
+  "tags": [
+    "캐시",
+    "cache-aside",
+    "write-through",
+    "TTL"
+  ],
+  "roles": [],
+  "exams": [],
+  "visual": {
+    "key": "db/21-30/cache-strategies"
+  },
+  "quizzes": [
+    {
+      "id": "db.cache-strategies.quiz1",
+      "displayOrder": 1,
+      "prompt": "cache-aside에서 값이 바뀔 때 일반적으로 캐시를 어떻게 다루나요?",
+      "options": [
+        "캐시에만 쓴다",
+        "캐시를 그대로 둔다",
+        "DB에 쓰고 캐시 항목을 지운다(무효화)",
+        "앱을 재시작한다"
+      ],
+      "correctOption": "C",
+      "hint": "다음 읽기가 미스로 최신 값을 채우게 합니다.",
+      "explanation": "cache-aside는 앱이 DB에 쓴 뒤 캐시 항목을 지웁니다. 다음 읽기가 미스가 되어 DB의 최신 값을 캐시에 다시 채웁니다. 갱신 대신 지우는 쪽이 단순하고, 쓰기 순서가 꼬여도 낡은 값이 오래 남을 가능성이 낮습니다."
+    },
+    {
+      "id": "db.cache-strategies.quiz2",
+      "displayOrder": 2,
+      "prompt": "이 토픽의 예에서 쓸 때 캐시를 건드리지 않고 TTL(5요청)만 기다리면 낡은 값을 몇 번 읽나요?",
+      "options": [
+        "1번",
+        "2번",
+        "3번",
+        "0번"
+      ],
+      "correctOption": "B",
+      "hint": "첫 쓰기 뒤 두 번의 읽기가 캐시의 v1을 받습니다.",
+      "explanation": "요청 순서는 읽기, 읽기, 쓰기, 읽기, 읽기, 쓰기, 읽기, 읽기입니다. 첫 쓰기로 DB가 v2가 되었지만 캐시는 v1인 채로 있어서 그 뒤 읽기 두 번이 낡은 값을 돌려줍니다. 두 번째 쓰기 전에 TTL이 끝나 캐시가 비워집니다."
+    },
+    {
+      "id": "db.cache-strategies.quiz3",
+      "displayOrder": 3,
+      "prompt": "write-back의 가장 큰 위험은?",
+      "options": [
+        "읽기가 느려진다",
+        "DB 쓰기가 늘어난다",
+        "캐시 적중률이 0이 된다",
+        "DB에 반영하기 전에 캐시가 죽으면 쓴 값을 잃는다"
+      ],
+      "correctOption": "D",
+      "hint": "캐시에만 쓰고 DB 반영은 나중에 합니다.",
+      "explanation": "write-back은 쓰기를 캐시에만 하고 DB에는 나중에 모아서 반영합니다. 쓰기가 빠르고 DB 쓰기가 합쳐지지만, 반영하기 전에 캐시가 죽으면 그 값은 DB에 없어 사라집니다."
+    }
+  ],
+  "interview": [
+    {
+      "id": "db.cache-strategies.q1",
+      "question": "캐시를 왜 쓰고, 대표적인 전략에는 무엇이 있나요?",
+      "answer": "자주 읽는 데이터를 메모리 같은 빠른 저장소에 두어 응답 시간을 줄이고 DB 부하를 덜기 위해 씁니다. 읽는 쪽은 앱이 캐시를 먼저 보고 없으면 DB에서 채우는 cache-aside가 흔하고, 쓰는 쪽은 캐시를 지우는 무효화, 캐시와 DB를 함께 쓰는 write-through, 캐시에만 쓰고 나중에 반영하는 write-back이 있습니다."
+    },
+    {
+      "id": "db.cache-strategies.q2",
+      "question": "cache-aside는 어떻게 동작하고 왜 쓸 때 캐시를 갱신하지 않고 지우나요?",
+      "answer": "읽을 때 캐시를 먼저 보고, 없으면 DB에서 읽어 캐시에 채웁니다. 쓸 때는 DB에 쓰고 캐시 항목을 지웁니다. 지우는 이유는 다음 읽기가 최신 값을 다시 채우면 되어 단순하고, 갱신하다 순서가 꼬여 낡은 값을 캐시에 남기는 일을 줄일 수 있어서입니다. 단 DB 쓰기를 먼저 하고 삭제해야 합니다."
+    },
+    {
+      "id": "db.cache-strategies.q3",
+      "question": "write-through와 write-back은 어떻게 다르고 각각 어떤 위험이 있나요?",
+      "answer": "write-through는 쓸 때 캐시와 DB를 함께 갱신해서 캐시가 항상 최신이지만 쓰기가 두 곳을 거쳐 느리고, 읽히지 않을 값도 캐시에 오릅니다. write-back은 캐시에만 쓰고 DB는 나중에 모아 반영해서 쓰기가 가장 빠르지만, 반영 전에 캐시가 죽으면 쓴 값을 잃습니다. 그래서 유실이 허용되지 않는 데이터에는 쓰지 않습니다."
+    },
+    {
+      "id": "db.cache-strategies.q4",
+      "question": "캐시 스탬피드란 무엇이고 어떻게 줄이나요?",
+      "answer": "인기 있는 키가 만료되는 순간 동시에 들어온 요청이 모두 미스가 나서 한꺼번에 DB로 몰리는 현상입니다. 키마다 만료 시각을 조금씩 어긋나게 두고(TTL에 무작위 값을 더하기), 미스가 났을 때 한 요청만 DB에서 읽고 나머지는 기다리게 하며(락, single flight), 만료 전에 미리 갱신하는 방법으로 줄입니다."
+    }
+  ]
+}

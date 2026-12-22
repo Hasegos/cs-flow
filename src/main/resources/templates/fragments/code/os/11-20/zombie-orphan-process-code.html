@@ -78,7 +78,6 @@ fork(100) -> [PID 1 PPID 0 R] [PID 100 PPID 1 R] [PID 102 PPID 100 R]
             </div>
             <p class="code-desc">
                 자식은 바로 종료하지만 부모가 60초 동안 wait를 부르지 않아서 자식이 좀비로 남습니다. 다른 터미널에서 <code>ps</code>로 보면 상태가 Z이고 defunct로 표시되며, 이미 종료한 프로세스라 <code>kill -9</code>로도 없앨 수 없습니다.
-                이 코드는 리눅스 시스템 콜이라 Windows에서는 실행하지 못해 실행 결과를 싣지 않았습니다.
             </p>
         </div>
 

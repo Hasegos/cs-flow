@@ -51,7 +51,7 @@ GET /script.js -&gt; 200 OK | 17 B | 내용 /script.js
 요청 3번, TCP 연결 1 개</pre>
             </div>
             <p class="code-desc">
-                로컬 HTTP/1.1 서버에 시각화와 같은 순서로 <code>/index.html</code>, <code>/style.css</code>, <code>/script.js</code>를 요청합니다. 요청마다 응답을 다 읽은 뒤에야 다음 요청을 보내고, 세 요청이 연결 하나(<code>keep-alive</code>)를 재사용해서 서버가 받은 TCP 연결은 1개입니다. 이것이 HTTP/1.1이 한 연결에서 요청을 줄 세우는 방식입니다. HTTP/2의 다중화와 HTTP/3(QUIC)는 파이썬 표준 라이브러리에 없어서 실행하지 않았고, 3 왕복이 1 왕복으로 줄어드는 비교는 설명으로만 다룹니다.
+                로컬 HTTP/1.1 서버에 시각화와 같은 순서로 <code>/index.html</code>, <code>/style.css</code>, <code>/script.js</code>를 요청합니다. 요청마다 응답을 다 읽은 뒤에야 다음 요청을 보내고, 세 요청이 연결 하나(<code>keep-alive</code>)를 재사용해서 서버가 받은 TCP 연결은 1개입니다. 이것이 HTTP/1.1이 한 연결에서 요청을 줄 세우는 방식입니다. HTTP/2의 다중화와 HTTP/3(QUIC)는 파이썬 표준 라이브러리에 없어서 3 왕복이 1 왕복으로 줄어드는 비교는 설명으로만 다룹니다.
             </p>
         </div>
 

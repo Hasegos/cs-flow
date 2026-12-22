@@ -1,0 +1,126 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 프레임 체인으로 장애물 점의 좌표 바꾸기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> math
+
+
+<span class="kw">def</span> <span class="fn">make</span>(x, y, yaw_deg):
+    c, s = math.<span class="fn">cos</span>(math.<span class="fn">radians</span>(yaw_deg)), math.<span class="fn">sin</span>(math.<span class="fn">radians</span>(yaw_deg))
+    <span class="kw">return</span> [[c, -s, x], [s, c, y], [<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">1.0</span>]]
+
+
+<span class="kw">def</span> <span class="fn">mul</span>(a, b):
+    <span class="kw">return</span> [[<span class="fn">sum</span>(a[i][k] * b[k][j] <span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>)) <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>)] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>)]
+
+
+<span class="kw">def</span> <span class="fn">apply</span>(t, p):
+    <span class="kw">return</span> (t[<span class="num">0</span>][<span class="num">0</span>] * p[<span class="num">0</span>] + t[<span class="num">0</span>][<span class="num">1</span>] * p[<span class="num">1</span>] + t[<span class="num">0</span>][<span class="num">2</span>], t[<span class="num">1</span>][<span class="num">0</span>] * p[<span class="num">0</span>] + t[<span class="num">1</span>][<span class="num">1</span>] * p[<span class="num">1</span>] + t[<span class="num">1</span>][<span class="num">2</span>])
+
+
+<span class="kw">def</span> <span class="fn">invert</span>(t):
+    c, s = t[<span class="num">0</span>][<span class="num">0</span>], t[<span class="num">1</span>][<span class="num">0</span>]
+    x, y = t[<span class="num">0</span>][<span class="num">2</span>], t[<span class="num">1</span>][<span class="num">2</span>]
+    <span class="kw">return</span> [[c, s, -(c * x + s * y)], [-s, c, -(-s * x + c * y)], [<span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">1.0</span>]]
+
+
+map_to_odom = <span class="fn">make</span>(<span class="num">3.0</span>, <span class="num">1.0</span>, <span class="num">0</span>)
+odom_to_base = <span class="fn">make</span>(<span class="num">1.0</span>, <span class="num">2.0</span>, <span class="num">90</span>)
+base_to_laser = <span class="fn">make</span>(<span class="num">0.3</span>, <span class="num">0.0</span>, <span class="num">0</span>)
+
+obstacle = (<span class="num">2.0</span>, <span class="num">0.0</span>)
+<span class="fn">print</span>(<span class="st">f"laser     기준 {obstacle[0]:.1f}, {obstacle[1]:.1f}"</span>)
+in_base = <span class="fn">apply</span>(base_to_laser, obstacle)
+<span class="fn">print</span>(<span class="st">f"base_link 기준 {in_base[0]:.1f}, {in_base[1]:.1f}"</span>)
+in_odom = <span class="fn">apply</span>(odom_to_base, in_base)
+<span class="fn">print</span>(<span class="st">f"odom      기준 {in_odom[0]:.1f}, {in_odom[1]:.1f}"</span>)
+in_map = <span class="fn">apply</span>(map_to_odom, in_odom)
+<span class="fn">print</span>(<span class="st">f"map       기준 {in_map[0]:.1f}, {in_map[1]:.1f}"</span>)
+
+map_to_laser = <span class="fn">mul</span>(map_to_odom, <span class="fn">mul</span>(odom_to_base, base_to_laser))
+x, y = <span class="fn">apply</span>(map_to_laser, obstacle)
+<span class="fn">print</span>(<span class="st">f"체인을 한 번에 곱하면 map 기준 {x:.1f}, {y:.1f}"</span>)
+back = <span class="fn">apply</span>(<span class="fn">invert</span>(map_to_laser), in_map)
+<span class="fn">print</span>(<span class="st">f"map 점을 laser 로 되돌리면 {back[0]:.1f}, {back[1]:.1f}"</span>)
+<span class="fn">print</span>(<span class="st">f"laser 원점은 map 기준 {map_to_laser[0][2]:.1f}, {map_to_laser[1][2]:.1f}"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>laser     기준 2.0, 0.0
+base_link 기준 2.3, 0.0
+odom      기준 1.0, 4.3
+map       기준 4.0, 5.3
+체인을 한 번에 곱하면 map 기준 4.0, 5.3
+map 점을 laser 로 되돌리면 2.0, 0.0
+laser 원점은 map 기준 4.0, 3.3</pre>
+            </div>
+            <p class="code-desc">
+                프레임 사이의 변환을 평면의 3×3 행렬로 만들어 tf2가 하는 일을 직접 계산해 봅니다. <code>make(x, y, yaw_deg)</code>는 위치와 회전으로 변환을 만들고, <code>apply</code>는 점에 변환을 적용하며, <code>mul</code>은 변환 두 개를 이어 붙이고, <code>invert</code>는 방향을 뒤집습니다.
+                레이저가 본 장애물 <code>(2.0, 0.0)</code>에 laser → base_link → odom → map 순서로 변환을 적용하면 map 기준 <code>(4.0, 5.3)</code>이 됩니다. 세 변환을 먼저 곱한 뒤 한 번에 적용해도 같은 값이고, 곱한 변환을 <code>invert</code>로 뒤집으면 map 점이 laser 기준 <code>(2.0, 0.0)</code>으로 돌아옵니다.
+                마지막 줄은 점이 아니라 laser 프레임의 원점이 map 기준 어디인지(4.0, 3.3)를 보여 줍니다. 실제 ROS 2는 3차원 위치와 쿼터니언을 쓰지만 이어 붙이는 원리는 같습니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: ROS 2에서 변환을 발행하고 조회하기</p>
+            <div class="code-block">
+<pre><span class="kw">import</span> math
+<span class="kw">import</span> rclpy
+<span class="kw">from</span> geometry_msgs.msg <span class="kw">import</span> TransformStamped
+<span class="kw">from</span> rclpy.node <span class="kw">import</span> Node
+<span class="kw">from</span> rclpy.time <span class="kw">import</span> Time
+<span class="kw">from</span> tf2_ros <span class="kw">import</span> TransformBroadcaster, TransformException
+<span class="kw">from</span> tf2_ros.buffer <span class="kw">import</span> Buffer
+<span class="kw">from</span> tf2_ros.static_transform_broadcaster <span class="kw">import</span> StaticTransformBroadcaster
+<span class="kw">from</span> tf2_ros.transform_listener <span class="kw">import</span> TransformListener
+
+
+<span class="kw">class</span> <span class="fn">TfDemo</span>(Node):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(<span class="st">'tf_demo'</span>)
+        self.static = <span class="fn">StaticTransformBroadcaster</span>(self)
+        self.static.<span class="fn">sendTransform</span>(self.<span class="fn">make</span>(<span class="st">'base_link'</span>, <span class="st">'laser'</span>, <span class="num">0.3</span>, <span class="num">0.0</span>, <span class="num">0.0</span>))
+        self.dynamic = <span class="fn">TransformBroadcaster</span>(self)
+        self.buffer = <span class="fn">Buffer</span>()
+        self.listener = <span class="fn">TransformListener</span>(self.buffer, self)
+        self.<span class="fn">create_timer</span>(<span class="num">0.1</span>, self.tick)
+
+    <span class="kw">def</span> <span class="fn">make</span>(self, parent, child, x, y, yaw):
+        t = <span class="fn">TransformStamped</span>()
+        t.header.stamp = self.<span class="fn">get_clock</span>().<span class="fn">now</span>().<span class="fn">to_msg</span>()
+        t.header.frame_id = parent
+        t.child_frame_id = child
+        t.transform.translation.x = x
+        t.transform.translation.y = y
+        t.transform.rotation.z = math.<span class="fn">sin</span>(yaw / <span class="num">2</span>)
+        t.transform.rotation.w = math.<span class="fn">cos</span>(yaw / <span class="num">2</span>)
+        <span class="kw">return</span> t
+
+    <span class="kw">def</span> <span class="fn">tick</span>(self):
+        self.dynamic.<span class="fn">sendTransform</span>([
+            self.<span class="fn">make</span>(<span class="st">'map'</span>, <span class="st">'odom'</span>, <span class="num">3.0</span>, <span class="num">1.0</span>, <span class="num">0.0</span>),
+            self.<span class="fn">make</span>(<span class="st">'odom'</span>, <span class="st">'base_link'</span>, <span class="num">1.0</span>, <span class="num">2.0</span>, math.pi / <span class="num">2</span>)])
+        <span class="kw">try</span>:
+            t = self.buffer.<span class="fn">lookup_transform</span>(<span class="st">'map'</span>, <span class="st">'laser'</span>, <span class="fn">Time</span>())
+        <span class="kw">except</span> TransformException <span class="kw">as</span> e:
+            self.<span class="fn">get_logger</span>().<span class="fn">info</span>(<span class="fn">str</span>(e))
+            <span class="kw">return</span>
+        p = t.transform.translation
+        self.<span class="fn">get_logger</span>().<span class="fn">info</span>(<span class="st">f'laser in map: {p.x:.1f}, {p.y:.1f}'</span>)
+
+
+rclpy.<span class="fn">init</span>()
+rclpy.<span class="fn">spin</span>(<span class="fn">TfDemo</span>())</pre>
+            </div>
+            <p class="code-desc">
+                <code>StaticTransformBroadcaster</code>는 변하지 않는 <code>base_link</code> → <code>laser</code>를 <code>/tf_static</code>으로 한 번 보내고, <code>TransformBroadcaster</code>는 0.1초마다 <code>map</code> → <code>odom</code>과 <code>odom</code> → <code>base_link</code>를 <code>/tf</code>로 보냅니다.
+                <code>TransformStamped</code>의 <code>header.frame_id</code>가 부모, <code>child_frame_id</code>가 자식이고, 평면 회전은 z축 회전각 <code>yaw</code>를 <code>sin(yaw / 2)</code>, <code>cos(yaw / 2)</code>로 쿼터니언의 z, w에 넣습니다.
+                <code>lookup_transform('map', 'laser', Time())</code>은 가장 최근 변환으로 laser의 값을 map으로 바꾸는 변환을 얻고, 아직 변환이 도착하지 않았거나 프레임이 없으면 <code>TransformException</code>이 나서 잡아 줍니다. 값은 위 계산과 같은 (4.0, 3.3)이 나와야 합니다.
+                실행하려면 ROS 2 Jazzy와 <code>tf2_ros</code> 패키지가 필요합니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

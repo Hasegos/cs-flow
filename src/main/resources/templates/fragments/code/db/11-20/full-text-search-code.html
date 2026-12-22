@@ -38,7 +38,7 @@ LIKE 계획 ['SCAN plain_docs']
 MATCH 계획 ['SCAN index_docs VIRTUAL TABLE INDEX 0:M1']</pre>
             </div>
             <p class="code-desc">
-                시각화의 문서 여섯 개를 SQLite의 FTS5 전문 검색 표에 넣었습니다. <code>cat</code>은 문서 1, 3, 4, <code>fat AND cat</code>은 두 단어가 모두 든 1, 4를 돌려줍니다. 시각화에서 본 역색인의 교집합과 같은 결과입니다. 반면 <code>LIKE '%cat%'</code>은 계획이 <code>SCAN</code>이라 문서를 모두 검사하고, <code>MATCH</code>는 가상 표의 색인을 통해 찾습니다. PostgreSQL의 tsvector와 GIN 인덱스는 여기서 실행하지 않았고, FTS5가 같은 역색인 방식이라 대신 썼습니다.
+                시각화의 문서 여섯 개를 SQLite의 FTS5 전문 검색 표에 넣었습니다. <code>cat</code>은 문서 1, 3, 4, <code>fat AND cat</code>은 두 단어가 모두 든 1, 4를 돌려줍니다. 시각화에서 본 역색인의 교집합과 같은 결과입니다. 반면 <code>LIKE '%cat%'</code>은 계획이 <code>SCAN</code>이라 문서를 모두 검사하고, <code>MATCH</code>는 가상 표의 색인을 통해 찾습니다. PostgreSQL의 tsvector와 GIN 인덱스 대신 같은 역색인 방식인 FTS5를 썼습니다.
             </p>
         </div>
 

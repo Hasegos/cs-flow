@@ -1,0 +1,104 @@
+<th:block th:fragment="code">
+    <div class="code-section">
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Python: 같은 요청 8개를 전략별로 처리했을 때 DB 접근 수</p>
+            <div class="code-block">
+<pre>OPS = <span class="st">"RRWRRWRR"</span>
+TTL = <span class="num">5</span>
+
+
+<span class="kw">def</span> <span class="fn">run</span>(policy):
+    db = latest = <span class="num">1</span>
+    cache, age, dirty = <span class="kw">None</span>, <span class="num">0</span>, <span class="kw">False</span>
+    s = {<span class="st">"DB 읽기"</span>: <span class="num">0</span>, <span class="st">"DB 쓰기"</span>: <span class="num">0</span>, <span class="st">"캐시 적중"</span>: <span class="num">0</span>, <span class="st">"낡은 값"</span>: <span class="num">0</span>}
+    <span class="kw">for</span> op <span class="kw">in</span> OPS:
+        <span class="kw">if</span> policy == <span class="st">"ttl"</span> <span class="kw">and</span> cache <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+            age += <span class="num">1</span>
+            <span class="kw">if</span> age &gt;= TTL:
+                cache = <span class="kw">None</span>
+        <span class="kw">if</span> op == <span class="st">"R"</span>:
+            <span class="kw">if</span> policy != <span class="st">"none"</span> <span class="kw">and</span> cache <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:
+                s[<span class="st">"캐시 적중"</span>] += <span class="num">1</span>
+                s[<span class="st">"낡은 값"</span>] += cache != latest
+            <span class="kw">else</span>:
+                s[<span class="st">"DB 읽기"</span>] += <span class="num">1</span>
+                <span class="kw">if</span> policy != <span class="st">"none"</span>:
+                    cache, age = db, <span class="num">0</span>
+        <span class="kw">else</span>:
+            latest += <span class="num">1</span>
+            <span class="kw">if</span> policy == <span class="st">"back"</span>:
+                cache, dirty = latest, <span class="kw">True</span>
+            <span class="kw">else</span>:
+                db = latest
+                s[<span class="st">"DB 쓰기"</span>] += <span class="num">1</span>
+                <span class="kw">if</span> policy == <span class="st">"invalidate"</span>:
+                    cache = <span class="kw">None</span>
+                elif policy == <span class="st">"through"</span>:
+                    cache = latest
+    <span class="kw">if</span> dirty:
+        db = latest
+        s[<span class="st">"DB 쓰기"</span>] += <span class="num">1</span>
+    <span class="kw">return</span> s
+
+
+<span class="kw">for</span> policy <span class="kw">in</span> (<span class="st">"none"</span>, <span class="st">"invalidate"</span>, <span class="st">"ttl"</span>, <span class="st">"through"</span>, <span class="st">"back"</span>):
+    s = <span class="fn">run</span>(policy)
+    <span class="fn">print</span>(<span class="st">f"{policy:&lt;10}"</span>, <span class="st">" · "</span>.<span class="fn">join</span>(<span class="st">f"{k} {v}"</span> <span class="kw">for</span> k, v <span class="kw">in</span> s.<span class="fn">items</span>()),
+          <span class="st">f"· DB 접근 {s['DB 읽기'] + s['DB 쓰기']}"</span>)</pre>
+            </div>
+            <p class="code-output-label">실행 결과 (Windows 11, Python 3.13.7)</p>
+            <div class="code-block">
+<pre>none       DB 읽기 6 · DB 쓰기 2 · 캐시 적중 0 · 낡은 값 0 · DB 접근 8
+invalidate DB 읽기 3 · DB 쓰기 2 · 캐시 적중 3 · 낡은 값 0 · DB 접근 5
+ttl        DB 읽기 2 · DB 쓰기 2 · 캐시 적중 4 · 낡은 값 2 · DB 접근 4
+through    DB 읽기 1 · DB 쓰기 2 · 캐시 적중 5 · 낡은 값 0 · DB 접근 3
+back       DB 읽기 1 · DB 쓰기 1 · 캐시 적중 5 · 낡은 값 0 · DB 접근 2</pre>
+            </div>
+            <p class="code-desc">
+                <code>OPS</code>는 읽기와 쓰기 요청의 순서이고, <code>run</code>은 정책 하나로 이 순서를 처리하며 DB 읽기와 쓰기, 캐시 적중, 낡은 값을 셉니다. <code>latest</code>는 가장 최근에 쓴 버전, <code>db</code>와 <code>cache</code>는 각자 들고 있는 버전이고, 캐시 값이 <code>latest</code>와 다르면 낡은 값입니다.
+                <code>invalidate</code>는 DB에 쓰고 캐시를 비우는 cache-aside이고, <code>ttl</code>은 쓸 때 캐시를 건드리지 않다가 5요청 뒤 만료되는 경우입니다. <code>through</code>는 캐시와 DB를 함께 쓰고, <code>back</code>은 캐시에만 쓰다가 마지막에 한 번 DB에 반영합니다.
+                DB 접근은 캐시 없음 8번, cache-aside 5번, TTL만 4번, write-through 3번, write-back 2번이고, TTL만 쓰면 낡은 값을 2번 읽습니다. 동시 요청이나 장애는 다루지 않는 단순한 모델입니다.
+            </p>
+        </div>
+
+        <div class="code-block-wrap">
+            <p class="code-block-label">Java: Spring 캐시 어노테이션</p>
+            <div class="code-block">
+<pre><span class="kw">@Configuration</span>
+<span class="kw">@EnableCaching</span>
+<span class="kw">public</span> <span class="kw">class</span> CacheConfig { }
+
+<span class="kw">@Service</span>
+<span class="kw">public</span> <span class="kw">class</span> UserService {
+    <span class="kw">private</span> <span class="kw">final</span> UserRepository repository;
+
+    <span class="kw">public</span> <span class="fn">UserService</span>(UserRepository repository) {
+        <span class="kw">this</span>.repository = repository;
+    }
+
+    <span class="kw">@Cacheable</span>(cacheNames = <span class="st">"users"</span>, key = <span class="st">"#id"</span>)
+    <span class="kw">public</span> User <span class="fn">find</span>(<span class="kw">long</span> id) {
+        <span class="kw">return</span> repository.<span class="fn">findById</span>(id).<span class="fn">orElseThrow</span>();
+    }
+
+    <span class="kw">@CacheEvict</span>(cacheNames = <span class="st">"users"</span>, key = <span class="st">"#user.id"</span>)
+    <span class="kw">public</span> <span class="kw">void</span> <span class="fn">update</span>(User user) {
+        repository.<span class="fn">save</span>(user);
+    }
+
+    <span class="kw">@CachePut</span>(cacheNames = <span class="st">"users"</span>, key = <span class="st">"#user.id"</span>)
+    <span class="kw">public</span> User <span class="fn">refresh</span>(User user) {
+        <span class="kw">return</span> repository.<span class="fn">save</span>(user);
+    }
+}</pre>
+            </div>
+            <p class="code-desc">
+                <code>@Cacheable</code>은 호출 전에 캐시를 보고, 있으면 메서드를 실행하지 않고 캐시 값을 돌려주며 없으면 실행한 결과를 캐시에 넣습니다. 앞에서 본 cache-aside의 읽기에 해당합니다.
+                <code>@CacheEvict</code>는 메서드가 끝난 뒤 해당 항목을 지워 쓸 때의 무효화에 해당하고, <code>@CachePut</code>은 메서드를 항상 실행하고 결과로 캐시를 갱신합니다. Spring은 캐시 저장소를 직접 제공하지 않고 Caffeine이나 Redis 같은 구현을 연결해서 씁니다.
+                문서에 따르면 이 방식은 락을 쓰지 않아 여러 스레드가 같은 항목을 동시에 적재할 수 있습니다.
+            </p>
+        </div>
+
+    </div>
+</th:block>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${topic.pageTitle()}">ROS2 launch와 파라미터 | CS 지식 정리 - CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main>
+        <!-- hero -->
+        <section class="topic-hero">
+            <div class="topic-hero__inner">
+
+                <nav class="topic-breadcrumb">
+                    <a th:href="@{/}" class="topic-breadcrumb__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        홈
+                    </a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <a th:href="@{/robot}" class="topic-breadcrumb__link">로봇 · 임베디드</a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">ROS2 launch와 파라미터</span>
+                </nav>
+
+                <h1 class="topic-hero__title" th:text="${topic.title}">ROS2 launch와 파라미터</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
+
+                <div class="topic-tags">
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
+                </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
+
+                <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
+                    <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="topic-like__count" th:text="${likeCount}">0</span>
+                </button>
+                <div class="topic-share">
+                    <button type="button" class="topic-share__btn topic-share__btn--copy" aria-label="링크 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="topic-share__btn topic-share__btn--kakao" aria-label="카카오톡 공유">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="topic-tabs">
+            <div class="topic-tabs__inner">
+                <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
+                <button class="topic-tabs__btn" data-tab="visualizer">작동 원리</button>
+                <button th:if="${not #lists.isEmpty(quizQuestions)}" class="topic-tabs__btn" data-tab="quiz">퀴즈</button>
+            </div>
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
+            <div class="topic-panel is-active" id="panel-overview">
+                <div class="overview">
+
+                    <p class="overview__lead">
+                        로봇 한 대에는 구동, 라이다, 경로 계획처럼 노드가 여러 개 돌아가고, 노드마다 속도 한계나 센서 주소 같은 설정이 있습니다. 노드를 하나씩 터미널에서 켜고 설정을 코드에 박아 두면 값 하나를 바꿀 때마다 다시 빌드하고 다시 켜야 합니다. 노드를 한 번에 켜 주는 <strong>launch 파일</strong>과 코드를 고치지 않고 값을 바꾸게 해 주는 <strong>파라미터</strong>가 이 문제를 풉니다.
+                    </p>
+                    <p class="overview__lead">
+                        이 토픽에서는 ros2 launch 한 줄이 노드 셋을 켠 뒤, driver 노드의 speed 파라미터가 코드의 기본값, YAML 파일, launch 인자, 실행 중 변경을 거치며 1.0에서 3.0까지 바뀌고 콜백이 6.0을 거부하는 과정을 단계별로 보고, 재시작하면 어떤 값이 남는지 확인합니다.
+                    </p>
+
+                    <div class="overview__grid">
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">파라미터(parameter)</h3>
+                            <p class="overview-card__desc">노드의 설정 값입니다. 이름(key)과 값, 설명(descriptor)으로 이루어지고 값은 bool, 정수, 실수, 문자열과 그 배열 중 하나입니다. 코드를 고치지 않고 노드의 동작을 바꾸는 데 씁니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">선언(declare)</h3>
+                            <p class="overview-card__desc">노드는 받을 파라미터를 기본으로 먼저 선언합니다. 이름과 타입이 시작할 때 정해져서 잘못된 설정을 줄이고, 타입이 다른 값으로 바꾸려는 시도도 기본으로 막습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">파라미터 서비스</h3>
+                            <p class="overview-card__desc">노드는 get, set, list 같은 파라미터 서비스를 기본으로 열어 둡니다. <code>ros2 param</code> 명령은 이 서비스를 불러 실행 중인 노드의 값을 읽고 바꿉니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">launch 파일</h3>
+                            <p class="overview-card__desc">어떤 노드를 어디서 어떤 인자와 설정으로 켤지 적어 두는 파일입니다. Python, XML, YAML로 쓸 수 있고 <code>ros2 launch</code>로 실행합니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">launch 인자</h3>
+                            <p class="overview-card__desc">launch 파일 안의 변수입니다. <code>DeclareLaunchArgument</code>로 선언하고 실행할 때 <code>이름:=값</code>으로 주며 <code>LaunchConfiguration</code>으로 읽습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">YAML 파라미터 파일</h3>
+                            <p class="overview-card__desc">노드 이름 아래 <code>ros__parameters</code>로 값을 적는 파일입니다. 노드를 켤 때 불러 초기값으로 쓰고, <code>ros2 param dump</code>로 현재 값을 이 형식으로 저장합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>설정은 코드 밖에 둡니다</strong>: 값은 YAML 파일이나 launch 파일에 적어 두고 코드는 읽기만 하므로 값을 바꿀 때 다시 빌드하지 않습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>값은 여러 길로 들어옵니다</strong>: 코드의 기본값, YAML 파일, launch 인자, 실행 중 <code>ros2 param set</code>이 모두 같은 파라미터를 바꿉니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>노드가 바뀔 값을 검사할 수 있습니다</strong>: set 콜백으로 범위를 벗어난 값을 거부해 잘못된 설정이 로봇에 닿지 않게 합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>파라미터는 노드와 수명이 같습니다</strong>: 노드를 끄면 실행 중에 바꾼 값도 사라지므로 남길 값은 파일에 적어 둡니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span>작동 원리 탭에서 노드가 켜지는 모습과, 값을 준 쪽에서 driver 원으로 값이 날아들어 speed가 바뀌는 과정, 거부와 재시작까지 그래프와 함께 따라가 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
+                        ROS 1의 roslaunch와 파라미터 서버는 한곳에 모인 전역 파라미터를 썼지만, ROS 2는 파라미터가 노드 하나하나에 붙고 노드가 꺼지면 함께 사라지는 구조입니다. launch도 새로 설계되어 실행 파일의 상태를 지켜보고 이벤트에 반응할 수 있고, Python으로 조건과 반복을 쓸 수 있습니다. 큰 시스템에서는 최상위 launch 파일을 짧게 두고 부품별 launch 파일을 불러 쓰는 구성이 권장됩니다.
+                    </p>
+
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>설정</strong>: driver 노드의 speed는 코드에서 1.0으로 선언하고, YAML 파일에는 1.5, launch 인자로는 2.0을 줍니다. 노드는 5.0을 넘는 값을 거부합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>켜는 동안</strong>: 값은 선언 1.0, YAML 1.5, launch 인자 2.0으로 차례로 바뀌어 2.0으로 시작합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>실행 중</strong>: <code>ros2 param set</code>으로 3.0을 주면 받아들여져 3.0이 되고, 6.0을 주면 상한 5.0을 넘어 거부되어 3.0이 그대로입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>재시작</strong>: 노드를 다시 켜면 실행 중에 바꾼 3.0은 사라지고 같은 순서로 값이 들어가 2.0입니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>값을 바꾸려면 코드를 고치고 다시 빌드해야 한다</strong>: YAML 파일, launch 인자, 실행 중 <code>ros2 param set</code>으로 코드 수정 없이 바꿉니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>ros2 param set으로 바꾼 값은 저장된다</strong>: 파라미터는 노드가 꺼지면 사라집니다. <code>ros2 param dump</code>로 YAML에 저장해 두었다가 다음에 켤 때 불러야 합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>launch 인자와 노드 파라미터는 같은 것이다</strong>: launch 인자는 launch 파일의 변수이고 파라미터는 노드의 설정입니다. <code>LaunchConfiguration</code>으로 읽어 노드의 parameters에 넘겨야 이어집니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>선언하지 않은 파라미터도 바로 set할 수 있다</strong>: 기본으로는 선언이 먼저 필요합니다. 선언 없이 다루려면 노드를 <code>allow_undeclared_parameters</code>로 만들어야 합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>launch 파일은 Python으로만 쓴다</strong>: Python 외에 XML과 YAML로도 같은 구성을 쓸 수 있습니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
+
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>로봇 bringup</strong>: 센서, 구동, 내비게이션 노드를 한 launch 파일로 켜고, 최상위 파일은 부품별 launch 파일을 불러 와 구성합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>제어 게인 조정</strong>: PID 게인 같은 값을 파라미터로 열어 두면 로봇을 켠 채 <code>ros2 param set</code>으로 바꿔 보며 맞춥니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>값 검사</strong>: set 콜백에서 속도 상한이나 필수 범위를 확인해 잘못된 값이 모터로 가는 것을 막습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>설정 저장</strong>: 튜닝으로 맞춘 값은 <code>ros2 param dump</code>로 YAML에 저장해 저장소에 올리고, launch가 그 파일을 불러 쓰게 합니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/ros2-node-topic}">ROS2 노드와 토픽</a>: launch가 켜는 노드와 그 사이의 발행 · 구독 구조를 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/ros2-service-action}">ROS2 서비스와 액션</a>: 파라미터 get과 set이 서비스 위에서 동작하는 바탕을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/robot/pid-control}">PID 제어</a>: 파라미터로 열어 두고 조정하는 대표적인 값인 게인을 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
+
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>ROS 2 문서</strong>: <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html" target="_blank" rel="noopener">About parameters</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html" target="_blank" rel="noopener">Understanding parameters</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>launch</strong>: <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html" target="_blank" rel="noopener">Creating a launch file</a>, <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects.html" target="_blank" rel="noopener">Using ROS 2 launch for large projects</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 작동 원리 -->
+            <div class="topic-panel" id="panel-visualizer">
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
+                </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/robot/1-10/ros2-launch-param-code :: code}"></th:block>
+            </div>
+
+            <!-- 탭 3: 퀴즈 -->
+            <div class="topic-panel" id="panel-quiz" th:if="${not #lists.isEmpty(quizQuestions)}">
+                <th:block th:replace="~{fragments/quiz :: quiz}"></th:block>
+            </div>
+
+        </div>
+
+        <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
+
+        <!-- 연관 개념 -->
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">관련 개념</p>
+            <div class="related__grid">
+                <a th:each="related : ${relatedTopics}"
+                   th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
+                   class="related-card">
+                    <div>
+                        <p class="related-card__subject" th:text="${related.subject.name}">과목</p>
+                        <p class="related-card__title" th:text="${related.title}">토픽 제목</p>
+                    </div>
+                    <svg class="related-card__arrow" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/robot/1-10/ros2-launch-param.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
+</body>
+</html>

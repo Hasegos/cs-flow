@@ -1,8 +1,8 @@
 {
   "subjects": 7,
-  "topics": 129,
-  "quizzes": 389,
-  "interviews": 516,
+  "topics": 138,
+  "quizzes": 416,
+  "interviews": 552,
   "errors": 28,
   "bySubject": {
     "arch": {
@@ -11,19 +11,19 @@
       "interviews": 80
     },
     "os": {
-      "topics": 20,
-      "quizzes": 60,
-      "interviews": 80
+      "topics": 22,
+      "quizzes": 66,
+      "interviews": 88
     },
     "network": {
-      "topics": 24,
-      "quizzes": 72,
-      "interviews": 96
+      "topics": 25,
+      "quizzes": 75,
+      "interviews": 100
     },
     "ds": {
-      "topics": 20,
-      "quizzes": 60,
-      "interviews": 80
+      "topics": 21,
+      "quizzes": 63,
+      "interviews": 84
     },
     "algo": {
       "topics": 20,
@@ -31,14 +31,14 @@
       "interviews": 80
     },
     "db": {
-      "topics": 22,
-      "quizzes": 67,
-      "interviews": 88
+      "topics": 23,
+      "quizzes": 70,
+      "interviews": 92
     },
     "robot": {
-      "topics": 3,
-      "quizzes": 9,
-      "interviews": 12
+      "topics": 7,
+      "quizzes": 21,
+      "interviews": 28
     }
   }
 }

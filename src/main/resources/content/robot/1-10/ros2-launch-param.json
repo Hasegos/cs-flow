@@ -1,0 +1,88 @@
+{
+  "subject": "robot",
+  "slug": "ros2-launch-param",
+  "title": "ROS2 launch와 파라미터",
+  "templateName": "ros2-launch-param",
+  "metaDescription": "ROS 2에서 launch 파일은 노드 여러 개를 설정과 함께 한 번에 켜고, 파라미터는 코드를 고치지 않고 노드의 값을 바꾸게 해 줍니다. 선언, YAML, launch 인자, 실행 중 변경과 콜백 검사를 시각화로 정리했습니다.",
+  "published": true,
+  "updatedOn": "2026-12-16",
+  "order": 7,
+  "seq": 133,
+  "tags": [
+    "ROS2",
+    "launch",
+    "파라미터",
+    "로봇"
+  ],
+  "roles": [],
+  "exams": [],
+  "visual": {
+    "key": "robot/1-10/ros2-launch-param"
+  },
+  "quizzes": [
+    {
+      "id": "robot.ros2-launch-param.quiz1",
+      "displayOrder": 1,
+      "prompt": "노드가 파라미터를 쓰려면 기본적으로 먼저 해야 하는 일은?",
+      "options": [
+        "토픽으로 값을 발행한다",
+        "코드에서 파라미터를 선언한다",
+        "launch 파일을 만든다",
+        "YAML 파일을 만든다"
+      ],
+      "correctOption": "B",
+      "hint": "이름과 타입이 시작할 때 정해져야 합니다.",
+      "explanation": "노드는 받을 파라미터를 미리 선언해야 이름과 타입이 시작 시점에 정해져 나중의 잘못된 설정을 줄일 수 있습니다. 선언하지 않은 파라미터를 다루려면 노드를 allow_undeclared_parameters로 만들어야 합니다."
+    },
+    {
+      "id": "robot.ros2-launch-param.quiz2",
+      "displayOrder": 2,
+      "prompt": "이 토픽의 예에서 speed를 선언 1.0, YAML 1.5, launch 인자 2.0으로 켠 뒤 실행 중에 3.0으로 바꿨습니다. 노드를 재시작하면 speed는?",
+      "options": [
+        "1.0",
+        "1.5",
+        "3.0",
+        "2.0"
+      ],
+      "correctOption": "D",
+      "hint": "파라미터의 수명은 노드의 수명과 같습니다.",
+      "explanation": "실행 중에 바꾼 3.0은 노드와 함께 사라집니다. 재시작하면 다시 선언(1.0) → YAML(1.5) → launch 인자(2.0) 순서로 값이 들어가 2.0이 됩니다. 계속 쓸 값은 YAML이나 launch에 적어 둡니다."
+    },
+    {
+      "id": "robot.ros2-launch-param.quiz3",
+      "displayOrder": 3,
+      "prompt": "상한이 5.0인 speed에 ros2 param set으로 6.0을 요청했을 때 노드가 값을 거절하게 만드는 것은?",
+      "options": [
+        "set parameter 콜백이 실패 결과를 돌려준다",
+        "파라미터 서비스를 끈다",
+        "launch 파일에서 값을 고정한다",
+        "YAML 파일에 주석을 단다"
+      ],
+      "correctOption": "A",
+      "hint": "바뀔 값을 미리 검사하는 콜백입니다.",
+      "explanation": "노드가 add_on_set_parameters_callback으로 등록한 콜백이 바뀔 값을 검사해 successful=False인 SetParametersResult를 돌려주면 변경이 거부되고 값은 그대로 남습니다."
+    }
+  ],
+  "interview": [
+    {
+      "id": "robot.ros2-launch-param.q1",
+      "question": "launch 파일이 무엇이고 왜 쓰나요?",
+      "answer": "어떤 노드를 어디서 어떤 인자와 설정으로 켤지를 한 파일에 적어 두고 ros2 launch로 한 번에 실행하게 해 주는 시스템입니다. 노드가 여럿인 로봇을 터미널 여러 개로 켜는 대신 한 줄로 켜고, 켠 프로세스의 상태도 지켜봅니다. 파일은 Python, XML, YAML로 쓸 수 있습니다."
+    },
+    {
+      "id": "robot.ros2-launch-param.q2",
+      "question": "ROS 2 파라미터는 무엇이고 노드에 값을 어떻게 주나요?",
+      "answer": "노드를 코드 수정 없이 설정하는 이름과 값의 쌍입니다. 노드가 코드에서 선언하며 기본값을 갖고, 시작할 때 YAML 파일이나 명령줄, launch 파일로 초기값을 주거나, 실행 중에 ros2 param set이나 클라이언트 라이브러리로 바꿀 수 있습니다."
+    },
+    {
+      "id": "robot.ros2-launch-param.q3",
+      "question": "launch 인자와 노드 파라미터는 어떻게 다른가요?",
+      "answer": "launch 인자는 launch 파일 안에서 쓰는 변수로 DeclareLaunchArgument로 선언하고 ros2 launch 실행 때 이름:=값으로 줍니다. 노드 파라미터는 노드 안의 설정입니다. 둘은 별개라서 LaunchConfiguration으로 인자 값을 읽어 노드의 parameters에 넘겨 줘야 연결됩니다."
+    },
+    {
+      "id": "robot.ros2-launch-param.q4",
+      "question": "ros2 param set으로 바꾼 값이 재시작하면 사라지는 이유와 해결 방법은?",
+      "answer": "파라미터의 수명이 노드의 수명과 같아서, 노드가 꺼지면 실행 중에 바꾼 값도 함께 사라집니다. 값을 남기려면 ros2 param dump로 현재 값을 YAML 파일에 저장해 두고 노드를 켤 때 그 파일을 불러오거나, launch 파일에 값을 적어 둡니다."
+    }
+  ]
+}

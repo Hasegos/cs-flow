@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${topic.pageTitle()}">캐시 전략(Cache-Aside · Write-Through) | CS 지식 정리 - CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
+    <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main>
+        <!-- hero -->
+        <section class="topic-hero">
+            <div class="topic-hero__inner">
+
+                <nav class="topic-breadcrumb">
+                    <a th:href="@{/}" class="topic-breadcrumb__link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        홈
+                    </a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <a th:href="@{/db}" class="topic-breadcrumb__link">데이터베이스</a>
+                    <span class="topic-breadcrumb__sep">/</span>
+                    <span class="topic-breadcrumb__current" th:text="${topic.title}">캐시 전략(Cache-Aside · Write-Through)</span>
+                </nav>
+
+                <h1 class="topic-hero__title" th:text="${topic.title}">캐시 전략(Cache-Aside · Write-Through)</h1>
+                <p class="topic-hero__terms" th:if="${!topic.searchTerms.isEmpty()}"
+                   th:text="|관련 용어: ${#strings.listJoin(topic.searchTerms, ', ')}|">관련 용어</p>
+
+                <div class="topic-tags">
+                    <span th:each="tag : ${topic.tags}" class="topic-tags__item" th:text="${tag.tag}">태그</span>
+                </div>
+                <time class="topic-hero__updated" th:if="${topic.updatedOn}" th:datetime="${topic.updatedOn}"
+                      th:text="|최종 수정 ${topic.updatedOn}|">최종 수정</time>
+
+                <button type="button" class="topic-like" th:classappend="${liked} ? ' topic-like--active' : ''" th:attr="data-topic-slug=${topic.slug}">
+                    <svg class="topic-like__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="topic-like__count" th:text="${likeCount}">0</span>
+                </button>
+                <div class="topic-share">
+                    <button type="button" class="topic-share__btn topic-share__btn--copy" aria-label="링크 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="topic-share__btn topic-share__btn--kakao" aria-label="카카오톡 공유">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="topic-tabs">
+            <div class="topic-tabs__inner">
+                <button class="topic-tabs__btn is-active" data-tab="overview">큰 그림</button>
+                <button class="topic-tabs__btn" data-tab="visualizer">작동 원리</button>
+                <button th:if="${not #lists.isEmpty(quizQuestions)}" class="topic-tabs__btn" data-tab="quiz">퀴즈</button>
+            </div>
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <div class="topic-content">
+
+            <!-- 탭 1: 큰 그림 -->
+            <div class="topic-panel is-active" id="panel-overview">
+                <div class="overview">
+
+                    <p class="overview__lead">
+                        같은 상품 정보를 초당 수천 번 읽는데 그 값이 하루에 몇 번만 바뀐다면, 읽을 때마다 DB까지 갈 이유가 없습니다. 자주 읽는 값을 메모리 같은 빠른 저장소(<strong>캐시</strong>)에 두면 응답이 빨라지고 DB 부담도 줄어듭니다. 하지만 캐시와 DB가 같은 값을 따로 들고 있으니, 값이 바뀔 때 <strong>둘을 어떻게 맞출지</strong>가 문제이고 그 규칙이 캐시 전략입니다.
+                    </p>
+                    <p class="overview__lead">
+                        이 토픽에서는 같은 요청 8개(읽기 6, 쓰기 2)를 캐시 없음, cache-aside, TTL만 쓰기, write-through, write-back으로 처리할 때 DB 접근 수와 낡은 값이 어떻게 달라지는지 단계별로 보고, 빠를수록 무엇을 내주는지 확인합니다.
+                    </p>
+
+                    <div class="overview__grid">
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">적중과 미스</h3>
+                            <p class="overview-card__desc">요청한 값이 캐시에 있으면 적중(hit), 없으면 미스(miss)입니다. 미스일 때만 DB까지 가므로 적중률이 높을수록 DB 부담과 응답 시간이 줄어듭니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">cache-aside</h3>
+                            <p class="overview-card__desc">앱이 직접 캐시를 다루는 방식입니다. 읽을 때 캐시를 먼저 보고 없으면 DB에서 읽어 채우고, 쓸 때는 DB에 쓰고 캐시 항목을 지웁니다. 가장 흔히 쓰입니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">write-through</h3>
+                            <p class="overview-card__desc">쓸 때 캐시와 DB를 함께 갱신합니다. 캐시가 항상 최신이라 읽기가 낡은 값을 보지 않지만, 쓰기마다 두 곳을 거치고 읽히지 않을 값도 캐시에 오릅니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">write-back</h3>
+                            <p class="overview-card__desc">쓸 때 캐시에만 쓰고 DB 반영은 나중에 모아서 합니다. 쓰기가 가장 빠르고 DB 쓰기가 합쳐지지만, 반영 전에 캐시가 죽으면 쓴 값을 잃습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">TTL과 무효화</h3>
+                            <p class="overview-card__desc">TTL은 캐시 항목의 유효 시간이고 무효화는 값이 바뀔 때 항목을 지우는 일입니다. TTL만 믿으면 그 시간 동안 낡은 값을 읽을 수 있습니다.</p>
+                        </div>
+                        <div class="overview-card">
+                            <h3 class="overview-card__title">캐시 스탬피드</h3>
+                            <p class="overview-card__desc">인기 키가 만료되는 순간 동시 요청이 모두 미스가 나 DB로 몰리는 현상입니다. 락이나 만료 시각 분산으로 줄입니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>캐시는 DB의 복사본입니다</strong>: 원본은 DB이고 캐시는 빠르게 읽기 위한 사본이라, 둘이 어긋나면 낡은 값이 나옵니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>읽기 쪽과 쓰기 쪽을 따로 정합니다</strong>: 읽을 때는 보통 cache-aside, 쓸 때는 무효화, write-through, write-back 중에서 고릅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>빠를수록 일관성이나 안정성을 내줍니다</strong>: write-back이 가장 빠르지만 유실 위험이 있고, cache-aside는 빠르면서 가장 안전한 편입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>만료만 믿으면 낡은 값이 남습니다</strong>: TTL은 안전장치이고, 값이 바뀔 때는 무효화나 갱신으로 직접 맞춥니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span>작동 원리 탭에서 앱, 캐시, DB 사이로 요청이 오가는 길과, 요청마다 DB와 캐시의 버전이 어긋나는 모습을 그래프로 비교해 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">배경</h2>
+                    <p class="overview__lead">
+                        캐시는 원래 CPU와 메모리 사이의 빠른 저장소를 가리키는 말로, 웹 서비스에서는 Redis나 Memcached 같은 메모리 저장소와 앱 안의 로컬 캐시(Caffeine 등)가 같은 역할을 합니다. 쓰는 방식은 정책으로 구분하는데, 쓸 때 DB에만 쓰고 캐시는 건드리지 않아 한 번도 읽히지 않은 값이 캐시를 차지하지 않게 하는 write-around도 있습니다.
+                    </p>
+
+                    <h2 class="overview__heading">숫자로 확인하기</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>설정</strong>: 한 키에 대해 읽기, 읽기, 쓰기, 읽기, 읽기, 쓰기, 읽기, 읽기 순서로 요청이 들어옵니다. 읽기 6번, 쓰기 2번이고 값은 v1에서 시작합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>캐시 없음</strong>: 읽기 6번이 모두 DB로 가서 DB 접근이 8번입니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>cache-aside</strong>: 첫 읽기와 각 쓰기 뒤의 첫 읽기가 미스라서 DB 읽기 3번, 쓰기 2번으로 접근 5번이고 낡은 값은 없습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>TTL만</strong>: 쓰기 뒤 캐시를 지우지 않아 DB 접근은 4번으로 줄지만 낡은 값을 2번 읽습니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>write-through와 write-back</strong>: write-through는 DB 읽기 1번과 쓰기 2번으로 접근 3번입니다. write-back은 쓰기 두 번이 캐시에만 쓰이다 마지막에 한 번 반영되어 접근 2번이지만, 반영 전에는 DB가 v1이고 캐시가 v3입니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">자주 하는 오해</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>캐시를 두면 항상 빨라진다</strong>: 적중률이 낮으면 미스마다 캐시를 거쳐 가는 비용이 더해져 오히려 느려질 수 있습니다. 이 예에서도 첫 읽기는 캐시, DB, 캐시를 모두 거칩니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>TTL을 짧게 잡으면 일관성이 해결된다</strong>: TTL 동안은 낡은 값이 남고, 너무 짧으면 미스가 늘어 캐시의 이점이 줄어듭니다. 값이 바뀔 때의 무효화가 필요합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>무효화하면 낡은 값이 절대 없다</strong>: 다른 요청이 옛 값을 읽어 채우는 사이에 삭제가 끼어들면 드물게 낡은 값이 남을 수 있습니다. 그래서 DB에 쓴 뒤에 삭제하고, 만료 시간도 함께 둡니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>write-back은 안전하게 쓸 수 있다</strong>: 반영 전에 캐시가 죽으면 쓴 값을 잃으므로 유실을 감당할 수 있는 데이터(조회수 같은 것)에 씁니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>캐시를 늘리면 DB 걱정이 없다</strong>: 인기 키가 만료되는 순간 요청이 DB로 몰리는 스탬피드가 생길 수 있어 만료 시각을 분산하거나 한 요청만 DB에서 읽게 해야 합니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-interview :: interview}"></th:block>
+
+                    <h2 class="overview__heading">실제 시스템에서는</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>웹 서비스의 조회 캐시</strong>: 상품, 프로필, 설정처럼 자주 읽고 드물게 바뀌는 값을 Redis에 cache-aside로 둡니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Spring의 캐시 추상화</strong>: <code>@Cacheable</code>은 캐시를 먼저 보고 없으면 메서드를 실행해 채우고, <code>@CacheEvict</code>는 항목을 지우며, <code>@CachePut</code>은 항상 실행하고 결과로 캐시를 갱신합니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>로컬 캐시와 분산 캐시</strong>: 한 서버 안에서는 Caffeine 같은 로컬 캐시가 가장 빠르지만 서버가 여러 대면 서로 값이 어긋나서 Redis 같은 공유 캐시를 씁니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>스탬피드 대응</strong>: 인기 키에는 만료 시각에 무작위 값을 더하거나, 미스가 났을 때 락으로 한 요청만 DB에서 읽게 합니다.</span>
+                        </div>
+                    </div>
+
+                    <h2 class="overview__heading">함께 보면 좋은 토픽</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/arch/cache-memory}">캐시 메모리</a>: CPU 캐시의 적중, 미스와 쓰기 정책(write-through, write-back)을 하드웨어에서 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/db/replication}">복제</a>: 읽기 부하를 나누는 또 다른 방법과 복제 지연으로 생기는 낡은 값을 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/db/connection-pool}">커넥션 풀</a>: 캐시 미스가 DB로 몰릴 때 커넥션이 부족해지는 이유를 봅니다.</span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><a th:href="@{/db/n-plus-one}">N+1 문제</a>: 불필요한 DB 접근이 늘어나는 또 다른 경우를 봅니다.</span>
+                        </div>
+                    </div>
+
+                    <th:block th:replace="~{fragments/topic-errors :: errors}"></th:block>
+
+                    <h2 class="overview__heading">참고 자료</h2>
+                    <div class="overview__points">
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>Spring 문서</strong>: <a href="https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html" target="_blank" rel="noopener">Declarative Annotation-based Caching</a></span>
+                        </div>
+                        <div class="overview-point">
+                            <span class="overview-point__dot"></span>
+                            <span><strong>위키백과</strong>: <a href="https://en.wikipedia.org/wiki/Cache_(computing)" target="_blank" rel="noopener">Cache (computing)</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 2: 작동 원리 -->
+            <div class="topic-panel" id="panel-visualizer">
+                <div class="topic-visualizer">
+                    <div class="topic-visualizer__area" id="visualizer-container"></div>
+                </div>
+                <th:block th:replace="~{fragments/code-divider :: divider}"></th:block>
+                <th:block th:replace="~{fragments/code/db/21-30/cache-strategies-code :: code}"></th:block>
+            </div>
+
+            <!-- 탭 3: 퀴즈 -->
+            <div class="topic-panel" id="panel-quiz" th:if="${not #lists.isEmpty(quizQuestions)}">
+                <th:block th:replace="~{fragments/quiz :: quiz}"></th:block>
+            </div>
+
+        </div>
+
+        <th:block th:replace="~{fragments/topic-next :: next}"></th:block>
+
+        <!-- 연관 개념 -->
+        <section class="related" th:if="${not #lists.isEmpty(relatedTopics)}">
+            <p class="related__label">관련 개념</p>
+            <div class="related__grid">
+                <a th:each="related : ${relatedTopics}"
+                   th:href="@{/{subject}/{topic}(subject=${related.subject.slug}, topic=${related.slug})}"
+                   class="related-card">
+                    <div>
+                        <p class="related-card__subject" th:text="${related.subject.name}">과목</p>
+                        <p class="related-card__title" th:text="${related.title}">토픽 제목</p>
+                    </div>
+                    <svg class="related-card__arrow" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: topic}"></th:block>
+    <th:block th:replace="~{fragments/viz25-scripts :: scripts}"></th:block>
+    <script th:src="@{/js/visualizer/db/21-30/cache-strategies.js}"></script>
+    <script th:src="@{/js/topic/quiz.js}"></script>
+    <script th:src="@{/js/topic/like.js}"></script>
+    <script th:src="@{/js/topic/share.js}"></script>
+</body>
+</html>

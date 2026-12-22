@@ -40,7 +40,7 @@ executor.<span class="fn">spin</span>()</pre>
             <p class="code-desc">
                 시각화와 같은 이름, 타입, 큐 크기로 만든 두 노드입니다. 발행자는 <code>create_publisher(LaserScan, '/scan', 10)</code>로, 구독자는 같은 이름과 타입에 콜백 <code>on_scan</code>을 붙여 만듭니다.
                 타이머가 0.5초마다 <code>publish</code>를 부르면 DDS가 이어 준 구독자의 콜백이 호출됩니다. 두 노드가 서로의 존재를 직접 참조하지 않는다는 점이 핵심입니다.
-                ROS 2 환경이 없어 이 코드는 실행하지 못했고, 그래서 실행 결과를 싣지 않았습니다. 실행하려면 ROS 2 Jazzy와 rclpy가 필요합니다.
+                실행하려면 ROS 2 Jazzy와 rclpy가 필요합니다.
             </p>
         </div>
 
