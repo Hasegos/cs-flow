@@ -9,7 +9,7 @@
 [**csflow.kr**](https://csflow.kr)
 
 ![Java](https://img.shields.io/badge/Java-21-007396?style=flat-square&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.6-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.11-6DB33F?style=flat-square&logo=springboot&logoColor=white)
 ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-005F0F?style=flat-square&logo=thymeleaf&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla%20JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
@@ -146,7 +146,7 @@ CS Flow는 이런 개념을 단계별로 직접 실행해 보게 만든 학습 �
 
 | 구분 | 사용 기술 |
 |---|---|
-| Backend | Java 21, Spring Boot 4.0.6, Spring Data JPA, Caffeine |
+| Backend | Java 21, Spring Boot 4.0.11, Spring Data JPA, Caffeine |
 | Frontend | Thymeleaf, 바닐라 JavaScript, SVG, CSS(BEM) |
 | Database | PostgreSQL |
 | Build | Maven |
