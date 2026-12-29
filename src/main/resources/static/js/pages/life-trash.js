@@ -119,9 +119,6 @@
         }, 900);
     }
 
-    /**
-     * 버튼(data-act)마다 상태를 바꾸는 일.
-     */
     var ACT = {
         trash: function () {
             state.card = 'trash';

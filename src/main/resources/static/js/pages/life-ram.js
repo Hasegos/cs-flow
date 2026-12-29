@@ -17,7 +17,6 @@
         switch: '램에 그대로 있으니 바로 보여요.',
         copy: '빈 램이 놀지 않게 읽은 파일을 남겨 뒀어요. 90%인데 멀쩡해요.',
         close: '앱이 쓰던 칸은 비었고, 읽었던 파일만 캐시로 남았어요.',
-        drop: 'SSD로 밀려나 있던 앱을 껐어요. 램은 그대로예요.',
         swap: '자리가 모자라서 오래 안 쓴 앱을 SSD로 옮겼어요. 느려지기 시작해요.',
         back: 'SSD에서 다시 읽어 오느라 느렸어요. 램이 모자란 신호예요.'
     };
@@ -181,11 +180,11 @@
             return;
         }
         state.message = ['run', '버벅… SSD를 오가는 중'];
+        done('swap');
+        if (result === 'back') done('back');
         draw();
         timer = setTimeout(function () {
             state.message = ['slow', '한참 뒤에 열렸어요'];
-            done(result === 'back' ? 'back' : 'swap');
-            if (result === 'back') done('swap');
             draw();
         }, 1500);
     }

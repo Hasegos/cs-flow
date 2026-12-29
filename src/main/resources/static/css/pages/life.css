@@ -237,7 +237,8 @@
   color: var(--color-purple);
 }
 
-@media (min-width: 1141px) {
+/* 740px 이상은 아래 탭 막대가 없다 */
+@media (min-width: 740px) {
   .life-actions {
     bottom: 0;
   }
