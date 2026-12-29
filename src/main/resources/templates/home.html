@@ -52,6 +52,15 @@
             </div>
         </section>
 
+        <!-- 일상 속 CS -->
+        <section class="life-teaser">
+            <a class="life-teaser__card" th:href="@{${life.path()}}">
+                <span class="life-teaser__label">일상 속 CS</span>
+                <strong class="life-teaser__title" th:text="${life.title}">휴지통을 비우면 정말 지워질까?</strong>
+                <span class="life-teaser__go">직접 해 보기 →</span>
+            </a>
+        </section>
+
         <!-- 과목 목록 섹션 -->
         <section class="subjects" id="subjects">
             <div class="subjects__inner">

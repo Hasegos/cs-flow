@@ -1,0 +1,14 @@
+<!-- 일상 속 CS 화면의 캐릭터 말풍선. text 는 첫 말이고, 그 뒤는 화면 스크립트가 #lifeSay 를 바꾼다 -->
+<div th:fragment="say(text)" class="life-say" xmlns:th="http://www.thymeleaf.org">
+    <svg class="life-say__face" viewBox="-70 -65 140 135" aria-hidden="true">
+        <path class="life-say__pin" d="M-64-32h14v9h-14zM-64-6h14v9h-14zM-64 20h14v9h-14zM50-32h14v9H50zM50-6h14v9H50zM50 20h14v9H50z"/>
+        <rect class="life-say__body" x="-52" y="-54" width="104" height="108" rx="22"/>
+        <circle class="life-say__white" cx="-19" cy="-12" r="14"/>
+        <circle class="life-say__white" cx="19" cy="-12" r="14"/>
+        <circle class="life-say__ink" cx="-17" cy="-11" r="7"/>
+        <circle class="life-say__ink" cx="21" cy="-11" r="7"/>
+        <path class="life-say__smile" d="M-15 18Q0 33 15 18"/>
+        <ellipse class="life-say__wow" cx="0" cy="26" rx="9" ry="11"/>
+    </svg>
+    <p class="life-say__text" id="lifeSay" aria-live="polite" th:text="${text}">말풍선</p>
+</div>

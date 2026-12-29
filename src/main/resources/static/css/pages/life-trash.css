@@ -1,0 +1,261 @@
+/* 일상 속 CS: 휴지통 화면. 공통 모양은 life.css */
+
+/* === 디스크 종류 고르기 === */
+.life-disk__btn {
+  color: var(--color-text);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+}
+
+.life-disk {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.life-disk__btn.is-on {
+  background: var(--color-purple);
+  border-color: var(--color-purple);
+  color: var(--color-bg);
+}
+
+/* === 내가 보는 화면. 어두운 모니터라 테마와 상관없이 같은 색이다 === */
+.life-screen {
+  position: relative;
+  height: 96px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #22314f;
+  color: #fff;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.life-screen__file {
+  position: absolute;
+  left: 38px;
+  top: 2px;
+  width: 80px;
+}
+
+.life-screen__file.is-trash {
+  left: calc(100% - 106px);
+  top: 20px;
+  transform: scale(0.25) rotate(200deg);
+  opacity: 0;
+}
+
+.life-screen__file.is-gone {
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.life-screen__pic {
+  width: 64px;
+  height: 52px;
+  margin: 0 auto;
+  border: 3px solid #fff;
+  border-radius: 4px;
+}
+
+.life-screen__bin {
+  position: absolute;
+  right: 34px;
+  top: 2px;
+  width: 64px;
+}
+
+.life-screen__can {
+  width: 52px;
+  height: 44px;
+  margin: 0 auto;
+  background: repeating-linear-gradient(90deg, #94a3b8 0 9px, #64748b 9px 13px);
+  border-top: 9px solid #e2e8f0;
+  border-radius: 6px 6px 14px 14px;
+}
+
+.life-screen__bin.is-full .life-screen__can {
+  box-shadow: 0 -12px 0 -4px #fff;
+}
+
+.life-screen__msg {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 2px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.6;
+  background: #334155;
+  opacity: 0;
+}
+
+.life-screen__msg.is-on {
+  opacity: 1;
+}
+
+.life-screen__msg.is-ok {
+  background: #dc2626;
+}
+
+.life-screen__msg.is-no {
+  background: #16875f;
+}
+
+/* === 디스크 속: 목록 카드와 책장 === */
+.life-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+  border-left: 10px solid #f59e0b;
+  border-radius: var(--radius-sm);
+  background: #fef3c7;
+  color: #451a03;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.life-card.is-trash {
+  opacity: 0.55;
+}
+
+.life-card.is-gone {
+  background: transparent;
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.life-shelf {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 52px;
+  margin-top: 1.2rem;
+  padding: 0 4px;
+  border-bottom: 8px solid #92400e;
+}
+
+.life-shelf__slot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.life-shelf__book {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: var(--book-height);
+  border-radius: 4px 4px 0 0;
+  background: var(--book-color);
+  box-shadow: 4px -4px 0 -1px #0005;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.life-shelf__slot:nth-child(1) {
+  --book-color: #60a5fa;
+  --book-height: 34px;
+}
+
+.life-shelf__slot:nth-child(2) {
+  --book-color: #f472b6;
+  --book-height: 42px;
+}
+
+.life-shelf__slot:nth-child(3) {
+  --book-color: #a78bfa;
+  --book-height: 50px;
+}
+
+.life-shelf__slot:nth-child(4) {
+  --book-color: #34d399;
+  --book-height: 38px;
+}
+
+.life-shelf__slot:nth-child(5) {
+  --book-color: #fbbf24;
+  --book-height: 46px;
+}
+
+.life-shelf__slot:nth-child(6) {
+  --book-color: #ef4444;
+  --book-height: 40px;
+}
+
+.life-shelf__slot:nth-child(7) {
+  --book-color: #38bdf8;
+  --book-height: 42px;
+}
+
+.life-shelf__slot:nth-child(8) {
+  --book-color: #c084fc;
+  --book-height: 50px;
+}
+
+.life-shelf__slot.is-me:not(.is-new, .is-zero) .life-shelf__book::before {
+  content: '';
+  width: 14px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  background: linear-gradient(#7dd3fc 55%, #34d399 55%);
+}
+
+.life-shelf__slot.is-new .life-shelf__book {
+  background: #22c55e;
+}
+
+.life-shelf__slot.is-zero .life-shelf__book {
+  height: 22px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.life-shelf__slot.is-free:not(.is-zero) .life-shelf__book {
+  outline: 2px dashed #f59e0b;
+  outline-offset: 1px;
+  opacity: 0.75;
+}
+
+.life-shelf__slot.is-me::after {
+  content: '내 사진';
+  position: absolute;
+  top: -1.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.life-shelf__slot.is-me.is-free::after {
+  content: '빈 자리(표시만)';
+}
+
+.life-shelf__slot.is-me.is-zero::after {
+  content: '지워짐';
+  color: var(--color-purple);
+}
+
+.life-shelf__slot.is-me.is-new::after {
+  content: '새 파일';
+  color: var(--color-purple);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .life-screen__file,
+  .life-screen__msg,
+  .life-card,
+  .life-shelf__book {
+    transition: all 0.45s ease;
+  }
+}

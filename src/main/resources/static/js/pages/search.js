@@ -15,7 +15,8 @@
     var DELAY_MS   = 300;
     var MAX_LENGTH = 50;
     var INDEX_URL  = '/data/search.json';
-    var EMPTY_SVG  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"'
+    var EMPTY_SVG  = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"'
+        + ' stroke="currentColor" stroke-width="1.5"'
         + ' stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/>'
         + '<line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
     var timer      = null;
@@ -109,15 +110,19 @@
     }
 
     /**
-     * HTML 에 넣을 글자를 이스케이프한다.
+     * 클래스와 글자를 가진 요소를 만든다. 글자는 HTML 로 해석하지 않는다.
      *
-     * @param value 글자
-     * @returns 이스케이프한 글자
+     * @param doc 요소를 넣을 문서
+     * @param tag 태그 이름
+     * @param className 클래스, 없으면 빈 문자열
+     * @param text 글자, 없으면 생략
+     * @returns 새 요소
      */
-    function esc(value) {
-        return String(value).replace(/[&<>"']/g, function (c) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }[c];
-        });
+    function el(doc, tag, className, text) {
+        var node = doc.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
     }
 
     /**
@@ -141,39 +146,59 @@
     /**
      * 전체 검색 결과 카드 하나를 만든다. 템플릿(search/search.html)의 카드와 같은 모양이다.
      *
+     * @param doc 카드를 넣을 문서
      * @param t 토픽 항목
      * @param i 결과 안의 순서
-     * @returns 카드 HTML
+     * @returns 카드 요소
      */
-    function searchCard(t, i) {
-        var tags = t.tags.length ? '<div class="topic-card__tags">' + t.tags.map(function (tag) {
-            return '<span class="topic-card__tag">' + esc(tag) + '</span>';
-        }).join('') + '</div>' : '';
-        return '<a href="/' + esc(t.subjectSlug) + '/' + esc(t.slug) + '" class="topic-card"'
-            + ' style="--subject-raw:' + esc(t.colorAccent) + '; --card-index: ' + i + '">'
-            + '<div class="topic-card__number topic-card__number--slug"><span>'
-            + esc(t.subjectSlug) + '</span></div>'
-            + '<div class="topic-card__body">'
-            + '<p class="topic-card__subject">' + esc(t.subjectName) + '</p>'
-            + '<h3 class="topic-card__title">' + esc(t.title) + '</h3>' + tags
-            + '<div class="topic-card__stats">'
-            + '<span class="topic-card__stat">조회 ' + t.viewCount + '</span> '
-            + (t.likeCount > 0
-                ? '<span class="topic-card__stat">좋아요 ' + t.likeCount + '</span>' : '')
-            + '</div></div></a>';
+    function searchCard(doc, t, i) {
+        var card = el(doc, 'a', '');
+        card.setAttribute('href', '/' + t.subjectSlug + '/' + t.slug);
+        card.className = 'topic-card';
+        card.style.setProperty('--subject-raw', t.colorAccent);
+        card.style.setProperty('--card-index', i);
+
+        var number = el(doc, 'div', 'topic-card__number topic-card__number--slug');
+        number.append(el(doc, 'span', '', t.subjectSlug));
+
+        var body = el(doc, 'div', 'topic-card__body');
+        body.append(el(doc, 'p', 'topic-card__subject', t.subjectName),
+            el(doc, 'h3', 'topic-card__title', t.title));
+        if (t.tags.length) {
+            var tags = el(doc, 'div', 'topic-card__tags');
+            t.tags.forEach(function (tag) {
+                tags.append(el(doc, 'span', 'topic-card__tag', tag));
+            });
+            body.append(tags);
+        }
+        var stats = el(doc, 'div', 'topic-card__stats');
+        stats.append(el(doc, 'span', 'topic-card__stat', '조회 ' + t.viewCount), ' ');
+        if (t.likeCount > 0) stats.append(el(doc, 'span', 'topic-card__stat', '좋아요 ' + t.likeCount));
+        body.append(stats);
+
+        card.append(number, body);
+        return card;
     }
 
     /**
      * 결과가 없을 때의 안내를 만든다.
      *
+     * @param doc 안내를 넣을 문서
      * @param text 안내 문구
-     * @returns 안내 HTML
+     * @returns 안내 요소
      */
-    function emptyBlock(text) {
-        return '<div class="topic-empty"><div class="topic-empty__icon">' + EMPTY_SVG + '</div>'
-            + '<p class="topic-empty__text">' + text + '</p>'
-            + '<p class="topic-empty__sub">다른 검색어로 찾아보거나 과목별로 둘러보세요.</p>'
-            + '<a href="/" class="btn btn--ghost">홈으로 돌아가기</a></div>';
+    function emptyBlock(doc, text) {
+        var block = el(doc, 'div', 'topic-empty');
+        var icon = el(doc, 'div', 'topic-empty__icon');
+        var svg = new DOMParser().parseFromString(EMPTY_SVG, 'image/svg+xml').documentElement;
+        icon.append(doc.importNode(svg, true));
+
+        var home = el(doc, 'a', 'btn btn--ghost', '홈으로 돌아가기');
+        home.setAttribute('href', '/');
+
+        block.append(icon, el(doc, 'p', 'topic-empty__text', text),
+            el(doc, 'p', 'topic-empty__sub', '다른 검색어로 찾아보거나 과목별로 둘러보세요.'), home);
+        return block;
     }
 
     /**
@@ -191,9 +216,16 @@
                         return contains(word, query);
                     });
             });
-            doc.getElementById('topic-results').innerHTML = hits.length
-                ? '<div class="topic-grid">' + hits.map(searchCard).join('') + '</div>'
-                : emptyBlock('검색 결과가 없습니다.');
+            var content;
+            if (hits.length) {
+                content = el(doc, 'div', 'topic-grid');
+                hits.forEach(function (t, i) {
+                    content.append(searchCard(doc, t, i));
+                });
+            } else {
+                content = emptyBlock(doc, '검색 결과가 없습니다.');
+            }
+            doc.getElementById('topic-results').replaceChildren(content);
             setCount(doc, hits.length);
         });
     }
@@ -206,7 +238,7 @@
      */
     function setCount(doc, total) {
         var count = doc.querySelector('.subject-hero__count');
-        if (count) count.innerHTML = '<span>' + total + '</span>개 검색 결과';
+        if (count) count.replaceChildren(el(doc, 'span', '', total), '개 검색 결과');
     }
 
     /**
@@ -253,12 +285,13 @@
         }
         var old = meta.querySelector('.topic-filter__summary');
         if (old) old.remove();
-        var p = doc.createElement('p');
-        p.className = 'topic-filter__summary';
-        p.innerHTML = (q ? '"<span>' + esc(q) + '</span>" ' : '')
-            + (tag ? '#<span>' + esc(tag) + '</span> ' : '')
-            + '검색 결과 <span>' + total + '</span>개 <a href="' + esc(form.getAttribute('action'))
-            + '" class="topic-filter__reset" rel="nofollow">필터 초기화</a>';
+        var p = el(doc, 'p', 'topic-filter__summary');
+        if (q) p.append('"', el(doc, 'span', '', q), '" ');
+        if (tag) p.append('#', el(doc, 'span', '', tag), ' ');
+        var reset = el(doc, 'a', 'topic-filter__reset', '필터 초기화');
+        reset.setAttribute('href', form.getAttribute('action'));
+        reset.setAttribute('rel', 'nofollow');
+        p.append('검색 결과 ', el(doc, 'span', '', total), '개 ', reset);
         meta.appendChild(p);
         [].forEach.call(meta.querySelectorAll('a.topic-filter__tag'), function (chip) {
             var href = new URL(chip.getAttribute('href'), location.origin);
@@ -294,7 +327,7 @@
         var grid = results.querySelector('.topic-grid');
         var sort = results.querySelector('.topic-list__sort');
         if (sort) sort.remove();
-        if (grid) grid.outerHTML = emptyBlock('조건에 맞는 항목이 없습니다.');
+        if (grid) grid.replaceWith(emptyBlock(doc, '조건에 맞는 항목이 없습니다.'));
     }
 
     /**

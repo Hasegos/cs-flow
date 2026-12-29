@@ -12,7 +12,7 @@
         </a>
 
         <button type="button" class="tabbar__item" id="tabbarBrowse"
-                th:classappend="${currentSubject != null or currentSection == 'errors' or currentPage == 'interview'} ? ' tabbar__item--active'"
+                th:classappend="${currentSubject != null or currentSection == 'errors' or currentPage == 'interview' or currentPage == 'life'} ? ' tabbar__item--active'"
                 aria-expanded="false" aria-controls="tabbarSheet">
             <svg class="tabbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -59,6 +59,12 @@
 
         <h2 class="tabbar__sheet-title">그 밖에</h2>
         <div class="tabbar__grid">
+            <a th:href="@{/life}" class="tabbar__sheet-item"
+               th:classappend="${currentPage == 'life'} ? ' tabbar__sheet-item--active'"
+               th:attr="aria-current=${currentPage == 'life'} ? 'true' : null">
+                <span class="tabbar__dot tabbar__dot--plain" aria-hidden="true"></span>
+                <span>일상 속 CS</span>
+            </a>
             <a th:href="@{/errors}" class="tabbar__sheet-item"
                th:classappend="${currentSection == 'errors'} ? ' tabbar__sheet-item--active'"
                th:attr="aria-current=${currentSection == 'errors'} ? 'true' : null">
