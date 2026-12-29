@@ -1,0 +1,150 @@
+/* 일상 속 CS: 램 화면 */
+
+/* === 내가 보는 화면. 어두운 모니터라 테마와 상관없이 같은 색이다 === */
+.ram-screen {
+  padding: 0.3rem 0.6rem 0.25rem;
+  border-radius: var(--radius-sm);
+  background: #22314f;
+  color: #fff;
+  text-align: center;
+}
+
+.ram-screen__app {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ram-screen__msg {
+  min-height: 1.4rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+}
+
+.ram-screen__msg.is-fast {
+  background: #16875f;
+}
+
+.ram-screen__msg.is-run {
+  background: #475569;
+}
+
+.ram-screen__msg.is-slow {
+  background: #dc2626;
+}
+
+.ram-screen__meter {
+  height: 10px;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #0f172a;
+}
+
+.ram-screen__fill {
+  width: 20%;
+  height: 100%;
+  background: #fbbf24;
+}
+
+.ram-screen__percent {
+  font-size: 0.72rem;
+}
+
+/* === 램 10칸 === */
+.ram-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.ram-grid__cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 34px;
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #0f172a;
+}
+
+.ram-grid__cell.is-os {
+  border-style: solid;
+  background: #94a3b8;
+}
+
+.ram-grid__cell.is-web {
+  border-style: solid;
+  background: #60a5fa;
+}
+
+.ram-grid__cell.is-game {
+  border-style: solid;
+  background: #f472b6;
+}
+
+.ram-grid__cell.is-edit {
+  border-style: solid;
+  background: #c084fc;
+}
+
+.ram-grid__cell.is-cache {
+  border: 2px dashed #f59e0b;
+  color: var(--color-text-sub);
+}
+
+/* === SSD 로 밀려난 앱 === */
+.ram-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 4px solid #92400e;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.ram-drawer__name {
+  margin-right: auto;
+}
+
+.ram-drawer__chip {
+  padding: 0 0.6rem;
+  border-radius: 99px;
+  background: #fecaca;
+  color: #7f1d1d;
+  font-weight: 700;
+}
+
+.ram-drawer__chip[hidden] {
+  display: none;
+}
+
+/* === 버튼은 앱 3개 한 줄, 나머지 2개 한 줄 === */
+.ram-actions {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.ram-actions .life-actions__btn {
+  grid-column: span 2;
+}
+
+.ram-actions .life-actions__btn:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ram-screen__fill {
+    transition: width 0.45s ease;
+  }
+
+  .ram-grid__cell {
+    transition: background-color 0.45s ease, border-color 0.45s ease;
+  }
+}
