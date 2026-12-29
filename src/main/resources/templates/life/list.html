@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${meta.title}">일상 속 CS | CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/life.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main class="life">
+        <div class="life__inner">
+            <h1 class="life__title">일상 속 CS</h1>
+            <p class="life__answer">컴퓨터를 쓰다 한 번쯤 궁금했던 것을 직접 눌러 확인해요.</p>
+
+            <ul class="life-list">
+                <li th:each="item : ${items}">
+                    <a class="life-box life-list__card" th:href="@{${item.path()}}">
+                        <strong class="life-list__title" th:text="${item.title}">질문</strong>
+                        <span class="life-list__summary" th:text="${item.summary}">설명</span>
+                        <span class="life-list__go">직접 해 보기 →</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: base}"></th:block>
+</body>
+</html>
