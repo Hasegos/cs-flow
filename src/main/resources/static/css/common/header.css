@@ -22,7 +22,7 @@
   padding: 0 2rem;
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 1.5rem;
 }
 
 /* === 로고 영역 === */
@@ -63,7 +63,7 @@
 
 .gnb__nav-item {
   white-space: nowrap;
-  padding: 0.4rem 0.75rem;
+  padding: 0.4rem 0.5rem;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
   color: var(--color-text-sub);
@@ -115,6 +115,14 @@
 }
 
 /* === 반응형 === */
+/* 1141px ~ 1240px: 메뉴 열 개가 들어가도록 글자와 여백을 줄인다 */
+@media (min-width: 1141px) and (max-width: 1240px) {
+  .gnb__nav-item {
+    padding: 0.4rem 0.35rem;
+    font-size: 0.8125rem;
+  }
+}
+
 /* 1140px 이하: 과목 메뉴가 다 안 들어가므로 접는다 */
 @media (max-width: 1140px) {
   .gnb__nav { display: none; }
