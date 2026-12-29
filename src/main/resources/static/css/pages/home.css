@@ -328,3 +328,40 @@
     gap: 0.75rem;
   }
 }
+
+/* === .life-teaser — 일상 속 CS 로 가는 카드 === */
+.life-teaser {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.life-teaser__card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.life-teaser__card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.life-teaser__label {
+  font-size: 0.75rem;
+  color: var(--color-purple);
+}
+
+.life-teaser__title {
+  flex: 1 1 14rem;
+  font-size: 1.05rem;
+}
+
+.life-teaser__go {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}

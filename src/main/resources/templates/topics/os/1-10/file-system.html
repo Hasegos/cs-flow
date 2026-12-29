@@ -5,6 +5,7 @@
     <title th:text="${topic.pageTitle()}">파일 시스템 | CS 지식 정리 - CS Flow</title>
     <link rel="stylesheet" th:href="@{/css/pages/topic.css}">
     <link rel="stylesheet" th:href="@{/css/visualizer/viz25.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/life.css}">
 </head>
 <body>
     <!-- 헤더 -->
@@ -59,6 +60,8 @@
                         </svg>
                     </button>
                 </div>
+
+                <a class="life-link" th:href="@{/life/trash}">휴지통을 비우면 정말 지워질까? 직접 해 보기 →</a>
 
             </div>
         </section>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${meta.title}">램이 90%인데 왜 멀쩡할까? | CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/life.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/life-ram.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main class="life">
+        <div class="life__inner">
+
+            <p class="life__kicker"><a th:href="@{/life}">일상 속 CS</a></p>
+            <h1 class="life__title">램이 90%인데<br>왜 멀쩡할까?</h1>
+            <p class="life__answer"><strong>빈 램과 모자란 램은 달라요.</strong> 직접 눌러 확인해 보세요.</p>
+
+            <th:block th:replace="~{fragments/life-say :: say('램이 10칸인 컴퓨터예요. 버튼을 누르고 아래 &quot;램 속&quot;이 어떻게 차는지 보세요.')}"></th:block>
+
+            <section class="life-box" aria-label="내가 보는 화면">
+                <div class="life-box__label">
+                    <span>내가 보는 화면</span>
+                    <button type="button" class="life-box__reset" data-act="reset">↺ 처음부터</button>
+                </div>
+                <div class="ram-screen">
+                    <p class="ram-screen__app" id="ramApp">바탕 화면</p>
+                    <p class="ram-screen__msg" id="ramMsg" role="status"></p>
+                    <div class="ram-screen__meter">
+                        <div class="ram-screen__fill" id="ramFill"></div>
+                    </div>
+                    <p class="ram-screen__percent">램 <strong id="ramPercent">20%</strong> 참</p>
+                </div>
+            </section>
+
+            <section class="life-box" aria-label="램 속">
+                <div class="life-box__label">
+                    <span>램 속 (안 보이는 곳)</span>
+                    <span id="ramReady">바로 쓸 수 있는 칸 8</span>
+                </div>
+                <div class="ram-grid" id="ramGrid">
+                    <div class="ram-grid__cell" th:each="n : ${#numbers.sequence(1, 10)}"></div>
+                </div>
+                <div class="ram-drawer">
+                    <span class="ram-drawer__name">SSD로 밀려남</span>
+                    <span class="ram-drawer__chip" data-swap="web" hidden>브라우저</span>
+                    <span class="ram-drawer__chip" data-swap="game" hidden>게임</span>
+                    <span class="ram-drawer__chip" data-swap="edit" hidden>영상 편집</span>
+                    <span class="ram-drawer__none" id="ramNone">없음</span>
+                </div>
+            </section>
+
+            <div class="life-actions ram-actions">
+                <button type="button" class="life-actions__btn" data-act="web">브라우저 켜기</button>
+                <button type="button" class="life-actions__btn" data-act="game">게임 켜기</button>
+                <button type="button" class="life-actions__btn" data-act="edit">영상 편집 켜기</button>
+                <button type="button" class="life-actions__btn is-next" data-act="copy">큰 파일 복사</button>
+                <button type="button" class="life-actions__btn" data-act="close" disabled>지금 앱 끄기</button>
+            </div>
+
+            <h2 class="life__heading">해 볼 것</h2>
+            <ul class="life-box life-goals">
+                <li class="life-goals__item" data-goal="copy">큰 파일을 복사해 90% 만들기</li>
+                <li class="life-goals__item" data-goal="evict">캐시가 자리를 비켜 주는 것 보기</li>
+                <li class="life-goals__item" data-goal="swap">램이 넘치게 해 보기</li>
+                <li class="life-goals__item" data-goal="back">SSD로 밀려난 앱으로 돌아가기</li>
+            </ul>
+
+            <h2 class="life__heading">왜 그럴까</h2>
+            <ol class="life-box life-why">
+                <li>램은 <strong>책상</strong>, SSD는 <strong>서랍</strong>과 비슷해요. 책상 위는 바로 잡히고, 서랍은 열어 꺼내야 해서 느려요.</li>
+                <li>운영체제는 빈 램을 놀리지 않고 읽은 파일을 남겨 둬요(<strong>캐시</strong>). 자리가 필요하면 먼저 버려요. 원본이 SSD에 있으니까요.</li>
+                <li>그래도 모자라면 오래 안 쓴 앱의 조각을 SSD로 옮겨요(<strong>스왑</strong>). 윈도우와 맥은 그 전에 압축부터 해요.</li>
+                <li>옮긴 조각을 자꾸 다시 불러오면 버벅여요. 숫자보다 이 버벅임이 램이 모자란 신호예요.</li>
+            </ol>
+
+            <h2 class="life__heading">내 컴퓨터에서 확인하기</h2>
+            <table class="life-box life-table">
+                <tr><th scope="row">윈도우</th><td>작업 관리자 → 성능 → 메모리의 <strong>사용 가능</strong>. 위쪽 %에는 캐시가 빠져 있어요</td></tr>
+                <tr><th scope="row">맥</th><td>활성 상태 보기 → 메모리의 <strong>메모리 압력</strong>이 초록이면 괜찮음</td></tr>
+                <tr><th scope="row">리눅스</th><td><code>free -h</code>의 <strong>available</strong>. free가 작은 건 흔한 일</td></tr>
+            </table>
+
+            <h2 class="life__heading">더 알아보기</h2>
+            <a class="life-box life-more" th:href="@{/os/virtual-memory-os}">
+                <strong class="life-more__title">가상 메모리 →</strong>
+                <span>조각(페이지)이 SSD를 오가는 과정 눌러 보기</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: base}"></th:block>
+    <script th:src="@{/js/pages/life-ram.js}"></script>
+</body>
+</html>
