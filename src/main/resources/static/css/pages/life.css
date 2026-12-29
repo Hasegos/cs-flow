@@ -1,0 +1,244 @@
+/* 일상 속 CS: 목록과 편마다 같이 쓰는 모양 */
+
+/* === 토픽 머리에서 편으로 가는 링크 === */
+.life-link {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--subject-accent, var(--color-purple));
+  text-decoration: underline;
+}
+
+/* === 본문 틀 === */
+.life {
+  padding: calc(var(--header-h) + 0.4rem) 1rem 3rem;
+}
+
+.life__inner {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.life__kicker {
+  font-size: 0.75rem;
+  color: var(--color-purple);
+}
+
+.life__title {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.life__answer {
+  font-size: 0.85rem;
+  color: var(--color-text-sub);
+  margin-bottom: 0.3rem;
+}
+
+.life__heading {
+  font-size: 1.05rem;
+  margin: 2rem 0 0.6rem;
+}
+
+.life-box {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.life-box__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.life-box__reset {
+  color: var(--color-text);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+}
+
+/* === 목록 === */
+.life-list {
+  margin-top: 1rem;
+}
+
+.life-list__card {
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.life-list__title,
+.life-list__summary,
+.life-list__go {
+  display: block;
+}
+
+.life-list__summary {
+  font-size: 0.85rem;
+  color: var(--color-text-sub);
+}
+
+.life-list__go {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-purple);
+}
+
+/* === 캐릭터 말풍선 === */
+.life-say {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.life-say__face {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.life-say__pin {
+  fill: #fbbf24;
+}
+
+.life-say__body {
+  fill: #22a06b;
+}
+
+.life-say__white {
+  fill: #fff;
+}
+
+.life-say__ink,
+.life-say__wow {
+  fill: #0f172a;
+}
+
+.life-say__smile {
+  fill: none;
+  stroke: #0f172a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.life-say__wow,
+.life-say.is-wow .life-say__smile {
+  display: none;
+}
+
+.life-say.is-wow .life-say__wow {
+  display: inline;
+}
+
+.life-say__text {
+  flex: 1;
+  min-height: 46px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  word-break: keep-all;
+}
+
+/* === 버튼. 화면이 낮아도 누를 수 있게 아래에 붙인다 === */
+.life-actions {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  padding: 0.35rem 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.life-actions__btn {
+  padding: 0.4rem 0.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  word-break: keep-all;
+}
+
+.life-actions__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.life-actions__btn.is-next,
+.life-box__reset.is-next {
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 2px var(--brand-strong);
+}
+
+/* === 아래쪽 설명 === */
+.life-goals__item::before {
+  content: '☐ ';
+  color: var(--color-text-muted);
+}
+
+.life-goals__item.is-done::before {
+  content: '☑ ';
+  color: var(--color-purple);
+}
+
+.life-goals__item.is-done {
+  color: var(--color-text-sub);
+}
+
+.life-why {
+  padding-left: 2rem;
+  list-style: decimal;
+  color: var(--color-text-sub);
+  font-size: 0.9rem;
+  word-break: keep-all;
+}
+
+.life-why li + li {
+  margin-top: 0.5rem;
+}
+
+.life-table {
+  width: 100%;
+  border-collapse: separate;
+  font-size: 0.85rem;
+  text-align: left;
+  word-break: keep-all;
+}
+
+.life-table th,
+.life-table td {
+  padding: 0.4rem 0.25rem;
+  vertical-align: top;
+}
+
+.life-table th {
+  white-space: nowrap;
+}
+
+.life-more__title {
+  display: block;
+  color: var(--color-purple);
+}
+
+@media (min-width: 1141px) {
+  .life-actions {
+    bottom: 0;
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <th:block th:replace="~{fragments/head :: head}"></th:block>
+    <title th:text="${meta.title}">휴지통 비우면 정말 지워질까? | CS Flow</title>
+    <link rel="stylesheet" th:href="@{/css/pages/life.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/life-trash.css}">
+</head>
+<body>
+    <!-- 헤더 -->
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main class="life">
+        <div class="life__inner">
+
+            <p class="life__kicker"><a th:href="@{/life}">일상 속 CS</a></p>
+            <h1 class="life__title">휴지통을 비우면<br>사진은 정말 지워질까?</h1>
+            <p class="life__answer"><strong>HDD에서는 아니에요.</strong> 직접 눌러 확인해 보세요.</p>
+
+            <th:block th:replace="~{fragments/life-say :: say('이 가족사진을 지워 볼게요. 아래 &quot;디스크 속&quot;이 어떻게 바뀌는지 보세요.')}"></th:block>
+
+            <section class="life-box" aria-label="내가 보는 화면">
+                <div class="life-box__label">
+                    <span>내가 보는 화면</span>
+                    <span class="life-disk">
+                        <button type="button" class="life-disk__btn is-on" data-disk="hdd" aria-pressed="true">HDD</button>
+                        <button type="button" class="life-disk__btn" data-disk="ssd" aria-pressed="false">SSD</button>
+                    </span>
+                </div>
+                <div class="life-screen">
+                    <div class="life-screen__file" id="lifeFile">
+                        <svg class="life-screen__pic" viewBox="0 0 80 66" aria-hidden="true">
+                            <rect width="80" height="66" fill="#7dd3fc"/>
+                            <circle cx="62" cy="15" r="9" fill="#fde047"/>
+                            <path d="M0 46L24 22L44 42L58 30L80 48V66H0Z" fill="#34d399"/>
+                        </svg>
+                        <span>가족사진.jpg</span>
+                    </div>
+                    <div class="life-screen__bin" id="lifeBin">
+                        <div class="life-screen__can"></div>
+                        <span>휴지통</span>
+                    </div>
+                    <p class="life-screen__msg" id="lifeMsg" role="status"></p>
+                </div>
+            </section>
+
+            <section class="life-box" aria-label="디스크 속">
+                <div class="life-box__label">
+                    <span>디스크 속 (안 보이는 곳)</span>
+                    <button type="button" class="life-box__reset" data-act="reset">↺ 처음부터</button>
+                </div>
+                <div class="life-card" id="lifeCard">목록 카드: 가족사진 → 6번째 자리</div>
+                <div class="life-shelf" id="lifeShelf">
+                    <div class="life-shelf__slot" th:each="n : ${#numbers.sequence(1, 8)}"
+                         th:classappend="${n == 6} ? ' is-me'">
+                        <div class="life-shelf__book"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="life-actions">
+                <button type="button" class="life-actions__btn is-next" data-act="trash">휴지통에 버리기</button>
+                <button type="button" class="life-actions__btn" data-act="empty" disabled>휴지통 비우기</button>
+                <button type="button" class="life-actions__btn" data-act="save" disabled>새 파일 저장</button>
+                <button type="button" class="life-actions__btn" data-act="recover" disabled>복구해 보기</button>
+                <button type="button" class="life-actions__btn" data-act="quick">빠른 포맷</button>
+                <button type="button" class="life-actions__btn" data-act="full">전체 포맷</button>
+            </div>
+
+            <h2 class="life__heading">해 볼 것</h2>
+            <ul class="life-box life-goals">
+                <li class="life-goals__item" data-goal="empty">휴지통을 비운 뒤 복구해 보기</li>
+                <li class="life-goals__item" data-goal="save">새 파일을 저장한 뒤 복구해 보기</li>
+                <li class="life-goals__item" data-goal="quick">빠른 포맷한 뒤 복구해 보기</li>
+                <li class="life-goals__item" data-goal="full">전체 포맷한 뒤 복구해 보기</li>
+            </ul>
+
+            <h2 class="life__heading">왜 그럴까</h2>
+            <ol class="life-box life-why">
+                <li>컴퓨터는 도서관과 비슷해요. 사진 내용은 <strong>책</strong>이고, 어디 꽂혔는지 적은 <strong>목록 카드</strong>가 따로 있어요.</li>
+                <li>휴지통 비우기와 빠른 포맷은 <strong>카드를 없애고 자리를 빈 곳으로 표시</strong>해요. 책은 그대로 꽂혀 있어요.</li>
+                <li>새 파일이 그 자리를 덮거나, 전체 포맷으로 0을 채워야 내용이 사라져요.</li>
+                <li>SSD는 지운 자리를 미리 정리하는 기능(TRIM)이 있어서, 비우면 복구가 어려운 경우가 많아요.</li>
+            </ol>
+
+            <h2 class="life__heading">팔거나 버리기 전에</h2>
+            <table class="life-box life-table">
+                <tr><th scope="row">외장 HDD</th><td>포맷 창에서 <strong>빠른 포맷 체크를 끄고</strong> 포맷</td></tr>
+                <tr><th scope="row">SSD · 노트북</th><td>디스크 암호화를 켠 뒤 초기화</td></tr>
+                <tr><th scope="row">휴지통만 비움</th><td>지운 것으로 생각하지 않기</td></tr>
+            </table>
+
+            <h2 class="life__heading">더 알아보기</h2>
+            <a class="life-box life-more" th:href="@{/os/file-system}">
+                <strong class="life-more__title">파일 시스템 →</strong>
+                <span>목록 카드의 진짜 모습(inode)을 눌러 보기</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <th:block th:replace="~{fragments/common-scripts :: base}"></th:block>
+    <script th:src="@{/js/pages/life-trash.js}"></script>
+</body>
+</html>
