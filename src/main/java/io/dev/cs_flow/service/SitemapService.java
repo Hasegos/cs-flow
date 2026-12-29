@@ -2,6 +2,7 @@ package io.dev.cs_flow.service;
 
 import io.dev.cs_flow.common.util.SiteUrls;
 import io.dev.cs_flow.dto.ErrorEntryView;
+import io.dev.cs_flow.dto.LifeInfo;
 import io.dev.cs_flow.dto.SubjectView;
 import io.dev.cs_flow.dto.TopicInfo;
 import lombok.RequiredArgsConstructor;
@@ -34,11 +35,12 @@ public class SitemapService {
 
     private final ContentStore contentStore;
     private final ErrorEntryService errorEntryService;
+    private final LifeService lifeService;
 
     /**
      * sitemap.xml 본문을 만든다.
      * <p>
-     * 홈, 정적 안내 페이지(소개 · 이용 가이드 · 개인정보처리방침 · 이용약관), 공개된 과목 홈 페이지, 공개된 토픽 개별 페이지 URL을 담는다.
+     * 홈, 정적 안내 페이지(소개 · 이용 가이드 · 개인정보처리방침 · 이용약관), 일상 속 CS 목록과 각 편, 공개된 과목 홈 페이지, 공개된 토픽 개별 페이지 URL을 담는다.
      * 에러 사전은 검증된 항목이 있을 때만 목록 페이지, 색인 가능한 분류 페이지, 검증된 항목 URL을 담는다.
      * </p>
      *
@@ -57,6 +59,10 @@ public class SitemapService {
         sb.append(url(SiteUrls.BASE + "/guide",   null, CHANGE_FREQ_YEARLY, "0.5"));
         sb.append(url(SiteUrls.BASE + "/privacy", null, CHANGE_FREQ_YEARLY, "0.3"));
         sb.append(url(SiteUrls.BASE + "/terms",   null, CHANGE_FREQ_YEARLY, "0.3"));
+
+        sb.append(url(SiteUrls.BASE + "/life", lifeService.latest().updatedOn(), CHANGE_FREQ_WEEKLY, "0.6"));
+        lifeService.items().forEach(item -> sb.append(url(SiteUrls.BASE + item.path(),
+                item.updatedOn(), CHANGE_FREQ_MONTHLY, "0.7")));
 
         topics.stream()
                 .map(t -> t.subject().slug())
