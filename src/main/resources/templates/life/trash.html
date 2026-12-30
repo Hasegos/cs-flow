@@ -14,49 +14,51 @@
         <div class="life__inner">
 
             <p class="life__kicker"><a th:href="@{/life}">일상 속 CS</a></p>
-            <h1 class="life__title">휴지통을 비우면<br>사진은 정말 지워질까?</h1>
+            <h1 class="life__title">휴지통을 비우면 <br>사진은 정말 지워질까?</h1>
             <p class="life__answer"><strong>HDD에서는 아니에요.</strong> 직접 눌러 확인해 보세요.</p>
 
             <th:block th:replace="~{fragments/life-say :: say('이 가족사진을 지워 볼게요. 아래 &quot;디스크 속&quot;이 어떻게 바뀌는지 보세요.')}"></th:block>
 
-            <section class="life-box" aria-label="내가 보는 화면">
-                <div class="life-box__label">
-                    <span>내가 보는 화면</span>
-                    <span class="life-disk">
-                        <button type="button" class="life-disk__btn is-on" data-disk="hdd" aria-pressed="true">HDD</button>
-                        <button type="button" class="life-disk__btn" data-disk="ssd" aria-pressed="false">SSD</button>
-                    </span>
-                </div>
-                <div class="life-screen">
-                    <div class="life-screen__file" id="lifeFile">
-                        <svg class="life-screen__pic" viewBox="0 0 80 66" aria-hidden="true">
-                            <rect width="80" height="66" fill="#7dd3fc"/>
-                            <circle cx="62" cy="15" r="9" fill="#fde047"/>
-                            <path d="M0 46L24 22L44 42L58 30L80 48V66H0Z" fill="#34d399"/>
-                        </svg>
-                        <span>가족사진.jpg</span>
+            <div class="life-stage">
+                <section class="life-box" aria-label="내가 보는 화면">
+                    <div class="life-box__label">
+                        <span>내가 보는 화면</span>
+                        <span class="life-disk">
+                            <button type="button" class="life-disk__btn is-on" data-disk="hdd" aria-pressed="true">HDD</button>
+                            <button type="button" class="life-disk__btn" data-disk="ssd" aria-pressed="false">SSD</button>
+                        </span>
                     </div>
-                    <div class="life-screen__bin" id="lifeBin">
-                        <div class="life-screen__can"></div>
-                        <span>휴지통</span>
+                    <div class="life-screen">
+                        <div class="life-screen__file" id="lifeFile">
+                            <svg class="life-screen__pic" viewBox="0 0 80 66" aria-hidden="true">
+                                <rect width="80" height="66" fill="#7dd3fc"/>
+                                <circle cx="62" cy="15" r="9" fill="#fde047"/>
+                                <path d="M0 46L24 22L44 42L58 30L80 48V66H0Z" fill="#34d399"/>
+                            </svg>
+                            <span>가족사진.jpg</span>
+                        </div>
+                        <div class="life-screen__bin" id="lifeBin">
+                            <div class="life-screen__can"></div>
+                            <span>휴지통</span>
+                        </div>
+                        <p class="life-screen__msg" id="lifeMsg" role="status"></p>
                     </div>
-                    <p class="life-screen__msg" id="lifeMsg" role="status"></p>
-                </div>
-            </section>
+                </section>
 
-            <section class="life-box" aria-label="디스크 속">
-                <div class="life-box__label">
-                    <span>디스크 속 (안 보이는 곳)</span>
-                    <button type="button" class="life-box__reset" data-act="reset">↺ 처음부터</button>
-                </div>
-                <div class="life-card" id="lifeCard">목록 카드: 가족사진 → 6번째 자리</div>
-                <div class="life-shelf" id="lifeShelf">
-                    <div class="life-shelf__slot" th:each="n : ${#numbers.sequence(1, 8)}"
-                         th:classappend="${n == 6} ? ' is-me'">
-                        <div class="life-shelf__book"></div>
+                <section class="life-box" aria-label="디스크 속">
+                    <div class="life-box__label">
+                        <span>디스크 속 (안 보이는 곳)</span>
+                        <button type="button" class="life-box__reset" data-act="reset">↺ 처음부터</button>
                     </div>
-                </div>
-            </section>
+                    <div class="life-card" id="lifeCard">목록 카드: 가족사진 → 6번째 자리</div>
+                    <div class="life-shelf" id="lifeShelf">
+                        <div class="life-shelf__slot" th:each="n : ${#numbers.sequence(1, 8)}"
+                             th:classappend="${n == 6} ? ' is-me'">
+                            <div class="life-shelf__book"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
 
             <div class="life-actions">
                 <button type="button" class="life-actions__btn is-next" data-act="trash">휴지통에 버리기</button>

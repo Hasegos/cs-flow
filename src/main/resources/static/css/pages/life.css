@@ -243,3 +243,92 @@
     bottom: 0;
   }
 }
+
+/* === 넓은 화면. 보이는 곳과 안 보이는 곳을 나란히 둔다 === */
+@media (min-width: 1000px) {
+  .life {
+    padding-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .life__inner {
+    max-width: 960px;
+  }
+
+  .life__kicker,
+  .life-box__label,
+  .life-box__reset {
+    font-size: 0.85rem;
+  }
+
+  .life__title {
+    font-size: 2rem;
+  }
+
+  .life__title br {
+    display: none;
+  }
+
+  .life__answer {
+    font-size: 1rem;
+  }
+
+  .life-stage {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .life-stage > .life-box {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+    padding: 0.75rem 1rem;
+  }
+
+  .life-say {
+    margin-bottom: 0.75rem;
+  }
+
+  .life-say__face {
+    width: 56px;
+    height: 56px;
+  }
+
+  .life-say__text {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+
+  .life-actions {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+  }
+
+  .life-actions__btn {
+    padding: 0.75rem 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .life-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .life-list > li {
+    display: flex;
+  }
+
+  .life-list__card {
+    width: 100%;
+    margin-bottom: 0;
+    padding: 1.5rem;
+  }
+}

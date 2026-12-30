@@ -14,42 +14,44 @@
         <div class="life__inner">
 
             <p class="life__kicker"><a th:href="@{/life}">일상 속 CS</a></p>
-            <h1 class="life__title">램이 90%인데<br>왜 멀쩡할까?</h1>
+            <h1 class="life__title">램이 90%인데 <br>왜 멀쩡할까?</h1>
             <p class="life__answer"><strong>빈 램과 모자란 램은 달라요.</strong> 직접 눌러 확인해 보세요.</p>
 
             <th:block th:replace="~{fragments/life-say :: say('램이 10칸인 컴퓨터예요. 버튼을 누르고 아래 &quot;램 속&quot;이 어떻게 차는지 보세요.')}"></th:block>
 
-            <section class="life-box" aria-label="내가 보는 화면">
-                <div class="life-box__label">
-                    <span>내가 보는 화면</span>
-                    <button type="button" class="life-box__reset" data-act="reset">↺ 처음부터</button>
-                </div>
-                <div class="ram-screen">
-                    <p class="ram-screen__app" id="ramApp">바탕 화면</p>
-                    <p class="ram-screen__msg" id="ramMsg" role="status"></p>
-                    <div class="ram-screen__meter">
-                        <div class="ram-screen__fill" id="ramFill"></div>
+            <div class="life-stage">
+                <section class="life-box" aria-label="내가 보는 화면">
+                    <div class="life-box__label">
+                        <span>내가 보는 화면</span>
+                        <button type="button" class="life-box__reset" data-act="reset">↺ 처음부터</button>
                     </div>
-                    <p class="ram-screen__percent">램 <strong id="ramPercent">20%</strong> 참</p>
-                </div>
-            </section>
+                    <div class="ram-screen">
+                        <p class="ram-screen__app" id="ramApp">바탕 화면</p>
+                        <p class="ram-screen__msg" id="ramMsg" role="status"></p>
+                        <div class="ram-screen__meter">
+                            <div class="ram-screen__fill" id="ramFill"></div>
+                        </div>
+                        <p class="ram-screen__percent">램 <strong id="ramPercent">20%</strong> 참</p>
+                    </div>
+                </section>
 
-            <section class="life-box" aria-label="램 속">
-                <div class="life-box__label">
-                    <span>램 속 (안 보이는 곳)</span>
-                    <span id="ramReady">바로 쓸 수 있는 칸 8</span>
-                </div>
-                <div class="ram-grid" id="ramGrid">
-                    <div class="ram-grid__cell" th:each="n : ${#numbers.sequence(1, 10)}"></div>
-                </div>
-                <div class="ram-drawer">
-                    <span class="ram-drawer__name">SSD로 밀려남</span>
-                    <span class="ram-drawer__chip" data-swap="web" hidden>브라우저</span>
-                    <span class="ram-drawer__chip" data-swap="game" hidden>게임</span>
-                    <span class="ram-drawer__chip" data-swap="edit" hidden>영상 편집</span>
-                    <span class="ram-drawer__none" id="ramNone">없음</span>
-                </div>
-            </section>
+                <section class="life-box" aria-label="램 속">
+                    <div class="life-box__label">
+                        <span>램 속 (안 보이는 곳)</span>
+                        <span id="ramReady">바로 쓸 수 있는 칸 8</span>
+                    </div>
+                    <div class="ram-grid" id="ramGrid">
+                        <div class="ram-grid__cell" th:each="n : ${#numbers.sequence(1, 10)}"></div>
+                    </div>
+                    <div class="ram-drawer">
+                        <span class="ram-drawer__name">SSD로 밀려남</span>
+                        <span class="ram-drawer__chip" data-swap="web" hidden>브라우저</span>
+                        <span class="ram-drawer__chip" data-swap="game" hidden>게임</span>
+                        <span class="ram-drawer__chip" data-swap="edit" hidden>영상 편집</span>
+                        <span class="ram-drawer__none" id="ramNone">없음</span>
+                    </div>
+                </section>
+            </div>
 
             <div class="life-actions ram-actions">
                 <button type="button" class="life-actions__btn" data-act="web">브라우저 켜기</button>
