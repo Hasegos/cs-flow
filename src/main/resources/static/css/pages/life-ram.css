@@ -148,3 +148,51 @@
     transition: background-color 0.45s ease, border-color 0.45s ease;
   }
 }
+
+/* === 넓은 화면 === */
+@media (min-width: 1000px) {
+  .ram-screen {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .ram-screen__app {
+    font-size: 1.25rem;
+  }
+
+  .ram-screen__msg,
+  .ram-screen__percent {
+    font-size: 0.95rem;
+  }
+
+  .ram-screen__meter {
+    height: 16px;
+    margin-top: 0.5rem;
+  }
+
+  .ram-grid {
+    gap: 8px;
+  }
+
+  .ram-grid__cell {
+    height: 64px;
+    font-size: 0.85rem;
+  }
+
+  .ram-drawer {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .ram-actions {
+    grid-template-columns: none;
+  }
+
+  .ram-actions .life-actions__btn,
+  .ram-actions .life-actions__btn:nth-child(n + 4) {
+    grid-column: auto;
+  }
+}

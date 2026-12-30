@@ -259,3 +259,52 @@
     transition: all 0.45s ease;
   }
 }
+
+/* === 넓은 화면 === */
+@media (min-width: 1000px) {
+  .life-disk__btn {
+    font-size: 0.85rem;
+  }
+
+  .life-screen {
+    flex: 1;
+    height: auto;
+    min-height: 200px;
+    font-size: 0.9rem;
+  }
+
+  .life-screen__file {
+    top: 40px;
+    left: 56px;
+  }
+
+  .life-screen__bin {
+    top: 40px;
+    right: 52px;
+  }
+
+  .life-screen__file.is-trash {
+    top: 60px;
+    left: calc(100% - 124px);
+  }
+
+  .life-screen__msg {
+    bottom: 8px;
+    font-size: 1rem;
+  }
+
+  .life-card {
+    height: 44px;
+    font-size: 0.95rem;
+  }
+
+  .life-shelf {
+    gap: 10px;
+    height: 120px;
+    margin-top: 2rem;
+  }
+
+  .life-shelf__book {
+    height: calc(var(--book-height) * 2.2);
+  }
+}
